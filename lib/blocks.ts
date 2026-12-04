@@ -20,6 +20,7 @@ const TITLES: Record<string, string> = {
   "app-overview": "Application overview",
   "storage-buckets": "Storage buckets",
   "storage-browser": "Bucket browser",
+  "database-explorer": "Database explorer",
   "settings-members": "Members",
   "cli-device-approval": "CLI device approval",
 }

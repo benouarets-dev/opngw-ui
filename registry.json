@@ -1159,6 +1159,112 @@
           "target": "@components/opngw/device-approval.tsx"
         }
       ]
+    },
+    {
+      "name": "sql-result",
+      "type": "registry:ui",
+      "title": "SQL result",
+      "description": "The rows of a SQL result as a dense table: NULL and blobs muted, long values cut with a tooltip, each column's type under its name, a click on a header sorts the loaded rows.",
+      "categories": [
+        "databases"
+      ],
+      "registryDependencies": [
+        "button",
+        "table",
+        "@opngw/empty-state"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/opngw/sql-result.tsx",
+          "type": "registry:ui",
+          "target": "@components/opngw/sql-result.tsx"
+        }
+      ]
+    },
+    {
+      "name": "sql-editor",
+      "type": "registry:ui",
+      "title": "SQL editor",
+      "description": "One statement at a time through a Server Action, read-only unless the write switch is on (it turns itself off after each run), optionally as one of several roles; the result as a table with command, rows, changes and duration, errors with SQLSTATE and a caret at the position.",
+      "categories": [
+        "databases"
+      ],
+      "registryDependencies": [
+        "alert",
+        "badge",
+        "button",
+        "kbd",
+        "native-select",
+        "spinner",
+        "switch",
+        "textarea",
+        "@opngw/empty-state",
+        "@opngw/sql-result"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/opngw/sql-editor.tsx",
+          "type": "registry:ui",
+          "target": "@components/opngw/sql-editor.tsx"
+        }
+      ]
+    },
+    {
+      "name": "data-browser",
+      "type": "registry:ui",
+      "title": "Data browser",
+      "description": "A page of a table's rows with the columns' types, sortable headers and a footer with the range, duration and previous/next links by URL; TableStructure lists the columns with type, nullability, default and primary key.",
+      "categories": [
+        "databases"
+      ],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "tooltip",
+        "@opngw/data-table",
+        "@opngw/name-cell",
+        "@opngw/sql-result"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/opngw/data-browser.tsx",
+          "type": "registry:ui",
+          "target": "@components/opngw/data-browser.tsx"
+        }
+      ]
+    },
+    {
+      "name": "database-explorer",
+      "type": "registry:block",
+      "title": "Database explorer",
+      "description": "A database as an explorer, the same for SQLite and PostgreSQL: schemas, the SQL editor and the tables on the left; the open table with Data / Structure tabs and toolbar actions on the right. Every entry is a link, the URL is the whole state.",
+      "categories": [
+        "databases"
+      ],
+      "registryDependencies": [
+        "badge",
+        "@opngw/data-browser",
+        "@opngw/sql-editor"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/opngw/database-explorer.tsx",
+          "type": "registry:component",
+          "target": "@components/opngw/database-explorer.tsx"
+        }
+      ]
     }
   ]
 }
