@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "code",
+  "title": "Code",
+  "description": "Code, commands, configuration or key material in a highlighted shadcn code block with a copy button.",
+  "registryDependencies": [
+    "code-block"
+  ],
+  "files": [
+    {
+      "path": "registry/opngw/code.tsx",
+      "content": "\"use client\"\n\nimport {\n  CodeBlock,\n  CodeBlockActions,\n  CodeBlockContent,\n  CodeBlockCopyButton,\n  CodeBlockHeader,\n  CodeBlockLine,\n  CodeBlockTitle,\n} from \"@/components/ui/code-block\"\nimport { useHighlightedCode } from \"@/hooks/use-highlighted-code\"\nimport { cn } from \"@/lib/utils\"\n\n/**\n * Code, commands, configuration or key material in a shadcn/ui code block with a copy button.\n * `language` is a language of the code block's highlighter (bash, yaml, json, ts, …); anything\n * else, such as `pem` or `plain`, renders as plain text. `size=\"sm\"` is for short snippets.\n */\nexport function Code({\n  value,\n  language = \"plain\",\n  title,\n  lineNumbers = false,\n  wrap = false,\n  size = \"default\",\n  copy = true,\n  copyLabel = \"Copy\",\n  className,\n  contentClassName,\n}: {\n  value: string\n  language?: string\n  /** File name or language, shown in the header. */\n  title?: React.ReactNode\n  lineNumbers?: boolean\n  /** Wrap long lines instead of scrolling (tokens, keys, logs). */\n  wrap?: boolean\n  size?: \"default\" | \"sm\"\n  copy?: boolean\n  copyLabel?: string\n  className?: string\n  /** E.g. a maximum height (`max-h-96`) for long output. */\n  contentClassName?: string\n}) {\n  const lines = useHighlightedCode(value, language)\n  const actions = copy && (\n    <CodeBlockActions>\n      <CodeBlockCopyButton value={value} aria-label={copyLabel} />\n    </CodeBlockActions>\n  )\n  return (\n    <CodeBlock size={size} className={cn(\"bg-muted/30\", className)}>\n      {title ? (\n        <CodeBlockHeader>\n          <CodeBlockTitle>{title}</CodeBlockTitle>\n          {actions}\n        </CodeBlockHeader>\n      ) : (\n        actions\n      )}\n      <CodeBlockContent\n        lineNumbers={lineNumbers}\n        wrap={wrap}\n        className={contentClassName}\n      >\n        {lines.map((line, index) => (\n          <CodeBlockLine key={index}>{line}</CodeBlockLine>\n        ))}\n      </CodeBlockContent>\n    </CodeBlock>\n  )\n}\n",
+      "type": "registry:ui",
+      "target": "@components/opngw/code.tsx"
+    }
+  ],
+  "categories": [
+    "page"
+  ],
+  "type": "registry:ui"
+}

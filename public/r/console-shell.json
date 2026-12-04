@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "console-shell",
+  "title": "Console shell",
+  "description": "The whole frame of an opngw console: sidebar with organization switcher and user menu, top bar with Create new and help, ⌘K search and the ? shortcuts dialog, the page in between. Data-driven.",
+  "registryDependencies": [
+    "sidebar",
+    "@opngw/app-sidebar",
+    "@opngw/help-buttons",
+    "@opngw/org-switcher",
+    "@opngw/search-command",
+    "@opngw/shortcuts-dialog",
+    "@opngw/top-bar",
+    "@opngw/user-menu"
+  ],
+  "files": [
+    {
+      "path": "registry/opngw/console-shell.tsx",
+      "content": "\"use client\"\n\nimport {\n  type AppNavItem,\n  AppSidebar,\n  activeLink,\n} from \"@/components/opngw/app-sidebar\"\nimport { HelpButtons } from \"@/components/opngw/help-buttons\"\nimport {\n  OrgSwitcher,\n  type SwitcherFooter,\n  type SwitcherOrganization,\n} from \"@/components/opngw/org-switcher\"\nimport {\n  SearchCommand,\n  type SearchItem,\n} from \"@/components/opngw/search-command\"\nimport { ShortcutsDialog } from \"@/components/opngw/shortcuts-dialog\"\nimport { TopBar, type TopBarLink } from \"@/components/opngw/top-bar\"\nimport {\n  type UserMenuLanguage,\n  type UserMenuLink,\n  UserMenu,\n} from \"@/components/opngw/user-menu\"\nimport { SidebarInset, SidebarProvider } from \"@/components/ui/sidebar\"\n\n/**\n * The whole frame of an opngw console: the sidebar with the organization switcher and the user\n * menu, the top bar with the page's name, \"Create new\" and the help buttons, the ⌘K search over\n * every page and the \"?\" shortcuts dialog, and the page in between. Data-driven: navigation, organizations and the person come in\n * as props; `pathname` marks the active entry and names the page; `onNavigate` and `linkAs` take\n * the router and link of your framework.\n */\nexport function ConsoleShell({\n  nav,\n  pathname,\n  organizations,\n  tenant,\n  switcherFooter,\n  user,\n  userLinks,\n  languages,\n  locale,\n  onLocaleChange,\n  onSignOut,\n  create,\n  extraSearch = [],\n  docsUrl,\n  live,\n  onNavigate,\n  linkAs,\n  defaultOpen = true,\n  children,\n}: {\n  /** Groups of sidebar entries. */\n  nav: AppNavItem[][]\n  pathname: string\n  organizations: SwitcherOrganization[]\n  /** The current tenant's id. */\n  tenant?: string\n  switcherFooter?: SwitcherFooter\n  user: { name?: string; email: string }\n  userLinks?: UserMenuLink[]\n  languages?: UserMenuLanguage[]\n  locale?: string\n  onLocaleChange?: (locale: string) => void | Promise<void>\n  onSignOut?: () => void | Promise<void>\n  /** Entries of the \"Create new\" menu. */\n  create?: TopBarLink[]\n  /** More destinations of the search (e.g. other tenants). */\n  extraSearch?: SearchItem[]\n  docsUrl?: string\n  /** The page streams: a pulsing dot next to its name. */\n  live?: boolean\n  onNavigate?: (href: string) => void\n  linkAs?: React.ElementType\n  /** The sidebar starts expanded (e.g. from the `sidebar_state` cookie). */\n  defaultOpen?: boolean\n  children: React.ReactNode\n}) {\n  const active = activeLink(nav, pathname)\n  const section =\n    organizations.flatMap((o) => o.tenants).find((t) => t.id === tenant)\n      ?.name ?? \"\"\n  const search: SearchItem[] = [\n    ...nav.flat().flatMap((item) =>\n      (item.children ?? [item]).map((link) => ({\n        title: item.children ? `${item.label} › ${link.label}` : link.label,\n        href: link.href,\n        section,\n      }))\n    ),\n    ...extraSearch,\n  ]\n  return (\n    <SidebarProvider defaultOpen={defaultOpen}>\n      <AppSidebar\n        groups={nav}\n        pathname={pathname}\n        linkAs={linkAs}\n        header={\n          <OrgSwitcher\n            organizations={organizations}\n            current={tenant}\n            footer={switcherFooter}\n            onNavigate={onNavigate}\n            linkAs={linkAs}\n          />\n        }\n        footer={\n          <UserMenu\n            user={user}\n            links={userLinks}\n            languages={languages}\n            locale={locale}\n            onLocaleChange={onLocaleChange}\n            onSignOut={onSignOut}\n            linkAs={linkAs}\n          />\n        }\n      />\n      <SidebarInset className=\"min-w-0\">\n        <TopBar\n          title={active?.link.label}\n          live={live}\n          create={create}\n          linkAs={linkAs}\n        >\n          <SearchCommand items={search} onNavigate={onNavigate} />\n          <ShortcutsDialog />\n          <HelpButtons docsUrl={docsUrl} />\n        </TopBar>\n        {children}\n      </SidebarInset>\n    </SidebarProvider>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "@components/opngw/console-shell.tsx"
+    }
+  ],
+  "categories": [
+    "shell"
+  ],
+  "type": "registry:block"
+}

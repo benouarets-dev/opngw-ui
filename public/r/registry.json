@@ -1,0 +1,1164 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "opngw",
+  "homepage": "https://ui.opngw.com",
+  "items": [
+    {
+      "name": "metric-strip",
+      "type": "registry:ui",
+      "title": "Metric strip",
+      "description": "A bordered card of metric cells: header with title, period badge and an optional arrow link, equal cells divided by vertical borders, and an optional footnote.",
+      "categories": [
+        "charts"
+      ],
+      "registryDependencies": [
+        "badge",
+        "button"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/opngw/metric-strip.tsx",
+          "type": "registry:ui",
+          "target": "@components/opngw/metric-strip.tsx"
+        }
+      ]
+    },
+    {
+      "name": "metric-cell",
+      "type": "registry:ui",
+      "title": "Metric cell",
+      "description": "One figure of a metric strip: label, large value, optional delta (up or down, green or red by a configurable good direction), hint, and a sparkline area that fills the bottom edge to edge, with a faint flat line and a 'No data' pill when nothing was measured.",
+      "categories": [
+        "charts"
+      ],
+      "registryDependencies": [
+        "chart"
+      ],
+      "dependencies": [
+        "recharts",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/opngw/metric-cell.tsx",
+          "type": "registry:ui",
+          "target": "@components/opngw/metric-cell.tsx"
+        }
+      ],
+      "cssVars": {
+        "theme": {
+          "color-success": "var(--success)",
+          "color-warning": "var(--warning)"
+        },
+        "light": {
+          "success": "oklch(0.596 0.145 163.225)",
+          "warning": "oklch(0.666 0.179 58.318)"
+        },
+        "dark": {
+          "success": "oklch(0.696 0.17 162.48)",
+          "warning": "oklch(0.769 0.188 70.08)"
+        }
+      }
+    },
+    {
+      "name": "log-histogram",
+      "type": "registry:ui",
+      "title": "Log histogram",
+      "description": "Log rows over time as equal bars of round buckets: good rows muted, errors stacked on top in destructive, a faint baseline for empty buckets and a localized time axis.",
+      "categories": [
+        "charts"
+      ],
+      "registryDependencies": [
+        "chart"
+      ],
+      "dependencies": [
+        "recharts"
+      ],
+      "files": [
+        {
+          "path": "registry/opngw/log-histogram.tsx",
+          "type": "registry:ui",
+          "target": "@components/opngw/log-histogram.tsx"
+        }
+      ]
+    },
+    {
+      "name": "time-series-card",
+      "type": "registry:ui",
+      "title": "Time-series card",
+      "description": "A card with one bar, area or line chart of one or more series over time, stacked by default, with tooltip and legend.",
+      "categories": [
+        "charts"
+      ],
+      "registryDependencies": [
+        "card",
+        "chart"
+      ],
+      "dependencies": [
+        "recharts"
+      ],
+      "files": [
+        {
+          "path": "registry/opngw/time-series-card.tsx",
+          "type": "registry:ui",
+          "target": "@components/opngw/time-series-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "top-list",
+      "type": "registry:ui",
+      "title": "Top list",
+      "description": "The top entries of one dimension as a ranked list with an inline bar behind each row, an aside figure and optional links to the filtered view.",
+      "categories": [
+        "charts"
+      ],
+      "registryDependencies": [
+        "card"
+      ],
+      "files": [
+        {
+          "path": "registry/opngw/top-list.tsx",
+          "type": "registry:ui",
+          "target": "@components/opngw/top-list.tsx"
+        }
+      ],
+      "cssVars": {
+        "theme": {
+          "color-success": "var(--success)",
+          "color-warning": "var(--warning)"
+        },
+        "light": {
+          "success": "oklch(0.596 0.145 163.225)",
+          "warning": "oklch(0.666 0.179 58.318)"
+        },
+        "dark": {
+          "success": "oklch(0.696 0.17 162.48)",
+          "warning": "oklch(0.769 0.188 70.08)"
+        }
+      }
+    },
+    {
+      "name": "page-header",
+      "type": "registry:ui",
+      "title": "Page header",
+      "description": "The head of a page: title with an optional status badge and docs link, description, a line of facts and the page's actions on the right.",
+      "categories": [
+        "page"
+      ],
+      "registryDependencies": [
+        "button"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/opngw/page-header.tsx",
+          "type": "registry:ui",
+          "target": "@components/opngw/page-header.tsx"
+        }
+      ]
+    },
+    {
+      "name": "section-card",
+      "type": "registry:ui",
+      "title": "Section card",
+      "description": "A titled card for one part of a page: header with description, an action or an arrow link to the full view, and content that can run to the card's edges.",
+      "categories": [
+        "page"
+      ],
+      "registryDependencies": [
+        "button",
+        "card"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/opngw/section-card.tsx",
+          "type": "registry:ui",
+          "target": "@components/opngw/section-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "detail-list",
+      "type": "registry:ui",
+      "title": "Detail list",
+      "description": "The facts of one resource as a card with a label/value list, in one to three columns or as rows for a narrow rail.",
+      "categories": [
+        "page"
+      ],
+      "registryDependencies": [
+        "card"
+      ],
+      "files": [
+        {
+          "path": "registry/opngw/detail-list.tsx",
+          "type": "registry:ui",
+          "target": "@components/opngw/detail-list.tsx"
+        }
+      ]
+    },
+    {
+      "name": "empty-state",
+      "type": "registry:ui",
+      "title": "Empty state",
+      "description": "Nothing here yet or no results: icon, title, hint and the action that changes it, in a dashed frame.",
+      "categories": [
+        "page"
+      ],
+      "registryDependencies": [
+        "empty"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/opngw/empty-state.tsx",
+          "type": "registry:ui",
+          "target": "@components/opngw/empty-state.tsx"
+        }
+      ]
+    },
+    {
+      "name": "status-badge",
+      "type": "registry:ui",
+      "title": "Status badge",
+      "description": "A status with a coloured dot (success, warning, danger, neutral, info), optionally pulsing for states in progress; StatusDot is the dot alone.",
+      "categories": [
+        "page"
+      ],
+      "registryDependencies": [
+        "badge"
+      ],
+      "files": [
+        {
+          "path": "registry/opngw/status-badge.tsx",
+          "type": "registry:ui",
+          "target": "@components/opngw/status-badge.tsx"
+        }
+      ],
+      "cssVars": {
+        "theme": {
+          "color-success": "var(--success)",
+          "color-warning": "var(--warning)",
+          "color-info": "var(--info)"
+        },
+        "light": {
+          "success": "oklch(0.596 0.145 163.225)",
+          "warning": "oklch(0.666 0.179 58.318)",
+          "info": "oklch(0.546 0.245 262.881)"
+        },
+        "dark": {
+          "success": "oklch(0.696 0.17 162.48)",
+          "warning": "oklch(0.769 0.188 70.08)",
+          "info": "oklch(0.707 0.165 254.624)"
+        }
+      }
+    },
+    {
+      "name": "copy-button",
+      "type": "registry:ui",
+      "title": "Copy button",
+      "description": "Copies a value and confirms with a check and a toast; CopyValue is a monospaced value with the button.",
+      "categories": [
+        "page"
+      ],
+      "registryDependencies": [
+        "button",
+        "tooltip",
+        "sonner"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/opngw/copy-button.tsx",
+          "type": "registry:ui",
+          "target": "@components/opngw/copy-button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "code",
+      "type": "registry:ui",
+      "title": "Code",
+      "description": "Code, commands, configuration or key material in a highlighted shadcn code block with a copy button.",
+      "categories": [
+        "page"
+      ],
+      "registryDependencies": [
+        "code-block"
+      ],
+      "files": [
+        {
+          "path": "registry/opngw/code.tsx",
+          "type": "registry:ui",
+          "target": "@components/opngw/code.tsx"
+        }
+      ]
+    },
+    {
+      "name": "secret-value",
+      "type": "registry:ui",
+      "title": "Secret value",
+      "description": "A secret shown once after it was created (token, key, invitation link), with a copyable code block.",
+      "categories": [
+        "page"
+      ],
+      "registryDependencies": [
+        "alert",
+        "@opngw/code"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/opngw/secret-value.tsx",
+          "type": "registry:ui",
+          "target": "@components/opngw/secret-value.tsx"
+        }
+      ]
+    },
+    {
+      "name": "link-tabs",
+      "type": "registry:ui",
+      "title": "Link tabs",
+      "description": "Tabs whose state is the URL: a hairline across the page, muted labels, the current tab underlined, optional counts.",
+      "categories": [
+        "lists"
+      ],
+      "files": [
+        {
+          "path": "registry/opngw/link-tabs.tsx",
+          "type": "registry:ui",
+          "target": "@components/opngw/link-tabs.tsx"
+        }
+      ]
+    },
+    {
+      "name": "search-field",
+      "type": "registry:ui",
+      "title": "Search field",
+      "description": "The search of a list toolbar: a GET form with a magnifier and the / shortcut, keeping the other query parameters.",
+      "categories": [
+        "lists"
+      ],
+      "registryDependencies": [
+        "input-group",
+        "kbd"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/opngw/search-field.tsx",
+          "type": "registry:ui",
+          "target": "@components/opngw/search-field.tsx"
+        }
+      ]
+    },
+    {
+      "name": "filter-menu",
+      "type": "registry:ui",
+      "title": "Filter menu",
+      "description": "The filter and sort button of a list toolbar: a menu of option groups whose state is the URL, with a dot when a filter is set.",
+      "categories": [
+        "lists"
+      ],
+      "registryDependencies": [
+        "button",
+        "dropdown-menu"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/opngw/filter-menu.tsx",
+          "type": "registry:ui",
+          "target": "@components/opngw/filter-menu.tsx"
+        }
+      ]
+    },
+    {
+      "name": "view-toggle",
+      "type": "registry:ui",
+      "title": "View toggle",
+      "description": "Grid or list for a resource list, as two links that keep the other query parameters.",
+      "categories": [
+        "lists"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/opngw/view-toggle.tsx",
+          "type": "registry:ui",
+          "target": "@components/opngw/view-toggle.tsx"
+        }
+      ]
+    },
+    {
+      "name": "list-toolbar",
+      "type": "registry:ui",
+      "title": "List toolbar",
+      "description": "Search, filter and sort menu and the grid/list toggle of a list page, all state in the URL.",
+      "categories": [
+        "lists"
+      ],
+      "registryDependencies": [
+        "@opngw/search-field",
+        "@opngw/filter-menu",
+        "@opngw/view-toggle"
+      ],
+      "files": [
+        {
+          "path": "registry/opngw/list-toolbar.tsx",
+          "type": "registry:ui",
+          "target": "@components/opngw/list-toolbar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "name-cell",
+      "type": "registry:ui",
+      "title": "Name cell",
+      "description": "The first cell of a table row: the resource's icon and name, a link to its detail page, badges after it and an optional second line.",
+      "categories": [
+        "lists"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/opngw/name-cell.tsx",
+          "type": "registry:ui",
+          "target": "@components/opngw/name-cell.tsx"
+        }
+      ]
+    },
+    {
+      "name": "resource-grid",
+      "type": "registry:ui",
+      "title": "Resource grid",
+      "description": "A responsive grid of resource cards: icon tile, name and status, a meta line, extras and a muted footer; the whole card links to the resource.",
+      "categories": [
+        "lists"
+      ],
+      "registryDependencies": [
+        "card"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/opngw/resource-grid.tsx",
+          "type": "registry:ui",
+          "target": "@components/opngw/resource-grid.tsx"
+        }
+      ]
+    },
+    {
+      "name": "data-table",
+      "type": "registry:ui",
+      "title": "Data table",
+      "description": "A list in a card on TanStack Table: toolbar slot, Columns menu, sortable headers (in the browser or by URL) and the empty state; cells are pre-rendered, so Server Components can pass them.",
+      "categories": [
+        "lists"
+      ],
+      "registryDependencies": [
+        "button",
+        "card",
+        "dropdown-menu",
+        "table",
+        "@opngw/empty-state"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "@tanstack/react-table"
+      ],
+      "files": [
+        {
+          "path": "registry/opngw/data-table.tsx",
+          "type": "registry:ui",
+          "target": "@components/opngw/data-table.tsx"
+        },
+        {
+          "path": "registry/opngw/data-table-view.tsx",
+          "type": "registry:ui",
+          "target": "@components/opngw/data-table-view.tsx"
+        }
+      ]
+    },
+    {
+      "name": "resource-list",
+      "type": "registry:ui",
+      "title": "Resource list",
+      "description": "A list page's content: the data table or, in the grid view, resource cards, with the empty state or 'Nothing found' when a filter is set.",
+      "categories": [
+        "lists"
+      ],
+      "registryDependencies": [
+        "@opngw/data-table",
+        "@opngw/empty-state",
+        "@opngw/resource-grid"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/opngw/resource-list.tsx",
+          "type": "registry:ui",
+          "target": "@components/opngw/resource-list.tsx"
+        }
+      ]
+    },
+    {
+      "name": "pager",
+      "type": "registry:ui",
+      "title": "Pager",
+      "description": "'1–25 of 80' with previous and next links that keep the other query parameters.",
+      "categories": [
+        "lists"
+      ],
+      "registryDependencies": [
+        "pagination"
+      ],
+      "files": [
+        {
+          "path": "registry/opngw/pager.tsx",
+          "type": "registry:ui",
+          "target": "@components/opngw/pager.tsx"
+        }
+      ]
+    },
+    {
+      "name": "new-button",
+      "type": "registry:ui",
+      "title": "New button",
+      "description": "The 'New …' button of a list that opens the resource's create page.",
+      "categories": [
+        "lists"
+      ],
+      "registryDependencies": [
+        "button"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/opngw/new-button.tsx",
+          "type": "registry:ui",
+          "target": "@components/opngw/new-button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "action-form",
+      "type": "registry:ui",
+      "title": "Action form",
+      "description": "A form that runs a Server Action or any async function: fields, a submit button with spinner and optional confirmation, the error, one-time secret or download it returns, and a toast; as a settings card with title.",
+      "categories": [
+        "forms"
+      ],
+      "registryDependencies": [
+        "alert",
+        "alert-dialog",
+        "button",
+        "card",
+        "spinner",
+        "tooltip",
+        "sonner",
+        "@opngw/secret-value"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/opngw/action-form.tsx",
+          "type": "registry:ui",
+          "target": "@components/opngw/action-form.tsx"
+        }
+      ]
+    },
+    {
+      "name": "row-actions",
+      "type": "registry:ui",
+      "title": "Row actions",
+      "description": "The … menu of a table row: actions (confirmed when irreversible), links and short forms in a dialog.",
+      "categories": [
+        "lists"
+      ],
+      "registryDependencies": [
+        "alert-dialog",
+        "button",
+        "dialog",
+        "dropdown-menu",
+        "spinner",
+        "sonner",
+        "@opngw/action-form"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/opngw/row-actions.tsx",
+          "type": "registry:ui",
+          "target": "@components/opngw/row-actions.tsx"
+        }
+      ]
+    },
+    {
+      "name": "create-dialog",
+      "type": "registry:ui",
+      "title": "Create dialog",
+      "description": "A button that opens a short form in a dialog for edits and small additions; closes on success unless a one-time secret is shown.",
+      "categories": [
+        "forms"
+      ],
+      "registryDependencies": [
+        "button",
+        "dialog",
+        "field",
+        "tooltip",
+        "@opngw/action-form"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/opngw/create-dialog.tsx",
+          "type": "registry:ui",
+          "target": "@components/opngw/create-dialog.tsx"
+        }
+      ]
+    },
+    {
+      "name": "create-flow",
+      "type": "registry:block",
+      "title": "Create flow",
+      "description": "The page of a create flow: one step at a time as a card on dashed guides, the steps on the right, Back and Next, and the submit on the last step.",
+      "categories": [
+        "forms"
+      ],
+      "registryDependencies": [
+        "button",
+        "@opngw/action-form"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/opngw/create-flow.tsx",
+          "type": "registry:component",
+          "target": "@components/opngw/create-flow.tsx"
+        }
+      ]
+    },
+    {
+      "name": "danger-zone",
+      "type": "registry:ui",
+      "title": "Danger zone",
+      "description": "Irreversible actions of a resource: a red-edged card with one row per action and its destructive button.",
+      "categories": [
+        "page"
+      ],
+      "registryDependencies": [
+        "card"
+      ],
+      "files": [
+        {
+          "path": "registry/opngw/danger-zone.tsx",
+          "type": "registry:ui",
+          "target": "@components/opngw/danger-zone.tsx"
+        }
+      ]
+    },
+    {
+      "name": "settings-rows",
+      "type": "registry:ui",
+      "title": "Settings rows",
+      "description": "Settings that take one line each: label and description on the left, the control on the right.",
+      "categories": [
+        "page"
+      ],
+      "registryDependencies": [
+        "card"
+      ],
+      "files": [
+        {
+          "path": "registry/opngw/settings-rows.tsx",
+          "type": "registry:ui",
+          "target": "@components/opngw/settings-rows.tsx"
+        }
+      ]
+    },
+    {
+      "name": "checklist",
+      "type": "registry:ui",
+      "title": "Checklist",
+      "description": "A setup guide: a progress meter and numbered steps that open on click, done steps checked and struck through.",
+      "categories": [
+        "page"
+      ],
+      "registryDependencies": [
+        "card",
+        "progress"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/opngw/checklist.tsx",
+          "type": "registry:ui",
+          "target": "@components/opngw/checklist.tsx"
+        }
+      ],
+      "cssVars": {
+        "theme": {
+          "color-success": "var(--success)"
+        },
+        "light": {
+          "success": "oklch(0.596 0.145 163.225)"
+        },
+        "dark": {
+          "success": "oklch(0.696 0.17 162.48)"
+        }
+      }
+    },
+    {
+      "name": "stepper",
+      "type": "registry:ui",
+      "title": "Stepper",
+      "description": "The steps of a wizard: done steps checked, the current one highlighted, connected by lines.",
+      "categories": [
+        "page"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/opngw/stepper.tsx",
+          "type": "registry:ui",
+          "target": "@components/opngw/stepper.tsx"
+        }
+      ],
+      "cssVars": {
+        "theme": {
+          "color-success": "var(--success)"
+        },
+        "light": {
+          "success": "oklch(0.596 0.145 163.225)"
+        },
+        "dark": {
+          "success": "oklch(0.696 0.17 162.48)"
+        }
+      }
+    },
+    {
+      "name": "user-avatar",
+      "type": "registry:ui",
+      "title": "User avatar",
+      "description": "Initials on a colour chosen by the e-mail address, without an external avatar service.",
+      "categories": [
+        "shell"
+      ],
+      "registryDependencies": [
+        "avatar"
+      ],
+      "files": [
+        {
+          "path": "registry/opngw/user-avatar.tsx",
+          "type": "registry:ui",
+          "target": "@components/opngw/user-avatar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "help-buttons",
+      "type": "registry:ui",
+      "title": "Help buttons",
+      "description": "The icon buttons at the right of the top bar: the docs and the AI agent, shown as coming soon until it has a handler.",
+      "categories": [
+        "shell"
+      ],
+      "registryDependencies": [
+        "button",
+        "tooltip"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/opngw/help-buttons.tsx",
+          "type": "registry:ui",
+          "target": "@components/opngw/help-buttons.tsx"
+        }
+      ]
+    },
+    {
+      "name": "search-command",
+      "type": "registry:ui",
+      "title": "Search command",
+      "description": "The quick search: a command dialog opened with ⌘K or Ctrl+K that jumps to pages grouped by section; no visible button.",
+      "categories": [
+        "shell"
+      ],
+      "registryDependencies": [
+        "command"
+      ],
+      "files": [
+        {
+          "path": "registry/opngw/search-command.tsx",
+          "type": "registry:ui",
+          "target": "@components/opngw/search-command.tsx"
+        }
+      ]
+    },
+    {
+      "name": "org-switcher",
+      "type": "registry:ui",
+      "title": "Organization switcher",
+      "description": "Organization and tenant in one switcher: a searchable list of all tenants grouped by organization, for the sidebar or a page header.",
+      "categories": [
+        "shell"
+      ],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "command",
+        "kbd",
+        "popover",
+        "sidebar"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "cmdk"
+      ],
+      "files": [
+        {
+          "path": "registry/opngw/org-switcher.tsx",
+          "type": "registry:ui",
+          "target": "@components/opngw/org-switcher.tsx"
+        }
+      ]
+    },
+    {
+      "name": "user-menu",
+      "type": "registry:ui",
+      "title": "User menu",
+      "description": "The person at the bottom of the sidebar: links, the theme as a submenu, the language and sign out.",
+      "categories": [
+        "shell"
+      ],
+      "registryDependencies": [
+        "dropdown-menu",
+        "sidebar",
+        "@opngw/user-avatar"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "next-themes"
+      ],
+      "files": [
+        {
+          "path": "registry/opngw/user-menu.tsx",
+          "type": "registry:ui",
+          "target": "@components/opngw/user-menu.tsx"
+        }
+      ]
+    },
+    {
+      "name": "app-sidebar",
+      "type": "registry:ui",
+      "title": "App sidebar",
+      "description": "The console sidebar: a header slot, groups of entries divided by lines, entries that fold their pages in and out, a footer slot; collapses to icons.",
+      "categories": [
+        "shell"
+      ],
+      "registryDependencies": [
+        "collapsible",
+        "sidebar"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/opngw/app-sidebar.tsx",
+          "type": "registry:ui",
+          "target": "@components/opngw/app-sidebar.tsx"
+        }
+      ],
+      "meta": {
+        "viewport": true
+      }
+    },
+    {
+      "name": "shortcuts-dialog",
+      "type": "registry:ui",
+      "title": "Shortcuts dialog",
+      "description": "? (not while typing) opens a list of every keyboard shortcut: ⌘K search, / list search, D theme, ? shortcuts, Esc close; ⌘ or Ctrl by platform.",
+      "categories": [
+        "shell"
+      ],
+      "registryDependencies": [
+        "dialog",
+        "kbd"
+      ],
+      "files": [
+        {
+          "path": "registry/opngw/shortcuts-dialog.tsx",
+          "type": "registry:ui",
+          "target": "@components/opngw/shortcuts-dialog.tsx"
+        }
+      ]
+    },
+    {
+      "name": "top-bar",
+      "type": "registry:ui",
+      "title": "Top bar",
+      "description": "The bar above the page: sidebar toggle and area menu, the page's name with a live dot, the Create new menu (only + on small screens) and a slot for help and the search and shortcuts dialogs.",
+      "categories": [
+        "shell"
+      ],
+      "registryDependencies": [
+        "button",
+        "dropdown-menu",
+        "sidebar",
+        "@opngw/status-badge"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/opngw/top-bar.tsx",
+          "type": "registry:ui",
+          "target": "@components/opngw/top-bar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "console-shell",
+      "type": "registry:block",
+      "title": "Console shell",
+      "description": "The whole frame of an opngw console: sidebar with organization switcher and user menu, top bar with Create new and help, ⌘K search and the ? shortcuts dialog, the page in between. Data-driven.",
+      "categories": [
+        "shell"
+      ],
+      "registryDependencies": [
+        "sidebar",
+        "@opngw/app-sidebar",
+        "@opngw/help-buttons",
+        "@opngw/org-switcher",
+        "@opngw/search-command",
+        "@opngw/shortcuts-dialog",
+        "@opngw/top-bar",
+        "@opngw/user-menu"
+      ],
+      "files": [
+        {
+          "path": "registry/opngw/console-shell.tsx",
+          "type": "registry:component",
+          "target": "@components/opngw/console-shell.tsx"
+        }
+      ]
+    },
+    {
+      "name": "log-table",
+      "type": "registry:ui",
+      "title": "Log table",
+      "description": "Dense monospace log rows with a status dot first, truncating values and a horizontal scroll; LogFooter counts the rows and pages to older ones.",
+      "categories": [
+        "logs"
+      ],
+      "registryDependencies": [
+        "@opngw/status-badge"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/opngw/log-table.tsx",
+          "type": "registry:ui",
+          "target": "@components/opngw/log-table.tsx"
+        }
+      ]
+    },
+    {
+      "name": "log-facets",
+      "type": "registry:ui",
+      "title": "Log facets",
+      "description": "Folding sections of the log filter panel and facet value lists with checkbox, label, count and a search for long lists.",
+      "categories": [
+        "logs"
+      ],
+      "registryDependencies": [
+        "checkbox",
+        "collapsible",
+        "input"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/opngw/log-facets.tsx",
+          "type": "registry:ui",
+          "target": "@components/opngw/log-facets.tsx"
+        }
+      ]
+    },
+    {
+      "name": "log-explorer",
+      "type": "registry:block",
+      "title": "Log explorer",
+      "description": "A log page as an explorer: the filter panel on the left, toolbar, histogram and table on the right, with search, text filters, time ranges and toolbar actions.",
+      "categories": [
+        "logs"
+      ],
+      "registryDependencies": [
+        "button",
+        "input",
+        "tooltip",
+        "@opngw/log-facets",
+        "@opngw/log-table",
+        "@opngw/log-histogram",
+        "@opngw/action-form"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/opngw/log-explorer.tsx",
+          "type": "registry:component",
+          "target": "@components/opngw/log-explorer.tsx"
+        },
+        {
+          "path": "registry/opngw/log-panel.tsx",
+          "type": "registry:component",
+          "target": "@components/opngw/log-panel.tsx"
+        },
+        {
+          "path": "registry/opngw/log-toolbar-action.tsx",
+          "type": "registry:component",
+          "target": "@components/opngw/log-toolbar-action.tsx"
+        }
+      ]
+    },
+    {
+      "name": "deployment-status",
+      "type": "registry:ui",
+      "title": "Deployment status",
+      "description": "The status of a deployment as a badge or a dot: building, rolling out and the other states in progress pulse, succeeded is green, failed red.",
+      "categories": [
+        "apps"
+      ],
+      "registryDependencies": [
+        "@opngw/status-badge"
+      ],
+      "files": [
+        {
+          "path": "registry/opngw/deployment-status.tsx",
+          "type": "registry:ui",
+          "target": "@components/opngw/deployment-status.tsx"
+        }
+      ]
+    },
+    {
+      "name": "binding-list",
+      "type": "registry:ui",
+      "title": "Binding list",
+      "description": "The bindings of an application's components: resource type, binding name and the resource it points to, grouped by component, with a row that leads to where bindings are declared.",
+      "categories": [
+        "apps"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/opngw/binding-list.tsx",
+          "type": "registry:ui",
+          "target": "@components/opngw/binding-list.tsx"
+        }
+      ]
+    },
+    {
+      "name": "app-diagram",
+      "type": "registry:ui",
+      "title": "Application diagram",
+      "description": "An application as a diagram: domains and routes, its components with state and facts, and the resources they are bound to, joined by connector lines; folds to a one-line summary.",
+      "categories": [
+        "apps"
+      ],
+      "registryDependencies": [
+        "badge",
+        "collapsible",
+        "@opngw/status-badge",
+        "@opngw/binding-list"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/opngw/app-diagram.tsx",
+          "type": "registry:ui",
+          "target": "@components/opngw/app-diagram.tsx"
+        },
+        {
+          "path": "registry/opngw/diagram-parts.tsx",
+          "type": "registry:ui",
+          "target": "@components/opngw/diagram-parts.tsx"
+        }
+      ]
+    },
+    {
+      "name": "device-approval",
+      "type": "registry:ui",
+      "title": "Device approval",
+      "description": "The approval of a device sign-in: the code from the terminal, which client asks, what it will be able to do, and Approve or Deny.",
+      "categories": [
+        "forms"
+      ],
+      "registryDependencies": [
+        "@opngw/action-form",
+        "@opngw/detail-list"
+      ],
+      "files": [
+        {
+          "path": "registry/opngw/device-approval.tsx",
+          "type": "registry:ui",
+          "target": "@components/opngw/device-approval.tsx"
+        }
+      ]
+    }
+  ]
+}

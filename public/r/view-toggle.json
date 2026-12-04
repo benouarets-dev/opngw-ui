@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "view-toggle",
+  "title": "View toggle",
+  "description": "Grid or list for a resource list, as two links that keep the other query parameters.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "registry/opngw/view-toggle.tsx",
+      "content": "import { LayoutGridIcon, ListIcon } from \"lucide-react\"\n\nimport { cn } from \"@/lib/utils\"\n\nexport type View = \"grid\" | \"list\"\n\n/** Grid or list for a resource list (`?view=`), next to the search like on Vercel. */\nexport function ViewToggle({\n  view,\n  href,\n  labels = { grid: \"Grid\", list: \"List\" },\n  linkAs: LinkAs = \"a\",\n}: {\n  view: View\n  /** The URL of a view, keeping the other parameters. */\n  href: (view: View) => string\n  labels?: Record<View, string>\n  /** A framework link (e.g. Next.js `Link`); defaults to `<a>`. */\n  linkAs?: React.ElementType\n}) {\n  const option = (value: View, Icon: typeof ListIcon) => (\n    <LinkAs\n      href={href(value)}\n      aria-label={labels[value]}\n      aria-current={view === value ? \"true\" : undefined}\n      className={cn(\n        \"flex size-7 items-center justify-center rounded-sm text-muted-foreground transition-colors hover:text-foreground [&_svg]:size-4\",\n        view === value && \"bg-accent text-foreground\"\n      )}\n    >\n      <Icon />\n    </LinkAs>\n  )\n  return (\n    <div className=\"flex h-9 items-center gap-0.5 rounded-md border bg-background p-0.5 shadow-xs\">\n      {option(\"grid\", LayoutGridIcon)}\n      {option(\"list\", ListIcon)}\n    </div>\n  )\n}\n",
+      "type": "registry:ui",
+      "target": "@components/opngw/view-toggle.tsx"
+    }
+  ],
+  "categories": [
+    "lists"
+  ],
+  "type": "registry:ui"
+}

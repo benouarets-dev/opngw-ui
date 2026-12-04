@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "search-field",
+  "title": "Search field",
+  "description": "The search of a list toolbar: a GET form with a magnifier and the / shortcut, keeping the other query parameters.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "input-group",
+    "kbd"
+  ],
+  "files": [
+    {
+      "path": "registry/opngw/search-field.tsx",
+      "content": "\"use client\"\n\nimport { SearchIcon } from \"lucide-react\"\nimport * as React from \"react\"\n\nimport {\n  InputGroup,\n  InputGroupAddon,\n  InputGroupInput,\n} from \"@/components/ui/input-group\"\nimport { Kbd } from \"@/components/ui/kbd\"\n\n/**\n * The search of a list toolbar (Vercel style): full width, a magnifier on the left and the `/`\n * shortcut on the right that focuses it. A plain GET form, so the query lives in the URL (`?q=`);\n * hidden fields keep the other parameters (tab, view, filters).\n */\nexport function SearchField({\n  placeholder = \"Search…\",\n  value,\n  keep = {},\n  name = \"q\",\n}: {\n  placeholder?: string\n  value?: string\n  keep?: Record<string, string | undefined>\n  name?: string\n}) {\n  // `/` outside other inputs focuses the field (listener attached by a ref callback).\n  const focusOnSlash = React.useCallback((input: HTMLInputElement | null) => {\n    if (!input) return\n    const onKey = (event: KeyboardEvent) => {\n      const target = event.target as HTMLElement | null\n      const typing =\n        !!target &&\n        (target.isContentEditable ||\n          [\"INPUT\", \"TEXTAREA\", \"SELECT\"].includes(target.tagName))\n      if (event.key === \"/\" && !typing && !event.metaKey && !event.ctrlKey) {\n        event.preventDefault()\n        input.focus()\n      }\n    }\n    document.addEventListener(\"keydown\", onKey)\n    return () => document.removeEventListener(\"keydown\", onKey)\n  }, [])\n  return (\n    <form action=\"\" className=\"min-w-0 flex-1\" role=\"search\">\n      {Object.entries(keep).map(([k, v]) =>\n        v ? <input key={k} type=\"hidden\" name={k} value={v} /> : null\n      )}\n      <InputGroup className=\"h-9\">\n        <InputGroupAddon>\n          <SearchIcon />\n        </InputGroupAddon>\n        <InputGroupInput\n          ref={focusOnSlash}\n          type=\"search\"\n          name={name}\n          defaultValue={value}\n          placeholder={placeholder}\n          aria-label={placeholder}\n        />\n        <InputGroupAddon align=\"inline-end\">\n          <Kbd>/</Kbd>\n        </InputGroupAddon>\n      </InputGroup>\n    </form>\n  )\n}\n",
+      "type": "registry:ui",
+      "target": "@components/opngw/search-field.tsx"
+    }
+  ],
+  "categories": [
+    "lists"
+  ],
+  "type": "registry:ui"
+}

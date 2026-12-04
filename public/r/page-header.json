@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "page-header",
+  "title": "Page header",
+  "description": "The head of a page: title with an optional status badge and docs link, description, a line of facts and the page's actions on the right.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "button"
+  ],
+  "files": [
+    {
+      "path": "registry/opngw/page-header.tsx",
+      "content": "import { BookOpenIcon } from \"lucide-react\"\n\nimport { Button } from \"@/components/ui/button\"\n\n/**\n * The head of every page: title with an optional status badge and docs link, the description\n * below, a line of facts, and actions on the right (one primary button at most, the others outline).\n */\nexport function PageHeader({\n  title,\n  description,\n  badge,\n  docs,\n  docsLabel = \"Docs\",\n  meta,\n  children,\n}: {\n  title: React.ReactNode\n  description?: React.ReactNode\n  /** E.g. a StatusBadge next to the title. */\n  badge?: React.ReactNode\n  /** URL of the guide for this page; opens in a new tab. */\n  docs?: string\n  docsLabel?: string\n  /** A line of facts under the description (environment, created, id). */\n  meta?: React.ReactNode\n  /** Actions on the right. */\n  children?: React.ReactNode\n}) {\n  return (\n    <div\n      data-slot=\"page-header\"\n      className=\"flex flex-col gap-4 md:flex-row md:items-start md:justify-between\"\n    >\n      <div className=\"flex min-w-0 flex-1 flex-col gap-1.5\">\n        <div className=\"flex flex-wrap items-center gap-2\">\n          <h1 className=\"text-3xl font-semibold tracking-tight text-balance\">\n            {title}\n          </h1>\n          {badge}\n          {docs && (\n            <Button\n              variant=\"ghost\"\n              size=\"xs\"\n              nativeButton={false}\n              render={<a href={docs} target=\"_blank\" rel=\"noreferrer\" />}\n              className=\"text-muted-foreground\"\n            >\n              <BookOpenIcon />\n              {docsLabel}\n            </Button>\n          )}\n        </div>\n        {description && (\n          <p className=\"max-w-3xl text-sm text-pretty text-muted-foreground\">\n            {description}\n          </p>\n        )}\n        {meta && (\n          <div className=\"flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted-foreground\">\n            {meta}\n          </div>\n        )}\n      </div>\n      {children && (\n        <div className=\"flex shrink-0 flex-wrap items-center gap-2\">\n          {children}\n        </div>\n      )}\n    </div>\n  )\n}\n",
+      "type": "registry:ui",
+      "target": "@components/opngw/page-header.tsx"
+    }
+  ],
+  "categories": [
+    "page"
+  ],
+  "type": "registry:ui"
+}

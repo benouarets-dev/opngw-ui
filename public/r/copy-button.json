@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "copy-button",
+  "title": "Copy button",
+  "description": "Copies a value and confirms with a check and a toast; CopyValue is a monospaced value with the button.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "button",
+    "tooltip",
+    "sonner"
+  ],
+  "files": [
+    {
+      "path": "registry/opngw/copy-button.tsx",
+      "content": "\"use client\"\n\nimport { CheckIcon, CopyIcon } from \"lucide-react\"\nimport * as React from \"react\"\nimport { toast } from \"sonner\"\n\nimport { Button } from \"@/components/ui/button\"\nimport {\n  Tooltip,\n  TooltipContent,\n  TooltipTrigger,\n} from \"@/components/ui/tooltip\"\n\n/**\n * Copies a value (id, URL, key) and confirms with a check and, unless `copied` is `false`, a\n * toast (mount the shadcn `Toaster` once in your layout).\n */\nexport function CopyButton({\n  value,\n  label = \"Copy\",\n  copied = \"Copied to the clipboard\",\n}: {\n  value: string\n  /** Tooltip and accessible name. */\n  label?: string\n  /** Toast text after copying; `false` for none. */\n  copied?: string | false\n}) {\n  const [done, setDone] = React.useState(false)\n  return (\n    <Tooltip>\n      <TooltipTrigger\n        render={\n          <Button\n            type=\"button\"\n            variant=\"ghost\"\n            size=\"icon-xs\"\n            aria-label={label}\n            onClick={async () => {\n              await navigator.clipboard.writeText(value)\n              setDone(true)\n              if (copied !== false) toast.success(copied)\n              setTimeout(() => setDone(false), 1500)\n            }}\n          />\n        }\n      >\n        {done ? <CheckIcon /> : <CopyIcon />}\n      </TooltipTrigger>\n      <TooltipContent>{label}</TooltipContent>\n    </Tooltip>\n  )\n}\n\n/** A monospaced value with a copy button (ids, hosts, image references). */\nexport function CopyValue({\n  value,\n  label,\n  copied,\n}: {\n  value: string\n  label?: string\n  copied?: string | false\n}) {\n  return (\n    <span className=\"inline-flex min-w-0 items-center gap-1\">\n      <code className=\"truncate font-mono text-xs\">{value}</code>\n      <CopyButton value={value} label={label} copied={copied} />\n    </span>\n  )\n}\n",
+      "type": "registry:ui",
+      "target": "@components/opngw/copy-button.tsx"
+    }
+  ],
+  "categories": [
+    "page"
+  ],
+  "type": "registry:ui"
+}

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "shortcuts-dialog",
+  "title": "Shortcuts dialog",
+  "description": "? (not while typing) opens a list of every keyboard shortcut: ⌘K search, / list search, D theme, ? shortcuts, Esc close; ⌘ or Ctrl by platform.",
+  "registryDependencies": [
+    "dialog",
+    "kbd"
+  ],
+  "files": [
+    {
+      "path": "registry/opngw/shortcuts-dialog.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nimport {\n  Dialog,\n  DialogContent,\n  DialogDescription,\n  DialogHeader,\n  DialogTitle,\n} from \"@/components/ui/dialog\"\nimport { Kbd, KbdGroup } from \"@/components/ui/kbd\"\n\nconst noSubscribe = () => () => {}\nconst isMac = () =>\n  typeof navigator !== \"undefined\" && /Mac|iPhone|iPad/.test(navigator.platform)\n\n/** Whether a key press happens while typing, where single-key shortcuts must not fire. */\nfunction typing(target: EventTarget | null) {\n  return (\n    target instanceof HTMLElement &&\n    (target.isContentEditable ||\n      [\"INPUT\", \"TEXTAREA\", \"SELECT\"].includes(target.tagName))\n  )\n}\n\nconst LABELS = {\n  title: \"Keyboard shortcuts\",\n  hint: \"Press ? anywhere to show this list.\",\n  search: \"Search pages and tenants\",\n  listSearch: \"Search the current list\",\n  theme: \"Toggle light and dark\",\n  help: \"Show keyboard shortcuts\",\n  close: \"Close a dialog or menu\",\n}\n\n/**\n * \"?\" (not while typing in a field) opens a list of every keyboard shortcut of the console. ⌘ or\n * Ctrl is shown by platform; the server renders the Ctrl variant. Renders nothing visible until\n * opened.\n */\nexport function ShortcutsDialog({\n  labels: custom,\n}: {\n  labels?: Partial<typeof LABELS>\n}) {\n  const labels = { ...LABELS, ...custom }\n  const [open, setOpen] = React.useState(false)\n  const mac = React.useSyncExternalStore(noSubscribe, isMac, () => false)\n  // \"?\" while mounted (a ref callback with cleanup, no effect).\n  const listen = React.useCallback(\n    (node: HTMLSpanElement | null) => {\n      if (!node) return\n      const onKey = (event: KeyboardEvent) => {\n        if (\n          event.key === \"?\" &&\n          !event.metaKey &&\n          !event.ctrlKey &&\n          !event.altKey &&\n          !typing(event.target)\n        ) {\n          event.preventDefault()\n          setOpen((o) => !o)\n        }\n      }\n      document.addEventListener(\"keydown\", onKey)\n      return () => document.removeEventListener(\"keydown\", onKey)\n    },\n    [setOpen]\n  )\n  const shortcuts: { keys: string[]; label: string }[] = [\n    { keys: [mac ? \"⌘\" : \"Ctrl\", \"K\"], label: labels.search },\n    { keys: [\"/\"], label: labels.listSearch },\n    { keys: [\"D\"], label: labels.theme },\n    { keys: [\"?\"], label: labels.help },\n    { keys: [\"Esc\"], label: labels.close },\n  ]\n  return (\n    <>\n      <span ref={listen} hidden />\n      <Dialog open={open} onOpenChange={setOpen}>\n        <DialogContent className=\"sm:max-w-md\">\n          <DialogHeader>\n            <DialogTitle>{labels.title}</DialogTitle>\n            <DialogDescription>{labels.hint}</DialogDescription>\n          </DialogHeader>\n          <ul className=\"flex flex-col divide-y\">\n            {shortcuts.map((s) => (\n              <li\n                key={s.label}\n                className=\"flex items-center justify-between gap-4 py-2.5 text-sm\"\n              >\n                <span>{s.label}</span>\n                <KbdGroup>\n                  {s.keys.map((k) => (\n                    <Kbd key={k}>{k}</Kbd>\n                  ))}\n                </KbdGroup>\n              </li>\n            ))}\n          </ul>\n        </DialogContent>\n      </Dialog>\n    </>\n  )\n}\n",
+      "type": "registry:ui",
+      "target": "@components/opngw/shortcuts-dialog.tsx"
+    }
+  ],
+  "categories": [
+    "shell"
+  ],
+  "type": "registry:ui"
+}

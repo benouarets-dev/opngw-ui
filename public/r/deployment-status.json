@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "deployment-status",
+  "title": "Deployment status",
+  "description": "The status of a deployment as a badge or a dot: building, rolling out and the other states in progress pulse, succeeded is green, failed red.",
+  "registryDependencies": [
+    "@opngw/status-badge"
+  ],
+  "files": [
+    {
+      "path": "registry/opngw/deployment-status.tsx",
+      "content": "import {\n  StatusBadge,\n  StatusDot,\n  type Tone,\n} from \"@/components/opngw/status-badge\"\n\n/** The states of a deployment. */\nexport type DeploymentStatus =\n  | \"building\"\n  | \"pending\"\n  | \"releasing\"\n  | \"rolling_out\"\n  | \"succeeded\"\n  | \"failed\"\n  | \"superseded\"\n\nconst TONE: Record<DeploymentStatus, Tone> = {\n  building: \"warning\",\n  pending: \"warning\",\n  releasing: \"warning\",\n  rolling_out: \"warning\",\n  succeeded: \"success\",\n  failed: \"danger\",\n  superseded: \"neutral\",\n}\n\n/** In progress: the dot pulses. */\nconst busy = (status: DeploymentStatus | null) =>\n  status !== null && TONE[status] === \"warning\"\n\n/** The status of a deployment as a badge (`null` = not deployed); in progress it pulses. */\nexport function DeploymentBadge({\n  status,\n  label,\n}: {\n  status: DeploymentStatus | null\n  /** The status in words, e.g. \"Rolling out\". */\n  label: string\n}) {\n  return (\n    <StatusBadge tone={status ? TONE[status] : \"neutral\"} pulse={busy(status)}>\n      {label}\n    </StatusBadge>\n  )\n}\n\n/** Only the dot, with the label for screen readers and as a tooltip (dense lists). */\nexport function DeploymentDot({\n  status,\n  label,\n}: {\n  status: DeploymentStatus | null\n  label: string\n}) {\n  return (\n    <span title={label} className=\"inline-flex items-center\">\n      <StatusDot\n        tone={status ? TONE[status] : \"neutral\"}\n        pulse={busy(status)}\n      />\n      <span className=\"sr-only\">{label}</span>\n    </span>\n  )\n}\n",
+      "type": "registry:ui",
+      "target": "@components/opngw/deployment-status.tsx"
+    }
+  ],
+  "categories": [
+    "apps"
+  ],
+  "type": "registry:ui"
+}

@@ -1,0 +1,39 @@
+`@opngw/ui` is a [shadcn registry](https://ui.shadcn.com/docs/registry) with the user interface of
+the opngw consoles: the charts on the overview pages, the building blocks of every page (headers,
+section cards, empty states, status badges), lists and tables, forms and create flows, the console
+shell with sidebar, top bar and search, and the log explorer.
+
+## Not a component library
+
+There is no package to install and no version to upgrade. The shadcn CLI copies the source of an
+item into your project, together with the shadcn components, npm packages and other `@opngw`
+items it needs. From then on it is your code, styled by your theme tokens.
+
+opngw-console and opngw-platform install the items from this registry, so the components on this
+site are exactly the ones in the consoles.
+
+## Principles
+
+- **Prop-driven.** No item imports application code or fetches data. Values, rows and labels
+  come in as props, already formatted by the caller.
+- **Every string is a prop.** Visible text has an English default and can be replaced, so the
+  consoles translate it without touching the component.
+- **Any framework.** Links render as `<a>` unless you pass your router's link as `linkAs` (for
+  Next.js: `Link`); navigation after an action goes through an `onNavigate` or `onDone` callback.
+  Forms take a Server Action or any async function.
+- **Theme tokens only.** Colours come from the shadcn tokens and the `--chart-*` colours, plus
+  `--success`, `--warning` and `--info`, which the items add to your theme when you install them.
+  See [Theming](/docs/theming).
+- **Base UI, TanStack Table and Recharts.** The items use the `base-nova` style of shadcn/ui; the
+  data table runs on TanStack Table, the charts on Recharts through the shadcn `chart` component.
+
+## What is in it
+
+- [Components](/docs/components): every item, each with a live preview, its source, the install
+  command, examples and a props table generated from the source.
+- [Blocks](/blocks): whole console pages composed from the items with mock data, such as the
+  console shell, a list page, a detail page, a create flow and the log explorer.
+
+## Next steps
+
+Set up the registry in your project in [Installation](/docs/installation).

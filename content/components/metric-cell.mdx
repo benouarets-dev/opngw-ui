@@ -1,0 +1,44 @@
+## Usage
+
+```tsx
+import { MetricCell } from "@/components/opngw/metric-cell"
+```
+
+```tsx
+<MetricCell
+  label="Requests"
+  value="28,940"
+  delta={{ text: "12 %", direction: "up", good: true }}
+  points={hours.map((h) => ({ label: h.time, value: h.requests, display: h.formatted }))}
+/>
+```
+
+A cell is usually a child of a [metric strip](/docs/components/metric-strip), which draws the
+borders. All text comes formatted from the caller: the value, the delta, and the tooltip label and
+value of every point.
+
+## Examples
+
+### No data
+
+Every point is `null`: the sparkline is a faint flat line with a "No data" pill.
+
+<ComponentPreview name="metric-cell/no-data" />
+
+### Deltas
+
+The arrow follows `direction`, the colour follows `good`: lower latency is an arrow down in green.
+
+<ComponentPreview name="metric-cell/deltas" />
+
+### Tones
+
+`tone` colours the value and the sparkline.
+
+<ComponentPreview name="metric-cell/tones" />
+
+### Without a series
+
+Without `points` the cell is a plain figure and leaves the sparkline out.
+
+<ComponentPreview name="metric-cell/no-series" />

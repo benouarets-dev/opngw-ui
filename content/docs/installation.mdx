@@ -1,0 +1,69 @@
+## Requirements
+
+A project set up for shadcn/ui with a `components.json`: Next.js, Vite, React Router or any other
+React app with Tailwind CSS 4. If you start from scratch, run `npx shadcn@latest init` first and
+pick the `base-nova` style, which the items are built with.
+
+## Add the registry
+
+Register the `@opngw` namespace in `components.json`:
+
+```json
+{
+  "registries": {
+    "@opngw": "https://ui.opngw.com/r/{name}.json"
+  }
+}
+```
+
+The CLI replaces `{name}` with the item name, so `@opngw/metric-cell` resolves to
+`https://ui.opngw.com/r/metric-cell.json`.
+
+## Add components
+
+Install one or more items by name:
+
+```bash
+npx shadcn@latest add @opngw/metric-strip @opngw/metric-cell
+```
+
+Each item lands in `components/opngw/<name>.tsx` (the `components` alias of your project). The CLI
+also adds the shadcn components the item needs (`card`, `chart`, `badge`, `button`), installs its
+npm packages (`recharts`, `lucide-react`) and writes the CSS variables it uses to your stylesheet.
+
+## Don't edit installed files
+
+Treat `components/opngw/` as vendored code: don't change it by hand. Pass props instead, wrap the
+component in your own, or change the item in the [registry](https://github.com/benouarets-dev/opngw-ui)
+and install it again with `--overwrite`:
+
+```bash
+npx shadcn@latest add @opngw/metric-cell --overwrite
+```
+
+That keeps every copy identical to the registry, so an update is one command.
+
+## Use a component
+
+```tsx
+import { MetricCell } from "@/components/opngw/metric-cell"
+import { MetricStrip } from "@/components/opngw/metric-strip"
+
+export function Overview() {
+  return (
+    <MetricStrip title="Metrics" period="Last 24 hours">
+      <MetricCell label="Requests" value="28,940" />
+      <MetricCell label="Errors" value="41" tone="danger" />
+    </MetricStrip>
+  )
+}
+```
+
+## Without the namespace
+
+Items can also be installed by URL, or from a local checkout of the registry by file path:
+
+```bash
+npx shadcn@latest add https://ui.opngw.com/r/top-list.json
+npx shadcn@latest add ./opngw-ui/public/r/top-list.json
+```

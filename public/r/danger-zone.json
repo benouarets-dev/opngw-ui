@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "danger-zone",
+  "title": "Danger zone",
+  "description": "Irreversible actions of a resource: a red-edged card with one row per action and its destructive button.",
+  "registryDependencies": [
+    "card"
+  ],
+  "files": [
+    {
+      "path": "registry/opngw/danger-zone.tsx",
+      "content": "import {\n  Card,\n  CardContent,\n  CardDescription,\n  CardHeader,\n  CardTitle,\n} from \"@/components/ui/card\"\n\n/**\n * Irreversible actions of a resource: a red-edged card, one row per action with what it does on\n * the left and the destructive button (behind a confirmation) on the right.\n */\nexport function DangerZone({\n  id,\n  title,\n  description,\n  rows,\n}: {\n  id?: string\n  title: React.ReactNode\n  description?: React.ReactNode\n  rows: {\n    title: React.ReactNode\n    description: React.ReactNode\n    action: React.ReactNode\n  }[]\n}) {\n  return (\n    <Card id={id} className=\"scroll-mt-20 ring-destructive/40\">\n      <CardHeader>\n        <CardTitle className=\"text-destructive\">{title}</CardTitle>\n        {description && <CardDescription>{description}</CardDescription>}\n      </CardHeader>\n      <CardContent className=\"flex flex-col divide-y divide-destructive/20\">\n        {rows.map((row, i) => (\n          <div\n            key={i}\n            className=\"flex flex-col gap-3 py-3 first:pt-0 last:pb-0 sm:flex-row sm:items-center sm:justify-between\"\n          >\n            <div className=\"flex flex-col gap-1\">\n              <span className=\"font-medium\">{row.title}</span>\n              <span className=\"text-muted-foreground\">{row.description}</span>\n            </div>\n            <div className=\"shrink-0\">{row.action}</div>\n          </div>\n        ))}\n      </CardContent>\n    </Card>\n  )\n}\n",
+      "type": "registry:ui",
+      "target": "@components/opngw/danger-zone.tsx"
+    }
+  ],
+  "categories": [
+    "page"
+  ],
+  "type": "registry:ui"
+}

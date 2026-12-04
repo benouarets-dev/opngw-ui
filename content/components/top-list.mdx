@@ -1,0 +1,31 @@
+## Usage
+
+```tsx
+import { TopListCard } from "@/components/opngw/top-list"
+```
+
+```tsx
+<TopListCard
+  title="Busiest routes"
+  rows={routes.map((r) => ({
+    key: r.host,
+    label: r.host,
+    value: r.rps,
+    display: `${r.rps}/s`,
+    href: `/traffic?host=${r.host}`,
+  }))}
+/>
+```
+
+Bars are relative to the largest `value`. Rows with an `href` become links; pass Next.js `Link` as
+`linkAs` for client-side navigation.
+
+## Examples
+
+### Plain
+
+<ComponentPreview name="top-list/plain" />
+
+### Empty
+
+<ComponentPreview name="top-list/empty" />

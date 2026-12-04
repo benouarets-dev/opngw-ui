@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "settings-rows",
+  "title": "Settings rows",
+  "description": "Settings that take one line each: label and description on the left, the control on the right.",
+  "registryDependencies": [
+    "card"
+  ],
+  "files": [
+    {
+      "path": "registry/opngw/settings-rows.tsx",
+      "content": "import {\n  Card,\n  CardContent,\n  CardDescription,\n  CardHeader,\n  CardTitle,\n} from \"@/components/ui/card\"\n\n/**\n * Settings that each take one line (Vercel style): a card with rows of label and description on\n * the left and the control (switch, select, button) on the right; stacked on small screens.\n */\nexport function SettingsRows({\n  id,\n  title,\n  description,\n  rows,\n}: {\n  id?: string\n  title?: React.ReactNode\n  description?: React.ReactNode\n  rows: {\n    key?: string\n    label: React.ReactNode\n    description?: React.ReactNode\n    control?: React.ReactNode\n  }[]\n}) {\n  return (\n    <Card id={id} className=\"scroll-mt-20\">\n      {title && (\n        <CardHeader>\n          <CardTitle>{title}</CardTitle>\n          {description && <CardDescription>{description}</CardDescription>}\n        </CardHeader>\n      )}\n      <CardContent className=\"flex flex-col divide-y\">\n        {rows.map((row, i) => (\n          <div\n            key={row.key ?? i}\n            className=\"flex flex-col gap-3 py-3 first:pt-0 last:pb-0 sm:flex-row sm:items-center sm:justify-between\"\n          >\n            <div className=\"flex min-w-0 flex-col gap-0.5\">\n              <span className=\"font-medium\">{row.label}</span>\n              {row.description && (\n                <span className=\"text-muted-foreground\">{row.description}</span>\n              )}\n            </div>\n            {row.control && <div className=\"shrink-0\">{row.control}</div>}\n          </div>\n        ))}\n      </CardContent>\n    </Card>\n  )\n}\n",
+      "type": "registry:ui",
+      "target": "@components/opngw/settings-rows.tsx"
+    }
+  ],
+  "categories": [
+    "page"
+  ],
+  "type": "registry:ui"
+}

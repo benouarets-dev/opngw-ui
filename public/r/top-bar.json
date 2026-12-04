@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "top-bar",
+  "title": "Top bar",
+  "description": "The bar above the page: sidebar toggle and area menu, the page's name with a live dot, the Create new menu (only + on small screens) and a slot for help and the search and shortcuts dialogs.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "button",
+    "dropdown-menu",
+    "sidebar",
+    "@opngw/status-badge"
+  ],
+  "files": [
+    {
+      "path": "registry/opngw/top-bar.tsx",
+      "content": "\"use client\"\n\nimport { CheckIcon, ChevronsUpDownIcon, PlusIcon } from \"lucide-react\"\n\nimport { StatusDot } from \"@/components/opngw/status-badge\"\nimport { Button } from \"@/components/ui/button\"\nimport {\n  DropdownMenu,\n  DropdownMenuContent,\n  DropdownMenuItem,\n  DropdownMenuTrigger,\n} from \"@/components/ui/dropdown-menu\"\nimport { SidebarTrigger } from \"@/components/ui/sidebar\"\n\n/** A link of a top-bar menu. */\nexport interface TopBarLink {\n  label: React.ReactNode\n  href: string\n}\n\n/**\n * The bar above the page: the sidebar toggle and an optional area switcher on the left, the page's\n * name in the middle (with a pulsing dot for live views), the \"Create new\" menu (only its + below\n * `md`) and further actions (help, the search and shortcuts dialogs) on the right. `linkAs` takes a framework link (e.g. Next.js `Link`).\n */\nexport function TopBar({\n  title,\n  live,\n  area,\n  create = [],\n  createLabel = \"Create new\",\n  linkAs: LinkAs = \"a\",\n  children,\n}: {\n  /** The current page's name. */\n  title?: React.ReactNode\n  /** A streaming view: a pulsing dot next to the title. */\n  live?: boolean\n  /** Pages of an area to switch between (e.g. the account pages), as a menu on the left. */\n  area?: { label: React.ReactNode; links: TopBarLink[]; current?: string }\n  /** Entries of the \"Create new\" menu; without any there is no menu. */\n  create?: TopBarLink[]\n  createLabel?: string\n  linkAs?: React.ElementType\n  /** Right of the create menu: help buttons, the search and shortcuts dialogs. */\n  children?: React.ReactNode\n}) {\n  return (\n    <header\n      data-slot=\"top-bar\"\n      className=\"sticky top-0 z-20 grid h-14 shrink-0 grid-cols-[1fr_auto_1fr] items-center gap-2 border-b bg-background/80 px-3 backdrop-blur-md supports-[backdrop-filter]:bg-background/60 lg:px-4\"\n    >\n      <div className=\"flex min-w-0 items-center gap-1\">\n        <SidebarTrigger />\n        {area && (\n          <DropdownMenu>\n            <DropdownMenuTrigger\n              render={\n                <Button\n                  variant=\"ghost\"\n                  size=\"sm\"\n                  className=\"gap-1 font-medium\"\n                />\n              }\n            >\n              {area.label}\n              <ChevronsUpDownIcon className=\"text-muted-foreground\" />\n            </DropdownMenuTrigger>\n            <DropdownMenuContent align=\"start\" className=\"min-w-52\">\n              {area.links.map((link) => (\n                <DropdownMenuItem\n                  key={link.href}\n                  render={<LinkAs href={link.href} />}\n                >\n                  {link.label}\n                  {area.current === link.href && (\n                    <CheckIcon className=\"ml-auto\" />\n                  )}\n                </DropdownMenuItem>\n              ))}\n            </DropdownMenuContent>\n          </DropdownMenu>\n        )}\n      </div>\n      <div className=\"flex min-w-0 items-center gap-2 text-sm font-medium\">\n        <span className=\"truncate\">{title}</span>\n        {live && <StatusDot tone=\"success\" pulse />}\n      </div>\n      <div className=\"flex items-center justify-end gap-1.5\">\n        {create.length > 0 && (\n          <DropdownMenu>\n            <DropdownMenuTrigger render={<Button variant=\"ghost\" size=\"sm\" />}>\n              <PlusIcon data-icon=\"inline-start\" />\n              <span className=\"hidden md:inline\">{createLabel}</span>\n            </DropdownMenuTrigger>\n            <DropdownMenuContent align=\"end\" className=\"min-w-52\">\n              {create.map((link) => (\n                <DropdownMenuItem\n                  key={link.href}\n                  render={<LinkAs href={link.href} />}\n                >\n                  {link.label}\n                </DropdownMenuItem>\n              ))}\n            </DropdownMenuContent>\n          </DropdownMenu>\n        )}\n        {children}\n      </div>\n    </header>\n  )\n}\n",
+      "type": "registry:ui",
+      "target": "@components/opngw/top-bar.tsx"
+    }
+  ],
+  "categories": [
+    "shell"
+  ],
+  "type": "registry:ui"
+}

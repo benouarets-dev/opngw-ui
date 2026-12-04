@@ -1,0 +1,29 @@
+## Usage
+
+```tsx
+import { LogHistogram } from "@/components/opngw/log-histogram"
+```
+
+```tsx
+<div className="h-24">
+  <LogHistogram buckets={buckets} okLabel="Requests" errorLabel="Errors" locale="en" />
+</div>
+```
+
+The histogram fills its parent, so give the parent a height. Buckets are equal and oldest first;
+`at` and `size` are Unix milliseconds. The time axis shows about six labels, as dates when the
+range spans more than two days, with seconds when buckets are shorter than a minute.
+
+## Examples
+
+### Without errors
+
+Without `errorLabel` every row counts as good, e.g. for an audit log.
+
+<ComponentPreview name="log-histogram/without-errors" />
+
+### Sparse
+
+Empty buckets keep a faint baseline, so the time axis reads evenly.
+
+<ComponentPreview name="log-histogram/sparse" />

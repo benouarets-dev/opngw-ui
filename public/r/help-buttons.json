@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "help-buttons",
+  "title": "Help buttons",
+  "description": "The icon buttons at the right of the top bar: the docs and the AI agent, shown as coming soon until it has a handler.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "button",
+    "tooltip"
+  ],
+  "files": [
+    {
+      "path": "registry/opngw/help-buttons.tsx",
+      "content": "\"use client\"\n\nimport { BotIcon, CircleHelpIcon } from \"lucide-react\"\n\nimport { Button } from \"@/components/ui/button\"\nimport {\n  Tooltip,\n  TooltipContent,\n  TooltipTrigger,\n} from \"@/components/ui/tooltip\"\n\n/**\n * The icon buttons at the right of the top bar: the docs (a new tab) and, when `agent` is set,\n * the assistant; without an `onAgent` handler it shows as coming soon.\n */\nexport function HelpButtons({\n  docsUrl,\n  docsLabel = \"Docs\",\n  agent = true,\n  agentLabel = \"AI agent\",\n  agentHint = \"AI agent – coming soon\",\n  onAgent,\n}: {\n  /** The guides; without it there is no docs button. */\n  docsUrl?: string\n  docsLabel?: string\n  agent?: boolean\n  agentLabel?: string\n  /** Tooltip of the disabled agent button. */\n  agentHint?: string\n  onAgent?: () => void\n}) {\n  return (\n    <>\n      {docsUrl && (\n        <Tooltip>\n          <TooltipTrigger\n            render={\n              <Button\n                variant=\"ghost\"\n                size=\"icon-sm\"\n                nativeButton={false}\n                aria-label={docsLabel}\n                render={<a href={docsUrl} target=\"_blank\" rel=\"noreferrer\" />}\n              />\n            }\n          >\n            <CircleHelpIcon />\n          </TooltipTrigger>\n          <TooltipContent>{docsLabel}</TooltipContent>\n        </Tooltip>\n      )}\n      {agent &&\n        (onAgent ? (\n          <Tooltip>\n            <TooltipTrigger\n              render={\n                <Button\n                  variant=\"ghost\"\n                  size=\"icon-sm\"\n                  aria-label={agentLabel}\n                  onClick={onAgent}\n                />\n              }\n            >\n              <BotIcon />\n            </TooltipTrigger>\n            <TooltipContent>{agentLabel}</TooltipContent>\n          </Tooltip>\n        ) : (\n          <Tooltip>\n            <TooltipTrigger\n              render={<span className=\"inline-flex\" tabIndex={0} />}\n            >\n              <Button\n                variant=\"ghost\"\n                size=\"icon-sm\"\n                disabled\n                aria-label={agentLabel}\n              >\n                <BotIcon />\n              </Button>\n            </TooltipTrigger>\n            <TooltipContent>{agentHint}</TooltipContent>\n          </Tooltip>\n        ))}\n    </>\n  )\n}\n",
+      "type": "registry:ui",
+      "target": "@components/opngw/help-buttons.tsx"
+    }
+  ],
+  "categories": [
+    "shell"
+  ],
+  "type": "registry:ui"
+}

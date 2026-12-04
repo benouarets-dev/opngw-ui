@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "user-avatar",
+  "title": "User avatar",
+  "description": "Initials on a colour chosen by the e-mail address, without an external avatar service.",
+  "registryDependencies": [
+    "avatar"
+  ],
+  "files": [
+    {
+      "path": "registry/opngw/user-avatar.tsx",
+      "content": "import { Avatar, AvatarFallback } from \"@/components/ui/avatar\"\nimport { cn } from \"@/lib/utils\"\n\nconst COLORS = [\n  \"bg-sky-600\",\n  \"bg-violet-600\",\n  \"bg-emerald-600\",\n  \"bg-amber-600\",\n  \"bg-rose-600\",\n  \"bg-indigo-600\",\n  \"bg-teal-600\",\n  \"bg-fuchsia-600\",\n]\n\n/** Up to two initials of a name. */\nexport function initials(name: string): string {\n  return (\n    name\n      .split(/\\s+/)\n      .filter(Boolean)\n      .slice(0, 2)\n      .map((w) => w[0]?.toUpperCase())\n      .join(\"\") || \"?\"\n  )\n}\n\n/** Initials on a colour chosen by the e-mail address; no external avatar service. */\nexport function UserAvatar({\n  name,\n  email,\n  className,\n}: {\n  name: string\n  email: string\n  className?: string\n}) {\n  let hash = 0\n  for (const c of email.toLowerCase()) hash = (hash * 31 + c.charCodeAt(0)) | 0\n  return (\n    <Avatar className={cn(\"size-8 rounded-lg\", className)}>\n      <AvatarFallback\n        className={cn(\n          \"rounded-lg text-xs font-medium text-white\",\n          COLORS[Math.abs(hash) % COLORS.length]\n        )}\n      >\n        {initials(name || email)}\n      </AvatarFallback>\n    </Avatar>\n  )\n}\n",
+      "type": "registry:ui",
+      "target": "@components/opngw/user-avatar.tsx"
+    }
+  ],
+  "categories": [
+    "shell"
+  ],
+  "type": "registry:ui"
+}

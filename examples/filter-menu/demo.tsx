@@ -1,0 +1,26 @@
+import { FilterMenu } from "@/components/opngw/filter-menu"
+
+export default function FilterMenuDemo() {
+  return (
+    <FilterMenu
+      active
+      groups={[
+        {
+          label: "Filter by",
+          items: [
+            { label: "All", href: "?" },
+            { label: "Live", href: "?status=live", checked: true },
+            { label: "Failed", href: "?status=failed" },
+          ],
+        },
+        {
+          label: "Sort by",
+          items: [
+            { label: "Name", href: "?status=live", checked: true },
+            { label: "Newest", href: "?status=live&sort=newest" },
+          ],
+        },
+      ]}
+    />
+  )
+}

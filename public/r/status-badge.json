@@ -1,0 +1,38 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "status-badge",
+  "title": "Status badge",
+  "description": "A status with a coloured dot (success, warning, danger, neutral, info), optionally pulsing for states in progress; StatusDot is the dot alone.",
+  "registryDependencies": [
+    "badge"
+  ],
+  "files": [
+    {
+      "path": "registry/opngw/status-badge.tsx",
+      "content": "import { Badge } from \"@/components/ui/badge\"\nimport { cn } from \"@/lib/utils\"\n\nexport type Tone = \"success\" | \"warning\" | \"danger\" | \"neutral\" | \"info\"\n\nconst DOT: Record<Tone, string> = {\n  success: \"bg-success\",\n  warning: \"bg-warning\",\n  danger: \"bg-destructive\",\n  neutral: \"bg-muted-foreground/60\",\n  info: \"bg-info\",\n}\n\n/** A status with a coloured dot: green good, amber waiting, red failed, grey off. */\nexport function StatusBadge({\n  tone,\n  pulse,\n  children,\n  className,\n}: {\n  tone: Tone\n  /** For states in progress (building, rolling out). */\n  pulse?: boolean\n  children: React.ReactNode\n  className?: string\n}) {\n  return (\n    <Badge variant=\"outline\" className={cn(\"gap-1.5 font-normal\", className)}>\n      <span\n        aria-hidden\n        className={cn(\n          \"size-1.5 rounded-full\",\n          DOT[tone],\n          pulse && \"animate-pulse\"\n        )}\n      />\n      {children}\n    </Badge>\n  )\n}\n\n/** Only the dot (in dense lists and cards). */\nexport function StatusDot({ tone, pulse }: { tone: Tone; pulse?: boolean }) {\n  return (\n    <span\n      aria-hidden\n      className={cn(\n        \"inline-block size-2 shrink-0 rounded-full\",\n        DOT[tone],\n        pulse && \"animate-pulse\"\n      )}\n    />\n  )\n}\n",
+      "type": "registry:ui",
+      "target": "@components/opngw/status-badge.tsx"
+    }
+  ],
+  "cssVars": {
+    "theme": {
+      "color-success": "var(--success)",
+      "color-warning": "var(--warning)",
+      "color-info": "var(--info)"
+    },
+    "light": {
+      "success": "oklch(0.596 0.145 163.225)",
+      "warning": "oklch(0.666 0.179 58.318)",
+      "info": "oklch(0.546 0.245 262.881)"
+    },
+    "dark": {
+      "success": "oklch(0.696 0.17 162.48)",
+      "warning": "oklch(0.769 0.188 70.08)",
+      "info": "oklch(0.707 0.165 254.624)"
+    }
+  },
+  "categories": [
+    "page"
+  ],
+  "type": "registry:ui"
+}

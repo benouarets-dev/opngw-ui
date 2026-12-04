@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "link-tabs",
+  "title": "Link tabs",
+  "description": "Tabs whose state is the URL: a hairline across the page, muted labels, the current tab underlined, optional counts.",
+  "files": [
+    {
+      "path": "registry/opngw/link-tabs.tsx",
+      "content": "import { cn } from \"@/lib/utils\"\n\n/**\n * Tabs of a page whose state is the URL (`?tab=` or sub-paths), in the style of the Vercel and\n * Supabase dashboards: a hairline across the full width, muted labels, the current tab in the\n * foreground with a 2px underline, optional counts; links, so a reload keeps the tab. `linkAs`\n * takes a framework link (e.g. Next.js `Link` with `scroll={false}`); it defaults to `<a>`.\n */\nexport function LinkTabs({\n  value,\n  tabs,\n  label,\n  linkAs: LinkAs = \"a\",\n  className,\n}: {\n  value: string\n  tabs: {\n    value: string\n    label: React.ReactNode\n    href: string\n    badge?: number\n  }[]\n  /** Accessible name of the tab list. */\n  label?: string\n  linkAs?: React.ElementType\n  className?: string\n}) {\n  return (\n    <nav\n      aria-label={label}\n      className={cn(\n        \"-mt-2 flex w-full [scrollbar-width:none] gap-0.5 overflow-x-auto overflow-y-hidden border-b [&::-webkit-scrollbar]:hidden\",\n        className\n      )}\n    >\n      {tabs.map((tab) => {\n        const active = tab.value === value\n        return (\n          <LinkAs\n            key={tab.value}\n            href={tab.href}\n            aria-current={active ? \"page\" : undefined}\n            className={cn(\n              \"group relative flex shrink-0 items-center pt-1 pb-2 text-sm whitespace-nowrap outline-none\",\n              \"after:absolute after:inset-x-1 after:-bottom-px after:h-0.5 after:rounded-full\",\n              active && \"after:bg-foreground\"\n            )}\n          >\n            <span\n              className={cn(\n                \"flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-muted-foreground transition-colors group-hover:bg-muted group-hover:text-foreground group-focus-visible:ring-[3px] group-focus-visible:ring-ring/50\",\n                active && \"text-foreground\"\n              )}\n            >\n              {tab.label}\n              {tab.badge !== undefined && tab.badge > 0 && (\n                <span className=\"rounded-full bg-muted px-1.5 py-px text-xs font-medium text-muted-foreground tabular-nums group-hover:bg-background\">\n                  {tab.badge}\n                </span>\n              )}\n            </span>\n          </LinkAs>\n        )\n      })}\n    </nav>\n  )\n}\n",
+      "type": "registry:ui",
+      "target": "@components/opngw/link-tabs.tsx"
+    }
+  ],
+  "categories": [
+    "lists"
+  ],
+  "type": "registry:ui"
+}

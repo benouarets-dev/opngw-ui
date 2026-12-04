@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "metric-strip",
+  "title": "Metric strip",
+  "description": "A bordered card of metric cells: header with title, period badge and an optional arrow link, equal cells divided by vertical borders, and an optional footnote.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "badge",
+    "button"
+  ],
+  "files": [
+    {
+      "path": "registry/opngw/metric-strip.tsx",
+      "content": "import { ArrowRightIcon } from \"lucide-react\"\n\nimport { Badge } from \"@/components/ui/badge\"\nimport { Button } from \"@/components/ui/button\"\nimport { cn } from \"@/lib/utils\"\n\n/**\n * A bordered card of metric cells: header with title, a period badge and an arrow link to the\n * full view, then the cells side by side (stacked on small screens), and an optional footnote.\n * Prop-driven and free of app code; `link` lets a framework pass its own link element.\n */\nexport function MetricStrip({\n  title = \"Metrics\",\n  period,\n  href,\n  hrefLabel,\n  link,\n  footer,\n  className,\n  children,\n}: {\n  title?: React.ReactNode\n  /** e.g. \"Last 24 hours\". */\n  period?: React.ReactNode\n  href?: string\n  hrefLabel?: string\n  /** Element the arrow button renders as (e.g. a router link); defaults to `<a href>`. */\n  link?: React.ReactElement\n  footer?: React.ReactNode\n  className?: string\n  /** `MetricCell`s. */\n  children: React.ReactNode\n}) {\n  return (\n    <section\n      data-slot=\"metric-strip\"\n      className={cn(\n        \"overflow-hidden rounded-xl border bg-card text-card-foreground shadow-xs\",\n        className\n      )}\n    >\n      <header className=\"flex items-center gap-2 border-b px-4 py-3\">\n        <h2 className=\"font-medium\">{title}</h2>\n        {period && (\n          <Badge variant=\"outline\" className=\"font-normal\">\n            {period}\n          </Badge>\n        )}\n        {(href || link) && (\n          <Button\n            variant=\"ghost\"\n            size=\"icon-sm\"\n            className=\"ml-auto\"\n            nativeButton={false}\n            aria-label={hrefLabel}\n            render={link ?? <a href={href} />}\n          >\n            <ArrowRightIcon />\n          </Button>\n        )}\n      </header>\n      <div className=\"grid divide-y sm:auto-cols-fr sm:grid-flow-col sm:divide-x sm:divide-y-0\">\n        {children}\n      </div>\n      {footer && (\n        <footer className=\"border-t px-4 py-2.5 text-xs text-muted-foreground\">\n          {footer}\n        </footer>\n      )}\n    </section>\n  )\n}\n",
+      "type": "registry:ui",
+      "target": "@components/opngw/metric-strip.tsx"
+    }
+  ],
+  "categories": [
+    "charts"
+  ],
+  "type": "registry:ui"
+}

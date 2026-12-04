@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "list-toolbar",
+  "title": "List toolbar",
+  "description": "Search, filter and sort menu and the grid/list toggle of a list page, all state in the URL.",
+  "registryDependencies": [
+    "@opngw/search-field",
+    "@opngw/filter-menu",
+    "@opngw/view-toggle"
+  ],
+  "files": [
+    {
+      "path": "registry/opngw/list-toolbar.tsx",
+      "content": "import { FilterMenu } from \"@/components/opngw/filter-menu\"\nimport { SearchField } from \"@/components/opngw/search-field\"\nimport { type View, ViewToggle } from \"@/components/opngw/view-toggle\"\n\n/** The state of a list in the URL: `q`, `sort`, `view` and filters; defaults are `undefined`. */\nexport type ListState = Record<string, string | undefined>\n\n/** One \"Filter by\" group of a list: a URL parameter and its options (\"All\" comes first). */\nexport interface ListFilter {\n  param: string\n  /** The group's title; `labels.filterBy` by default. */\n  label?: string\n  options: { value: string; label: string }[]\n}\n\n/** A query string of the list with some parameters changed (`undefined` removes one). */\nexport function listUrl(state: ListState) {\n  return (change: ListState = {}) => {\n    const next = new URLSearchParams()\n    for (const [k, v] of Object.entries({ ...state, ...change }))\n      if (v) next.set(k, v)\n    const s = next.toString()\n    return s ? `?${s}` : \"?\"\n  }\n}\n\nconst LABELS = {\n  search: \"Search…\",\n  filter: \"Filter and sort\",\n  filterBy: \"Filter by\",\n  all: \"All\",\n  sortBy: \"Sort by\",\n  grid: \"Grid\",\n  list: \"List\",\n}\n\n/**\n * The toolbar of a list page, in this order: search (`?q=`), the filter and sort menu (`?sort=`\n * and the filters) and, for resource collections, grid or list (`?view=`). All state lives in the\n * URL and the other parameters are kept, so it works in Server Components without client state.\n * Put it in a DataTable's `toolbar`, which adds the Columns menu after it.\n */\nexport function ListToolbar({\n  state,\n  sorts,\n  filters = [],\n  view,\n  defaultView = \"list\",\n  placeholder,\n  labels: custom,\n  linkAs,\n}: {\n  /** The list's current URL state (without the page). */\n  state: ListState\n  /** Sort options; the first is the default and has no value. */\n  sorts: { value?: string; label: string }[]\n  filters?: ListFilter[]\n  /** The current view; without it there is no view toggle. */\n  view?: View\n  defaultView?: View\n  /** The search placeholder; `labels.search` by default. */\n  placeholder?: string\n  labels?: Partial<typeof LABELS>\n  /** A framework link (e.g. Next.js `Link`); defaults to `<a>`. */\n  linkAs?: React.ElementType\n}) {\n  const labels = { ...LABELS, ...custom }\n  const url = listUrl(state)\n  const { q, ...keep } = state\n  return (\n    <>\n      <SearchField\n        placeholder={placeholder ?? labels.search}\n        value={q}\n        keep={keep}\n      />\n      <FilterMenu\n        label={labels.filter}\n        linkAs={linkAs}\n        active={!!state.sort || filters.some((f) => !!state[f.param])}\n        groups={[\n          ...filters.map((f) => ({\n            label: f.label ?? labels.filterBy,\n            items: [\n              {\n                label: labels.all,\n                href: url({ [f.param]: undefined }),\n                checked: !state[f.param],\n              },\n              ...f.options.map((o) => ({\n                label: o.label,\n                href: url({ [f.param]: o.value }),\n                checked: state[f.param] === o.value,\n              })),\n            ],\n          })),\n          {\n            label: labels.sortBy,\n            items: sorts.map((s) => ({\n              label: s.label,\n              href: url({ sort: s.value }),\n              checked: state.sort === s.value,\n            })),\n          },\n        ]}\n      />\n      {view && (\n        <ViewToggle\n          view={view}\n          linkAs={linkAs}\n          href={(v) => url({ view: v === defaultView ? undefined : v })}\n          labels={{ grid: labels.grid, list: labels.list }}\n        />\n      )}\n    </>\n  )\n}\n",
+      "type": "registry:ui",
+      "target": "@components/opngw/list-toolbar.tsx"
+    }
+  ],
+  "categories": [
+    "lists"
+  ],
+  "type": "registry:ui"
+}

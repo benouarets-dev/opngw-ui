@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "new-button",
+  "title": "New button",
+  "description": "The 'New …' button of a list that opens the resource's create page.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "button"
+  ],
+  "files": [
+    {
+      "path": "registry/opngw/new-button.tsx",
+      "content": "import { PlusIcon } from \"lucide-react\"\n\nimport { Button } from \"@/components/ui/button\"\n\n/**\n * The \"New …\" button of a list: opens the resource's create page. `linkAs` takes a framework\n * link (e.g. Next.js `Link`); it defaults to `<a>`.\n */\nexport function NewButton({\n  href,\n  children,\n  variant = \"default\",\n  size,\n  icon = <PlusIcon data-icon=\"inline-start\" />,\n  linkAs: LinkAs = \"a\",\n}: {\n  href: string\n  children: React.ReactNode\n  variant?: React.ComponentProps<typeof Button>[\"variant\"]\n  /** `sm` in card headers. */\n  size?: React.ComponentProps<typeof Button>[\"size\"]\n  /** Leading icon instead of the plus (e.g. a repository). */\n  icon?: React.ReactElement\n  linkAs?: React.ElementType\n}) {\n  return (\n    <Button\n      variant={variant}\n      size={size}\n      nativeButton={false}\n      render={<LinkAs href={href} />}\n    >\n      {icon}\n      {children}\n    </Button>\n  )\n}\n",
+      "type": "registry:ui",
+      "target": "@components/opngw/new-button.tsx"
+    }
+  ],
+  "categories": [
+    "lists"
+  ],
+  "type": "registry:ui"
+}

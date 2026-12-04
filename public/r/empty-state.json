@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "empty-state",
+  "title": "Empty state",
+  "description": "Nothing here yet or no results: icon, title, hint and the action that changes it, in a dashed frame.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "empty"
+  ],
+  "files": [
+    {
+      "path": "registry/opngw/empty-state.tsx",
+      "content": "import { InboxIcon, type LucideIcon } from \"lucide-react\"\n\nimport {\n  Empty,\n  EmptyContent,\n  EmptyDescription,\n  EmptyHeader,\n  EmptyMedia,\n  EmptyTitle,\n} from \"@/components/ui/empty\"\nimport { cn } from \"@/lib/utils\"\n\n/**\n * Nothing here yet or no results: icon, title, hint and the action that changes it, in a dashed\n * frame.\n */\nexport function EmptyState({\n  title,\n  description,\n  icon: Icon = InboxIcon,\n  className,\n  children,\n}: {\n  title: React.ReactNode\n  description?: React.ReactNode\n  icon?: LucideIcon\n  className?: string\n  children?: React.ReactNode\n}) {\n  return (\n    <Empty\n      data-slot=\"empty-state\"\n      className={cn(\"border border-dashed\", className)}\n    >\n      <EmptyHeader>\n        <EmptyMedia variant=\"icon\">\n          <Icon />\n        </EmptyMedia>\n        <EmptyTitle>{title}</EmptyTitle>\n        {description && <EmptyDescription>{description}</EmptyDescription>}\n      </EmptyHeader>\n      {children && <EmptyContent>{children}</EmptyContent>}\n    </Empty>\n  )\n}\n",
+      "type": "registry:ui",
+      "target": "@components/opngw/empty-state.tsx"
+    }
+  ],
+  "categories": [
+    "page"
+  ],
+  "type": "registry:ui"
+}

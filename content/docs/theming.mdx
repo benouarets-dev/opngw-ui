@@ -1,0 +1,79 @@
+The items have no colours of their own. They read the CSS variables of your shadcn theme, so a
+change to your theme changes them too, in light and dark.
+
+## Surface and text
+
+<ColorTokens
+  tokens={[
+    { name: "--background", use: "Page and preview background" },
+    { name: "--foreground", use: "Values and titles" },
+    { name: "--card", use: "Metric strip, time-series card, top list" },
+    { name: "--muted", use: "Tooltip cursor, row hover" },
+    { name: "--muted-foreground", use: "Labels, hints, histogram bars" },
+    { name: "--border", use: "Dividers, empty sparklines, histogram baseline" },
+    { name: "--primary", use: "Top list bars (at 8 %)" },
+  ]}
+/>
+
+## Status colours
+
+`--destructive` comes with shadcn/ui. `--success` and `--warning` are not part of the default
+theme: `metric-cell` and `top-list` add them to your stylesheet when you install them.
+
+<ColorTokens
+  tokens={[
+    { name: "--success", use: "Good deltas, success tone" },
+    { name: "--warning", use: "Warning tone" },
+    { name: "--destructive", use: "Bad deltas, danger tone, errors" },
+  ]}
+/>
+
+```css
+:root {
+  --success: oklch(0.596 0.145 163.225);
+  --warning: oklch(0.666 0.179 58.318);
+}
+
+.dark {
+  --success: oklch(0.696 0.17 162.48);
+  --warning: oklch(0.769 0.188 70.08);
+}
+
+@theme inline {
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+}
+```
+
+## Chart colours
+
+Series without their own colour take `--chart-1` to `--chart-5` in order. The opngw theme keeps
+them neutral, so status colours stand out; set them to a palette if your series need hues.
+
+<ColorTokens
+  tokens={[
+    { name: "--chart-1", use: "First series, default sparkline" },
+    { name: "--chart-2", use: "Second series" },
+    { name: "--chart-3", use: "Third series" },
+    { name: "--chart-4", use: "Fourth series" },
+    { name: "--chart-5", use: "Fifth series" },
+  ]}
+/>
+
+A series can always name its colour, e.g. errors in destructive:
+
+```tsx
+<TimeSeriesCard
+  title="Requests"
+  data={rows}
+  series={[
+    { key: "ok", label: "Requests" },
+    { key: "errors", label: "Errors", color: "var(--destructive)" },
+  ]}
+/>
+```
+
+## Radius and fonts
+
+Cards use `rounded-xl`, which follows `--radius`. Values use tabular figures and the sans font of
+your theme; the histogram axis uses the mono font. The opngw consoles use Geist and Geist Mono.

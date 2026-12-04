@@ -1,0 +1,17 @@
+# ui.opngw.com on opngw itself: the Dockerfile exports the site and serves it with nginx on 8080
+# (the `static` preset is not built by opngw yet, see docs/guides/application-manifest.md).
+version: 1
+name: opngw-ui
+components:
+  site:
+    kind: application
+    build:
+      context: .
+      dockerfile: Dockerfile
+    port: 8080
+    health: { path: /, interval: 10s, timeout: 2s }
+    resources: { cpu: 100m, memory: 64Mi }
+    scale_to_zero: true
+    routes:
+      - host: ui.opngw.com
+        access: { public: true }

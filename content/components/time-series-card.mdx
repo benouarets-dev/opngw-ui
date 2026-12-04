@@ -1,0 +1,37 @@
+## Usage
+
+```tsx
+import { TimeSeriesCard } from "@/components/opngw/time-series-card"
+```
+
+```tsx
+<TimeSeriesCard
+  title="Requests"
+  description="Last 24 hours"
+  data={[
+    { at: "10:00", ok: 1180, errors: 3 },
+    { at: "11:00", ok: 1320, errors: 12 },
+  ]}
+  series={[
+    { key: "ok", label: "Requests" },
+    { key: "errors", label: "Errors", color: "var(--destructive)" },
+  ]}
+/>
+```
+
+Each row holds the x value under `xKey` (default `at`) and one number per series; `null` leaves a
+gap. Pass x values formatted, or raw with a `formatX` for the axis and tooltip.
+
+## Examples
+
+### Area
+
+<ComponentPreview name="time-series-card/area" />
+
+### Lines
+
+<ComponentPreview name="time-series-card/line" />
+
+### Empty
+
+<ComponentPreview name="time-series-card/empty" />

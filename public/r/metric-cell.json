@@ -1,0 +1,39 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "metric-cell",
+  "title": "Metric cell",
+  "description": "One figure of a metric strip: label, large value, optional delta (up or down, green or red by a configurable good direction), hint, and a sparkline area that fills the bottom edge to edge, with a faint flat line and a 'No data' pill when nothing was measured.",
+  "dependencies": [
+    "recharts",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "chart"
+  ],
+  "files": [
+    {
+      "path": "registry/opngw/metric-cell.tsx",
+      "content": "\"use client\"\n\nimport { ArrowDownRightIcon, ArrowUpRightIcon } from \"lucide-react\"\nimport { Area, AreaChart } from \"recharts\"\n\nimport {\n  type ChartConfig,\n  ChartContainer,\n  ChartTooltip,\n  ChartTooltipContent,\n} from \"@/components/ui/chart\"\nimport { cn } from \"@/lib/utils\"\n\nconst COLOR = {\n  default: \"var(--chart-1)\",\n  success: \"var(--success)\",\n  warning: \"var(--warning)\",\n  danger: \"var(--destructive)\",\n} as const\n\nconst TEXT = {\n  default: \"\",\n  success: \"text-success\",\n  warning: \"text-warning\",\n  danger: \"text-destructive\",\n} as const\n\nexport type MetricTone = keyof typeof COLOR\n\n/** One point of a sparkline; all text is formatted by the caller. */\nexport interface MetricPoint {\n  /** Tooltip heading, e.g. the bucket's time. */\n  label: string\n  /** `null` leaves a gap (nothing measured). */\n  value: number | null\n  /** Tooltip value, e.g. \"120 ms\"; the plain number without. */\n  display?: string\n}\n\n/** Change against a previous period: the arrow follows `direction`, the colour `good`. */\nexport interface MetricDelta {\n  text: string\n  direction: \"up\" | \"down\"\n  good: boolean\n}\n\n/**\n * One figure of a metric strip: label, large value, an optional delta (↗/↘ in green or red) and\n * a hint, with a sparkline area filling the bottom edge to edge. Without measured points it shows\n * a faint flat line with a \"no data\" pill; without `points` at all (a figure that has no series)\n * it leaves the sparkline out. Prop-driven and free of app code.\n */\nexport function MetricCell({\n  label,\n  value,\n  delta,\n  hint,\n  tone = \"default\",\n  points,\n  noDataLabel = \"No data\",\n  className,\n}: {\n  label: string\n  value: React.ReactNode\n  delta?: MetricDelta\n  hint?: React.ReactNode\n  tone?: MetricTone\n  /** Oldest first; omit for a figure without a series. */\n  points?: MetricPoint[]\n  noDataLabel?: string\n  className?: string\n}) {\n  const empty = (points ?? []).every((p) => p.value === null)\n  const config = {\n    value: { label, color: empty ? \"var(--border)\" : COLOR[tone] },\n  } satisfies ChartConfig\n  const data = !points\n    ? []\n    : empty\n      ? points.map((p) => ({ ...p, value: 0 }))\n      : points.length === 1\n        ? [points[0], points[0]]\n        : points\n  const Arrow =\n    delta?.direction === \"down\" ? ArrowDownRightIcon : ArrowUpRightIcon\n  return (\n    <div\n      data-slot=\"metric-cell\"\n      className={cn(\"flex min-w-0 flex-col overflow-hidden\", className)}\n    >\n      <div className=\"flex flex-col gap-1 px-4 pt-4\">\n        <span className=\"text-sm text-muted-foreground\">{label}</span>\n        <div className=\"flex flex-wrap items-baseline gap-x-2\">\n          <span\n            className={cn(\n              \"text-2xl font-semibold tabular-nums\",\n              (!points || !empty) && TEXT[tone]\n            )}\n          >\n            {value}\n          </span>\n          {delta && (\n            <span\n              className={cn(\n                \"inline-flex items-center gap-0.5 text-xs font-medium tabular-nums\",\n                delta.good ? \"text-success\" : \"text-destructive\"\n              )}\n            >\n              <Arrow className=\"size-3.5\" aria-hidden />\n              {delta.text}\n            </span>\n          )}\n        </div>\n        <span className=\"min-h-4 text-xs text-muted-foreground\">{hint}</span>\n      </div>\n      {points && (\n        <div className=\"relative mt-auto\">\n          <ChartContainer config={config} className=\"aspect-auto h-14 w-full\">\n            <AreaChart\n              data={data}\n              margin={{ top: 6, right: 0, bottom: 0, left: 0 }}\n            >\n              {!empty && (\n                <ChartTooltip\n                  cursor={false}\n                  content={\n                    <ChartTooltipContent\n                      hideIndicator\n                      labelFormatter={(_, payload) =>\n                        String(payload?.[0]?.payload?.label ?? \"\")\n                      }\n                      formatter={(v, _, item) =>\n                        (item?.payload as MetricPoint | undefined)?.display ??\n                        String(v)\n                      }\n                    />\n                  }\n                />\n              )}\n              <Area\n                dataKey=\"value\"\n                type=\"monotone\"\n                stroke=\"var(--color-value)\"\n                fill=\"var(--color-value)\"\n                fillOpacity={empty ? 0 : 0.15}\n                strokeWidth={1.5}\n                isAnimationActive={false}\n              />\n            </AreaChart>\n          </ChartContainer>\n          {empty && (\n            <span className=\"absolute inset-0 flex items-center justify-center\">\n              <span className=\"rounded-full border bg-background px-2 py-0.5 text-xs text-muted-foreground\">\n                {noDataLabel}\n              </span>\n            </span>\n          )}\n        </div>\n      )}\n    </div>\n  )\n}\n",
+      "type": "registry:ui",
+      "target": "@components/opngw/metric-cell.tsx"
+    }
+  ],
+  "cssVars": {
+    "theme": {
+      "color-success": "var(--success)",
+      "color-warning": "var(--warning)"
+    },
+    "light": {
+      "success": "oklch(0.596 0.145 163.225)",
+      "warning": "oklch(0.666 0.179 58.318)"
+    },
+    "dark": {
+      "success": "oklch(0.696 0.17 162.48)",
+      "warning": "oklch(0.769 0.188 70.08)"
+    }
+  },
+  "categories": [
+    "charts"
+  ],
+  "type": "registry:ui"
+}

@@ -1,0 +1,34 @@
+## Usage
+
+```tsx
+import { MetricCell } from "@/components/opngw/metric-cell"
+import { MetricStrip } from "@/components/opngw/metric-strip"
+```
+
+```tsx
+<MetricStrip title="Metrics" period="Last 24 hours" href="/traffic" hrefLabel="Open traffic">
+  <MetricCell label="Requests" value="28,940" points={requests} />
+  <MetricCell label="Server errors" value="41" tone="danger" points={errors} />
+</MetricStrip>
+```
+
+The cells sit side by side in equal columns divided by vertical borders and stack on small
+screens. Pass a router link as `link` to keep client-side navigation:
+
+```tsx
+<MetricStrip title="Metrics" link={<Link href="/traffic" />} hrefLabel="Open traffic">
+  …
+</MetricStrip>
+```
+
+## Examples
+
+### Plain
+
+<ComponentPreview name="metric-strip/plain" />
+
+### Mixed cells
+
+A cell with a series, a figure without one, and a series where nothing was measured.
+
+<ComponentPreview name="metric-strip/states" />
