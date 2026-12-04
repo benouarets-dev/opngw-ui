@@ -1,5 +1,7 @@
-# ui.opngw.com on opngw itself: the Dockerfile exports the site and serves it with nginx on 8080
-# (the `static` preset is not built by opngw yet, see docs/guides/application-manifest.md).
+# ui.opngw.com hosted on opngw (application manifest, format version 1; guide:
+# https://developers.opngw.com/developers/applications/manifest).
+# One static site: the Dockerfile exports the site and serves it with nginx on 8080 (the nginx
+# config caches /r/*.json and /_next/static; the `static` preset would drop that).
 version: 1
 name: opngw-ui
 components:
