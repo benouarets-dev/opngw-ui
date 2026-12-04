@@ -125,7 +125,7 @@ export default async function Home() {
           ))}
         </ul>
         <p className="mt-8 text-sm text-muted-foreground">
-          Open source under AGPL-3.0-only.{" "}
+          Open source under the MIT license.{" "}
           <a
             href={GITHUB_URL}
             className="font-medium underline underline-offset-4"

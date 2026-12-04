@@ -26,7 +26,7 @@ export function SiteFooter() {
           >
             GitHub
           </a>{" "}
-          under AGPL-3.0-only.
+          under the MIT license.
         </p>
       </div>
     </footer>

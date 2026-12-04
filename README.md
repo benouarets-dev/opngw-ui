@@ -85,4 +85,4 @@ The site is a static export (`output: "export"`): `pnpm build` writes `out/`, in
 
 ## License
 
-AGPL-3.0-only, see [LICENSE](LICENSE).
+MIT, see [LICENSE](LICENSE): copy the components into any project.
