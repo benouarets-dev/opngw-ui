@@ -573,7 +573,7 @@
       "name": "action-form",
       "type": "registry:ui",
       "title": "Action form",
-      "description": "A form that runs a Server Action or any async function: fields, a submit button with spinner and optional confirmation, the error, one-time secret or download it returns, and a toast; as a settings card with title.",
+      "description": "A form that runs a Server Action or any async function: fields, a submit button with spinner and optional confirmation, the error, one-time secret or download it returns, and a toast; fields keep their values after an error and reset after success; as a settings card with title.",
       "categories": [
         "forms"
       ],
