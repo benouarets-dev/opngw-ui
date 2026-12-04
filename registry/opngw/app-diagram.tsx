@@ -48,6 +48,9 @@ const LABELS = {
   routes: "Routes",
   noRoutes: "No routes",
   bindings: "Bindings",
+  addBinding: "Add a binding",
+  external: "External",
+  toggle: "Show or hide the diagram",
   noComponents: "No components yet.",
   live: "Live",
   deploying: "Deploying",
@@ -239,6 +242,7 @@ export function AppDiagram({
   return (
     <DiagramPanel
       summary={labels.summary(components.length, bindingCount, domains.length)}
+      toggleLabel={labels.toggle}
     >
       <div className="grid gap-3 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)_minmax(0,1.1fr)] lg:items-start lg:gap-x-12">
         <div className="flex flex-col gap-3">
@@ -275,6 +279,8 @@ export function AppDiagram({
             <BindingList
               groups={bindings}
               addHref={addBindingHref}
+              addLabel={labels.addBinding}
+              externalLabel={labels.external}
               linkAs={linkAs}
             />
           </DiagramCard>

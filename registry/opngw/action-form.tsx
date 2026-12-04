@@ -54,6 +54,8 @@ export interface ActionFormLabels {
   secretTitle: string
   secretDescription: string
   downloadOnce: string
+  /** Name of the secret's copy button. */
+  copy?: string
 }
 
 export const ACTION_FORM_LABELS: ActionFormLabels = {
@@ -64,6 +66,7 @@ export const ACTION_FORM_LABELS: ActionFormLabels = {
   secretDescription: "Copy it now – it is shown only once.",
   downloadOnce:
     "Save this file now – it is offered only once. Reload the page afterwards.",
+  copy: "Copy",
 }
 
 /**
@@ -190,6 +193,7 @@ function Outcome({
           value={state.secret}
           title={labels.secretTitle}
           description={labels.secretDescription}
+          copyLabel={labels.copy}
         />
       )}
       {state.download && (
