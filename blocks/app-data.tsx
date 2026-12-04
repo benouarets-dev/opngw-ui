@@ -4,6 +4,7 @@ import {
   CogIcon,
   DatabaseIcon,
   HardDriveIcon,
+  KeyRoundIcon,
   ServerCogIcon,
 } from "lucide-react"
 
@@ -85,6 +86,11 @@ export const BINDINGS: BindingGroup[] = [
         name: "ASSETS",
         kind: "Bucket",
         target: { label: "shop-assets", href: "#", icon: HardDriveIcon },
+      },
+      {
+        name: "SESSIONS",
+        kind: "KV namespace",
+        target: { label: "sessions", icon: KeyRoundIcon },
       },
     ],
   },

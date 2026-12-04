@@ -120,7 +120,10 @@ function ComponentCard({
         <span className="min-w-0 flex-1 truncate font-medium">
           {component.name}
         </span>
-        <span className="inline-flex items-center gap-1.5 text-xs text-muted-foreground">
+        <span
+          className="inline-flex items-center gap-1.5 text-xs text-muted-foreground"
+          title={stateLabel}
+        >
           {stateLabel}
           <StatusDot
             tone={STATE_TONE[component.state]}

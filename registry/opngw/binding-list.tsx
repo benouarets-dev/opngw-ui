@@ -5,8 +5,11 @@ export interface Binding {
   name: string
   /** E.g. "PostgreSQL 18", "Bucket". */
   kind: React.ReactNode
-  /** The resource it points to; without it the resource is external. */
-  target?: { label: React.ReactNode; href: string; icon?: LucideIcon }
+  /**
+   * The resource it points to, linked where it is managed (without `href` it is shown unlinked,
+   * e.g. a resource that has no page); without a target the resource is external.
+   */
+  target?: { label: React.ReactNode; href?: string; icon?: LucideIcon }
 }
 
 export interface BindingGroup {
@@ -70,7 +73,7 @@ export function BindingList({
                     aria-hidden
                     className="size-3.5 shrink-0 text-muted-foreground"
                   />
-                  {binding.target ? (
+                  {binding.target?.href ? (
                     <LinkAs
                       href={binding.target.href}
                       className="flex min-w-0 items-center gap-1.5 hover:underline"
@@ -80,6 +83,13 @@ export function BindingList({
                       )}
                       <span className="truncate">{binding.target.label}</span>
                     </LinkAs>
+                  ) : binding.target ? (
+                    <span className="flex min-w-0 items-center gap-1.5">
+                      {Icon && (
+                        <Icon className="size-3.5 shrink-0 text-muted-foreground" />
+                      )}
+                      <span className="truncate">{binding.target.label}</span>
+                    </span>
                   ) : (
                     <span className="truncate text-muted-foreground">
                       {externalLabel}
