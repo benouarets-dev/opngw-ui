@@ -1265,6 +1265,318 @@
           "target": "@components/opngw/database-explorer.tsx"
         }
       ]
+    },
+    {
+      "name": "site-header",
+      "type": "registry:ui",
+      "title": "Site header",
+      "description": "The sticky header of an application's public pages: brand, navigation that scrolls sideways on phones, and actions on the right (cart, live state, a menu).",
+      "categories": [
+        "page"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/opngw/site-header.tsx",
+          "type": "registry:ui",
+          "target": "@components/opngw/site-header.tsx"
+        }
+      ]
+    },
+    {
+      "name": "step-timeline",
+      "type": "registry:ui",
+      "title": "Step timeline",
+      "description": "The steps of a process as a vertical timeline (order fulfilment, a processing pipeline, an SLA): done, running, waiting, retrying, failed or pending, each with its icon, detail line, time and attempts.",
+      "categories": [
+        "page"
+      ],
+      "registryDependencies": [],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/opngw/step-timeline.tsx",
+          "type": "registry:ui",
+          "target": "@components/opngw/step-timeline.tsx"
+        }
+      ]
+    },
+    {
+      "name": "live-indicator",
+      "type": "registry:ui",
+      "title": "Live indicator",
+      "description": "Whether a page receives live updates over a WebSocket: a pulsing green dot while connected, amber while connecting, grey when offline.",
+      "categories": [
+        "page"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/opngw/live-indicator.tsx",
+          "type": "registry:ui",
+          "target": "@components/opngw/live-indicator.tsx"
+        }
+      ]
+    },
+    {
+      "name": "product-grid",
+      "type": "registry:ui",
+      "title": "Product grid",
+      "description": "A shop's catalogue: responsive product cards with image, badge, name, price and an Add to cart action, an empty state, and the header's cart button with its count.",
+      "categories": [
+        "commerce"
+      ],
+      "registryDependencies": [
+        "badge",
+        "@opngw/action-form",
+        "@opngw/empty-state"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/opngw/product-grid.tsx",
+          "type": "registry:ui",
+          "target": "@components/opngw/product-grid.tsx"
+        }
+      ]
+    },
+    {
+      "name": "product-detail",
+      "type": "registry:ui",
+      "title": "Product detail",
+      "description": "A product's page: image, name, price, stock state, description, quantity and Add to cart, stacked on phones.",
+      "categories": [
+        "commerce"
+      ],
+      "registryDependencies": [
+        "field",
+        "input",
+        "@opngw/action-form",
+        "@opngw/product-grid",
+        "@opngw/status-badge"
+      ],
+      "files": [
+        {
+          "path": "registry/opngw/product-detail.tsx",
+          "type": "registry:ui",
+          "target": "@components/opngw/product-detail.tsx"
+        }
+      ]
+    },
+    {
+      "name": "cart",
+      "type": "registry:ui",
+      "title": "Cart",
+      "description": "The lines of a cart with image, unit price, a quantity stepper and remove, and the totals card with subtotal, shipping, extra rows, total and the checkout action.",
+      "categories": [
+        "commerce"
+      ],
+      "registryDependencies": [
+        "button",
+        "card",
+        "separator",
+        "@opngw/action-form",
+        "@opngw/empty-state",
+        "@opngw/product-grid"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/opngw/cart.tsx",
+          "type": "registry:ui",
+          "target": "@components/opngw/cart.tsx"
+        }
+      ]
+    },
+    {
+      "name": "checkout-form",
+      "type": "registry:ui",
+      "title": "Checkout form",
+      "description": "Name, shipping address, an optional note and a payment section, submitted to a Server Action that places the order.",
+      "categories": [
+        "commerce"
+      ],
+      "registryDependencies": [
+        "field",
+        "input",
+        "textarea",
+        "@opngw/action-form"
+      ],
+      "files": [
+        {
+          "path": "registry/opngw/checkout-form.tsx",
+          "type": "registry:ui",
+          "target": "@components/opngw/checkout-form.tsx"
+        }
+      ]
+    },
+    {
+      "name": "product-form",
+      "type": "registry:ui",
+      "title": "Product form",
+      "description": "The admin form of a product: name, description, price, stock and an image upload with a preview of the chosen file, sent as multipart form data.",
+      "categories": [
+        "commerce"
+      ],
+      "registryDependencies": [
+        "field",
+        "input",
+        "textarea",
+        "@opngw/action-form"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/opngw/product-form.tsx",
+          "type": "registry:ui",
+          "target": "@components/opngw/product-form.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ticket-badges",
+      "type": "registry:ui",
+      "title": "Ticket badges",
+      "description": "A ticket's priority (arrows coloured by urgency), its status (open, pending, solved, closed) and its SLA (due, overdue, met) as badges.",
+      "categories": [
+        "support"
+      ],
+      "registryDependencies": [
+        "badge",
+        "@opngw/status-badge"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/opngw/ticket-badges.tsx",
+          "type": "registry:ui",
+          "target": "@components/opngw/ticket-badges.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ticket-list",
+      "type": "registry:ui",
+      "title": "Ticket list",
+      "description": "A support inbox: number, subject, last message, requester, status, priority, SLA, attachments and assignee per ticket, unread ones bold, the open one highlighted.",
+      "categories": [
+        "support"
+      ],
+      "registryDependencies": [
+        "@opngw/empty-state",
+        "@opngw/ticket-badges",
+        "@opngw/user-avatar"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/opngw/ticket-list.tsx",
+          "type": "registry:ui",
+          "target": "@components/opngw/ticket-list.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ticket-thread",
+      "type": "registry:ui",
+      "title": "Ticket thread",
+      "description": "A ticket's conversation: messages of requester and agents, internal notes in amber with a lock, system events (reminders, escalations) between them, attachments as links.",
+      "categories": [
+        "support"
+      ],
+      "registryDependencies": [
+        "@opngw/user-avatar"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/opngw/ticket-thread.tsx",
+          "type": "registry:ui",
+          "target": "@components/opngw/ticket-thread.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ticket-composer",
+      "type": "registry:ui",
+      "title": "Ticket composer",
+      "description": "Reply to the requester or write an internal note, with attachments, submitted to a Server Action.",
+      "categories": [
+        "support"
+      ],
+      "registryDependencies": [
+        "textarea",
+        "@opngw/action-form"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/opngw/ticket-composer.tsx",
+          "type": "registry:ui",
+          "target": "@components/opngw/ticket-composer.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ticket-properties",
+      "type": "registry:ui",
+      "title": "Ticket properties",
+      "description": "The side panel of a ticket: status, priority and assignee as selects that save on change, then detail rows.",
+      "categories": [
+        "support"
+      ],
+      "registryDependencies": [
+        "native-select",
+        "@opngw/action-form",
+        "@opngw/ticket-badges"
+      ],
+      "files": [
+        {
+          "path": "registry/opngw/ticket-properties.tsx",
+          "type": "registry:ui",
+          "target": "@components/opngw/ticket-properties.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ticket-form",
+      "type": "registry:ui",
+      "title": "Ticket form",
+      "description": "A support request form for the public: name, topic, subject, urgency, description and attachments.",
+      "categories": [
+        "support"
+      ],
+      "registryDependencies": [
+        "field",
+        "input",
+        "native-select",
+        "textarea",
+        "@opngw/action-form",
+        "@opngw/ticket-badges"
+      ],
+      "files": [
+        {
+          "path": "registry/opngw/ticket-form.tsx",
+          "type": "registry:ui",
+          "target": "@components/opngw/ticket-form.tsx"
+        }
+      ]
     }
   ]
 }

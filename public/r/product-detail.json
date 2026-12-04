@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "product-detail",
+  "title": "Product detail",
+  "description": "A product's page: image, name, price, stock state, description, quantity and Add to cart, stacked on phones.",
+  "registryDependencies": [
+    "field",
+    "input",
+    "@opngw/action-form",
+    "@opngw/product-grid",
+    "@opngw/status-badge"
+  ],
+  "files": [
+    {
+      "path": "registry/opngw/product-detail.tsx",
+      "content": "\"use client\"\n\nimport { type Action, ActionForm } from \"@/components/opngw/action-form\"\nimport {\n  ProductImage,\n  type ProductSummary,\n} from \"@/components/opngw/product-grid\"\nimport { StatusBadge } from \"@/components/opngw/status-badge\"\nimport { Field, FieldLabel } from \"@/components/ui/field\"\nimport { Input } from \"@/components/ui/input\"\n\n/** The texts of the product page. */\nexport interface ProductDetailLabels {\n  quantity: string\n  addToCart: string\n  added: string\n  inStock: string\n  lowStock: string\n  soldOut: string\n  noImage: string\n}\n\nexport const PRODUCT_DETAIL_LABELS: ProductDetailLabels = {\n  quantity: \"Quantity\",\n  addToCart: \"Add to cart\",\n  added: \"Added to cart\",\n  inStock: \"In stock\",\n  lowStock: \"Only {n} left\",\n  soldOut: \"Sold out\",\n  noImage: \"No image\",\n}\n\n/**\n * A product's page: the image on the left; name, price, stock, description, a quantity field\n * and \"Add to cart\" on the right (stacked on phones). The form submits `productId` and\n * `quantity` to `addToCart`. `details` adds rows below (materials, shipping).\n */\nexport function ProductDetail({\n  product,\n  stock,\n  lowStockAt = 5,\n  addToCart,\n  details,\n  labels: custom,\n}: {\n  product: Omit<ProductSummary, \"href\"> & { href?: string }\n  /** Items in stock; `undefined` hides the stock line. */\n  stock?: number\n  /** From this many items on down, \"Only n left\". */\n  lowStockAt?: number\n  addToCart: Action\n  details?: React.ReactNode\n  labels?: Partial<ProductDetailLabels>\n}) {\n  const labels = { ...PRODUCT_DETAIL_LABELS, ...custom }\n  const soldOut = product.soldOut || stock === 0\n  return (\n    <div\n      data-slot=\"product-detail\"\n      className=\"grid gap-8 md:grid-cols-2 md:gap-12\"\n    >\n      <ProductImage\n        src={product.imageUrl}\n        alt={product.imageAlt ?? product.name}\n        noImage={labels.noImage}\n        className=\"rounded-xl\"\n      />\n      <div className=\"flex flex-col gap-6\">\n        <div className=\"flex flex-col gap-2\">\n          <h1 className=\"text-2xl font-semibold tracking-tight md:text-3xl\">\n            {product.name}\n          </h1>\n          <p className=\"flex items-baseline gap-2 text-xl tabular-nums\">\n            <span className=\"font-semibold\">{product.price}</span>\n            {product.compareAtPrice && (\n              <span className=\"text-base text-muted-foreground line-through\">\n                {product.compareAtPrice}\n              </span>\n            )}\n          </p>\n          {stock !== undefined && (\n            <div>\n              {soldOut ? (\n                <StatusBadge tone=\"neutral\">{labels.soldOut}</StatusBadge>\n              ) : stock <= lowStockAt ? (\n                <StatusBadge tone=\"warning\">\n                  {labels.lowStock.replace(\"{n}\", String(stock))}\n                </StatusBadge>\n              ) : (\n                <StatusBadge tone=\"success\">{labels.inStock}</StatusBadge>\n              )}\n            </div>\n          )}\n        </div>\n        {product.description && (\n          <p className=\"leading-relaxed text-muted-foreground\">\n            {product.description}\n          </p>\n        )}\n        {!soldOut && (\n          <ActionForm\n            action={addToCart}\n            submit={labels.addToCart}\n            success={labels.added}\n            size=\"lg\"\n            layout={({ outcome, button }) => (\n              <div className=\"flex flex-col gap-3\">\n                <input type=\"hidden\" name=\"productId\" value={product.id} />\n                <div className=\"flex items-end gap-3\">\n                  <Field className=\"w-24\">\n                    <FieldLabel htmlFor=\"product-quantity\">\n                      {labels.quantity}\n                    </FieldLabel>\n                    <Input\n                      id=\"product-quantity\"\n                      name=\"quantity\"\n                      type=\"number\"\n                      min={1}\n                      max={stock ?? 99}\n                      defaultValue={1}\n                      required\n                    />\n                  </Field>\n                  <div className=\"flex-1 [&_button]:w-full\">{button}</div>\n                </div>\n                {outcome}\n              </div>\n            )}\n          />\n        )}\n        {details && <div className=\"border-t pt-6\">{details}</div>}\n      </div>\n    </div>\n  )\n}\n",
+      "type": "registry:ui",
+      "target": "@components/opngw/product-detail.tsx"
+    }
+  ],
+  "categories": [
+    "commerce"
+  ],
+  "type": "registry:ui"
+}

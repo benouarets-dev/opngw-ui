@@ -23,6 +23,13 @@ const TITLES: Record<string, string> = {
   "database-explorer": "Database explorer",
   "settings-members": "Members",
   "cli-device-approval": "CLI device approval",
+  "shop-storefront": "Shop: storefront",
+  "shop-checkout": "Shop: cart and checkout",
+  "shop-order": "Shop: order status",
+  "shop-admin": "Shop: admin",
+  "ticket-request": "Help desk: request form",
+  "ticket-inbox": "Help desk: inbox",
+  "ticket-detail": "Help desk: ticket",
 }
 
 /** Shared mock data, not blocks. */

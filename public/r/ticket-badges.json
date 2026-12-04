@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ticket-badges",
+  "title": "Ticket badges",
+  "description": "A ticket's priority (arrows coloured by urgency), its status (open, pending, solved, closed) and its SLA (due, overdue, met) as badges.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "badge",
+    "@opngw/status-badge"
+  ],
+  "files": [
+    {
+      "path": "registry/opngw/ticket-badges.tsx",
+      "content": "import {\n  ArrowDownIcon,\n  ArrowUpIcon,\n  ChevronsUpIcon,\n  ClockIcon,\n  EqualIcon,\n} from \"lucide-react\"\n\nimport { StatusBadge, type Tone } from \"@/components/opngw/status-badge\"\nimport { Badge } from \"@/components/ui/badge\"\nimport { cn } from \"@/lib/utils\"\n\nexport type TicketPriority = \"low\" | \"normal\" | \"high\" | \"urgent\"\nexport type TicketStatus = \"open\" | \"pending\" | \"solved\" | \"closed\"\n/**\n * Where a ticket stands against its service level: `ok` (in time), `due` (soon), `breached`\n * (overdue), `met` (answered in time) or `none` (no target).\n */\nexport type SlaState = \"ok\" | \"due\" | \"breached\" | \"met\" | \"none\"\n\nexport const TICKET_PRIORITY_LABELS: Record<TicketPriority, string> = {\n  low: \"Low\",\n  normal: \"Normal\",\n  high: \"High\",\n  urgent: \"Urgent\",\n}\n\nexport const TICKET_STATUS_LABELS: Record<TicketStatus, string> = {\n  open: \"Open\",\n  pending: \"Pending\",\n  solved: \"Solved\",\n  closed: \"Closed\",\n}\n\nconst PRIORITY_ICON: Record<TicketPriority, React.ElementType> = {\n  low: ArrowDownIcon,\n  normal: EqualIcon,\n  high: ArrowUpIcon,\n  urgent: ChevronsUpIcon,\n}\n\nconst PRIORITY_CLASS: Record<TicketPriority, string> = {\n  low: \"text-muted-foreground\",\n  normal: \"text-foreground\",\n  high: \"text-warning\",\n  urgent: \"text-destructive\",\n}\n\n/** A ticket's priority: an arrow (down, equal, up, double up) coloured by urgency. */\nexport function PriorityBadge({\n  priority,\n  labels: custom,\n  className,\n}: {\n  priority: TicketPriority\n  labels?: Partial<Record<TicketPriority, string>>\n  className?: string\n}) {\n  const labels = { ...TICKET_PRIORITY_LABELS, ...custom }\n  const Icon = PRIORITY_ICON[priority]\n  return (\n    <Badge\n      variant=\"outline\"\n      data-priority={priority}\n      className={cn(\n        \"gap-1 font-normal\",\n        priority === \"urgent\" && \"border-destructive/40\",\n        className\n      )}\n    >\n      <Icon aria-hidden className={cn(\"size-3\", PRIORITY_CLASS[priority])} />\n      {labels[priority]}\n    </Badge>\n  )\n}\n\nconst STATUS_TONE: Record<TicketStatus, Tone> = {\n  open: \"info\",\n  pending: \"warning\",\n  solved: \"success\",\n  closed: \"neutral\",\n}\n\n/** A ticket's status as a status badge: open blue, pending amber, solved green, closed grey. */\nexport function TicketStatusBadge({\n  status,\n  labels: custom,\n  className,\n}: {\n  status: TicketStatus\n  labels?: Partial<Record<TicketStatus, string>>\n  className?: string\n}) {\n  const labels = { ...TICKET_STATUS_LABELS, ...custom }\n  return (\n    <StatusBadge tone={STATUS_TONE[status]} className={className}>\n      {labels[status]}\n    </StatusBadge>\n  )\n}\n\nconst SLA_CLASS: Record<SlaState, string> = {\n  ok: \"text-muted-foreground\",\n  due: \"border-warning/40 text-warning\",\n  breached: \"border-destructive/40 bg-destructive/10 text-destructive\",\n  met: \"text-success\",\n  none: \"text-muted-foreground\",\n}\n\n/**\n * The service level of a ticket: a clock and a formatted text (\"due in 2 h\", \"overdue 15 min\",\n * \"answered in 40 min\") coloured by its state.\n */\nexport function SlaBadge({\n  state,\n  children,\n  className,\n}: {\n  state: SlaState\n  /** The text, formatted by the application. */\n  children: React.ReactNode\n  className?: string\n}) {\n  return (\n    <Badge\n      variant=\"outline\"\n      data-sla={state}\n      className={cn(\n        \"gap-1 font-normal tabular-nums\",\n        SLA_CLASS[state],\n        className\n      )}\n    >\n      <ClockIcon aria-hidden className=\"size-3\" />\n      {children}\n    </Badge>\n  )\n}\n",
+      "type": "registry:ui",
+      "target": "@components/opngw/ticket-badges.tsx"
+    }
+  ],
+  "categories": [
+    "support"
+  ],
+  "type": "registry:ui"
+}

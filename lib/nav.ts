@@ -25,6 +25,10 @@ export const CATEGORIES: Record<string, string> = {
   apps: "Applications",
   logs: "Logs",
   databases: "Databases",
+  commerce: "Commerce",
+  support: "Support",
+  documents: "Documents",
+  chat: "Chat",
   shell: "Shell",
 }
 

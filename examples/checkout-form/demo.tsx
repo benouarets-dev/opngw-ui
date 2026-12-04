@@ -1,0 +1,14 @@
+"use client"
+
+import { CheckoutForm } from "@/components/opngw/checkout-form"
+import { done } from "@/examples/use-cases"
+
+export default function CheckoutFormDemo() {
+  return (
+    <CheckoutForm
+      placeOrder={done}
+      defaults={{ country: "Germany" }}
+      className="w-full max-w-lg"
+    />
+  )
+}
