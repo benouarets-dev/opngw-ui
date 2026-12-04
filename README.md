@@ -82,6 +82,13 @@ The site is a static export (`output: "export"`): `pnpm build` writes `out/`, in
 - **opngw:** `opngw.yaml` describes the same image as an application with a public route for
   `ui.opngw.com`, scaled to zero when idle. It uses the Dockerfile, since opngw does not build the
   `static` preset yet.
+- **GitHub Actions:** `.github/workflows/deploy.yml` builds the image, pushes it to
+  `ghcr.io/benouarets-dev/opngw-ui` and deploys it with
+  [benouarets-dev/opngw-action](https://github.com/benouarets-dev/opngw-action) over GitHub OIDC
+  (no stored secret): `main` to production, pull requests as previews with a comment. Setup: the
+  repository variable `OPNGW_APPLICATION` (the application's id), the trust rules
+  `repo:benouarets-dev/opngw-ui:ref:refs/heads/main` and `repo:benouarets-dev/opngw-ui:pull_request`
+  on the application, and the package public.
 
 ## License
 
