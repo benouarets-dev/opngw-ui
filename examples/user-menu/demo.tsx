@@ -1,6 +1,6 @@
 "use client"
 
-import { BookOpenIcon, UserCogIcon } from "lucide-react"
+import { BookOpenIcon, LogOutIcon, UserCogIcon } from "lucide-react"
 
 import { UserMenu } from "@/components/opngw/user-menu"
 import {
@@ -32,6 +32,13 @@ export default function UserMenuDemo() {
             ]}
             locale="en"
             onLocaleChange={() => {}}
+            actions={[
+              {
+                label: "Sign out everywhere",
+                icon: LogOutIcon,
+                onSelect: () => {},
+              },
+            ]}
             onSignOut={() => {}}
           />
         </SidebarFooter>
