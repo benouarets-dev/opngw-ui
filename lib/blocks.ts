@@ -65,7 +65,7 @@ export function blockFile(name: string) {
 
 export async function blockDescription(name: string) {
   const code = await readSource(blockFile(name)).catch(() => "")
-  const match = /\/\*\*([\s\S]*?)\*\/\s*export default/.exec(code)
+  const match = /\/\*\*((?:(?!\*\/)[\s\S])*)\*\/\s*export default/.exec(code)
   return match?.[1]
     .split("\n")
     .map((line) => line.replace(/^\s*\*\s?/, ""))

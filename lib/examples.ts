@@ -42,7 +42,7 @@ export async function exampleDoc(name: string) {
     .map((w, i) => (i === 0 ? w[0].toUpperCase() + w.slice(1) : w))
     .join(" ")
   const code = await readSource(exampleFile(name)).catch(() => "")
-  const match = /\/\*\*([\s\S]*?)\*\/\s*export default/.exec(code)
+  const match = /\/\*\*((?:(?!\*\/)[\s\S])*)\*\/\s*export default/.exec(code)
   const description = match?.[1]
     .split("\n")
     .map((line) => line.replace(/^\s*\*\s?/, ""))
