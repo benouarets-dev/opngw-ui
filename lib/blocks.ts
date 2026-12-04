@@ -30,6 +30,9 @@ const TITLES: Record<string, string> = {
   "ticket-request": "Help desk: request form",
   "ticket-inbox": "Help desk: inbox",
   "ticket-detail": "Help desk: ticket",
+  "documents-browser": "Documents: library",
+  "documents-detail": "Documents: document",
+  "chat-room": "Chat: room",
 }
 
 /** Shared mock data, not blocks. */

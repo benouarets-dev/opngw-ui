@@ -1577,6 +1577,182 @@
           "target": "@components/opngw/ticket-form.tsx"
         }
       ]
+    },
+    {
+      "name": "file-browser",
+      "type": "registry:ui",
+      "title": "File browser",
+      "description": "A document library's folder: breadcrumb and toolbar, subfolders and files with type icon, tags, version, processing state, size and date; every row a link.",
+      "categories": [
+        "documents"
+      ],
+      "registryDependencies": [
+        "badge",
+        "@opngw/empty-state",
+        "@opngw/status-badge"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/opngw/file-browser.tsx",
+          "type": "registry:ui",
+          "target": "@components/opngw/file-browser.tsx"
+        }
+      ]
+    },
+    {
+      "name": "upload-dropzone",
+      "type": "registry:ui",
+      "title": "Upload dropzone",
+      "description": "Upload by drag and drop or by choosing: the chosen files are listed and can be removed before a Server Action receives them as multipart form data.",
+      "categories": [
+        "documents"
+      ],
+      "registryDependencies": [
+        "@opngw/action-form"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/opngw/upload-dropzone.tsx",
+          "type": "registry:ui",
+          "target": "@components/opngw/upload-dropzone.tsx"
+        }
+      ]
+    },
+    {
+      "name": "document-detail",
+      "type": "registry:ui",
+      "title": "Document detail",
+      "description": "A document's preview (thumbnail, extracted text or placeholder), its versions with downloads, and a tag editor.",
+      "categories": [
+        "documents"
+      ],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "input",
+        "@opngw/action-form"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/opngw/document-detail.tsx",
+          "type": "registry:ui",
+          "target": "@components/opngw/document-detail.tsx"
+        }
+      ]
+    },
+    {
+      "name": "share-dialog",
+      "type": "registry:ui",
+      "title": "Share dialog",
+      "description": "Share a document with a link that expires: choose the lifetime, create the link (shown once with a copy button) and revoke active links.",
+      "categories": [
+        "documents"
+      ],
+      "registryDependencies": [
+        "button",
+        "dialog",
+        "native-select",
+        "@opngw/action-form"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/opngw/share-dialog.tsx",
+          "type": "registry:ui",
+          "target": "@components/opngw/share-dialog.tsx"
+        }
+      ]
+    },
+    {
+      "name": "room-list",
+      "type": "registry:ui",
+      "title": "Room list",
+      "description": "The rooms of a chat as a sidebar list: name, last message, who is online, archived rooms dimmed, the open one highlighted.",
+      "categories": [
+        "chat"
+      ],
+      "registryDependencies": [],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/opngw/room-list.tsx",
+          "type": "registry:ui",
+          "target": "@components/opngw/room-list.tsx"
+        }
+      ]
+    },
+    {
+      "name": "message-list",
+      "type": "registry:ui",
+      "title": "Message list",
+      "description": "A chat's messages grouped by author, the viewer's own on the right, quiet system lines, and a reversed column that stays at the newest message.",
+      "categories": [
+        "chat"
+      ],
+      "registryDependencies": [
+        "@opngw/user-avatar"
+      ],
+      "files": [
+        {
+          "path": "registry/opngw/message-list.tsx",
+          "type": "registry:ui",
+          "target": "@components/opngw/message-list.tsx"
+        }
+      ]
+    },
+    {
+      "name": "chat-composer",
+      "type": "registry:ui",
+      "title": "Chat composer",
+      "description": "The message field of a chat: Enter sends, Shift+Enter adds a line, with a throttled typing callback.",
+      "categories": [
+        "chat"
+      ],
+      "registryDependencies": [
+        "button"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/opngw/chat-composer.tsx",
+          "type": "registry:ui",
+          "target": "@components/opngw/chat-composer.tsx"
+        }
+      ]
+    },
+    {
+      "name": "presence-list",
+      "type": "registry:ui",
+      "title": "Presence list",
+      "description": "Who is in a room: stacked avatars with a count and a typing line.",
+      "categories": [
+        "chat"
+      ],
+      "registryDependencies": [
+        "@opngw/user-avatar"
+      ],
+      "files": [
+        {
+          "path": "registry/opngw/presence-list.tsx",
+          "type": "registry:ui",
+          "target": "@components/opngw/presence-list.tsx"
+        }
+      ]
     }
   ]
 }

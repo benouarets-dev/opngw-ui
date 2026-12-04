@@ -5,6 +5,13 @@ import type { CartLine } from "@/components/opngw/cart"
 import type { ProductSummary } from "@/components/opngw/product-grid"
 import type { ThreadEntry } from "@/components/opngw/ticket-thread"
 import type { TicketSummary } from "@/components/opngw/ticket-list"
+import type {
+  BrowserFile,
+  BrowserFolder,
+} from "@/components/opngw/file-browser"
+import type { DocumentVersion } from "@/components/opngw/document-detail"
+import type { ChatMessage } from "@/components/opngw/message-list"
+import type { RoomSummary } from "@/components/opngw/room-list"
 
 /** A product picture: a soft background and a simple object in one hue. */
 export function productImage(
@@ -243,4 +250,147 @@ export const thread: ThreadEntry[] = [
     time: "09:51",
     body: "Status changed from Open to Pending",
   },
+]
+
+// Document library and chat.
+
+export const folders: BrowserFolder[] = [
+  { id: "f1", name: "Contracts", href: "#", meta: "12 files" },
+  { id: "f2", name: "Invoices 2026", href: "#", meta: "48 files" },
+]
+
+export const files: BrowserFile[] = [
+  {
+    id: "d1",
+    name: "Supplier agreement.pdf",
+    href: "#",
+    type: "pdf",
+    size: "412 KB",
+    updated: "Today, 09:14",
+    tags: ["contract", "acme"],
+    version: "v3",
+  },
+  {
+    id: "d2",
+    name: "Warehouse floor plan.png",
+    href: "#",
+    type: "image",
+    size: "1.8 MB",
+    updated: "Today, 08:51",
+    tags: ["warehouse"],
+    status: { tone: "warning", label: "Processing", pulse: true },
+  },
+  {
+    id: "d3",
+    name: "Meeting notes.md",
+    href: "#",
+    type: "text",
+    size: "6 KB",
+    updated: "Yesterday",
+    tags: ["notes"],
+  },
+  {
+    id: "d4",
+    name: "Export.csv",
+    href: "#",
+    type: "other",
+    size: "92 KB",
+    updated: "3 Dec",
+    status: { tone: "danger", label: "Failed" },
+  },
+]
+
+export const versions: DocumentVersion[] = [
+  {
+    id: "v3",
+    label: "v3",
+    size: "412 KB",
+    created: "Today, 09:14",
+    author: "Ada Byron",
+    href: "#",
+    current: true,
+  },
+  {
+    id: "v2",
+    label: "v2",
+    size: "398 KB",
+    created: "2 Dec, 16:20",
+    author: "Grace Hopper",
+    href: "#",
+  },
+  {
+    id: "v1",
+    label: "v1",
+    size: "371 KB",
+    created: "28 Nov, 11:02",
+    author: "Ada Byron",
+    href: "#",
+  },
+]
+
+export const rooms: RoomSummary[] = [
+  {
+    id: "general",
+    name: "general",
+    href: "#",
+    preview: "Grace: the deploy is green",
+    online: 4,
+  },
+  {
+    id: "launch",
+    name: "launch-planning",
+    href: "#",
+    preview: "Ada: slides are in the bucket",
+    updated: "5 min ago",
+    online: 2,
+  },
+  {
+    id: "random",
+    name: "random",
+    href: "#",
+    preview: "Linus: coffee?",
+    updated: "1 h ago",
+  },
+  {
+    id: "q3",
+    name: "q3-retro",
+    href: "#",
+    preview: "Archived after 30 quiet days",
+    archived: true,
+  },
+]
+
+export const chat: ChatMessage[] = [
+  {
+    id: "m1",
+    author: "System",
+    text: "Grace joined",
+    time: "09:58",
+    system: true,
+  },
+  {
+    id: "m2",
+    author: "Grace Hopper",
+    text: "Morning! The deploy of the shop is green.",
+    time: "10:01",
+  },
+  {
+    id: "m3",
+    author: "Grace Hopper",
+    text: "Preview for PR 42 is up too.",
+    time: "10:01",
+  },
+  {
+    id: "m4",
+    author: "Ada Byron",
+    text: "Nice. I'll check the order workflow there.",
+    time: "10:03",
+  },
+  {
+    id: "m5",
+    author: "Linus Pauling",
+    text: "Can someone look at the SLA escalation in the help desk?",
+    time: "10:04",
+  },
+  { id: "m6", author: "Ada Byron", text: "On it 👍", time: "10:05" },
 ]
