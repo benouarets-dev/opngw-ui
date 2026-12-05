@@ -550,7 +550,8 @@ export function createMockLiveView(options: MockLiveViewOptions = {}) {
       const t = tab()
       switch (m.type) {
         case "ack":
-          inFlight = Math.max(0, inFlight - 1)
+          // Acks are cumulative: everything up to m.seq is done.
+          inFlight = Math.max(0, seq - m.seq)
           if (dirty) void render()
           return
         case "configure":
