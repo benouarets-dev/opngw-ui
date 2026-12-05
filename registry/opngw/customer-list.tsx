@@ -218,7 +218,7 @@ export function CustomerList({
     .sort((a, b) => {
       const v =
         sort.key === "name"
-          ? a.name.localeCompare(b.name, locale)
+          ? a.name.localeCompare(b.name, locale ?? "en-US")
           : sort.key === "orders"
             ? a.ordersCount - b.ordersCount
             : sort.key === "spent"

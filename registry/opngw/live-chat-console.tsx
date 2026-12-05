@@ -114,7 +114,7 @@ export const LIVE_CHAT_CONSOLE_LABELS: LiveChatConsoleLabels = {
 }
 
 const time = (iso: string, locale: string) =>
-  new Intl.DateTimeFormat(locale, {
+  new Intl.DateTimeFormat(locale ?? "en-US", {
     timeStyle: "short",
     timeZone: "UTC",
   }).format(new Date(iso))

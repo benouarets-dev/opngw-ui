@@ -25,7 +25,7 @@ import { cn } from "@/lib/utils"
 
 /** The order of day, month and year in `locale`'s numeric dates, e.g. `["month", "day", "year"]`. */
 function dateOrder(locale: string): ("day" | "month" | "year")[] {
-  return new Intl.DateTimeFormat(locale, {
+  return new Intl.DateTimeFormat(locale ?? "en-US", {
     year: "numeric",
     month: "2-digit",
     day: "2-digit",
@@ -42,7 +42,10 @@ function dateOrder(locale: string): ("day" | "month" | "year")[] {
 /** The month names of `locale`, long and short, lower case. */
 function monthNames(locale: string): string[][] {
   return (["long", "short"] as const).map((month) => {
-    const format = new Intl.DateTimeFormat(locale, { month, timeZone: "UTC" })
+    const format = new Intl.DateTimeFormat(locale ?? "en-US", {
+      month,
+      timeZone: "UTC",
+    })
     return Array.from({ length: 12 }, (_, i) =>
       format
         .format(new Date(Date.UTC(2026, i, 1)))
@@ -195,7 +198,7 @@ export function DatePicker({
   const inputRef = React.useRef<HTMLInputElement>(null)
   const errorId = React.useId()
 
-  const format = new Intl.DateTimeFormat(locale, {
+  const format = new Intl.DateTimeFormat(locale ?? "en-US", {
     dateStyle: "medium",
     timeZone: "UTC",
   })
@@ -203,7 +206,7 @@ export function DatePicker({
     const date = parseIsoDate(iso)
     return date ? format.format(date) : ""
   }
-  const example = new Intl.DateTimeFormat(locale, {
+  const example = new Intl.DateTimeFormat(locale ?? "en-US", {
     year: "numeric",
     month: "2-digit",
     day: "2-digit",

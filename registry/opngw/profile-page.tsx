@@ -185,7 +185,9 @@ export function ProfilePage({
   const [saved, setSaved] = React.useState<string | null>(null)
   const [pending, setPending] = React.useState<string | null>(null)
   const [failed, setFailed] = React.useState<string | null>(null)
-  const relative = new Intl.RelativeTimeFormat(locale, { numeric: "auto" })
+  const relative = new Intl.RelativeTimeFormat(locale ?? "en-US", {
+    numeric: "auto",
+  })
   const ago = (iso: string) => {
     const m = (Date.parse(iso) - now) / 60_000
     if (Math.abs(m) < 60) return relative.format(Math.round(m), "minute")

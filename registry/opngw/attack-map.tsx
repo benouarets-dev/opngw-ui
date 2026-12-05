@@ -234,7 +234,7 @@ export function AttackMap({
   const labels = { ...ATTACK_MAP_LABELS, ...custom }
   const reduced = usePrefersReducedMotion()
   const current = useNow(now, initialNow, 30_000)
-  const number = new Intl.NumberFormat(locale)
+  const number = new Intl.NumberFormat(locale ?? "en-US")
   const store = React.useMemo(() => createPulseStore(), [])
   const subscribeStore = React.useCallback(
     (listener: () => void) => {

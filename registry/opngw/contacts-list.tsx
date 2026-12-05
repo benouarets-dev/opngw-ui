@@ -234,7 +234,7 @@ export function ContactsList({
   const anchor = React.useRef<string | undefined>(undefined)
   const scrollerRef = React.useRef<HTMLDivElement | null>(null)
   const fileInput = React.useRef<HTMLInputElement>(null)
-  const collator = new Intl.Collator(locale, { sensitivity: "base" })
+  const collator = new Intl.Collator(locale ?? "en-US", { sensitivity: "base" })
   const q = query.trim().toLowerCase()
   const filtered = contacts
     .filter(

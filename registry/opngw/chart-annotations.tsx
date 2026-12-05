@@ -355,7 +355,7 @@ export function AnnotatedTimeChart({
   const [active, setActive] = React.useState<string | null>(null)
   const [draft, setDraft] = React.useState<Draft | null>(null)
   const id = React.useId()
-  const dateFormat = new Intl.DateTimeFormat(locale, {
+  const dateFormat = new Intl.DateTimeFormat(locale ?? "en-US", {
     month: "short",
     day: "numeric",
     timeZone: "UTC",
@@ -366,7 +366,9 @@ export function AnnotatedTimeChart({
       typeof x === "string" && /^\d{4}-\d{2}-\d{2}$/.test(x)
         ? dateFormat.format(Date.parse(`${x}T00:00:00Z`))
         : String(x))
-  const number = new Intl.NumberFormat(locale, { maximumFractionDigits: 1 })
+  const number = new Intl.NumberFormat(locale ?? "en-US", {
+    maximumFractionDigits: 1,
+  })
   const formatValue = formatValueProp ?? ((v: number) => number.format(v))
   const short = compactNumber(locale)
   const colored = series.map((s, i) => ({

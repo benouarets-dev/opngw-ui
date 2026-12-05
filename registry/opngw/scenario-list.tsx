@@ -129,7 +129,7 @@ export function ScenarioList({
   const [ownKind, setOwnKind] = React.useState<HubKind>("scenario")
   const kind = kindProp ?? ownKind
   const [query, setQuery] = React.useState("")
-  const number = new Intl.NumberFormat(locale)
+  const number = new Intl.NumberFormat(locale ?? "en-US")
   const q = query.trim().toLowerCase()
   const shown = items.filter(
     (i) =>

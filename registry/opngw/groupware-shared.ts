@@ -444,7 +444,7 @@ export function describeRRule(
   const fill = (s: string, v: Record<string, string | number>) =>
     s.replace(/\{(\w+)\}/g, (_, k: string) => String(v[k] ?? ""))
   const dayName = (d: Weekday) =>
-    new Intl.DateTimeFormat(locale, { weekday: "short" }).format(
+    new Intl.DateTimeFormat(locale ?? "en-US", { weekday: "short" }).format(
       new Date(2026, 0, 4 + WEEKDAYS.indexOf(d))
     )
   const n = rule.interval
@@ -476,9 +476,9 @@ export function describeRRule(
   if (rule.count) text2 += `, ${fill(labels.count, { n: rule.count })}`
   else if (rule.until)
     text2 += `, ${fill(labels.until, {
-      date: new Intl.DateTimeFormat(locale, { dateStyle: "medium" }).format(
-        new Date(rule.until)
-      ),
+      date: new Intl.DateTimeFormat(locale ?? "en-US", {
+        dateStyle: "medium",
+      }).format(new Date(rule.until)),
     })}`
   return text2
 }

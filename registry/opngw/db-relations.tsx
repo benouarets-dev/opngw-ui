@@ -91,7 +91,7 @@ function Counted({
     )
   return (
     <Badge variant="secondary" className="font-mono tabular-nums">
-      {result.count.toLocaleString(locale)}
+      {result.count.toLocaleString(locale ?? "en-US")}
     </Badge>
   )
 }

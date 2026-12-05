@@ -175,7 +175,7 @@ export function DateRangePicker({
   const textId = React.useId()
   const triggerRef = React.useRef<HTMLButtonElement>(null)
 
-  const format = new Intl.DateTimeFormat(locale, {
+  const format = new Intl.DateTimeFormat(locale ?? "en-US", {
     dateStyle: "medium",
     timeZone: "UTC",
   })
@@ -192,7 +192,7 @@ export function DateRangePicker({
       : from
         ? `${format.format(from)} –`
         : labels.placeholder
-  const example = new Intl.DateTimeFormat(locale, {
+  const example = new Intl.DateTimeFormat(locale ?? "en-US", {
     year: "numeric",
     month: "2-digit",
     day: "2-digit",

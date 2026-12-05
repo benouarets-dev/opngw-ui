@@ -94,8 +94,10 @@ export function HubCollections({
   const [kind, setKind] = React.useState<HubKind | "">("collection")
   const [limit, setLimit] = React.useState(pageSize)
   const [busy, setBusy] = React.useState<Set<string>>(new Set())
-  const number = new Intl.NumberFormat(locale)
-  const compact = new Intl.NumberFormat(locale, { notation: "compact" })
+  const number = new Intl.NumberFormat(locale ?? "en-US")
+  const compact = new Intl.NumberFormat(locale ?? "en-US", {
+    notation: "compact",
+  })
   const q = query.trim().toLowerCase()
   const found = items
     .filter(

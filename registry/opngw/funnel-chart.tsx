@@ -24,7 +24,7 @@ export const FUNNEL_CHART_LABELS: FunnelChartLabels = {
 }
 
 const percentFormat = (locale: string) =>
-  new Intl.NumberFormat(locale, {
+  new Intl.NumberFormat(locale ?? "en-US", {
     style: "percent",
     maximumFractionDigits: 1,
   })
@@ -54,7 +54,8 @@ export function FunnelChart({
 }) {
   const labels = { ...FUNNEL_CHART_LABELS, ...custom }
   const formatValue =
-    formatValueProp ?? ((value: number) => value.toLocaleString(locale))
+    formatValueProp ??
+    ((value: number) => value.toLocaleString(locale ?? "en-US"))
   const percent = percentFormat(locale)
   const top = steps[0]?.value || 1
   return (

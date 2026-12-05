@@ -6,7 +6,7 @@ import { Kbd, KbdGroup } from "@/components/ui/kbd"
 /** German placeholder, empty text and pages; type something that matches nothing to see it. */
 export default function SearchCommandGerman() {
   return (
-    <p className="flex items-center gap-2 text-sm text-muted-foreground">
+    <div className="flex items-center gap-2 text-sm text-muted-foreground">
       Mit
       <KbdGroup>
         <Kbd>⌘</Kbd>
@@ -41,6 +41,6 @@ export default function SearchCommandGerman() {
           },
         ]}
       />
-    </p>
+    </div>
   )
 }

@@ -436,8 +436,9 @@ export function DealPipeline({
                   <span className="text-xs text-muted-foreground tabular-nums">
                     {fill(
                       labels.countOne &&
-                        new Intl.PluralRules(locale).select(list.length) ===
-                          "one"
+                        new Intl.PluralRules(locale ?? "en-US").select(
+                          list.length
+                        ) === "one"
                         ? labels.countOne
                         : labels.count,
                       { count: list.length }

@@ -587,7 +587,7 @@ export function EventEditor({
                             : "hover:bg-muted"
                         )}
                       >
-                        {new Intl.DateTimeFormat(locale, {
+                        {new Intl.DateTimeFormat(locale ?? "en-US", {
                           weekday: "narrow",
                         }).format(new Date(2026, 0, 4 + WEEKDAYS.indexOf(d)))}
                       </button>
@@ -677,7 +677,7 @@ export function EventEditor({
                     {labels.exceptions}
                   </span>
                   {event.exdates.map((d) => {
-                    const text = new Intl.DateTimeFormat(locale, {
+                    const text = new Intl.DateTimeFormat(locale ?? "en-US", {
                       dateStyle: "medium",
                     }).format(new Date(d))
                     return (

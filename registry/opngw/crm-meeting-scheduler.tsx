@@ -305,16 +305,17 @@ export function MeetingBookingPage({
   }))
 
   const fmtTime = (iso: string) =>
-    new Intl.DateTimeFormat(locale, {
+    new Intl.DateTimeFormat(locale ?? "en-US", {
       hour: "numeric",
       minute: "2-digit",
       hour12: timeFormat === "12",
       timeZone: tz,
     }).format(new Date(iso))
   const fmtDay = (d: string, opts: Intl.DateTimeFormatOptions) =>
-    new Intl.DateTimeFormat(locale, { timeZone: "UTC", ...opts }).format(
-      new Date(`${d}T12:00:00Z`)
-    )
+    new Intl.DateTimeFormat(locale ?? "en-US", {
+      timeZone: "UTC",
+      ...opts,
+    }).format(new Date(`${d}T12:00:00Z`))
 
   // The month grid, Monday first.
   const first = new Date(`${month}-01T12:00:00Z`)
@@ -476,7 +477,7 @@ export function MeetingBookingPage({
           <span className="font-medium">{title}</span> · {host.name}
         </p>
         <p className="text-sm">
-          {new Intl.DateTimeFormat(locale, {
+          {new Intl.DateTimeFormat(locale ?? "en-US", {
             weekday: "long",
             day: "numeric",
             month: "long",

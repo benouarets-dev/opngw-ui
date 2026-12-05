@@ -421,11 +421,11 @@ export function ScheduledReports({
 }) {
   const labels = mergeLabels(custom)
   const id = React.useId()
-  const weekday = new Intl.DateTimeFormat(locale, {
+  const weekday = new Intl.DateTimeFormat(locale ?? "en-US", {
     weekday: "long",
     timeZone: "UTC",
   })
-  const ordinal = new Intl.PluralRules(locale, { type: "ordinal" })
+  const ordinal = new Intl.PluralRules(locale ?? "en-US", { type: "ordinal" })
   const suffix: Record<string, string> = {
     one: "st",
     two: "nd",

@@ -744,7 +744,7 @@ export function DecisionList({
   const [page, setPage] = React.useState(0)
   const [selected, setSelected] = React.useState<Set<string>>(new Set())
   const [creating, setCreating] = React.useState(false)
-  const number = new Intl.NumberFormat(locale)
+  const number = new Intl.NumberFormat(locale ?? "en-US")
 
   const q = query.trim().toLowerCase()
   const active = decisions.filter((d) => d.expiresAt > current)

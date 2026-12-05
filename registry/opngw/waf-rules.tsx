@@ -715,7 +715,7 @@ export function WafRules({
   className?: string
 }) {
   const labels = { ...WAF_RULES_LABELS, ...custom }
-  const number = new Intl.NumberFormat(locale)
+  const number = new Intl.NumberFormat(locale ?? "en-US")
   const [tab, setTab] = React.useState("sets")
   const [excludeRule, setExcludeRule] = React.useState<string>()
   const rules = ruleSets.flatMap((s) => s.rules)

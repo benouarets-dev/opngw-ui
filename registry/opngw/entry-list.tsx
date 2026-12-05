@@ -183,7 +183,7 @@ function cellValue(field: CmsField, value: unknown, locale: string) {
     case "number":
       return (
         <span className="tabular-nums">
-          {new Intl.NumberFormat(locale).format(Number(value))}
+          {new Intl.NumberFormat(locale ?? "en-US").format(Number(value))}
         </span>
       )
     case "date":

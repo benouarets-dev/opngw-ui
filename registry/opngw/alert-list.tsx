@@ -130,7 +130,7 @@ export function AlertList({
   const [status, setStatus] = React.useState<AlertStatus | "">("")
   const [severity, setSeverity] = React.useState<SecuritySeverity | "">("")
   const [page, setPage] = React.useState(0)
-  const number = new Intl.NumberFormat(locale)
+  const number = new Intl.NumberFormat(locale ?? "en-US")
 
   const q = query.trim().toLowerCase()
   const filtered = alerts.filter(

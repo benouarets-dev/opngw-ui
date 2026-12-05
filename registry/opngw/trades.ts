@@ -184,15 +184,16 @@ export function plain(text: string): string {
 /** Formats cents in `currency`. */
 export function money(cents: number, locale = "de-DE", currency = "EUR") {
   return plain(
-    new Intl.NumberFormat(locale, { style: "currency", currency }).format(
-      cents / 100
-    )
+    new Intl.NumberFormat(locale ?? "en-US", {
+      style: "currency",
+      currency,
+    }).format(cents / 100)
   )
 }
 
 /** Formats a number with up to `digits` decimals. */
 export function num(value: number, locale = "de-DE", digits = 2) {
-  return new Intl.NumberFormat(locale, {
+  return new Intl.NumberFormat(locale ?? "en-US", {
     maximumFractionDigits: digits,
   }).format(value)
 }
@@ -231,9 +232,10 @@ export function formatDay(
   options: Intl.DateTimeFormatOptions = { dateStyle: "medium" }
 ) {
   return plain(
-    new Intl.DateTimeFormat(locale, { ...options, timeZone: "UTC" }).format(
-      parseWall(day.length > 10 ? day : `${day}T00:00`)
-    )
+    new Intl.DateTimeFormat(locale ?? "en-US", {
+      ...options,
+      timeZone: "UTC",
+    }).format(parseWall(day.length > 10 ? day : `${day}T00:00`))
   )
 }
 

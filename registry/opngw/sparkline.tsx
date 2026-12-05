@@ -70,7 +70,9 @@ export function Sparkline({
   const format =
     formatProp ??
     ((value: number) =>
-      new Intl.NumberFormat(locale, { maximumFractionDigits: 2 }).format(value))
+      new Intl.NumberFormat(locale ?? "en-US", {
+        maximumFractionDigits: 2,
+      }).format(value))
   const measured = values.filter((v): v is number => v !== null)
   const stroke = color ?? COLOR[tone]
   const W = 100

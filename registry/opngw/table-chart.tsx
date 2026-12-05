@@ -180,7 +180,9 @@ export function TableChart({
   }
   const [ownSort, setOwnSort] = React.useState(defaultSort)
   const sort = sortProp ?? ownSort
-  const number = new Intl.NumberFormat(locale, { maximumFractionDigits: 2 })
+  const number = new Intl.NumberFormat(locale ?? "en-US", {
+    maximumFractionDigits: 2,
+  })
   const fmt = (c: TableChartColumn, v: number) =>
     c.format ? c.format(v) : number.format(v)
 

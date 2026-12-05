@@ -187,8 +187,8 @@ export function RealtimeFeed({
   )
   const current = Math.max(time, items[0]?.at ?? 0)
 
-  const number = new Intl.NumberFormat(locale)
-  const relative = new Intl.RelativeTimeFormat(locale, {
+  const number = new Intl.NumberFormat(locale ?? "en-US")
+  const relative = new Intl.RelativeTimeFormat(locale ?? "en-US", {
     numeric: "auto",
     style: "narrow",
   })

@@ -447,7 +447,7 @@ export function DbSchemaDiagram({
                     <span className="font-mono text-[0.65rem] text-muted-foreground tabular-nums">
                       {labels.rows.replaceAll(
                         "{count}",
-                        t.rowCount.toLocaleString(locale)
+                        t.rowCount.toLocaleString(locale ?? "en-US")
                       )}
                     </span>
                   )}

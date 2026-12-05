@@ -26,7 +26,7 @@ export function parseLocaleNumber(
   text: string,
   locale?: string
 ): number | null {
-  const parts = new Intl.NumberFormat(locale).formatToParts(12345.6)
+  const parts = new Intl.NumberFormat(locale ?? "en-US").formatToParts(12345.6)
   const group = parts.find((p) => p.type === "group")?.value ?? ","
   const decimal = parts.find((p) => p.type === "decimal")?.value ?? "."
   const plain = text
@@ -160,12 +160,12 @@ export function NumberInput({
   )
 
   const shown = (n: number) =>
-    new Intl.NumberFormat(locale, {
+    new Intl.NumberFormat(locale ?? "en-US", {
       maximumFractionDigits: Math.max(places, 20),
       ...format,
     }).format(n)
   const editable = (n: number) =>
-    new Intl.NumberFormat(locale, {
+    new Intl.NumberFormat(locale ?? "en-US", {
       useGrouping: false,
       maximumFractionDigits: 20,
     }).format(n)

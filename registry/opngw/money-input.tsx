@@ -17,7 +17,7 @@ import { cn } from "@/lib/utils"
 
 function currencySymbol(locale: string, currency: string) {
   return (
-    new Intl.NumberFormat(locale, { style: "currency", currency })
+    new Intl.NumberFormat(locale ?? "en-US", { style: "currency", currency })
       .formatToParts(0)
       .find((part) => part.type === "currency")?.value ?? currency
   )

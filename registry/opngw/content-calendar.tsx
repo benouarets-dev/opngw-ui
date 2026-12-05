@@ -151,25 +151,25 @@ export function ContentCalendar({
     const d = new Date(Date.UTC(y, m - 1 + delta, 1))
     setMonth(d.toISOString().slice(0, 7))
   }
-  const monthName = new Intl.DateTimeFormat(locale, {
+  const monthName = new Intl.DateTimeFormat(locale ?? "en-US", {
     month: "long",
     year: "numeric",
     timeZone: "UTC",
   }).format(first)
   const weekdayNames = Array.from({ length: 7 }, (_, i) =>
-    new Intl.DateTimeFormat(locale, {
+    new Intl.DateTimeFormat(locale ?? "en-US", {
       weekday: "short",
       timeZone: "UTC",
     }).format(days[i])
   )
   const time = (iso: string) =>
-    new Intl.DateTimeFormat(locale, {
+    new Intl.DateTimeFormat(locale ?? "en-US", {
       hour: "2-digit",
       minute: "2-digit",
       timeZone: "UTC",
     }).format(new Date(iso))
   const longDate = (iso: string) =>
-    new Intl.DateTimeFormat(locale, {
+    new Intl.DateTimeFormat(locale ?? "en-US", {
       dateStyle: "full",
       timeZone: "UTC",
     }).format(new Date(iso))

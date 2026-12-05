@@ -148,7 +148,7 @@ export function FreeBusy({
       )
     : []
   const time = (d: Date) =>
-    new Intl.DateTimeFormat(locale, {
+    new Intl.DateTimeFormat(locale ?? "en-US", {
       hour: "numeric",
       minute: "2-digit",
     }).format(d)
@@ -171,7 +171,9 @@ export function FreeBusy({
           <ChevronLeftIcon />
         </Button>
         <span className="font-medium">
-          {new Intl.DateTimeFormat(locale, { dateStyle: "full" }).format(day)}
+          {new Intl.DateTimeFormat(locale ?? "en-US", {
+            dateStyle: "full",
+          }).format(day)}
         </span>
         <Button
           variant="ghost"
@@ -187,9 +189,9 @@ export function FreeBusy({
           <div className="ml-40 flex text-[10px] text-muted-foreground">
             {Array.from({ length: h1 - h0 }, (_, i) => (
               <span key={i} className="flex-1 border-l pl-0.5">
-                {new Intl.DateTimeFormat(locale, { hour: "numeric" }).format(
-                  new Date(2026, 0, 1, h0 + i)
-                )}
+                {new Intl.DateTimeFormat(locale ?? "en-US", {
+                  hour: "numeric",
+                }).format(new Date(2026, 0, 1, h0 + i))}
               </span>
             ))}
           </div>

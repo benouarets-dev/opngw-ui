@@ -207,7 +207,7 @@ export function MailSnoozeMenu({
                   >
                     <span className="flex-1">{option.label}</span>
                     <span className="text-xs text-muted-foreground">
-                      {new Intl.DateTimeFormat(locale, {
+                      {new Intl.DateTimeFormat(locale ?? "en-US", {
                         weekday: "short",
                         hour: "numeric",
                         minute: "2-digit",

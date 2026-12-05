@@ -35,7 +35,7 @@ export const DISTRIBUTION_BAR_LABELS: DistributionBarLabels = {
 }
 
 const percentFormat = (locale: string) =>
-  new Intl.NumberFormat(locale, {
+  new Intl.NumberFormat(locale ?? "en-US", {
     style: "percent",
     maximumFractionDigits: 1,
   })
@@ -68,7 +68,8 @@ export function DistributionBar({
 }) {
   const labels = { ...DISTRIBUTION_BAR_LABELS, ...custom }
   const formatValue =
-    formatValueProp ?? ((value: number) => value.toLocaleString(locale))
+    formatValueProp ??
+    ((value: number) => value.toLocaleString(locale ?? "en-US"))
   const percent = percentFormat(locale)
   const sum = segments.reduce((s, d) => s + d.value, 0)
   const folded: DistributionSegment[] =

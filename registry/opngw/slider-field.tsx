@@ -110,7 +110,7 @@ export function SliderField({
   const value = valueProp ?? inner
   const range = value.length > 1
   const ownLabelId = React.useId()
-  const fmt = new Intl.NumberFormat(locale, format)
+  const fmt = new Intl.NumberFormat(locale ?? "en-US", format)
   const text = (n: number) => `${fmt.format(n)}${unit ? ` ${unit}` : ""}`
 
   function change(next: number[]) {

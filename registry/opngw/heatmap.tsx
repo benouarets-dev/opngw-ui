@@ -159,7 +159,7 @@ export function CalendarHeatmap({
   color = "var(--chart-1)",
   weekStart = 1,
   locale = "en",
-  formatValue = (v) => v.toLocaleString(locale),
+  formatValue = (v) => v.toLocaleString(locale ?? "en-US"),
   showWeekdays = true,
   showLegend = true,
   cellSize = "md",
@@ -198,15 +198,15 @@ export function CalendarHeatmap({
   const { tip, handlers } = useCellTip()
   const [scrollTo, overflow] = useLatestScroll()
   const cell = `${CELL[cellSize]}rem`
-  const month = new Intl.DateTimeFormat(locale, {
+  const month = new Intl.DateTimeFormat(locale ?? "en-US", {
     month: "short",
     timeZone: "UTC",
   })
-  const weekday = new Intl.DateTimeFormat(locale, {
+  const weekday = new Intl.DateTimeFormat(locale ?? "en-US", {
     weekday: "short",
     timeZone: "UTC",
   })
-  const full = new Intl.DateTimeFormat(locale, {
+  const full = new Intl.DateTimeFormat(locale ?? "en-US", {
     dateStyle: "medium",
     timeZone: "UTC",
   })
@@ -358,7 +358,7 @@ export function HourHeatmap({
 }) {
   const labels = { ...HEATMAP_LABELS, ...custom }
   const formatValue =
-    formatValueProp ?? ((v: number) => v.toLocaleString(locale))
+    formatValueProp ?? ((v: number) => v.toLocaleString(locale ?? "en-US"))
   const { tip, handlers } = useCellTip()
   const flat = values.flat()
   const max = Math.max(0, ...flat.map((v) => v ?? 0))

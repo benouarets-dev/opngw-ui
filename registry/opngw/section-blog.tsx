@@ -67,7 +67,7 @@ function Meta({ post, locale }: { post: SectionBlogPost; locale: string }) {
       )}
       {post.date && (
         <time dateTime={post.date}>
-          {new Date(post.date).toLocaleDateString(locale, {
+          {new Date(post.date).toLocaleDateString(locale ?? "en-US", {
             dateStyle: "medium",
             timeZone: "UTC",
           })}

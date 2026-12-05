@@ -157,8 +157,8 @@ export function BreakdownTable({
   const current =
     tabs.find((t) => t.dimension === (tabProp ?? tabState)) ?? tabs[0]
   const [open, setOpen] = React.useState(false)
-  const number = new Intl.NumberFormat(locale)
-  const percent = new Intl.NumberFormat(locale, {
+  const number = new Intl.NumberFormat(locale ?? "en-US")
+  const percent = new Intl.NumberFormat(locale ?? "en-US", {
     style: "percent",
     maximumFractionDigits: 1,
   })
@@ -362,7 +362,7 @@ function BreakdownDetails({
     desc: true,
   })
   const [page, setPage] = React.useState(0)
-  const number = new Intl.NumberFormat(locale)
+  const number = new Intl.NumberFormat(locale ?? "en-US")
   const q = query.trim().toLowerCase()
   const filtered = rows.filter(
     (r) =>
@@ -370,7 +370,7 @@ function BreakdownDetails({
       r.value.toLowerCase().includes(q) ||
       plain(r).toLowerCase().includes(q)
   )
-  const collator = new Intl.Collator(locale)
+  const collator = new Intl.Collator(locale ?? "en-US")
   const sorted = [...filtered].sort((a, b) => {
     const d =
       sort.key === "label"

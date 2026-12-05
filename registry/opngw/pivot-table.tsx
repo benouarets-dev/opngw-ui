@@ -219,7 +219,9 @@ export function PivotTable({
   const [toggled, setToggled] = React.useState<Set<string>>(new Set())
   const isOpen = (g: Group) =>
     g.depth < defaultExpandedDepth !== toggled.has(g.key)
-  const number = new Intl.NumberFormat(locale, { maximumFractionDigits: 2 })
+  const number = new Intl.NumberFormat(locale ?? "en-US", {
+    maximumFractionDigits: 2,
+  })
   const field = (key: string) => fields.find((f) => f.key === key)
   const fieldLabel = (key: string) => field(key)?.label ?? key
   const columns = config.column

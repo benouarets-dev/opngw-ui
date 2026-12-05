@@ -302,7 +302,9 @@ export function LineItemsEditor({
   const totals = computeTotals(items, value)
   const money = (cents: number) => formatMoney(cents, locale, currency)
   const percent = (n: number) =>
-    new Intl.NumberFormat(locale, { maximumFractionDigits: 2 }).format(n)
+    new Intl.NumberFormat(locale ?? "en-US", {
+      maximumFractionDigits: 2,
+    }).format(n)
 
   const table = React.useRef<HTMLTableElement>(null)
   const [announcement, setAnnouncement] = React.useState("")
@@ -503,7 +505,7 @@ export function LineItemsEditor({
   }
 
   const symbol =
-    new Intl.NumberFormat(locale, { style: "currency", currency })
+    new Intl.NumberFormat(locale ?? "en-US", { style: "currency", currency })
       .formatToParts(0)
       .find((part) => part.type === "currency")?.value ?? currency
   const columns = 9

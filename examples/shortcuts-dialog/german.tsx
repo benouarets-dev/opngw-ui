@@ -6,7 +6,7 @@ import { Kbd } from "@/components/ui/kbd"
 /** The same dialog with German labels via `labels`; press ? to open it. */
 export default function ShortcutsDialogGerman() {
   return (
-    <p className="text-sm text-muted-foreground">
+    <div className="text-sm text-muted-foreground">
       Drücken Sie <Kbd>?</Kbd>, um die Tastenkürzel zu sehen.
       <ShortcutsDialog
         labels={{
@@ -19,6 +19,6 @@ export default function ShortcutsDialogGerman() {
           close: "Dialog oder Menü schließen",
         }}
       />
-    </p>
+    </div>
   )
 }

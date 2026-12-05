@@ -181,8 +181,10 @@ function ScoreHistogram({
   locale: string
   labels: BotProtectionLabels
 }) {
-  const number = new Intl.NumberFormat(locale)
-  const compact = new Intl.NumberFormat(locale, { notation: "compact" })
+  const number = new Intl.NumberFormat(locale ?? "en-US")
+  const compact = new Intl.NumberFormat(locale ?? "en-US", {
+    notation: "compact",
+  })
   const size = 100 / buckets.length
   const max = Math.max(1, ...buckets)
   const total = buckets.reduce((s, v) => s + v, 0)
@@ -297,7 +299,7 @@ export function BotProtection({
   className?: string
 }) {
   const labels = { ...BOT_PROTECTION_LABELS, ...custom }
-  const number = new Intl.NumberFormat(locale)
+  const number = new Intl.NumberFormat(locale ?? "en-US")
   const id = React.useId()
   const set = (patch: Partial<BotProtectionSettings>) =>
     onChange?.({ ...settings, ...patch })

@@ -104,7 +104,9 @@ export function Gauge({
   const format =
     formatValue ??
     ((v: number) =>
-      new Intl.NumberFormat(locale, { maximumFractionDigits: 0 }).format(v))
+      new Intl.NumberFormat(locale ?? "en-US", {
+        maximumFractionDigits: 0,
+      }).format(v))
   const text = `${format(value)}${unit ?? ""}`
   const Icon = active ? ICON[active.tone].icon : null
   return (

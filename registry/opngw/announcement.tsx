@@ -221,7 +221,7 @@ export function WhatsNewDialog({
 }) {
   const labels = { ...ANNOUNCEMENT_LABELS, ...custom }
   const [index, setIndex] = React.useState(0)
-  const date = new Intl.DateTimeFormat(locale, {
+  const date = new Intl.DateTimeFormat(locale ?? "en-US", {
     dateStyle: "medium",
     timeZone: "UTC",
   })

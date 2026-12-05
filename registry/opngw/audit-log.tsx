@@ -197,8 +197,11 @@ export function AuditLog({
   const rows = serverSide
     ? filtered
     : filtered.slice((page - 1) * pageSize, page * pageSize)
-  const day = new Intl.DateTimeFormat(locale, { dateStyle: "full", timeZone })
-  const time = new Intl.DateTimeFormat(locale, {
+  const day = new Intl.DateTimeFormat(locale ?? "en-US", {
+    dateStyle: "full",
+    timeZone,
+  })
+  const time = new Intl.DateTimeFormat(locale ?? "en-US", {
     timeStyle: "medium",
     timeZone,
   })
@@ -407,9 +410,9 @@ export function AuditLog({
       <div className="flex items-center justify-between gap-2 text-sm text-muted-foreground">
         <span className="tabular-nums">
           {labels.range
-            .replace("{from}", from.toLocaleString(locale))
-            .replace("{to}", to.toLocaleString(locale))
-            .replace("{total}", total.toLocaleString(locale))}
+            .replace("{from}", from.toLocaleString(locale ?? "en-US"))
+            .replace("{to}", to.toLocaleString(locale ?? "en-US"))
+            .replace("{total}", total.toLocaleString(locale ?? "en-US"))}
         </span>
         <div className="flex gap-1">
           <Button

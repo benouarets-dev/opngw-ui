@@ -105,7 +105,7 @@ export function UserJourney({
   const [entryState, setEntryState] = React.useState(defaultEntry)
   const entry = entryProp ?? entryState
   const [hover, setHover] = React.useState<string | null>(null)
-  const number = new Intl.NumberFormat(locale)
+  const number = new Intl.NumberFormat(locale ?? "en-US")
 
   const entries = new Map<string, number>()
   for (const p of paths)

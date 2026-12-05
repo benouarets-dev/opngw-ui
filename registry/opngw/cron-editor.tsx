@@ -188,7 +188,7 @@ export function CronEditor({
   const id = idProp ?? ownId
   const valid = parseCron(value) !== undefined
   const runs = valid ? nextRuns(value, reference) : []
-  const format = new Intl.DateTimeFormat(locale, {
+  const format = new Intl.DateTimeFormat(locale ?? "en-US", {
     weekday: "short",
     month: "short",
     day: "numeric",

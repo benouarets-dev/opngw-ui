@@ -197,7 +197,7 @@ export function formatBytes(bytes: number, locale?: string) {
     value /= 1000
     unit++
   }
-  return new Intl.NumberFormat(locale, {
+  return new Intl.NumberFormat(locale ?? "en-US", {
     style: "unit",
     unit: units[unit],
     unitDisplay: "short",
@@ -220,7 +220,7 @@ export function formatMailDate(
   const date = new Date(iso)
   if (Number.isNaN(date.getTime())) return iso
   if (style === "long") {
-    return new Intl.DateTimeFormat(locale, {
+    return new Intl.DateTimeFormat(locale ?? "en-US", {
       dateStyle: "medium",
       timeStyle: "short",
     }).format(date)
@@ -228,18 +228,20 @@ export function formatMailDate(
   if (now != null) {
     const today = new Date(now)
     if (date.toDateString() === today.toDateString()) {
-      return new Intl.DateTimeFormat(locale, { timeStyle: "short" }).format(
-        date
-      )
+      return new Intl.DateTimeFormat(locale ?? "en-US", {
+        timeStyle: "short",
+      }).format(date)
     }
     if (date.getFullYear() === today.getFullYear()) {
-      return new Intl.DateTimeFormat(locale, {
+      return new Intl.DateTimeFormat(locale ?? "en-US", {
         month: "short",
         day: "numeric",
       }).format(date)
     }
   }
-  return new Intl.DateTimeFormat(locale, { dateStyle: "short" }).format(date)
+  return new Intl.DateTimeFormat(locale ?? "en-US", {
+    dateStyle: "short",
+  }).format(date)
 }
 
 /** "3 hours ago" for a date relative to `now`. */
@@ -257,10 +259,9 @@ export function formatRelative(iso: string, now: number, locale?: string) {
   let value = diff
   for (const [unit, size] of steps) {
     if (Math.abs(value) < size) {
-      return new Intl.RelativeTimeFormat(locale, { numeric: "auto" }).format(
-        Math.round(value),
-        unit
-      )
+      return new Intl.RelativeTimeFormat(locale ?? "en-US", {
+        numeric: "auto",
+      }).format(Math.round(value), unit)
     }
     value /= size
   }

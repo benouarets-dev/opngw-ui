@@ -49,7 +49,7 @@ export function formatMoney(
   return numberFormat(
     `money:${locale}:${currency}:${whole}:${signed}`,
     () =>
-      new Intl.NumberFormat(locale, {
+      new Intl.NumberFormat(locale ?? "en-US", {
         style: "currency",
         currency,
         minimumFractionDigits: whole ? 0 : digits,
@@ -86,7 +86,7 @@ export function formatNumber(
 ) {
   return numberFormat(
     `num:${locale}:${JSON.stringify(options)}`,
-    () => new Intl.NumberFormat(locale, options)
+    () => new Intl.NumberFormat(locale ?? "en-US", options)
   ).format(value)
 }
 
@@ -106,7 +106,7 @@ export function pluralLabel(
   if (one === undefined) return other
   let rules = pluralCache.get(locale)
   if (!rules) {
-    rules = new Intl.PluralRules(locale)
+    rules = new Intl.PluralRules(locale ?? "en-US")
     pluralCache.set(locale, rules)
   }
   return rules.select(count) === "one" ? one : other
@@ -119,7 +119,7 @@ export function formatDate(
   options: Intl.DateTimeFormatOptions = { dateStyle: "medium" }
 ) {
   const date = new Date(iso.length === 10 ? `${iso}T00:00:00Z` : iso)
-  return new Intl.DateTimeFormat(locale, {
+  return new Intl.DateTimeFormat(locale ?? "en-US", {
     timeZone: "UTC",
     ...options,
   }).format(date)

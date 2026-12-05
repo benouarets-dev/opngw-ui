@@ -231,7 +231,7 @@ function trendOf(
 ): StatTrend | undefined {
   if (previous === undefined || previous === 0) return undefined
   const change = (value - previous) / previous
-  const pct = new Intl.NumberFormat(locale, {
+  const pct = new Intl.NumberFormat(locale ?? "en-US", {
     style: "percent",
     maximumFractionDigits: 0,
   }).format(Math.abs(change))
@@ -279,9 +279,11 @@ export function SecurityOverview({
   className?: string
 }) {
   const labels = { ...SECURITY_OVERVIEW_LABELS, ...custom }
-  const number = new Intl.NumberFormat(locale)
-  const compact = new Intl.NumberFormat(locale, { notation: "compact" })
-  const day = new Intl.DateTimeFormat(locale, {
+  const number = new Intl.NumberFormat(locale ?? "en-US")
+  const compact = new Intl.NumberFormat(locale ?? "en-US", {
+    notation: "compact",
+  })
+  const day = new Intl.DateTimeFormat(locale ?? "en-US", {
     day: "numeric",
     month: "short",
     timeZone: "UTC",

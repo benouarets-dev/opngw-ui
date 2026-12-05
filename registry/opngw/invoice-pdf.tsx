@@ -610,7 +610,9 @@ export async function renderBusinessDocument(
   const money = (cents: number) =>
     formatMoney(cents, locale, currency, modern ? "symbol" : "code")
   const num = (n: number, digits = 2) =>
-    new Intl.NumberFormat(locale, { maximumFractionDigits: digits }).format(n)
+    new Intl.NumberFormat(locale ?? "en-US", {
+      maximumFractionDigits: digits,
+    }).format(n)
   const date = (d?: string) => formatDate(d, locale)
   const color = (c: Color): RGB => rgb(c.r, c.g, c.b)
   const fill = (text: string, values: Record<string, string>) =>
@@ -798,7 +800,7 @@ export async function renderBusinessDocument(
   }
 
   const decimalSign =
-    new Intl.NumberFormat(locale)
+    new Intl.NumberFormat(locale ?? "en-US")
       .formatToParts(1.5)
       .find((p) => p.type === "decimal")?.value ?? ","
 

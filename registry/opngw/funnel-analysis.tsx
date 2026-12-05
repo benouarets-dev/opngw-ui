@@ -117,8 +117,8 @@ export function FunnelAnalysis({
 }) {
   const labels = { ...FUNNEL_ANALYSIS_LABELS, ...custom }
   const id = React.useId()
-  const number = new Intl.NumberFormat(locale)
-  const percent = new Intl.NumberFormat(locale, {
+  const number = new Intl.NumberFormat(locale ?? "en-US")
+  const percent = new Intl.NumberFormat(locale ?? "en-US", {
     style: "percent",
     maximumFractionDigits: 1,
   })

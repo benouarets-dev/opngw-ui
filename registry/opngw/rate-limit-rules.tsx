@@ -205,7 +205,7 @@ function formatWindow(seconds: number, locale: string) {
       : seconds % 60 === 0
         ? ["minute", seconds / 60]
         : ["second", seconds]
-  return new Intl.NumberFormat(locale, {
+  return new Intl.NumberFormat(locale ?? "en-US", {
     style: "unit",
     unit: unit[0] as string,
     unitDisplay: "short",
@@ -259,7 +259,7 @@ function RuleChart({
 }) {
   const stats = rule.stats ?? []
   if (!stats.length) return null
-  const number = new Intl.NumberFormat(locale)
+  const number = new Intl.NumberFormat(locale ?? "en-US")
   const max = Math.max(1, ...stats.map((s) => s.allowed + s.hits))
   const W = 240
   const H = 48
@@ -378,7 +378,7 @@ function RuleEditor({
     setRule((r) => ({ ...r, ...patch }))
   const setMatch = (patch: Partial<RateLimitMatch>) =>
     setRule((r) => ({ ...r, match: { ...r.match, ...patch } }))
-  const number = new Intl.NumberFormat(locale)
+  const number = new Intl.NumberFormat(locale ?? "en-US")
   const methods = draft.match.methods ?? []
 
   const field = (
@@ -675,7 +675,7 @@ export function RateLimitRules({
   className?: string
 }) {
   const labels = { ...RATE_LIMIT_RULES_LABELS, ...custom }
-  const number = new Intl.NumberFormat(locale)
+  const number = new Intl.NumberFormat(locale ?? "en-US")
   const [editing, setEditing] = React.useState<RateLimitRuleInput>()
 
   return (
