@@ -22,7 +22,7 @@ This package is private and separate from the shadcn registry in this repository
 | `ListScreen`                 | `List` (`insetGrouped`), `refreshable`, soft scroll edge | `LazyColumn` in a `PullToRefreshBox`                  |
 | `ListSection`, `ListRow`     | `Section`; rows as `HStack`, plain `Button`, `Toggle`; `menu` as `ContextMenu`, `swipeActions` as `SwipeActions` | segmented list: `ListItem` in rounded `Box`es, `Switch`; `menu` and `swipeActions` as a long-press `DropdownMenu` |
 | `StatusBadge`                | capsule tinted with the tone's system colour           | `Surface` with a pill `Shape`                          |
-| `MetricTile`                 | `VStack` with `glassEffect`, `title2` monospaced digits | `Card` with the large-increased corner                |
+| `MetricTile`                 | `VStack` on `tertiarySystemFill`, `title2` monospaced digits | `Card` with the large-increased corner                |
 | `SegmentedControl`           | `Picker` with `pickerStyle("segmented")`               | `SingleChoiceSegmentedButtonRow`                       |
 | `SearchBar`                  | glass capsule with `TextInput` (see below)             | pill `TextField` with a search IME action              |
 | `BottomSheet`                | SwiftUI `BottomSheet` with detents                     | `ModalBottomSheet`                                     |
@@ -52,7 +52,7 @@ This package is private and separate from the shadcn registry in this repository
 | `Toast`                      | Liquid Glass capsule near the bottom, fades in and out | `SnackbarHost` with a `Snackbar`                       |
 | `Sparkline`                  | Swift Charts line, area or bars without axes (`@expo/ui` `Chart`) | thin bottom-aligned bars                    |
 | `ShareButton`                | `ShareLink` on a glass capsule or circle               | tonal button opening the share sheet                   |
-| `Carousel`                   | glass cards in a horizontal `ScrollView` snapping with `viewAligned` | `HorizontalMultiBrowseCarousel` with cards  |
+| `Carousel`                   | cards in the grouped row colour in a horizontal `ScrollView` snapping with `viewAligned` | `HorizontalMultiBrowseCarousel` with cards  |
 | `StepIndicator`              | "Step n of m" over accent `Capsule` segments           | pill segments in the primary colour                    |
 | `InfoButton`                 | ⓘ button opening a `Popover`                           | info `IconButton` opening an `AlertDialog`             |
 | `Legend`                     | `Circle` dots with labels and values (`VStack` or a scrolling row) | dots in a `Column` or `FlowRow`            |
