@@ -1,0 +1,42 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "page-renderer",
+  "title": "Page renderer",
+  "description": "Renders a page from a JSON list of sections (type + props), e.g. a CMS dynamic zone; an editing mode makes sections selectable with an outline and type label, and unknown types render a notice.",
+  "registryDependencies": [
+    "@opngw/section-hero",
+    "@opngw/section-logo-cloud",
+    "@opngw/section-features",
+    "@opngw/section-stats",
+    "@opngw/section-testimonials",
+    "@opngw/section-pricing",
+    "@opngw/section-faq",
+    "@opngw/section-cta",
+    "@opngw/section-team",
+    "@opngw/section-blog",
+    "@opngw/section-contact",
+    "@opngw/section-footer",
+    "@opngw/section-navbar",
+    "@opngw/section-content",
+    "@opngw/section-timeline",
+    "@opngw/section-gallery",
+    "@opngw/section-app-badges",
+    "@opngw/section-banner",
+    "@opngw/section-error"
+  ],
+  "files": [
+    {
+      "path": "registry/opngw/page-renderer.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nimport { SectionAppBadges } from \"@/components/opngw/section-app-badges\"\nimport { SectionBanner } from \"@/components/opngw/section-banner\"\nimport { SectionBlog } from \"@/components/opngw/section-blog\"\nimport { SectionContact } from \"@/components/opngw/section-contact\"\nimport { SectionContent } from \"@/components/opngw/section-content\"\nimport { SectionCta } from \"@/components/opngw/section-cta\"\nimport { SectionError } from \"@/components/opngw/section-error\"\nimport { SectionFaq } from \"@/components/opngw/section-faq\"\nimport { SectionFeatures } from \"@/components/opngw/section-features\"\nimport { SectionFooter } from \"@/components/opngw/section-footer\"\nimport { SectionGallery } from \"@/components/opngw/section-gallery\"\nimport { SectionHero } from \"@/components/opngw/section-hero\"\nimport { SectionLogoCloud } from \"@/components/opngw/section-logo-cloud\"\nimport { SectionNavbar } from \"@/components/opngw/section-navbar\"\nimport { SectionPricing } from \"@/components/opngw/section-pricing\"\nimport { SectionStats } from \"@/components/opngw/section-stats\"\nimport { SectionTeam } from \"@/components/opngw/section-team\"\nimport { SectionTestimonials } from \"@/components/opngw/section-testimonials\"\nimport { SectionTimeline } from \"@/components/opngw/section-timeline\"\nimport { cn } from \"@/lib/utils\"\n\n/** One section of a page as data: its type and the props of the section component. */\nexport interface PageSection {\n  id: string\n  type: string\n  props?: Record<string, unknown>\n}\n\n/** Section components by type. */\n// eslint-disable-next-line @typescript-eslint/no-explicit-any\nexport type SectionComponents = Record<string, React.ComponentType<any>>\n\n/** The built-in sections by type, as stored in a CMS dynamic zone. */\nexport const SECTION_COMPONENTS: SectionComponents = {\n  hero: SectionHero,\n  \"logo-cloud\": SectionLogoCloud,\n  features: SectionFeatures,\n  stats: SectionStats,\n  testimonials: SectionTestimonials,\n  pricing: SectionPricing,\n  faq: SectionFaq,\n  cta: SectionCta,\n  team: SectionTeam,\n  blog: SectionBlog,\n  contact: SectionContact,\n  footer: SectionFooter,\n  navbar: SectionNavbar,\n  content: SectionContent,\n  timeline: SectionTimeline,\n  gallery: SectionGallery,\n  \"app-badges\": SectionAppBadges,\n  banner: SectionBanner,\n  error: SectionError,\n}\n\n/** The UI texts of the page renderer. */\nexport interface PageRendererLabels {\n  unknown: string\n  select: string\n  empty: string\n}\n\nexport const PAGE_RENDERER_LABELS: PageRendererLabels = {\n  unknown: \"Unknown section type “{type}”.\",\n  select: \"Select section {type}\",\n  empty: \"This page has no sections yet.\",\n}\n\n/**\n * Renders a page from a JSON list of sections (type + props), e.g. a CMS dynamic zone. With\n * `onSelect` the sections become selectable for an editor: a click or Enter selects one, and the\n * selected section gets an outline with its type. Unknown types render a notice instead of failing.\n */\nexport function PageRenderer({\n  sections,\n  components = SECTION_COMPONENTS,\n  selectedId,\n  onSelect,\n  linkAs,\n  labels: custom,\n  className,\n}: {\n  sections: PageSection[]\n  /** Section components by type; defaults to `SECTION_COMPONENTS`. */\n  components?: SectionComponents\n  /** Outlines this section when editing. */\n  selectedId?: string\n  /** Makes the sections selectable (editing mode). */\n  onSelect?: (id: string) => void\n  /** Passed to every section as `linkAs`. */\n  linkAs?: React.ElementType\n  labels?: Partial<PageRendererLabels>\n  className?: string\n}) {\n  const labels = { ...PAGE_RENDERER_LABELS, ...custom }\n  if (!sections.length)\n    return (\n      <div\n        className={cn(\n          \"flex min-h-48 items-center justify-center p-8 text-sm text-muted-foreground\",\n          className\n        )}\n      >\n        {labels.empty}\n      </div>\n    )\n  return (\n    <div data-slot=\"page-renderer\" className={cn(\"flex flex-col\", className)}>\n      {sections.map((section) => {\n        const Component = components[section.type]\n        const rendered = Component ? (\n          <Component {...(section.props ?? {})} linkAs={linkAs} />\n        ) : (\n          <div\n            role=\"note\"\n            className=\"m-4 rounded-lg border border-dashed p-4 text-center text-sm text-muted-foreground\"\n          >\n            {labels.unknown.replace(\"{type}\", section.type)}\n          </div>\n        )\n        if (!onSelect)\n          return <React.Fragment key={section.id}>{rendered}</React.Fragment>\n        const selected = section.id === selectedId\n        return (\n          <div\n            key={section.id}\n            data-section-id={section.id}\n            data-selected={selected || undefined}\n            className={cn(\n              // A transform contains fixed elements (floating banners) inside the section.\n              \"group/section relative isolate [transform:translateZ(0)] outline-offset-[-2px] transition-[outline-color]\",\n              selected\n                ? \"outline-2 outline-[var(--chart-1)] outline-solid\"\n                : \"hover:outline-1 hover:outline-[var(--chart-1)] hover:outline-dashed\"\n            )}\n            onClickCapture={(event) => {\n              // In editing mode clicks select the section instead of following links or submitting.\n              const target = event.target as HTMLElement\n              if (target.closest(\"a, button[type=submit]\"))\n                event.preventDefault()\n              onSelect(section.id)\n            }}\n          >\n            <button\n              type=\"button\"\n              aria-pressed={selected}\n              aria-label={labels.select.replace(\"{type}\", section.type)}\n              onClick={() => onSelect(section.id)}\n              className={cn(\n                \"absolute top-2 left-2 z-50 rounded-md bg-[var(--chart-1)] px-2 py-0.5 text-xs font-medium text-white opacity-0 shadow outline-none group-hover/section:opacity-100 focus-visible:opacity-100 focus-visible:ring-[3px] focus-visible:ring-ring/50\",\n                selected && \"opacity-100\"\n              )}\n            >\n              {section.type}\n            </button>\n            {rendered}\n          </div>\n        )\n      })}\n    </div>\n  )\n}\n",
+      "type": "registry:ui",
+      "target": "@components/opngw/page-renderer.tsx"
+    }
+  ],
+  "meta": {
+    "viewport": true
+  },
+  "categories": [
+    "sections"
+  ],
+  "type": "registry:ui"
+}

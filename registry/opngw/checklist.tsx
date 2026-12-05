@@ -32,7 +32,8 @@ function ProgressMeter({
           {valueLabel ?? `${percent} %`}
         </span>
       </div>
-      <Progress value={percent} aria-label={label} />
+      {/* A fixed locale: the runtime default differs between server and browser (hydration). */}
+      <Progress value={percent} aria-label={label} locale="en-US" />
     </div>
   )
 }
