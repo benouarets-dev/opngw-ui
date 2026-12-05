@@ -564,9 +564,10 @@ function EmptyCompactPreview() {
 
 function InfoButtonPreview() {
   const { InfoButton } = useKit()
+  const { colors } = useTheme()
   return (
     <Row>
-      <Text>p95 latency</Text>
+      <Text style={{ fontSize: 17, color: colors.foreground }}>p95 latency</Text>
       <InfoButton
         title="p95 latency"
         text="95 % of requests in the window were answered faster than this. Spikes usually come from cold starts or slow upstreams."
