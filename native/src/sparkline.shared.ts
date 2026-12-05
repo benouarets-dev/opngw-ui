@@ -7,6 +7,14 @@ export function normalize(data: number[]): number[] {
   return data.map((v) => (v - min) / (max - min))
 }
 
+/**
+ * The values mapped into `floor`–1 so a chart whose y-axis starts at 0 (Swift Charts' default)
+ * still uses the whole height: small swings stay visible and the lowest point keeps a sliver.
+ */
+export function fitToHeight(data: number[], floor = 0.08): number[] {
+  return normalize(data).map((v) => floor + v * (1 - floor))
+}
+
 export function describe(data: number[]): string {
   if (data.length === 0) return "No data"
   const first = data[0]
