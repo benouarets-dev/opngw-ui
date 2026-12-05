@@ -128,6 +128,23 @@ export default function Gallery({ backgroundColor }: { backgroundColor?: string 
             icon={{ sf: "globe", md: "language" }}
             chevron
             onPress={() => setSheetOpen(true)}
+            menu={[
+              { label: "Copy", icon: { sf: "doc.on.doc", md: "content_copy" }, onPress: () => {} },
+              {
+                label: "Remove",
+                icon: { sf: "trash", md: "delete" },
+                destructive: true,
+                onPress: () => {},
+              },
+            ]}
+            swipeActions={[
+              {
+                label: "Remove",
+                icon: { sf: "trash", md: "delete" },
+                destructive: true,
+                onPress: () => {},
+              },
+            ]}
           />
           <ListRow
             title="Region"
