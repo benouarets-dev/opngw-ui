@@ -1,5 +1,6 @@
 import { Pressable, Text, View } from "react-native"
 
+import { SymbolIcon } from "./internal/symbol"
 import type { SegmentedControlProps } from "./segmented-control.types"
 import { useTheme } from "./theme"
 
@@ -41,15 +42,23 @@ export function SegmentedControl<T extends string>({
               backgroundColor: selected ? colors.background : "transparent",
             }}
           >
-            <Text
-              style={{
-                fontSize: 13,
-                fontWeight: "500",
-                color: selected ? colors.foreground : colors.mutedForeground,
-              }}
-            >
-              {option.label}
-            </Text>
+            {option.icon ? (
+              <SymbolIcon
+                icon={option.icon}
+                size={16}
+                color={selected ? colors.foreground : colors.mutedForeground}
+              />
+            ) : (
+              <Text
+                style={{
+                  fontSize: 13,
+                  fontWeight: "500",
+                  color: selected ? colors.foreground : colors.mutedForeground,
+                }}
+              >
+                {option.label}
+              </Text>
+            )}
           </Pressable>
         )
       })}

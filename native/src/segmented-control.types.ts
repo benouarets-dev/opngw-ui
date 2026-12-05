@@ -1,7 +1,11 @@
+import type { Icon } from "./icon"
+
 export type SegmentedOption<T extends string = string> = {
   value: T
-  /** The visible segment label. */
+  /** The visible segment label; with `icon` it is what screen readers say. */
   label: string
+  /** Shows the symbol instead of the label (list / grid, chart types). */
+  icon?: Icon
 }
 
 export type SegmentedControlProps<T extends string = string> = {

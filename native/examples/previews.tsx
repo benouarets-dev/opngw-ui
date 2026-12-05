@@ -562,6 +562,59 @@ function EmptyCompactPreview() {
   )
 }
 
+function InfoButtonPreview() {
+  const { InfoButton } = useKit()
+  return (
+    <Row>
+      <Text>p95 latency</Text>
+      <InfoButton
+        title="p95 latency"
+        text="95 % of requests in the window were answered faster than this. Spikes usually come from cold starts or slow upstreams."
+      />
+    </Row>
+  )
+}
+
+function LegendPreview() {
+  const { Legend } = useKit()
+  return (
+    <View style={{ gap: 16 }}>
+      <Legend
+        items={[
+          { label: "2xx", color: "#30d158", value: "94.1 %" },
+          { label: "4xx", color: "#ff9f0a", value: "5.2 %" },
+          { label: "5xx", color: "#ff453a", value: "0.7 %" },
+        ]}
+      />
+      <Legend
+        layout="row"
+        items={[
+          { label: "Frankfurt", color: "#0a84ff" },
+          { label: "Virginia", color: "#bf5af2" },
+          { label: "Mumbai", color: "#40c8e0" },
+        ]}
+      />
+    </View>
+  )
+}
+
+function SegmentedIconsPreview() {
+  const { SegmentedControl } = useKit()
+  const [view, setView] = useState("list")
+  return (
+    <SegmentedControl
+      accessibilityLabel="View"
+      value={view}
+      onChange={setView}
+      options={[
+        { value: "list", label: "List", icon: { sf: "list.bullet", md: "list" } },
+        { value: "grid", label: "Grid", icon: { sf: "square.grid.2x2", md: "grid_view" } },
+        { value: "chart", label: "Chart", icon: { sf: "chart.bar", md: "bar_chart" } },
+      ]}
+    />
+  )
+}
+
 export const PREVIEWS: Record<string, () => React.ReactNode> = {
   "glass-card": GlassCardPreview,
   button: ButtonPreview,
@@ -603,4 +656,7 @@ export const PREVIEWS: Record<string, () => React.ReactNode> = {
   carousel: CarouselPreview,
   "step-indicator": StepIndicatorPreview,
   "empty-compact": EmptyCompactPreview,
+  "info-button": InfoButtonPreview,
+  legend: LegendPreview,
+  "segmented-icons": SegmentedIconsPreview,
 }
