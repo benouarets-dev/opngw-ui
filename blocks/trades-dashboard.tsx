@@ -145,7 +145,7 @@ export default function TradesDashboardBlock() {
                       {formatTime(a.start)}–{formatTime(a.end)}
                     </span>
                     <span
-                      className="h-8 w-1 shrink-0 rounded-full"
+                      className="size-2.5 shrink-0 rounded-full"
                       style={{ background: tradeColor(job.trade) }}
                       aria-hidden
                     />

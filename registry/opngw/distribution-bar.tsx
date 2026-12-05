@@ -13,8 +13,8 @@ export interface DistributionSegment {
   label: string
   value: number
   /**
-   * A CSS colour; defaults to `var(--chart-1)` … `var(--chart-5)` in order, grey from the sixth
-   * on (never cycled), so fold small parts into "Other".
+   * A CSS colour; defaults to `var(--chart-1)` … `var(--chart-5)` in order (never cycled). With
+   * more than five segments the fifth and the rest are folded into one grey "Other".
    */
   color?: string
 }
@@ -22,19 +22,23 @@ export interface DistributionSegment {
 /** The texts of a distribution bar. */
 export interface DistributionBarLabels {
   empty: string
+  /** The segment that folds everything past the fourth when there are more than five. */
+  other: string
   /** Accessible summary: `{label}`, `{segments}` (each "label share"). */
   summary: string
 }
 
 export const DISTRIBUTION_BAR_LABELS: DistributionBarLabels = {
   empty: "No data",
+  other: "Other",
   summary: "{label}: {segments}",
 }
 
-const percent = new Intl.NumberFormat("en", {
-  style: "percent",
-  maximumFractionDigits: 1,
-})
+const percentFormat = (locale: string) =>
+  new Intl.NumberFormat(locale, {
+    style: "percent",
+    maximumFractionDigits: 1,
+  })
 
 /**
  * A single stacked bar of 100 %: each part's share as a segment with a 2px gap between parts, a
@@ -44,7 +48,8 @@ const percent = new Intl.NumberFormat("en", {
 export function DistributionBar({
   segments,
   label = "Distribution",
-  formatValue = (value) => value.toLocaleString("en"),
+  formatValue: formatValueProp,
+  locale = "en",
   legend = true,
   size = "md",
   labels: custom,
@@ -54,14 +59,31 @@ export function DistributionBar({
   /** What is split, for the accessible summary. */
   label?: string
   formatValue?: (value: number) => string
+  /** Formats numbers and shares when no formatter is given. */
+  locale?: string
   legend?: boolean
   size?: "sm" | "md" | "lg"
   labels?: Partial<DistributionBarLabels>
   className?: string
 }) {
   const labels = { ...DISTRIBUTION_BAR_LABELS, ...custom }
+  const formatValue =
+    formatValueProp ?? ((value: number) => value.toLocaleString(locale))
+  const percent = percentFormat(locale)
   const sum = segments.reduce((s, d) => s + d.value, 0)
-  const parts = segments.map((s, i) => ({
+  const folded: DistributionSegment[] =
+    segments.length > 5
+      ? [
+          ...segments.slice(0, 4),
+          {
+            key: "__other",
+            label: labels.other,
+            value: segments.slice(4).reduce((s, d) => s + d.value, 0),
+            color: "var(--muted-foreground)",
+          },
+        ]
+      : segments
+  const parts = folded.map((s, i) => ({
     ...s,
     fill:
       s.color ?? (i < 5 ? `var(--chart-${i + 1})` : "var(--muted-foreground)"),
@@ -115,7 +137,10 @@ export function DistributionBar({
             ))}
         </div>
       )}
-      {legend && (
+      {legend && sum === 0 && (
+        <p className="text-xs text-muted-foreground">{labels.empty}</p>
+      )}
+      {legend && sum > 0 && (
         <ul className="flex flex-wrap gap-x-4 gap-y-1 text-xs">
           {parts.map((p) => (
             <li key={p.key} className="flex items-center gap-1.5">

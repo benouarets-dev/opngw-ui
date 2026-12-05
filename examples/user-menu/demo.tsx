@@ -16,7 +16,7 @@ export default function UserMenuDemo() {
       <Sidebar collapsible="none" className="h-auto rounded-xl border">
         <SidebarFooter>
           <UserMenu
-            user={{ name: "Ada Lovelace", email: "ada@acme.example" }}
+            user={{ name: "Ada Lorenz", email: "ada@acme.example" }}
             links={[
               { label: "Account", href: "#", icon: UserCogIcon },
               {

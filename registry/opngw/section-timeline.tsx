@@ -64,12 +64,11 @@ export function SectionTimeline({
         />
         {variant === "vertical" && (
           <ol className="relative flex flex-col gap-10 border-l pl-8">
-            {items.map((item, index) => (
+            {items.map((item) => (
               <li key={item.title} className="relative flex flex-col gap-1">
                 <span
                   aria-hidden
-                  className="absolute top-1.5 -left-[2.4rem] size-3 rounded-full ring-4 ring-background"
-                  style={{ backgroundColor: `var(--chart-${(index % 5) + 1})` }}
+                  className="absolute top-1.5 -left-[2.4rem] size-3 rounded-full bg-primary ring-4 ring-background"
                 />
                 {item.date && (
                   <p className="text-sm font-medium text-muted-foreground">
@@ -98,8 +97,7 @@ export function SectionTimeline({
               >
                 <span
                   aria-hidden
-                  className="absolute top-1.5 left-1.5 size-3 rounded-full ring-4 ring-background md:left-1/2 md:-translate-x-1/2"
-                  style={{ backgroundColor: `var(--chart-${(index % 5) + 1})` }}
+                  className="absolute top-1.5 left-1.5 size-3 rounded-full bg-primary ring-4 ring-background md:left-1/2 md:-translate-x-1/2"
                 />
                 <div
                   className={cn(
@@ -145,16 +143,14 @@ export function SectionTimeline({
         )}
         {variant === "horizontal" && (
           <ol className="flex snap-x gap-6 overflow-x-auto pb-4">
-            {items.map((item, index) => (
+            {items.map((item) => (
               <li
                 key={item.title}
                 className="relative flex w-60 shrink-0 snap-start flex-col gap-2 border-t-2 pt-6"
-                style={{ borderTopColor: `var(--chart-${(index % 5) + 1})` }}
               >
                 <span
                   aria-hidden
-                  className="absolute -top-[7px] left-0 size-3 rounded-full ring-4 ring-background"
-                  style={{ backgroundColor: `var(--chart-${(index % 5) + 1})` }}
+                  className="absolute -top-[7px] left-0 size-3 rounded-full bg-primary ring-4 ring-background"
                 />
                 {item.date && (
                   <p className="text-sm font-semibold">{item.date}</p>
@@ -178,8 +174,7 @@ export function SectionTimeline({
               >
                 <span
                   aria-hidden
-                  className="text-5xl font-semibold tracking-tighter tabular-nums"
-                  style={{ color: `var(--chart-${(index % 5) + 1})` }}
+                  className="text-5xl font-semibold tracking-tighter text-muted-foreground tabular-nums"
                 >
                   {String(index + 1).padStart(2, "0")}
                 </span>

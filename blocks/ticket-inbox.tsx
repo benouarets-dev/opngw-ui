@@ -53,7 +53,7 @@ export default function TicketInboxBlock() {
     filter === "open"
       ? t.status === "open" || t.status === "pending"
       : filter === "mine"
-        ? t.assignee === "Ada Byron"
+        ? t.assignee === "Ada Brandt"
         : filter === "unassigned"
           ? !t.assignee
           : filter === "breached"

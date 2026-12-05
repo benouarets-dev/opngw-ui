@@ -43,7 +43,7 @@ export interface SectionStatsProps extends SectionBaseProps {
 }
 
 /**
- * Key figures: a plain row, cards with a chart-colour accent, a split layout with an image, a row
+ * Key figures: a plain row, cards, a split layout with an image, a row
  * with dividers, or white on the foreground colour.
  */
 export function SectionStats({
@@ -70,22 +70,16 @@ export function SectionStats({
         variant === "cards" && "gap-4"
       )}
     >
-      {stats.map((stat, index) => (
+      {stats.map((stat) => (
         <div
           key={stat.label}
           className={cn(
-            "flex flex-col-reverse gap-1",
-            variant === "cards" &&
-              "rounded-2xl border [border-top-width:3px] bg-card p-6 shadow-xs",
+            "@container flex min-w-0 flex-col-reverse gap-1",
+            variant === "cards" && "rounded-2xl border bg-card p-6 shadow-xs",
             variant === "dividers" && "p-6 sm:p-8",
             (variant === "row" || variant === "inverted") &&
               "items-center text-center"
           )}
-          style={
-            variant === "cards"
-              ? { borderTopColor: `var(--chart-${(index % 5) + 1})` }
-              : undefined
-          }
         >
           <dt
             className={cn(
@@ -100,7 +94,7 @@ export function SectionStats({
               </span>
             )}
           </dt>
-          <dd className="text-3xl font-semibold tracking-tight tabular-nums sm:text-4xl">
+          <dd className="text-2xl font-semibold tracking-tight tabular-nums @[9rem]:text-3xl @[13rem]:text-4xl">
             {stat.value}
           </dd>
         </div>

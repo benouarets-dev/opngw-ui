@@ -13,19 +13,23 @@ export function NameCell({
   description,
   linkAs: LinkAs = "a",
 }: {
+  /** The resource's icon (`size-4`, muted). */
   icon: LucideIcon
+  /** The detail page; without it the name is plain text. */
   href?: string
+  /** The name; truncated when the column is narrow. */
   children: React.ReactNode
   /** After the name, e.g. a badge. */
   extra?: React.ReactNode
   /** A muted second line under the name (e.g. a person's e-mail address). */
   description?: React.ReactNode
+  /** A framework link (e.g. Next.js `Link`); defaults to `<a>`. */
   linkAs?: React.ElementType
 }) {
   const name = href ? (
     <LinkAs
       href={href}
-      className="truncate font-medium underline-offset-4 hover:underline"
+      className="truncate rounded-sm font-medium underline-offset-4 outline-none hover:underline focus-visible:ring-3 focus-visible:ring-ring/50"
     >
       {children}
     </LinkAs>
@@ -34,7 +38,7 @@ export function NameCell({
   )
   return (
     <span className="flex min-w-0 items-center gap-2">
-      <Icon className="size-4 shrink-0 text-muted-foreground" />
+      <Icon aria-hidden className="size-4 shrink-0 text-muted-foreground" />
       {description ? (
         <span className="flex min-w-0 flex-col">
           <span className="flex min-w-0 items-center gap-2">

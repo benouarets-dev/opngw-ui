@@ -305,11 +305,11 @@ export const trail: Crumb[] = [
 
 /** Team members for the avatar group. */
 export const team = [
-  { name: "Ada Lovelace", email: "ada@acme.example" },
-  { name: "Grace Hopper", email: "grace@acme.example" },
-  { name: "Alan Turing", email: "alan@acme.example" },
-  { name: "Katherine Johnson", email: "katherine@acme.example" },
-  { name: "Linus Torvalds", email: "linus@acme.example" },
-  { name: "Margaret Hamilton", email: "margaret@acme.example" },
-  { name: "Dennis Ritchie", email: "dennis@acme.example" },
+  { name: "Ada Lorenz", email: "ada@acme.example" },
+  { name: "Grace Holm", email: "grace@acme.example" },
+  { name: "Alan Tauber", email: "alan@acme.example" },
+  { name: "Katherine Jansen", email: "katherine@acme.example" },
+  { name: "Linus Tamm", email: "linus@acme.example" },
+  { name: "Margaret Halden", email: "margaret@acme.example" },
+  { name: "Dennis Rook", email: "dennis@acme.example" },
 ]

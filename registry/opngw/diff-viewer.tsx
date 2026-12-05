@@ -63,6 +63,27 @@ function fold(ops: Op[], context: number) {
   return rows
 }
 
+/** The texts of a DiffViewer. */
+export interface DiffViewerLabels {
+  /** A folded stretch; `{n}` is the number of lines. */
+  unchanged: string
+  noChanges: string
+  /** Read before an added line. */
+  added: string
+  /** Read before a removed line. */
+  removed: string
+  /** The accessible name of the scrollable diff. */
+  diff: string
+}
+
+export const DIFF_VIEWER_LABELS: DiffViewerLabels = {
+  unchanged: "{n} unchanged lines",
+  noChanges: "No changes",
+  added: "added",
+  removed: "removed",
+  diff: "Changes",
+}
+
 /**
  * A unified line diff of two texts (configuration, manifest, environment) with old and new
  * line numbers, added lines green, removed ones red, and unchanged stretches folded to
@@ -73,16 +94,22 @@ export function DiffViewer({
   after,
   fileName,
   context = 3,
-  labels = { unchanged: "{n} unchanged lines", noChanges: "No changes" },
+  labels: custom,
   className,
 }: {
+  /** The old text. */
   before: string
+  /** The new text. */
   after: string
+  /** Shown in the header and names the diff for screen readers. */
   fileName?: string
+  /** Unchanged lines kept around each change; longer stretches fold. */
   context?: number
-  labels?: { unchanged: string; noChanges: string }
+  /** Texts; see `DIFF_VIEWER_LABELS`. */
+  labels?: Partial<DiffViewerLabels>
   className?: string
 }) {
+  const labels = { ...DIFF_VIEWER_LABELS, ...custom }
   const ops = diffLines(before, after)
   const added = ops.filter((o) => o.kind === "add").length
   const removed = ops.filter((o) => o.kind === "remove").length
@@ -96,9 +123,15 @@ export function DiffViewer({
         {fileName && (
           <span className="truncate font-mono font-medium">{fileName}</span>
         )}
-        <span className="ml-auto font-mono tabular-nums">
-          <span className="text-success">+{added}</span>{" "}
-          <span className="text-destructive">−{removed}</span>
+        <span className="ml-auto shrink-0 font-mono tabular-nums">
+          <span className="text-success">
+            +{added}
+            <span className="sr-only"> {labels.added}</span>
+          </span>{" "}
+          <span className="text-destructive">
+            −{removed}
+            <span className="sr-only"> {labels.removed}</span>
+          </span>
         </span>
       </div>
       {added + removed === 0 ? (
@@ -106,7 +139,13 @@ export function DiffViewer({
           {labels.noChanges}
         </p>
       ) : (
-        <div className="overflow-x-auto">
+        // Focusable so long lines can be scrolled with the keyboard.
+        <div
+          role="region"
+          aria-label={fileName ?? labels.diff}
+          tabIndex={0}
+          className="overflow-x-auto outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset"
+        >
           <table className="w-full border-collapse font-mono leading-5">
             <tbody>
               {rows.map((row, index) =>
@@ -147,9 +186,9 @@ export function DiffViewer({
                     <td className="pr-3 whitespace-pre">
                       <span className="sr-only">
                         {row.kind === "add"
-                          ? "added: "
+                          ? `${labels.added}: `
                           : row.kind === "remove"
-                            ? "removed: "
+                            ? `${labels.removed}: `
                             : ""}
                       </span>
                       {row.text || " "}

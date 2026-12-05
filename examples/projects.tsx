@@ -12,10 +12,10 @@ import type { RoadmapItem } from "@/components/opngw/roadmap-timeline"
 import type { ThreadEntry } from "@/components/opngw/ticket-thread"
 
 export const people = {
-  ada: { name: "Ada Byron", email: "ada@example.com" },
-  grace: { name: "Grace Hopper", email: "grace@example.com" },
-  alan: { name: "Alan Turing", email: "alan@example.com" },
-  katherine: { name: "Katherine Johnson", email: "katherine@example.com" },
+  ada: { name: "Ada Brandt", email: "ada@example.com" },
+  grace: { name: "Grace Holm", email: "grace@example.com" },
+  alan: { name: "Alan Tauber", email: "alan@example.com" },
+  katherine: { name: "Katherine Jansen", email: "katherine@example.com" },
 }
 
 export const epics = {
@@ -287,14 +287,14 @@ export const issueActivity: ThreadEntry[] = [
   {
     id: "a1",
     kind: "event",
-    author: "Katherine Johnson",
+    author: "Katherine Jansen",
     time: "Nov 28",
-    body: "Katherine Johnson created the issue",
+    body: "Katherine Jansen created the issue",
   },
   {
     id: "a2",
     kind: "message",
-    author: "Ada Byron",
+    author: "Ada Brandt",
     role: "agent",
     time: "Dec 3, 10:12",
     body: "The token is stored per customer now. Next: the confirmation screen.",
@@ -302,14 +302,14 @@ export const issueActivity: ThreadEntry[] = [
   {
     id: "a3",
     kind: "event",
-    author: "Ada Byron",
+    author: "Ada Brandt",
     time: "Dec 4",
-    body: "Ada Byron moved the issue from To do to In progress",
+    body: "Ada Brandt moved the issue from To do to In progress",
   },
   {
     id: "a4",
     kind: "message",
-    author: "Grace Hopper",
+    author: "Grace Holm",
     role: "agent",
     time: "2 hours ago",
     body: "WEB-147 blocks the end-to-end test; I'll have a fix today.",

@@ -19,7 +19,7 @@ export default function MailAccountDemo() {
   const [resources, setResources] = React.useState(gwSharedResources)
   const [forwarding, setForwarding] = React.useState({
     enabled: true,
-    to: ["ada@byron.family"],
+    to: ["ada@brandt.example"],
     keepCopy: true,
   })
   return (

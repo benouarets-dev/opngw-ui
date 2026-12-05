@@ -3,6 +3,7 @@ import { BoxIcon, DatabaseIcon, WorkflowIcon } from "lucide-react"
 import { ResourceCard, ResourceGrid } from "@/components/opngw/resource-grid"
 import { StatusDot } from "@/components/opngw/status-badge"
 
+/** Linked cards with status, meta line and footer; the last card has no detail page. */
 export default function ResourceGridDemo() {
   return (
     <div className="w-full text-sm">

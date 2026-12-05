@@ -78,12 +78,7 @@ function Node({
   const comma = last ? null : <span className="text-muted-foreground">,</span>
   if (!container) {
     return (
-      <li
-        role="treeitem"
-        aria-selected={false}
-        className="group/json flex items-start pl-5"
-        title={path}
-      >
+      <li className="group/json flex items-start pl-5" title={path}>
         <span className="min-w-0">
           {label}
           <Value value={value} />
@@ -93,12 +88,23 @@ function Node({
     )
   }
   return (
-    <li role="treeitem" aria-expanded={open} aria-selected={false}>
+    <li>
       <button
         type="button"
+        aria-expanded={open}
         onClick={() => setOpen(!open)}
+        onKeyDown={(event) => {
+          // Arrows open and close like a tree; Enter and Space toggle as on any button.
+          if (event.key === "ArrowRight" && !open) {
+            event.preventDefault()
+            setOpen(true)
+          } else if (event.key === "ArrowLeft" && open) {
+            event.preventDefault()
+            setOpen(false)
+          }
+        }}
         title={path || undefined}
-        className="group/json flex items-center gap-1 rounded-sm text-left hover:bg-muted/60"
+        className="group/json flex items-center gap-1 rounded-sm text-left outline-none hover:bg-muted/60 focus-visible:ring-2 focus-visible:ring-ring/50"
       >
         <ChevronRightIcon
           aria-hidden
@@ -123,7 +129,7 @@ function Node({
       </button>
       {open && (
         <>
-          <ul role="group" className="ml-2 border-l pl-2">
+          <ul className="ml-2 border-l pl-2">
             {entries.map(([key, child], i) => (
               <Node
                 key={key}
@@ -158,10 +164,13 @@ export function JsonViewer({
   copyLabel = "Copy JSON",
   className,
 }: {
+  /** A parsed value or a JSON string (shown as a string when it does not parse). */
   value: unknown
+  /** How many levels start open. */
   defaultOpen?: number
-  /** Accessible name of the tree. */
+  /** Accessible name of the document. */
   label?: string
+  /** The copy button's accessible name. */
   copyLabel?: string
   className?: string
 }) {
@@ -182,7 +191,7 @@ export function JsonViewer({
       <div className="absolute top-2 right-2">
         <CopyButton value={JSON.stringify(data, null, 2)} label={copyLabel} />
       </div>
-      <ul role="tree" aria-label={label}>
+      <ul aria-label={label} className="pr-8">
         <Node value={data} path="" depth={0} open={defaultOpen} last />
       </ul>
     </div>

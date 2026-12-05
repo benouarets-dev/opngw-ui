@@ -319,6 +319,7 @@ export function CardInput({
   labels: custom,
   className,
 }: {
+  /** The prefix of the posted fields (`card.number`, `card.expiry`, …). */
   name?: string
   /** Also ask for the name on the card. */
   withName?: boolean
@@ -326,6 +327,7 @@ export function CardInput({
   accepted?: CardBrand[]
   /** The reference time for the expiry check (keeps server and client output the same). */
   now?: Date
+  /** Every change with the parsed value; `complete` once every field is valid. */
   onChange?: (value: CardValue) => void
   labels?: Partial<CardInputLabels>
   className?: string

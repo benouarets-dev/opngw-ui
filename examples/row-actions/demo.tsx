@@ -5,6 +5,7 @@ import { Input } from "@/components/ui/input"
 
 import { save } from "../action-form/actions"
 
+/** A link, a rename form in a dialog, a plain action and a confirmed destructive delete. */
 export default function RowActionsDemo() {
   return (
     <div className="flex items-center gap-4 rounded-lg border px-4 py-2 text-sm">

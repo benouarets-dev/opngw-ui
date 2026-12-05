@@ -64,8 +64,9 @@ export function ScatterChartCard({
   series,
   xLabel,
   yLabel,
-  formatX = (value) => value.toLocaleString("en"),
-  formatY = (value) => value.toLocaleString("en"),
+  formatX: formatXProp,
+  formatY: formatYProp,
+  locale = "en",
   legend = series.length > 1,
   labels: custom,
   className,
@@ -82,6 +83,8 @@ export function ScatterChartCard({
   yLabel: string
   formatX?: (value: number) => string
   formatY?: (value: number) => string
+  /** Formats numbers when no formatter is given. */
+  locale?: string
   legend?: boolean
   labels?: Partial<ScatterChartCardLabels>
   className?: string
@@ -89,6 +92,10 @@ export function ScatterChartCard({
   chartClassName?: string
 }) {
   const labels = { ...SCATTER_CHART_CARD_LABELS, ...custom }
+  const formatX =
+    formatXProp ?? ((value: number) => value.toLocaleString(locale))
+  const formatY =
+    formatYProp ?? ((value: number) => value.toLocaleString(locale))
   const config = Object.fromEntries(
     series.map((s, i) => [
       s.key,

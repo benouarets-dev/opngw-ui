@@ -186,55 +186,58 @@ export function GiftCardInput({
           )}
         </div>
       )}
-      {applied.length > 0 && (
-        <ul className="flex flex-col gap-1.5">
-          {applied.map((a) => {
-            const Icon = a.kind === "gift-card" ? GiftIcon : TagIcon
-            const name =
-              a.kind === "gift-card"
-                ? labels.giftCard.replace(
-                    "{last4}",
-                    a.code.replace(/\s/g, "").slice(-4)
-                  )
-                : a.code
-            return (
-              <li
-                key={a.code}
-                className="flex items-center gap-2 rounded-lg bg-muted/60 px-2.5 py-1.5 text-sm"
-              >
-                <Icon
-                  aria-hidden
-                  className="size-4 shrink-0 text-muted-foreground"
-                />
-                <span className="flex min-w-0 flex-1 flex-col">
-                  <span className="truncate font-medium">{name}</span>
-                  {(a.description || a.balance !== undefined) && (
-                    <span className="text-xs text-muted-foreground">
-                      {a.description ??
-                        labels.balance.replace(
-                          "{amount}",
-                          money(a.balance ?? 0)
-                        )}
-                    </span>
-                  )}
-                </span>
-                <span className="text-success tabular-nums">
-                  −{money(a.amount)}
-                </span>
-                <Button
-                  type="button"
-                  variant="ghost"
-                  size="icon-xs"
-                  aria-label={labels.remove.replace("{code}", name)}
-                  onClick={() => onRemove(a.code)}
+      {/* Always rendered so screen readers announce a newly applied code. */}
+      <div aria-live="polite" className="empty:hidden">
+        {applied.length > 0 && (
+          <ul className="flex flex-col gap-1.5">
+            {applied.map((a) => {
+              const Icon = a.kind === "gift-card" ? GiftIcon : TagIcon
+              const name =
+                a.kind === "gift-card"
+                  ? labels.giftCard.replace(
+                      "{last4}",
+                      a.code.replace(/\s/g, "").slice(-4)
+                    )
+                  : a.code
+              return (
+                <li
+                  key={a.code}
+                  className="flex items-center gap-2 rounded-lg bg-muted/60 px-2.5 py-1.5 text-sm"
                 >
-                  <XIcon />
-                </Button>
-              </li>
-            )
-          })}
-        </ul>
-      )}
+                  <Icon
+                    aria-hidden
+                    className="size-4 shrink-0 text-muted-foreground"
+                  />
+                  <span className="flex min-w-0 flex-1 flex-col">
+                    <span className="truncate font-medium">{name}</span>
+                    {(a.description || a.balance !== undefined) && (
+                      <span className="text-xs text-muted-foreground">
+                        {a.description ??
+                          labels.balance.replace(
+                            "{amount}",
+                            money(a.balance ?? 0)
+                          )}
+                      </span>
+                    )}
+                  </span>
+                  <span className="text-success tabular-nums">
+                    −{money(a.amount)}
+                  </span>
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="icon-xs"
+                    aria-label={labels.remove.replace("{code}", name)}
+                    onClick={() => onRemove(a.code)}
+                  >
+                    <XIcon />
+                  </Button>
+                </li>
+              )
+            })}
+          </ul>
+        )}
+      </div>
     </div>
   )
 }

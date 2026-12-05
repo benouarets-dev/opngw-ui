@@ -4,7 +4,7 @@ import { MetricCell } from "@/registry/opngw/metric-cell"
 
 import { hourLabel, hours } from "../data"
 
-/** `tone` colours the value and the sparkline. */
+/** `tone` adds a state icon beside the value and colours the sparkline. */
 export default function MetricCellTones() {
   const points = hours.map((h) => ({ label: hourLabel(h.at), value: h.errors }))
   return (

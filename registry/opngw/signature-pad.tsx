@@ -30,6 +30,29 @@ import { Slider } from "@/components/ui/slider"
 import { Switch } from "@/components/ui/switch"
 import { cn } from "@/lib/utils"
 
+/** Arrow keys move the checked option of a radio group (selection follows focus). */
+function radioArrows(event: React.KeyboardEvent<HTMLElement>) {
+  const steps: Record<string, number> = {
+    ArrowRight: 1,
+    ArrowDown: 1,
+    ArrowLeft: -1,
+    ArrowUp: -1,
+  }
+  const step = steps[event.key]
+  if (!step) return
+  const radios = Array.from(
+    event.currentTarget.querySelectorAll<HTMLElement>(
+      '[role="radio"]:not(:disabled)'
+    )
+  )
+  const index = radios.indexOf(document.activeElement as HTMLElement)
+  if (index < 0) return
+  event.preventDefault()
+  const next = radios[(index + step + radios.length) % radios.length]
+  next.focus()
+  next.click()
+}
+
 /** The texts of the signature pad; `{n}` is filled in. */
 export interface SignaturePadLabels {
   draw: string
@@ -520,6 +543,7 @@ export function SignaturePad({
       role="radiogroup"
       aria-label={labels.color}
       className="flex items-center gap-1.5"
+      onKeyDown={radioArrows}
     >
       {colors.map((option) => (
         <button
@@ -527,6 +551,7 @@ export function SignaturePad({
           type="button"
           role="radio"
           aria-checked={color === option.value}
+          tabIndex={color === option.value ? 0 : -1}
           aria-label={option.label}
           title={option.label}
           onClick={() => setColor(option.value)}

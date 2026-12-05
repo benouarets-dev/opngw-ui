@@ -40,6 +40,7 @@ function AutoSelect({
   value,
   options,
   saved,
+  disabled,
 }: {
   update: Action
   name: string
@@ -47,6 +48,7 @@ function AutoSelect({
   value: string
   options: { value: string; label: string }[]
   saved: string
+  disabled?: boolean
 }) {
   return (
     <ActionForm action={update} submit={label} hideSubmit success={saved}>
@@ -59,6 +61,7 @@ function AutoSelect({
           defaultValue={value}
           key={value}
           className="w-full"
+          disabled={disabled}
           onChange={(event) => event.currentTarget.form?.requestSubmit()}
         >
           {options.map((option) => (
@@ -84,15 +87,20 @@ export function TicketProperties({
   agents,
   update,
   details = [],
+  disabled = false,
   labels: custom,
   className,
 }: {
   status: TicketStatus
   priority: TicketPriority
+  /** The assigned agent; one of `agents`, or undefined when unassigned. */
   assignee?: string
   /** The agents a ticket can be assigned to. */
   agents: string[]
+  /** A Server Action receiving the one changed field. */
   update: Action
+  /** Read-only selects (no permission, or a closed ticket). */
+  disabled?: boolean
   /** Rows below the selects. */
   details?: { label: React.ReactNode; value: React.ReactNode }[]
   labels?: Partial<TicketPropertiesLabels>
@@ -112,6 +120,7 @@ export function TicketProperties({
         label={labels.status}
         value={status}
         saved={labels.saved}
+        disabled={disabled}
         options={STATUSES.map((s) => ({ value: s, label: statuses[s] }))}
       />
       <AutoSelect
@@ -120,6 +129,7 @@ export function TicketProperties({
         label={labels.priority}
         value={priority}
         saved={labels.saved}
+        disabled={disabled}
         options={PRIORITIES.map((p) => ({ value: p, label: priorities[p] }))}
       />
       <AutoSelect
@@ -128,9 +138,14 @@ export function TicketProperties({
         label={labels.assignee}
         value={assignee ?? ""}
         saved={labels.saved}
+        disabled={disabled}
         options={[
           { value: "", label: labels.unassigned },
           ...agents.map((a) => ({ value: a, label: a })),
+          // Keep an assignee who is no longer in the list selectable instead of showing "Unassigned".
+          ...(assignee && !agents.includes(assignee)
+            ? [{ value: assignee, label: assignee }]
+            : []),
         ]}
       />
       {details.length > 0 && (

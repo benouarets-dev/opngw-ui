@@ -300,7 +300,8 @@ export function HourHeatmap({
   color = "var(--chart-1)",
   dayLabels = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
   formatHour = (hour) => `${String(hour).padStart(2, "0")}:00`,
-  formatValue = (v) => v.toLocaleString("en"),
+  formatValue: formatValueProp,
+  locale = "en",
   labels: custom,
   className,
 }: {
@@ -311,10 +312,14 @@ export function HourHeatmap({
   dayLabels?: string[]
   formatHour?: (hour: number) => string
   formatValue?: (value: number) => string
+  /** Formats values when no `formatValue` is given. */
+  locale?: string
   labels?: Partial<HeatmapLabels>
   className?: string
 }) {
   const labels = { ...HEATMAP_LABELS, ...custom }
+  const formatValue =
+    formatValueProp ?? ((v: number) => v.toLocaleString(locale))
   const { tip, handlers } = useCellTip()
   const flat = values.flat()
   const max = Math.max(0, ...flat.map((v) => v ?? 0))

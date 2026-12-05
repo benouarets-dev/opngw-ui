@@ -14,6 +14,7 @@ const event = {
   },
 }
 
+/** A webhook event, two levels open; hover a value for its path. */
 export default function JsonViewerDemo() {
   return <JsonViewer value={event} className="w-full max-w-xl" />
 }

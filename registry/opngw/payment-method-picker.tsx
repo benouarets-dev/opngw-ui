@@ -15,6 +15,8 @@ export interface PaymentMethod {
   marks?: React.ReactNode
   /** The fields of this method (`CardInput`, `IbanInput`), shown when it is chosen. */
   children?: React.ReactNode
+  /** Not available for this order (e.g. invoice above a limit); `description` says why. */
+  disabled?: boolean
 }
 
 /**
@@ -38,7 +40,9 @@ export function PaymentMethodPicker({
   onValueChange?: (id: string) => void
   className?: string
 }) {
-  const [value, setValue] = React.useState(defaultValue ?? methods[0]?.id)
+  const [value, setValue] = React.useState(
+    defaultValue ?? methods.find((method) => !method.disabled)?.id
+  )
   const id = React.useId()
   return (
     <div
@@ -57,14 +61,26 @@ export function PaymentMethodPicker({
         return (
           <div
             key={method.id}
-            className={cn(index > 0 && "border-t", checked && "bg-muted/40")}
+            className={cn(
+              "transition-colors",
+              index > 0 && "border-t",
+              checked && "bg-muted/40"
+            )}
           >
-            <label className="flex cursor-pointer items-center gap-3 px-4 py-3">
+            <label
+              className={cn(
+                "flex cursor-pointer items-center gap-3 px-4 py-3 has-[input:focus-visible]:ring-3 has-[input:focus-visible]:ring-ring/50 has-[input:focus-visible]:ring-inset",
+                !checked && "hover:bg-muted/30",
+                method.disabled &&
+                  "cursor-not-allowed opacity-60 hover:bg-transparent"
+              )}
+            >
               <input
                 type="radio"
                 name={name}
                 value={method.id}
                 checked={checked}
+                disabled={method.disabled}
                 aria-describedby={
                   method.description ? `${id}-${method.id}` : undefined
                 }
@@ -79,7 +95,9 @@ export function PaymentMethodPicker({
                 className="size-4 shrink-0 text-muted-foreground"
               />
               <span className="flex min-w-0 flex-1 flex-col">
-                <span className="text-sm font-medium">{method.label}</span>
+                <span className="truncate text-sm font-medium">
+                  {method.label}
+                </span>
                 {method.description && (
                   <span
                     id={`${id}-${method.id}`}
@@ -96,7 +114,7 @@ export function PaymentMethodPicker({
               )}
             </label>
             {checked && method.children && (
-              <div className="px-4 pb-4 pl-11">{method.children}</div>
+              <div className="px-4 pb-4 sm:pl-11">{method.children}</div>
             )}
           </div>
         )

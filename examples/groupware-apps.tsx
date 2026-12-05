@@ -95,7 +95,7 @@ import {
 import { cn } from "@/lib/utils"
 
 export const LOCALE = "en-GB"
-const ME = { name: "Ada Byron", email: "ada@opngw.com" }
+const ME = { name: "Ada Brandt", email: "ada@opngw.com" }
 
 /** Searches contacts by name or address, for composers and guest fields. */
 export function contactSearch(contacts: GwContact[]) {
@@ -640,7 +640,7 @@ export function SettingsSection({ className }: { className?: string }) {
     ...mailIdentities,
     {
       id: "grace-sendas",
-      name: "Grace Hopper",
+      name: "Grace Holm",
       email: "grace@opngw.com",
       kind: "sendAs" as const,
       dkim: "verified" as const,
@@ -648,7 +648,7 @@ export function SettingsSection({ className }: { className?: string }) {
   ])
   const [forwarding, setForwarding] = React.useState({
     enabled: false,
-    to: ["ada@byron.family"],
+    to: ["ada@brandt.example"],
     keepCopy: true,
   })
   const [passwords, setPasswords] = React.useState(gwAppPasswords)

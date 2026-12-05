@@ -95,7 +95,9 @@ export function TicketThread({
               )}
             >
               <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 text-sm">
-                <span className="font-medium">{entry.author}</span>
+                <span className="min-w-0 truncate font-medium">
+                  {entry.author}
+                </span>
                 {entry.role === "requester" && (
                   <span className="text-xs text-muted-foreground">
                     {labels.requester}
@@ -120,7 +122,8 @@ export function TicketThread({
                     <li key={`${i}-${file.name}`}>
                       <a
                         href={file.href}
-                        className="inline-flex max-w-64 items-center gap-1.5 rounded-md border bg-background px-2 py-1 text-xs transition-colors hover:bg-muted"
+                        title={file.name}
+                        className="inline-flex max-w-64 items-center gap-1.5 rounded-md border bg-background px-2 py-1 text-xs transition-colors outline-none hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50"
                       >
                         <FileIcon
                           aria-hidden

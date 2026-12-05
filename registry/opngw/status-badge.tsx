@@ -31,7 +31,7 @@ export function StatusBadge({
         className={cn(
           "size-1.5 rounded-full",
           DOT[tone],
-          pulse && "animate-pulse"
+          pulse && "animate-pulse motion-reduce:animate-none"
         )}
       />
       {children}
@@ -47,7 +47,7 @@ export function StatusDot({ tone, pulse }: { tone: Tone; pulse?: boolean }) {
       className={cn(
         "inline-block size-2 shrink-0 rounded-full",
         DOT[tone],
-        pulse && "animate-pulse"
+        pulse && "animate-pulse motion-reduce:animate-none"
       )}
     />
   )

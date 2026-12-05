@@ -95,7 +95,9 @@
       ],
       "registryDependencies": [
         "card",
-        "chart"
+        "chart",
+        "@opngw/chart-card",
+        "@opngw/chart-kit"
       ],
       "dependencies": [
         "recharts"
@@ -117,7 +119,11 @@
         "charts"
       ],
       "registryDependencies": [
-        "card"
+        "card",
+        "skeleton"
+      ],
+      "dependencies": [
+        "lucide-react"
       ],
       "files": [
         {
@@ -1017,7 +1023,8 @@
         "logs"
       ],
       "registryDependencies": [
-        "@opngw/status-badge"
+        "@opngw/status-badge",
+        "skeleton"
       ],
       "dependencies": [
         "lucide-react"
@@ -1554,6 +1561,7 @@
         "card",
         "separator",
         "@opngw/action-form",
+        "@opngw/commerce-format",
         "@opngw/empty-state",
         "@opngw/product-grid"
       ],
@@ -1601,6 +1609,7 @@
       "registryDependencies": [
         "field",
         "input",
+        "input-group",
         "textarea",
         "@opngw/action-form"
       ],
@@ -1647,6 +1656,7 @@
         "support"
       ],
       "registryDependencies": [
+        "skeleton",
         "@opngw/empty-state",
         "@opngw/ticket-badges",
         "@opngw/user-avatar"
@@ -3614,7 +3624,8 @@
         "activity"
       ],
       "registryDependencies": [
-        "@opngw/user-avatar"
+        "@opngw/user-avatar",
+        "skeleton"
       ],
       "dependencies": [
         "lucide-react"
@@ -3714,11 +3725,13 @@
       "name": "usage-meter",
       "type": "registry:ui",
       "title": "Usage meter",
-      "description": "Usage against plan quotas: a bar per resource, amber near and red above the limit, with notes.",
+      "description": "Usage against plan quotas: a bar per resource, amber near and red above the limit, with notes, a loading skeleton and an empty state.",
       "categories": [
         "billing"
       ],
-      "registryDependencies": [],
+      "registryDependencies": [
+        "skeleton"
+      ],
       "dependencies": [],
       "files": [
         {
@@ -3737,7 +3750,8 @@
         "billing"
       ],
       "registryDependencies": [
-        "button"
+        "button",
+        "spinner"
       ],
       "dependencies": [
         "lucide-react"
@@ -3761,7 +3775,8 @@
       "registryDependencies": [
         "card",
         "@opngw/sparkline",
-        "@opngw/trend-badge"
+        "@opngw/trend-badge",
+        "skeleton"
       ],
       "dependencies": [
         "lucide-react"
@@ -3863,10 +3878,12 @@
       ],
       "registryDependencies": [
         "card",
-        "chart"
+        "chart",
+        "skeleton"
       ],
       "dependencies": [
-        "recharts"
+        "recharts",
+        "lucide-react"
       ],
       "files": [
         {
@@ -3886,7 +3903,8 @@
       ],
       "registryDependencies": [
         "card",
-        "chart"
+        "chart",
+        "@opngw/chart-card"
       ],
       "dependencies": [
         "recharts"
@@ -3927,6 +3945,9 @@
         "dashboards"
       ],
       "registryDependencies": [],
+      "dependencies": [
+        "lucide-react"
+      ],
       "files": [
         {
           "path": "registry/opngw/gauge.tsx",
@@ -4049,7 +4070,8 @@
       ],
       "registryDependencies": [
         "card",
-        "chart"
+        "chart",
+        "@opngw/chart-card"
       ],
       "dependencies": [
         "recharts"
@@ -4072,7 +4094,8 @@
       ],
       "registryDependencies": [
         "card",
-        "chart"
+        "chart",
+        "@opngw/chart-card"
       ],
       "dependencies": [
         "recharts"
@@ -4429,7 +4452,8 @@
       "registryDependencies": [
         "button",
         "card",
-        "table"
+        "table",
+        "skeleton"
       ],
       "files": [
         {
@@ -5849,10 +5873,13 @@
         "analytics"
       ],
       "registryDependencies": [
-        "chart"
+        "chart",
+        "skeleton",
+        "@opngw/chart-card"
       ],
       "dependencies": [
-        "recharts"
+        "recharts",
+        "lucide-react"
       ],
       "files": [
         {

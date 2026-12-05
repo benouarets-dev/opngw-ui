@@ -745,13 +745,11 @@ export function SigningFieldEditor({
                       else addToView(type)
                     }}
                     className="flex w-full touch-none items-center gap-2 rounded-md border bg-card px-2 py-1.5 text-left text-sm outline-none select-none hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 disabled:opacity-50"
-                    style={{
-                      borderLeft: `3px solid ${activeRecipient?.color}`,
-                    }}
                   >
                     <Icon
                       aria-hidden
                       className="size-4 shrink-0 text-muted-foreground"
+                      style={{ color: activeRecipient?.color }}
                     />
                     <span className="truncate">{labels.types[type]}</span>
                   </button>

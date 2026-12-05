@@ -104,11 +104,13 @@ export default function TradesMobileBlock() {
                       "grid gap-3 rounded-xl border bg-card p-4",
                       selected && "border-primary/50 ring-2 ring-primary/20"
                     )}
-                    style={{
-                      boxShadow: `inset 4px 0 0 ${tradeColor(j.trade)}`,
-                    }}
                   >
                     <div className="flex items-center gap-2 text-sm">
+                      <span
+                        aria-hidden
+                        className="size-2.5 shrink-0 rounded-full"
+                        style={{ background: tradeColor(j.trade) }}
+                      />
                       <span className="font-semibold tabular-nums">
                         {formatTime(slot.start)}–{formatTime(slot.end)}
                       </span>

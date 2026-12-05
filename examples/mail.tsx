@@ -16,18 +16,21 @@ const NOW = new Date(MAIL_NOW).getTime()
 /** An ISO date `hours` before MAIL_NOW. */
 const ago = (hours: number) => new Date(NOW - hours * 3600_000).toISOString()
 
-export const mailMe: MailAddress = { name: "Ada Byron", email: "ada@opngw.com" }
+export const mailMe: MailAddress = {
+  name: "Ada Brandt",
+  email: "ada@opngw.com",
+}
 
-const grace = { name: "Grace Hopper", email: "grace@opngw.com" }
-const linus = { name: "Linus Pauling", email: "linus@opngw.com" }
-const marie = { name: "Marie Curie", email: "marie@acme-labs.io" }
-const alan = { name: "Alan Turing", email: "alan@turing.dev" }
-const katherine = { name: "Katherine Johnson", email: "katherine@orbit.space" }
+const grace = { name: "Grace Holm", email: "grace@opngw.com" }
+const linus = { name: "Linus Peters", email: "linus@opngw.com" }
+const marie = { name: "Marie Corbel", email: "marie@acme-labs.io" }
+const alan = { name: "Alan Tauber", email: "alan@turing.dev" }
+const katherine = { name: "Katherine Jansen", email: "katherine@example.com" }
 const tim = { name: "Tim Berners", email: "tim@w3.example" }
-const hedy = { name: "Hedy Lamarr", email: "hedy@frequency.fm" }
-const rosalind = { name: "Rosalind Franklin", email: "rosalind@helix.bio" }
-const edsger = { name: "Edsger Dijkstra", email: "edsger@paths.nl" }
-const barbara = { name: "Barbara Liskov", email: "barbara@substitution.org" }
+const hedy = { name: "Hedy Lamberg", email: "hedy@frequency.fm" }
+const rosalind = { name: "Rosalind Fenwick", email: "rosalind@helix.bio" }
+const edsger = { name: "Edsger Dekker", email: "edsger@paths.nl" }
+const barbara = { name: "Barbara Lindau", email: "barbara@substitution.org" }
 const mom = { name: "Mum", email: "mum@byron.family" }
 
 export const mailContacts: MailAddress[] = [
@@ -58,8 +61,8 @@ export async function searchMailContacts(query: string) {
 }
 
 export const mailAccounts = [
-  { id: "work", name: "Ada Byron", email: "ada@opngw.com", unread: 9 },
-  { id: "home", name: "Ada Byron", email: "ada@byron.family", unread: 2 },
+  { id: "work", name: "Ada Brandt", email: "ada@opngw.com", unread: 9 },
+  { id: "home", name: "Ada Brandt", email: "ada@brandt.example", unread: 2 },
 ]
 
 export const mailLabels: MailNavLabel[] = [
@@ -92,7 +95,7 @@ export const mailSignatures: MailSignature[] = [
   {
     id: "work",
     name: "Work",
-    html: "Ada Byron<br>Platform engineering, opngw<br>https://opngw.com",
+    html: "Ada Brandt<br>Platform engineering, opngw<br>https://opngw.com",
   },
   { id: "short", name: "Short", html: "– Ada" },
 ]
@@ -100,7 +103,7 @@ export const mailSignatures: MailSignature[] = [
 export const mailIdentities: MailIdentity[] = [
   {
     id: "primary",
-    name: "Ada Byron",
+    name: "Ada Brandt",
     email: "ada@opngw.com",
     kind: "primary",
     dkim: "verified",
@@ -122,8 +125,8 @@ export const mailIdentities: MailIdentity[] = [
   },
   {
     id: "old",
-    name: "Ada Byron",
-    email: "ada@analytical.engine",
+    name: "Ada Brandt",
+    email: "ada@example.com",
     kind: "alias",
     dkim: "failed",
   },
@@ -230,7 +233,7 @@ const handcrafted: MockMailThread[] = [
           title: "Q1 planning",
           start: "2026-12-10T10:00:00",
           end: "2026-12-10T11:30:00",
-          location: "Room Babbage / video link in the event",
+          location: "Room Birch / video link in the event",
           organizer: grace,
           attendees: [
             { ...mailMe },
@@ -295,7 +298,7 @@ const handcrafted: MockMailThread[] = [
         date: ago(2.5),
         unread: true,
         auth: { ...PASS, mailedBy: "acme-labs.io", signedBy: "acme-labs.io" },
-        text: "Hi Ada,\n\nhere is the final report, three pages, signed off by the board. The usage chart is on page 2.\n\nBest,\nMarie\n\nOn Thu, Dec 3, 2026 at 16:30, Ada Byron <ada@opngw.com> wrote:\n> Hi Marie,\n>\n> could you send the final Q4 report when it's signed off?\n>\n> Thanks,\n> Ada",
+        text: "Hi Ada,\n\nhere is the final report, three pages, signed off by the board. The usage chart is on page 2.\n\nBest,\nMarie\n\nOn Thu, Dec 3, 2026 at 16:30, Ada Brandt <ada@opngw.com> wrote:\n> Hi Marie,\n>\n> could you send the final Q4 report when it's signed off?\n>\n> Thanks,\n> Ada",
         attachments: [
           {
             id: "a-report",
@@ -337,7 +340,7 @@ const handcrafted: MockMailThread[] = [
       {
         id: "m-photos",
         from: mom,
-        to: [{ name: "Ada", email: "ada@byron.family" }],
+        to: [{ name: "Ada", email: "ada@brandt.example" }],
         date: ago(6),
         auth: PASS,
         text: "Darling, the weather was wonderful. Here are a few from the walk – the dunes ones are my favourite.\n\nLove, Mum",
@@ -395,7 +398,7 @@ const handcrafted: MockMailThread[] = [
         to: [linus, mailMe],
         date: ago(50),
         auth: PASS,
-        text: "Thanks Linus. Do we have a regression test for the pool refresh?\n\nOn Mon, Linus Pauling wrote:\n> Between 14:02 and 14:19 the gateway answered 502 …",
+        text: "Thanks Linus. Do we have a regression test for the pool refresh?\n\nOn Mon, Linus Peters wrote:\n> Between 14:02 and 14:19 the gateway answered 502 …",
       },
       {
         id: "m-inc-3",
@@ -403,7 +406,7 @@ const handcrafted: MockMailThread[] = [
         to: [grace, linus],
         date: ago(49),
         auth: PASS,
-        text: "Not yet, I'll add one to the sync tests today.\n\nOn Mon, Grace Hopper wrote:\n> Thanks Linus. Do we have a regression test for the pool refresh?",
+        text: "Not yet, I'll add one to the sync tests today.\n\nOn Mon, Grace Holm wrote:\n> Thanks Linus. Do we have a regression test for the pool refresh?",
       },
       {
         id: "m-inc-4",
@@ -420,7 +423,7 @@ const handcrafted: MockMailThread[] = [
         date: ago(8),
         unread: true,
         auth: PASS,
-        text: "Great. Closing the review – Ada, can you post the summary to the status page?\n\nOn Thu, Linus Pauling wrote:\n> Merged the fix and the test.\n> The pool now refreshes on every config generation.",
+        text: "Great. Closing the review – Ada, can you post the summary to the status page?\n\nOn Thu, Linus Peters wrote:\n> Merged the fix and the test.\n> The pool now refreshes on every config generation.",
       },
     ],
   },
@@ -654,7 +657,7 @@ const topics: [string, string, string[]][] = [
     [],
   ],
   [
-    "Re: Liskov substitution in the SDK types",
+    "Re: Substitutability in the SDK types",
     "The Go and Rust SDKs should accept the same subtypes.",
     ["work"],
   ],
@@ -739,7 +742,7 @@ const generated: MockMailThread[] = topics.map(([subject, text, labels], i) => {
         date: ago(hours),
         auth: PASS,
         unread: i % 8 === 0,
-        text: `Great, thanks!\n\nOn ${new Date(NOW - (hours + 2) * 3600_000).toDateString()}, Ada Byron wrote:\n> Sounds good.`,
+        text: `Great, thanks!\n\nOn ${new Date(NOW - (hours + 2) * 3600_000).toDateString()}, Ada Brandt wrote:\n> Sounds good.`,
       }
     )
   }

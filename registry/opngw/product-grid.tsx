@@ -32,6 +32,10 @@ export interface ProductGridLabels {
   noImage: string
   emptyTitle: string
   emptyDescription: string
+  /** Read before a struck-through compare-at price by screen readers. */
+  compareAt?: string
+  /** Read before the current price of a product on sale. */
+  salePrice?: string
 }
 
 export const PRODUCT_GRID_LABELS: ProductGridLabels = {
@@ -41,6 +45,8 @@ export const PRODUCT_GRID_LABELS: ProductGridLabels = {
   noImage: "No image",
   emptyTitle: "No products yet",
   emptyDescription: "Products you add appear here.",
+  compareAt: "Regular price",
+  salePrice: "Sale price",
 }
 
 /** The product's image in a square frame, or a placeholder. */
@@ -82,6 +88,44 @@ export function ProductImage({
 }
 
 /**
+ * A price with an optional struck-through compare-at price; screen readers hear "Sale price …,
+ * Regular price …" instead of two bare amounts.
+ */
+export function ProductPrice({
+  price,
+  compareAtPrice,
+  labels: custom,
+  className,
+}: {
+  price: string
+  compareAtPrice?: string
+  labels?: Partial<Pick<ProductGridLabels, "compareAt" | "salePrice">>
+  className?: string
+}) {
+  const labels = { ...PRODUCT_GRID_LABELS, ...custom }
+  return (
+    <p
+      data-slot="product-price"
+      className={cn(
+        "flex flex-wrap items-baseline gap-x-1.5 tabular-nums",
+        className
+      )}
+    >
+      <span className="font-semibold">
+        {compareAtPrice && <span className="sr-only">{labels.salePrice} </span>}
+        {price}
+      </span>
+      {compareAtPrice && (
+        <s className="text-[0.875em] text-muted-foreground">
+          <span className="sr-only">{labels.compareAt} </span>
+          {compareAtPrice}
+        </s>
+      )}
+    </p>
+  )
+}
+
+/**
  * One product: image, name, price and an "Add to cart" button. The button submits `productId`
  * and `quantity=1` to `addToCart` (a Server Action); without it the card is only a link.
  */
@@ -102,12 +146,13 @@ export function ProductCard({
       data-slot="product-card"
       className="group/product flex flex-col gap-3"
     >
-      <LinkAs href={product.href} className="relative block rounded-lg">
-        <ProductImage
-          src={product.imageUrl}
-          alt={product.imageAlt ?? product.name}
-          noImage={labels.noImage}
-        />
+      <LinkAs
+        href={product.href}
+        tabIndex={-1}
+        aria-hidden
+        className="relative block rounded-lg"
+      >
+        <ProductImage src={product.imageUrl} alt="" noImage={labels.noImage} />
         {(product.badge || product.soldOut) && (
           <Badge
             variant={product.soldOut ? "secondary" : "default"}
@@ -117,10 +162,11 @@ export function ProductCard({
           </Badge>
         )}
       </LinkAs>
-      <div className="flex flex-1 flex-col gap-1">
+      <div className="flex min-w-0 flex-1 flex-col gap-1">
         <LinkAs
           href={product.href}
-          className="line-clamp-1 font-medium hover:underline"
+          title={product.name}
+          className="line-clamp-2 rounded-sm font-medium outline-none hover:underline focus-visible:ring-3 focus-visible:ring-ring/50"
         >
           {product.name}
         </LinkAs>
@@ -129,19 +175,21 @@ export function ProductCard({
             {product.description}
           </p>
         )}
-        <div className="mt-auto flex items-center justify-between gap-2 pt-2">
-          <p className="flex items-baseline gap-1.5 tabular-nums">
-            <span className="font-semibold">{product.price}</span>
-            {product.compareAtPrice && (
-              <span className="text-sm text-muted-foreground line-through">
-                {product.compareAtPrice}
-              </span>
-            )}
-          </p>
+        <div className="mt-auto flex flex-wrap items-center justify-between gap-2 pt-2">
+          <ProductPrice
+            price={product.price}
+            compareAtPrice={product.compareAtPrice}
+            labels={labels}
+          />
           {addToCart && !product.soldOut && (
             <ActionForm
               action={addToCart}
-              submit={labels.addToCart}
+              submit={
+                <>
+                  {labels.addToCart}
+                  <span className="sr-only">: {product.name}</span>
+                </>
+              }
               success={labels.added}
               size="sm"
               variant="outline"
@@ -149,6 +197,11 @@ export function ProductCard({
               <input type="hidden" name="productId" value={product.id} />
               <input type="hidden" name="quantity" value="1" />
             </ActionForm>
+          )}
+          {product.soldOut && (
+            <span className="text-sm text-muted-foreground">
+              {labels.soldOut}
+            </span>
           )}
         </div>
       </div>

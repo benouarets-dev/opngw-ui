@@ -13,8 +13,12 @@ import {
   YAxis,
 } from "recharts"
 
+import { ChartColumnIcon, TableIcon } from "lucide-react"
+
 import { changeOf, fillLabel } from "@/components/opngw/analytics-format"
+import { ChartDataTable } from "@/components/opngw/chart-card"
 import { type ChartConfig, ChartContainer } from "@/components/ui/chart"
+import { Skeleton } from "@/components/ui/skeleton"
 import { cn } from "@/lib/utils"
 
 /** One time bucket of the chart (the start of the hour, day or week as epoch milliseconds). */
@@ -58,6 +62,13 @@ export interface AnalyticsChartLabels {
   annotation: string
   /** Accessible summary: `{visitors}`, `{pageviews}`, `{count}` buckets, `{peak}`, `{peakAt}`. */
   summary: string
+  /** The toggle to the data as a table and back. */
+  viewTable: string
+  viewChart: string
+  /** The date column of the table view. */
+  date: string
+  /** Announced while `loading`. */
+  loading: string
 }
 
 export const ANALYTICS_CHART_LABELS: AnalyticsChartLabels = {
@@ -78,6 +89,10 @@ export const ANALYTICS_CHART_LABELS: AnalyticsChartLabels = {
   annotation: "Note",
   summary:
     "{visitors} visitors and {pageviews} pageviews in {count} intervals; busiest {peakAt} with {peak} visitors",
+  viewTable: "View as table",
+  viewChart: "View as chart",
+  date: "Date",
+  loading: "Loading chart",
 }
 
 const SERIES_COLOR: Record<AnalyticsSeries, string> = {
@@ -154,6 +169,10 @@ export function AnalyticsChart({
   defaultSeries = ["visitors", "pageviews"],
   onSeriesChange,
   compare = false,
+  loading = false,
+  view: viewProp,
+  defaultView = "chart",
+  onViewChange,
   locale = "en",
   timeZone,
   labels: custom,
@@ -174,6 +193,12 @@ export function AnalyticsChart({
   onSeriesChange?: (series: AnalyticsSeries[]) => void
   /** Draw the comparison period (the `previous*` values) as dashed lines. */
   compare?: boolean
+  /** Shows a skeleton instead of the chart while the buckets load. */
+  loading?: boolean
+  /** The chart or its data as a table (the accessible alternative); controlled or not. */
+  view?: "chart" | "table"
+  defaultView?: "chart" | "table"
+  onViewChange?: (view: "chart" | "table") => void
   /** Formats dates and numbers. */
   locale?: string
   /** IANA time zone of the dates, e.g. the site's; the viewer's by default. */
@@ -186,6 +211,12 @@ export function AnalyticsChart({
   const kind = kindProp ?? kindState
   const [seriesState, setSeriesState] = React.useState(defaultSeries)
   const series = seriesProp ?? seriesState
+  const [viewState, setViewState] = React.useState(defaultView)
+  const view = viewProp ?? viewState
+  const setView = (next: "chart" | "table") => {
+    setViewState(next)
+    onViewChange?.(next)
+  }
   const number = new Intl.NumberFormat(locale)
   const percent = new Intl.NumberFormat(locale, {
     style: "percent",
@@ -309,12 +340,61 @@ export function AnalyticsChart({
               { value: "area", label: labels.area },
             ]}
           />
+          <button
+            type="button"
+            aria-pressed={view === "table"}
+            aria-label={view === "table" ? labels.viewChart : labels.viewTable}
+            title={view === "table" ? labels.viewChart : labels.viewTable}
+            disabled={loading || data.length === 0}
+            onClick={() => setView(view === "table" ? "chart" : "table")}
+            className="inline-flex size-7 items-center justify-center rounded-md text-muted-foreground outline-none hover:bg-muted hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-4"
+          >
+            {view === "table" ? <ChartColumnIcon /> : <TableIcon />}
+          </button>
         </div>
       </div>
-      {data.length === 0 ? (
+      {loading ? (
+        <div role="status" aria-label={labels.loading} className="h-72">
+          <Skeleton className="size-full" />
+        </div>
+      ) : data.length === 0 ? (
         <div className="flex h-72 items-center justify-center text-sm text-muted-foreground">
           {labels.empty}
         </div>
+      ) : view === "table" ? (
+        <ChartDataTable
+          className="max-h-72"
+          caption={summary}
+          data={{
+            columns: [
+              {
+                key: "at",
+                label: labels.date,
+                format: (v) => longFormat.format(v as number),
+              },
+              ...series.flatMap((s) => {
+                const fmt = (v: unknown) =>
+                  v === undefined ? "–" : number.format(v as number)
+                const prevKey =
+                  s === "visitors" ? "previousVisitors" : "previousPageviews"
+                return [
+                  { key: s, label: labels[s], numeric: true, format: fmt },
+                  ...(compare
+                    ? [
+                        {
+                          key: prevKey,
+                          label: `${labels[s]} (${labels.previous})`,
+                          numeric: true,
+                          format: fmt,
+                        },
+                      ]
+                    : []),
+                ]
+              }),
+            ],
+            rows: data as unknown as Record<string, unknown>[],
+          }}
+        />
       ) : (
         <div role="img" aria-label={summary}>
           <ChartContainer
@@ -325,7 +405,7 @@ export function AnalyticsChart({
             <ComposedChart
               data={data}
               margin={{ left: 0, right: 8, top: 16 }}
-              barGap={1}
+              barGap={2}
               barCategoryGap="18%"
             >
               <CartesianGrid vertical={false} />
@@ -425,7 +505,7 @@ export function AnalyticsChart({
                     dataKey={s}
                     fill={`var(--color-${s})`}
                     fillOpacity={s === "pageviews" ? 0.45 : 1}
-                    radius={[3, 3, 0, 0]}
+                    radius={[4, 4, 0, 0]}
                     isAnimationActive={false}
                   />
                 ) : (
@@ -436,7 +516,7 @@ export function AnalyticsChart({
                     stroke={`var(--color-${s})`}
                     fill={`var(--color-${s})`}
                     fillOpacity={0.15}
-                    strokeWidth={1.75}
+                    strokeWidth={2}
                     isAnimationActive={false}
                   />
                 )
@@ -453,7 +533,7 @@ export function AnalyticsChart({
                     type="monotone"
                     stroke={`var(--color-${s})`}
                     strokeOpacity={0.8}
-                    strokeWidth={1.5}
+                    strokeWidth={2}
                     strokeDasharray="4 4"
                     dot={false}
                     activeDot={false}

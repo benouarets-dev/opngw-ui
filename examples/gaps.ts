@@ -20,8 +20,8 @@ import type { Plan } from "@/components/opngw/plan-picker"
 import type { TreeNode } from "@/components/opngw/tree-view"
 import type { UsageItem } from "@/components/opngw/usage-meter"
 
-const ada = { name: "Ada Byron", email: "ada@example.com" }
-const grace = { name: "Grace Hopper", email: "grace@example.com" }
+const ada = { name: "Ada Brandt", email: "ada@example.com" }
+const grace = { name: "Grace Holm", email: "grace@example.com" }
 const system = { name: "opngw", email: "system@opngw.com" }
 
 export const envVariables: EnvVariable[] = [
@@ -164,7 +164,7 @@ export const notifications: NotificationItem[] = [
   },
   {
     id: "n4",
-    title: "Grace Hopper opened a pull request",
+    title: "Grace Holm opened a pull request",
     body: "feature/search-typos → main",
     time: "Dec 3",
     href: "#",

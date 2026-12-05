@@ -34,7 +34,7 @@ export default function TicketDetailBlock() {
   const [entries, setEntries] = React.useState<ThreadEntry[]>(thread)
   const [status, setStatus] = React.useState<TicketStatus>("pending")
   const [priority, setPriority] = React.useState<TicketPriority>("urgent")
-  const [assignee, setAssignee] = React.useState<string>("Ada Byron")
+  const [assignee, setAssignee] = React.useState<string>("Ada Brandt")
   const event = (body: string) =>
     setEntries((all) => [
       ...all,
@@ -59,7 +59,7 @@ export default function TicketDetailBlock() {
         id: `e${all.length + 1}`,
         kind,
         role: "agent",
-        author: "Ada Byron",
+        author: "Ada Brandt",
         time: "now",
         body: String(data.get("body") ?? ""),
         attachments: files.map((f) => ({

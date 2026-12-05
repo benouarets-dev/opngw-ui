@@ -50,6 +50,29 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { cn } from "@/lib/utils"
 
+/** Arrow keys move the checked option of a radio group (selection follows focus). */
+function radioArrows(event: React.KeyboardEvent<HTMLElement>) {
+  const steps: Record<string, number> = {
+    ArrowRight: 1,
+    ArrowDown: 1,
+    ArrowLeft: -1,
+    ArrowUp: -1,
+  }
+  const step = steps[event.key]
+  if (!step) return
+  const radios = Array.from(
+    event.currentTarget.querySelectorAll<HTMLElement>(
+      '[role="radio"]:not(:disabled)'
+    )
+  )
+  const index = radios.indexOf(document.activeElement as HTMLElement)
+  if (index < 0) return
+  event.preventDefault()
+  const next = radios[(index + step + radios.length) % radios.length]
+  next.focus()
+  next.click()
+}
+
 /** Where an envelope stands. */
 export type EnvelopeStatus =
   | "draft"
@@ -379,6 +402,7 @@ export function EnvelopeList({
           role="radiogroup"
           aria-label={labels.filters}
           className="flex flex-wrap gap-1"
+          onKeyDown={radioArrows}
         >
           {(Object.keys(FILTERS) as (keyof typeof FILTERS)[]).map((key) => (
             <Button
@@ -386,6 +410,7 @@ export function EnvelopeList({
               type="button"
               role="radio"
               aria-checked={filter === key}
+              tabIndex={filter === key ? 0 : -1}
               size="sm"
               variant={filter === key ? "secondary" : "ghost"}
               onClick={() => setFilter(key)}

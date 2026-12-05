@@ -971,7 +971,7 @@ export function DispatchBoard({
                                       ? `translateY(${active.dy}px)`
                                       : undefined,
                                   background: `color-mix(in oklch, ${color} 22%, var(--card))`,
-                                  boxShadow: `inset 3px 0 0 ${color}`,
+                                  boxShadow: `inset 0 0 0 1px color-mix(in oklch, ${color} 45%, transparent)`,
                                 }}
                               >
                                 <button
@@ -1070,9 +1070,13 @@ export function DispatchBoard({
                   "cursor-grab rounded-lg border bg-background p-2 active:cursor-grabbing",
                   draggingJob?.id === job.id && "opacity-50"
                 )}
-                style={{ boxShadow: `inset 3px 0 0 ${tradeColor(job.trade)}` }}
               >
                 <div className="flex items-center gap-2 text-xs text-muted-foreground">
+                  <span
+                    aria-hidden
+                    className="size-2 shrink-0 rounded-full"
+                    style={{ background: tradeColor(job.trade) }}
+                  />
                   <span className="font-mono">{job.number}</span>
                   <span>{labels.trades[job.trade] ?? job.trade}</span>
                   {job.hoursPlanned ? (

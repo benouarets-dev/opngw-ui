@@ -132,7 +132,8 @@ export function TicketComposer({
               {files.map((name) => (
                 <li
                   key={name}
-                  className="rounded-md border bg-background px-2 py-0.5 text-xs"
+                  title={name}
+                  className="max-w-56 truncate rounded-md border bg-background px-2 py-0.5 text-xs"
                 >
                   {name}
                 </li>

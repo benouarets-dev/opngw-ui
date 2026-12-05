@@ -14,6 +14,7 @@ import {
 import {
   formatMoney,
   type MoneyFormat,
+  pluralLabel,
 } from "@/components/opngw/commerce-format"
 import type { StorefrontProduct } from "@/components/opngw/storefront-product-card"
 import { Button } from "@/components/ui/button"
@@ -46,6 +47,8 @@ export interface StorefrontSearchLabels {
   popular: string
   clearRecent: string
   viewAll: string
+  /** `viewAll` for exactly one result. */
+  viewAllOne?: string
   noResults: string
   noResultsHint: string
   loading: string
@@ -65,6 +68,7 @@ export const STOREFRONT_SEARCH_LABELS: StorefrontSearchLabels = {
   popular: "Popular searches",
   clearRecent: "Clear",
   viewAll: "View all {count} results for “{query}”",
+  viewAllOne: "View the result for “{query}”",
   noResults: "No results for “{query}”",
   noResultsHint: "Check the spelling or try a more general word.",
   loading: "Searching…",
@@ -139,6 +143,8 @@ export function StorefrontSearch({
   className?: string
 }) {
   const labels = { ...STOREFRONT_SEARCH_LABELS, ...custom }
+  // A custom plural without its singular keeps the custom text for every count.
+  if (custom?.viewAll && !custom.viewAllOne) labels.viewAllOne = undefined
   const id = React.useId()
   const [focused, setFocused] = React.useState(false)
   const [active, setActive] = React.useState(-1)
@@ -482,7 +488,7 @@ export function StorefrontSearch({
           onMouseDown={(e) => e.preventDefault()}
           onClick={() => onSubmit(q)}
         >
-          {labels.viewAll
+          {pluralLabel(r.total ?? 0, labels.viewAll, labels.viewAllOne, locale)
             .replace("{count}", String(r.total))
             .replace("{query}", q)}
           <ArrowRightIcon />

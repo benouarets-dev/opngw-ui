@@ -7,10 +7,10 @@ export const NOW = "2026-12-08T10:30"
 export const TODAY = NOW.slice(0, 10)
 
 export const team = {
-  ada: { name: "Ada Byron", email: "ada@example.com" },
-  grace: { name: "Grace Hopper", email: "grace@example.com" },
-  alan: { name: "Alan Turing", email: "alan@example.com" },
-  katherine: { name: "Katherine Johnson", email: "katherine@example.com" },
+  ada: { name: "Ada Brandt", email: "ada@example.com" },
+  grace: { name: "Grace Holm", email: "grace@example.com" },
+  alan: { name: "Alan Tauber", email: "alan@example.com" },
+  katherine: { name: "Katherine Jansen", email: "katherine@example.com" },
 }
 
 type Person = keyof typeof team
@@ -48,7 +48,7 @@ export const events: TeamEvent[] = [
     start: "2026-12-04T13:00",
     end: "2026-12-04T15:00",
     color: 1,
-    location: "Room Lovelace",
+    location: "Room Linden",
     description: "Pick the stories for sprint 15 and size the checkout rework.",
     attendees: ["ada", "grace", "alan", "katherine"],
   },
@@ -67,7 +67,7 @@ export const events: TeamEvent[] = [
     start: "2026-12-08T11:00",
     end: "2026-12-08T12:00",
     color: 4,
-    location: "Room Hopper",
+    location: "Room Harbor",
     description: "Walk through the saved-cart flows on mobile and desktop.",
     attendees: ["ada", "katherine"],
   },
@@ -118,7 +118,7 @@ export const events: TeamEvent[] = [
     start: "2026-12-10T10:00",
     end: "2026-12-10T11:30",
     color: 2,
-    location: "Room Turing",
+    location: "Room Tidewater",
     attendees: ["grace", "alan", "katherine"],
   },
   {
@@ -146,7 +146,7 @@ export const events: TeamEvent[] = [
     start: "2026-12-18T13:00",
     end: "2026-12-18T14:30",
     color: 1,
-    location: "Room Lovelace",
+    location: "Room Linden",
     attendees: ["ada", "grace", "alan", "katherine"],
   },
   {

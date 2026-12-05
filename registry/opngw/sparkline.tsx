@@ -26,7 +26,7 @@ const fill = (text: string, values: Record<string, string | number>) =>
   text.replace(/\{(\w+)\}/g, (_, key: string) => String(values[key] ?? ""))
 
 /**
- * A word-sized trend line without axes: a 1.5px line (optionally over a faint area) of the values
+ * A word-sized trend line without axes: a 2px line (optionally over a faint area) of the values
  * scaled to its own box, with a dot on the last point. `null` values leave gaps. Plain SVG that
  * renders on the server; for screen readers it is one image with a min/max/last summary.
  */
@@ -39,7 +39,8 @@ export function Sparkline({
   min: fixedMin,
   max: fixedMax,
   showLast = true,
-  format = (value) => String(value),
+  format: formatProp,
+  locale = "en",
   labels: custom,
   className,
 }: {
@@ -57,13 +58,19 @@ export function Sparkline({
   max?: number
   /** A dot on the last measured point. */
   showLast?: boolean
-  /** Formats the numbers of the summary. */
+  /** Formats the numbers of the summary; by default a number in `locale`. */
   format?: (value: number) => string
+  /** Formats the summary's numbers when no `format` is given. */
+  locale?: string
   labels?: Partial<SparklineLabels>
   /** Size it with height and width classes; defaults to 2rem by 6rem. */
   className?: string
 }) {
   const labels = { ...SPARKLINE_LABELS, ...custom }
+  const format =
+    formatProp ??
+    ((value: number) =>
+      new Intl.NumberFormat(locale, { maximumFractionDigits: 2 }).format(value))
   const measured = values.filter((v): v is number => v !== null)
   const stroke = color ?? COLOR[tone]
   const W = 100
@@ -115,7 +122,7 @@ export function Sparkline({
           y1={H / 2}
           y2={H / 2}
           stroke="var(--border)"
-          strokeWidth={1.5}
+          strokeWidth={2}
           vectorEffect="non-scaling-stroke"
         />
       ) : (
@@ -138,7 +145,7 @@ export function Sparkline({
                   y1={y(r[0].v)}
                   y2={y(r[0].v)}
                   stroke={stroke}
-                  strokeWidth={1.5}
+                  strokeWidth={2}
                   strokeLinecap="round"
                   vectorEffect="non-scaling-stroke"
                 />
@@ -147,7 +154,7 @@ export function Sparkline({
                   points={points.join(" ")}
                   fill="none"
                   stroke={stroke}
-                  strokeWidth={1.5}
+                  strokeWidth={2}
                   strokeLinejoin="round"
                   strokeLinecap="round"
                   vectorEffect="non-scaling-stroke"

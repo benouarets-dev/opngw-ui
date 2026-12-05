@@ -83,6 +83,8 @@ export interface ShippingZonesLabels {
   title: string
   description: string
   addZone: string
+  /** Shown instead of the zones while there are none. */
+  noZones?: string
   zoneName: string
   countries: string
   /** `{count}` countries. */
@@ -128,6 +130,8 @@ export const SHIPPING_ZONES_LABELS: ShippingZonesLabels = {
   title: "Shipping zones",
   description: "Where you ship and what it costs.",
   addZone: "Add zone",
+  noZones:
+    "No shipping zones yet, so customers cannot check out. Add a zone with its countries and rates.",
   zoneName: "Zone name",
   countries: "Countries",
   countriesCount: "{count} countries",
@@ -215,12 +219,16 @@ export function ShippingZones({
   labels: custom,
   className,
 }: MoneyFormat & {
+  /** The zones (controlled); leave undefined to use `defaultValue`. */
   value?: ShippingZone[]
   defaultValue?: ShippingZone[]
+  /** Every change to zones and rates. */
   onValueChange?: (zones: ShippingZone[]) => void
   /** ISO code → name, e.g. `{ US: "United States" }`. */
   countries: Record<string, string>
+  /** Carriers that can be connected for live rates. */
   carriers?: ShippingCarrier[]
+  /** Called when a carrier is connected or disconnected. */
   onCarrierChange?: (id: string, connected: boolean) => void
   /** Show the rate checker. */
   checker?: boolean
@@ -307,6 +315,12 @@ export function ShippingZones({
           <PlusIcon /> {labels.addZone}
         </Button>
       </div>
+
+      {zones.length === 0 && labels.noZones && (
+        <p className="rounded-xl border border-dashed px-4 py-8 text-center text-sm text-muted-foreground">
+          {labels.noZones}
+        </p>
+      )}
 
       {zones.map((zone) => (
         <Card key={zone.id}>

@@ -130,13 +130,19 @@ export function CustomerDetail({
   labels: custom,
   className,
 }: MoneyFormat & {
+  /** The customer; the component keeps its own copy for edits. */
   customer: ShopCustomer
+  /** The customer's orders, newest first. */
   orders?: Order[]
+  /** Segments to name the customer's segment ids. */
   segments?: CustomerSegment[]
   /** A forecast of the lifetime value in cents, e.g. from a model. */
   predictedLtv?: number
+  /** Every edit (tags, note, consent, addresses) with the whole updated customer. */
   onChange?: (customer: ShopCustomer) => void
+  /** A link per order in the orders card. */
   orderHref?: (order: Order) => string
+  /** The current time as ISO text, stamped on new notes and consent changes. */
   now?: () => string
   labels?: Partial<CustomerDetailLabels>
   className?: string

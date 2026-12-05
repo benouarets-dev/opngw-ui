@@ -1,5 +1,7 @@
 "use client"
 
+import * as React from "react"
+
 import { type Action, ActionForm } from "@/components/opngw/action-form"
 import {
   Field,
@@ -16,6 +18,9 @@ import { Textarea } from "@/components/ui/textarea"
 export interface CheckoutFormLabels {
   contact: string
   name: string
+  /** Shown when `collectEmail` is on. */
+  email?: string
+  emailHint?: string
   shipping: string
   address: string
   postalCode: string
@@ -32,6 +37,8 @@ export interface CheckoutFormLabels {
 export const CHECKOUT_FORM_LABELS: CheckoutFormLabels = {
   contact: "Contact",
   name: "Full name",
+  email: "Email",
+  emailHint: "For the order confirmation and shipping updates.",
   shipping: "Shipping address",
   address: "Street and number",
   postalCode: "Postal code",
@@ -48,6 +55,7 @@ export const CHECKOUT_FORM_LABELS: CheckoutFormLabels = {
 /** Default values of the fields (a returning customer). */
 export interface CheckoutValues {
   name?: string
+  email?: string
   address?: string
   postalCode?: string
   city?: string
@@ -57,23 +65,33 @@ export interface CheckoutValues {
 /**
  * The checkout: name, shipping address and an optional note, then "Place order". Submits the
  * fields `name`, `address`, `postalCode`, `city`, `country` and `note` to `placeOrder` (a Server
- * Action that creates the order and redirects). `payment` replaces the payment hint (e.g. a
- * provider's element).
+ * Action that creates the order and redirects). `collectEmail` adds a required `email` field.
+ * `payment` replaces the payment hint (e.g. a `PaymentMethodPicker` or a provider's element).
  */
 export function CheckoutForm({
   placeOrder,
   defaults = {},
+  collectEmail = false,
   payment,
+  summary,
   labels: custom,
   className,
 }: {
+  /** A Server Action receiving the fields; it creates the order and redirects. */
   placeOrder: Action
+  /** Prefilled values (a returning customer). */
   defaults?: CheckoutValues
+  /** Asks for an email address (guest checkout). */
+  collectEmail?: boolean
+  /** The payment step's content; without it a hint says payment is simulated. */
   payment?: React.ReactNode
+  /** Shown above the submit button, e.g. the order total and terms. */
+  summary?: React.ReactNode
   labels?: Partial<CheckoutFormLabels>
   className?: string
 }) {
   const labels = { ...CHECKOUT_FORM_LABELS, ...custom }
+  const id = React.useId()
   return (
     <ActionForm
       action={placeOrder}
@@ -87,9 +105,9 @@ export function CheckoutForm({
           <FieldSet>
             <FieldLegend>{labels.contact}</FieldLegend>
             <Field>
-              <FieldLabel htmlFor="checkout-name">{labels.name}</FieldLabel>
+              <FieldLabel htmlFor={`${id}-name`}>{labels.name}</FieldLabel>
               <Input
-                id="checkout-name"
+                id={`${id}-name`}
                 name="name"
                 autoComplete="name"
                 defaultValue={defaults.name}
@@ -97,15 +115,35 @@ export function CheckoutForm({
                 maxLength={120}
               />
             </Field>
+            {collectEmail && (
+              <Field>
+                <FieldLabel htmlFor={`${id}-email`}>{labels.email}</FieldLabel>
+                <Input
+                  id={`${id}-email`}
+                  name="email"
+                  type="email"
+                  autoComplete="email"
+                  defaultValue={defaults.email}
+                  required
+                  maxLength={254}
+                  aria-describedby={`${id}-email-hint`}
+                />
+                {labels.emailHint && (
+                  <FieldDescription id={`${id}-email-hint`}>
+                    {labels.emailHint}
+                  </FieldDescription>
+                )}
+              </Field>
+            )}
           </FieldSet>
           <FieldSet>
             <FieldLegend>{labels.shipping}</FieldLegend>
             <Field>
-              <FieldLabel htmlFor="checkout-address">
+              <FieldLabel htmlFor={`${id}-address`}>
                 {labels.address}
               </FieldLabel>
               <Input
-                id="checkout-address"
+                id={`${id}-address`}
                 name="address"
                 autoComplete="street-address"
                 defaultValue={defaults.address}
@@ -113,13 +151,13 @@ export function CheckoutForm({
                 maxLength={200}
               />
             </Field>
-            <div className="grid gap-4 sm:grid-cols-[10rem_1fr]">
+            <div className="grid gap-4 sm:grid-cols-[10rem_minmax(0,1fr)]">
               <Field>
-                <FieldLabel htmlFor="checkout-postal">
+                <FieldLabel htmlFor={`${id}-postal`}>
                   {labels.postalCode}
                 </FieldLabel>
                 <Input
-                  id="checkout-postal"
+                  id={`${id}-postal`}
                   name="postalCode"
                   autoComplete="postal-code"
                   defaultValue={defaults.postalCode}
@@ -128,9 +166,9 @@ export function CheckoutForm({
                 />
               </Field>
               <Field>
-                <FieldLabel htmlFor="checkout-city">{labels.city}</FieldLabel>
+                <FieldLabel htmlFor={`${id}-city`}>{labels.city}</FieldLabel>
                 <Input
-                  id="checkout-city"
+                  id={`${id}-city`}
                   name="city"
                   autoComplete="address-level2"
                   defaultValue={defaults.city}
@@ -140,11 +178,11 @@ export function CheckoutForm({
               </Field>
             </div>
             <Field>
-              <FieldLabel htmlFor="checkout-country">
+              <FieldLabel htmlFor={`${id}-country`}>
                 {labels.country}
               </FieldLabel>
               <Input
-                id="checkout-country"
+                id={`${id}-country`}
                 name="country"
                 autoComplete="country-name"
                 defaultValue={defaults.country}
@@ -153,14 +191,17 @@ export function CheckoutForm({
               />
             </Field>
             <Field>
-              <FieldLabel htmlFor="checkout-note">{labels.note}</FieldLabel>
+              <FieldLabel htmlFor={`${id}-note`}>{labels.note}</FieldLabel>
               <Textarea
-                id="checkout-note"
+                id={`${id}-note`}
                 name="note"
                 rows={2}
                 maxLength={500}
+                aria-describedby={`${id}-note-hint`}
               />
-              <FieldDescription>{labels.noteHint}</FieldDescription>
+              <FieldDescription id={`${id}-note-hint`}>
+                {labels.noteHint}
+              </FieldDescription>
             </Field>
           </FieldSet>
           <FieldSet>
@@ -169,6 +210,7 @@ export function CheckoutForm({
               <FieldDescription>{labels.paymentHint}</FieldDescription>
             )}
           </FieldSet>
+          {summary}
           {outcome}
           <div className="[&_button]:w-full">{button}</div>
         </FieldGroup>

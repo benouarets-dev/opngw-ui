@@ -29,7 +29,7 @@ export default function ChatRoomBlock() {
   const send = (text: string) => {
     setMessages((all) => [
       ...all,
-      { id: `me-${all.length}`, author: "Ada Byron", text, time: time() },
+      { id: `me-${all.length}`, author: "Ada Brandt", text, time: time() },
     ])
     setTyping(true)
     setTimeout(() => {
@@ -38,7 +38,7 @@ export default function ChatRoomBlock() {
         ...all,
         {
           id: `g-${all.length}`,
-          author: "Grace Hopper",
+          author: "Grace Holm",
           text: "Got it!",
           time: time(),
         },
@@ -60,14 +60,14 @@ export default function ChatRoomBlock() {
             <h1 className="font-medium"># general</h1>
             <PresenceList
               members={[
-                { name: "Ada Byron" },
-                { name: "Grace Hopper", typing },
-                { name: "Linus Pauling" },
+                { name: "Ada Brandt" },
+                { name: "Grace Holm", typing },
+                { name: "Linus Peters" },
                 { name: "Mara Jensen" },
               ]}
             />
           </div>
-          <MessageList messages={messages} me="Ada Byron" />
+          <MessageList messages={messages} me="Ada Brandt" />
           <div className="p-3">
             <ChatComposer onSend={send} />
           </div>
