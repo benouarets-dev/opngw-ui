@@ -41,6 +41,7 @@ import { badge as badgeModifier } from "@expo/ui/swift-ui/modifiers"
 import { Children, Fragment, isValidElement, type ReactElement } from "react"
 
 import { SwiftUIRoot, system } from "./internal/apple"
+import { Avatar } from "./avatar.ios"
 import { NativeTreeProvider, useNativeTree } from "./internal/tree"
 import type { ListRowProps, ListScreenProps, ListSectionProps, RowAction } from "./list.types"
 
@@ -216,6 +217,7 @@ export function ListRow({
   value,
   valueColor,
   badge,
+  avatar,
   icon,
   iconColor,
   iconTile,
@@ -263,7 +265,9 @@ export function ListRow({
         ...(onPress || hasSwitch ? [] : [accessibilityElement("combine"), ...a11y]),
       ]}
     >
-      {icon ? (
+      {avatar ? (
+        <Avatar name={avatar} size={32} />
+      ) : icon ? (
         <RowIcon
           icon={icon}
           color={iconColor ?? (destructive && !iconTile ? system.red : undefined)}

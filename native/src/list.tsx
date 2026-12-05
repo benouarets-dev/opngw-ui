@@ -10,6 +10,7 @@ import {
   View,
 } from "react-native"
 
+import { Avatar } from "./avatar"
 import { SymbolIcon } from "./internal/symbol"
 import type { ListRowProps, ListScreenProps, ListSectionProps } from "./list.types"
 import { useTheme } from "./theme"
@@ -98,6 +99,7 @@ export function ListRow({
   subtitle,
   value,
   badge,
+  avatar,
   valueColor,
   icon,
   iconColor,
@@ -137,7 +139,9 @@ export function ListRow({
         opacity: disabled ? 0.5 : 1,
       })}
     >
-      {icon && iconTile ? (
+      {avatar ? (
+        <Avatar name={avatar} size={32} />
+      ) : icon && iconTile ? (
         <View
           style={{
             width: 28,

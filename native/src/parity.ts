@@ -61,6 +61,10 @@ import type * as SkeletonAndroid from "./skeleton.android"
 import type * as SkeletonIos from "./skeleton.ios"
 import type * as ToastAndroid from "./toast.android"
 import type * as ToastIos from "./toast.ios"
+import type * as SparklineAndroid from "./sparkline.android"
+import type * as SparklineIos from "./sparkline.ios"
+import type * as ShareButtonAndroid from "./share-button.android"
+import type * as ShareButtonIos from "./share-button.ios"
 import type * as Fallback from "./index"
 
 type Same<A extends (...args: never[]) => unknown, B extends (...args: never[]) => unknown> =
@@ -140,4 +144,8 @@ export type Parity = [
   Check<Same<typeof SkeletonAndroid.Skeleton, typeof Fallback.Skeleton>>,
   Check<Same<typeof ToastIos.Toast, typeof Fallback.Toast>>,
   Check<Same<typeof ToastAndroid.Toast, typeof Fallback.Toast>>,
+  Check<Same<typeof SparklineIos.Sparkline, typeof Fallback.Sparkline>>,
+  Check<Same<typeof SparklineAndroid.Sparkline, typeof Fallback.Sparkline>>,
+  Check<Same<typeof ShareButtonIos.ShareButton, typeof Fallback.ShareButton>>,
+  Check<Same<typeof ShareButtonAndroid.ShareButton, typeof Fallback.ShareButton>>,
 ]

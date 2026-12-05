@@ -9,6 +9,7 @@ import {
 } from "@expo/ui/jetpack-compose/modifiers"
 
 import { ComposeSymbol } from "./internal/compose"
+import { Sparkline } from "./sparkline.android"
 import { NativeTreeProvider, useNativeTree } from "./internal/tree"
 import type { MetricTileProps } from "./metric-tile.types"
 import { m3Shape, toneColor, useTheme } from "./theme"
@@ -22,6 +23,7 @@ export function MetricTile({
   deltaTone = "neutral",
   caption,
   icon,
+  trend,
   onPress,
   accessibilityLabel,
   style,
@@ -72,6 +74,7 @@ export function MetricTile({
             ) : null}
           </Row>
         ) : null}
+        {trend && trend.length > 1 ? <Sparkline data={trend} tone={deltaTone} height={28} /> : null}
       </Column>
     </Card>
   )

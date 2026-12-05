@@ -13,6 +13,7 @@ import {
   padding,
 } from "@expo/ui/swift-ui/modifiers"
 
+import { Sparkline } from "./sparkline.ios"
 import { SwiftUIRoot, system, toneSystemColor } from "./internal/apple"
 import type { MetricTileProps } from "./metric-tile.types"
 
@@ -29,6 +30,7 @@ export function MetricTile({
   deltaTone = "neutral",
   caption,
   icon,
+  trend,
   onPress,
   accessibilityLabel,
   style,
@@ -107,6 +109,7 @@ export function MetricTile({
           ) : null}
         </HStack>
       ) : null}
+      {trend && trend.length > 1 ? <Sparkline data={trend} tone={deltaTone} height={28} /> : null}
     </VStack>
   )
   return (

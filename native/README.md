@@ -50,10 +50,13 @@ This package is private and separate from the shadcn registry in this repository
 | `Skeleton`                   | sample rows with `redacted(.placeholder)`              | muted rounded bars                                     |
 | `RadioGroup`                 | `Picker` in the inline style (checkmark rows)          | `ListItem`s with a leading `RadioButton`               |
 | `Toast`                      | Liquid Glass capsule near the bottom, fades in and out | `SnackbarHost` with a `Snackbar`                       |
+| `Sparkline`                  | Swift Charts line, area or bars without axes (`@expo/ui` `Chart`) | thin bottom-aligned bars                    |
+| `ShareButton`                | `ShareLink` on a glass capsule or circle               | tonal button opening the share sheet                   |
 
 Variants: `Button` takes `size` (`small`, `regular`, `large`: `controlSize` on iOS, M3 heights
 32/40/56 on Android) and `fullWidth`; `ListRow` takes `badge` (the list's `badge` on iOS, a
-Material `Badge` on Android); `StatusBadge` takes `size` (`small` for dense rows).
+Material `Badge` on Android); `StatusBadge` takes `size` (`small` for dense rows); `MetricTile` takes `trend` (a
+`Sparkline` under the figure); `ListRow` takes `avatar` (initials instead of the icon).
 
 `examples/Gallery.tsx` renders all of them.
 

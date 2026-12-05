@@ -21,6 +21,8 @@ import { MenuButton } from "../src/menu-button.ios"
 import { Skeleton } from "../src/skeleton.ios"
 import { RadioGroup } from "../src/radio-group.ios"
 import { Toast } from "../src/toast.ios"
+import { ShareButton } from "../src/share-button.ios"
+import { Sparkline } from "../src/sparkline.ios"
 import { BottomSheet } from "../src/bottom-sheet.ios"
 import { Button } from "../src/button.ios"
 import { EmptyState } from "../src/empty-state.ios"
@@ -36,6 +38,8 @@ import { StatusBadge } from "../src/status-badge.ios"
 import { Toolbar } from "../src/toolbar.ios"
 
 export const iosKit: Kit = {
+  ShareButton,
+  Sparkline,
   RadioGroup,
   Toast,
   DetailList,

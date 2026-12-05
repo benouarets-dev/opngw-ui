@@ -102,3 +102,9 @@ export type { RadioGroupProps, RadioOption } from "./radio-group.types"
 
 export { Toast } from "./toast"
 export type { ToastProps } from "./toast.types"
+
+export { Sparkline } from "./sparkline"
+export type { SparklineProps } from "./sparkline.types"
+
+export { ShareButton } from "./share-button"
+export type { ShareButtonProps } from "./share-button.types"
