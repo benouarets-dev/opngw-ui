@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "on-this-page",
+  "title": "On this page",
+  "description": "Links to an article's headings with scroll-spy: the heading being read is highlighted by an IntersectionObserver, deeper levels indented, an optional footer.",
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/opngw/on-this-page.tsx",
+      "content": "\"use client\"\n\nimport { useCallback, useId, useState } from \"react\"\n\nimport { cn } from \"@/lib/utils\"\n\n/** A heading of the article: its id, its text and its level (2 for h2, 3 for h3, …). */\nexport interface PageHeading {\n  id: string\n  title: React.ReactNode\n  depth: number\n}\n\n/** The texts of the \"On this page\" list. */\nexport interface OnThisPageLabels {\n  title: string\n}\n\nexport const ON_THIS_PAGE_LABELS: OnThisPageLabels = {\n  title: \"On this page\",\n}\n\n/**\n * \"On this page\": links to the article's headings, the one being read highlighted (scroll-spy).\n * The headings are watched by an IntersectionObserver bound in a ref callback (no effect): the\n * topmost heading in the upper part of the viewport wins; between headings the last one stays\n * marked, and a click marks its target at once. Deeper levels are indented. `footer` takes links\n * such as \"Edit this page\".\n */\nexport function OnThisPage({\n  headings,\n  footer,\n  labels: custom,\n  className,\n}: {\n  headings: PageHeading[]\n  footer?: React.ReactNode\n  labels?: Partial<OnThisPageLabels>\n  className?: string\n}) {\n  const labels = { ...ON_THIS_PAGE_LABELS, ...custom }\n  const titleId = useId()\n  const [active, setActive] = useState<string | undefined>(undefined)\n\n  const observe = useCallback(\n    (node: HTMLElement | null) => {\n      if (!node) return\n      const visible = new Set<string>()\n      const order = headings.map((h) => h.id)\n      const observer = new IntersectionObserver(\n        (records) => {\n          for (const r of records) {\n            if (r.isIntersecting) visible.add(r.target.id)\n            else visible.delete(r.target.id)\n          }\n          const first = order.find((id) => visible.has(id))\n          if (first) setActive(first)\n        },\n        { rootMargin: \"0% 0% -70% 0%\" }\n      )\n      for (const id of order) {\n        const el = document.getElementById(id)\n        if (el) observer.observe(el)\n      }\n      return () => observer.disconnect()\n    },\n    [headings]\n  )\n\n  if (headings.length === 0) return null\n  const top = Math.min(...headings.map((h) => h.depth))\n  return (\n    <nav\n      ref={observe}\n      aria-labelledby={titleId}\n      data-slot=\"on-this-page\"\n      className={cn(\"flex flex-col gap-2 text-sm\", className)}\n    >\n      <h2 id={titleId} className=\"font-medium\">\n        {labels.title}\n      </h2>\n      <ul className=\"flex flex-col gap-1.5\">\n        {headings.map((h) => (\n          <li\n            key={h.id}\n            style={{ paddingLeft: `${(h.depth - top) * 0.75}rem` }}\n          >\n            <a\n              href={`#${h.id}`}\n              aria-current={active === h.id ? \"location\" : undefined}\n              onClick={() => setActive(h.id)}\n              className={cn(\n                \"block text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:text-foreground focus-visible:underline\",\n                active === h.id && \"font-medium text-foreground\"\n              )}\n            >\n              {h.title}\n            </a>\n          </li>\n        ))}\n      </ul>\n      {footer && (\n        <div className=\"mt-2 flex flex-col gap-1.5 border-t pt-3 text-muted-foreground\">\n          {footer}\n        </div>\n      )}\n    </nav>\n  )\n}\n",
+      "type": "registry:ui",
+      "target": "@components/opngw/on-this-page.tsx"
+    }
+  ],
+  "categories": [
+    "docs"
+  ],
+  "type": "registry:ui"
+}

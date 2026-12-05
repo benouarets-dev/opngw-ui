@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "area-nav",
+  "title": "Area navigation",
+  "description": "The areas of a docs site (guides, API, CLI) as tabs in the header with the current area marked, or as a vertical list for a mobile sheet.",
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/opngw/area-nav.tsx",
+      "content": "import { cn } from \"@/lib/utils\"\n\n/** A top-level area of the docs (Guides, API, CLI, …). */\nexport interface DocsArea {\n  title: React.ReactNode\n  href: string\n}\n\n/** The texts of the area navigation. */\nexport interface AreaNavLabels {\n  label: string\n}\n\nexport const AREA_NAV_LABELS: AreaNavLabels = {\n  label: \"Areas\",\n}\n\n/** Whether `current` is the area's page or one below it. */\nexport function isInArea(href: string, current?: string) {\n  if (!current) return false\n  const base = href.replace(/\\/$/, \"\")\n  return current === href || current.startsWith(`${base}/`)\n}\n\n/**\n * The areas of a docs site as tabs in the header; the area of the current page (`current`, its\n * href) is marked. It scrolls sideways when the areas do not fit; `vertical` lists them for a\n * mobile sheet instead.\n */\nexport function AreaNav({\n  areas,\n  current,\n  vertical = false,\n  labels: custom,\n  linkAs: LinkAs = \"a\",\n  className,\n}: {\n  areas: DocsArea[]\n  /** The href of the page being read. */\n  current?: string\n  vertical?: boolean\n  labels?: Partial<AreaNavLabels>\n  linkAs?: React.ElementType\n  className?: string\n}) {\n  const labels = { ...AREA_NAV_LABELS, ...custom }\n  return (\n    <nav\n      aria-label={labels.label}\n      data-slot=\"area-nav\"\n      className={cn(\n        \"flex gap-1\",\n        vertical\n          ? \"flex-col\"\n          : \"[scrollbar-width:none] items-center overflow-x-auto\",\n        className\n      )}\n    >\n      {areas.map((area) => {\n        const active = isInArea(area.href, current)\n        return (\n          <LinkAs\n            key={area.href}\n            href={area.href}\n            aria-current={active ? \"true\" : undefined}\n            className={cn(\n              \"rounded-md px-2.5 py-1.5 text-sm whitespace-nowrap text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50\",\n              vertical && \"flex h-8 items-center px-2 py-0 hover:bg-accent\",\n              active && \"bg-accent font-medium text-foreground\"\n            )}\n          >\n            {area.title}\n          </LinkAs>\n        )\n      })}\n    </nav>\n  )\n}\n",
+      "type": "registry:ui",
+      "target": "@components/opngw/area-nav.tsx"
+    }
+  ],
+  "categories": [
+    "docs"
+  ],
+  "type": "registry:ui"
+}
