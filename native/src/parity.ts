@@ -47,6 +47,12 @@ import type * as LoadingStateAndroid from "./loading-state.android"
 import type * as LoadingStateIos from "./loading-state.ios"
 import type * as TimelineAndroid from "./timeline.android"
 import type * as TimelineIos from "./timeline.ios"
+import type * as ConfirmDialogAndroid from "./confirm-dialog.android"
+import type * as ConfirmDialogIos from "./confirm-dialog.ios"
+import type * as DisclosureAndroid from "./disclosure.android"
+import type * as DisclosureIos from "./disclosure.ios"
+import type * as CodeBlockAndroid from "./code-block.android"
+import type * as CodeBlockIos from "./code-block.ios"
 import type * as Fallback from "./index"
 
 type Same<A extends (...args: never[]) => unknown, B extends (...args: never[]) => unknown> =
@@ -112,4 +118,10 @@ export type Parity = [
   Check<Same<typeof LoadingStateAndroid.LoadingState, typeof Fallback.LoadingState>>,
   Check<Same<typeof TimelineIos.Timeline, typeof Fallback.Timeline>>,
   Check<Same<typeof TimelineAndroid.Timeline, typeof Fallback.Timeline>>,
+  Check<Same<typeof ConfirmDialogIos.ConfirmDialog, typeof Fallback.ConfirmDialog>>,
+  Check<Same<typeof ConfirmDialogAndroid.ConfirmDialog, typeof Fallback.ConfirmDialog>>,
+  Check<Same<typeof DisclosureIos.Disclosure, typeof Fallback.Disclosure>>,
+  Check<Same<typeof DisclosureAndroid.Disclosure, typeof Fallback.Disclosure>>,
+  Check<Same<typeof CodeBlockIos.CodeBlock, typeof Fallback.CodeBlock>>,
+  Check<Same<typeof CodeBlockAndroid.CodeBlock, typeof Fallback.CodeBlock>>,
 ]

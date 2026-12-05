@@ -333,6 +333,46 @@ function TimelinePreview() {
   )
 }
 
+function ConfirmDialogPreview() {
+  const { Button, ConfirmDialog } = useKit()
+  const [open, setOpen] = useState(false)
+  return (
+    <ConfirmDialog
+      open={open}
+      title="Revoke this key?"
+      message="Tools that use it lose access at once."
+      confirmLabel="Revoke"
+      destructive
+      onConfirm={() => setOpen(false)}
+      onClose={() => setOpen(false)}
+    >
+      <Button label="Revoke key" variant="destructive" onPress={() => setOpen(true)} />
+    </ConfirmDialog>
+  )
+}
+
+function DisclosurePreview() {
+  const { Disclosure, ListRow, ListSection } = useKit()
+  return (
+    <ListSection>
+      <Disclosure title="Advanced" defaultExpanded>
+        <ListRow title="Keep-alive" value="60 s" />
+        <ListRow title="Max body" value="10 MB" />
+      </Disclosure>
+    </ListSection>
+  )
+}
+
+function CodeBlockPreview() {
+  const { CodeBlock } = useKit()
+  return (
+    <CodeBlock
+      title="opngw.yaml"
+      code={"name: shop\ncomponents:\n  web:\n    preset: nextjs\n    routes: [shop.example.com]"}
+    />
+  )
+}
+
 export const PREVIEWS: Record<string, () => React.ReactNode> = {
   "glass-card": GlassCardPreview,
   button: ButtonPreview,
@@ -357,4 +397,7 @@ export const PREVIEWS: Record<string, () => React.ReactNode> = {
   "date-row": DateRowPreview,
   "loading-state": LoadingStatePreview,
   timeline: TimelinePreview,
+  "confirm-dialog": ConfirmDialogPreview,
+  disclosure: DisclosurePreview,
+  "code-block": CodeBlockPreview,
 }

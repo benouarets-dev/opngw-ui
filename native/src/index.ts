@@ -78,3 +78,12 @@ export type { LoadingStateProps } from "./loading-state.types"
 
 export { Timeline } from "./timeline"
 export type { TimelineProps, TimelineStep, TimelineStepState } from "./timeline.types"
+
+export { ConfirmDialog } from "./confirm-dialog"
+export type { ConfirmDialogProps } from "./confirm-dialog.types"
+
+export { Disclosure } from "./disclosure"
+export type { DisclosureProps } from "./disclosure.types"
+
+export { CodeBlock } from "./code-block"
+export type { CodeBlockProps } from "./code-block.types"

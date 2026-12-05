@@ -42,6 +42,9 @@ This package is private and separate from the shadcn registry in this repository
 | `DateRow`                    | `DatePicker` in the compact style                      | `ListItem` that opens a `DatePickerDialog`             |
 | `LoadingState`               | circular `ProgressView` with a caption                 | Expressive `LoadingIndicator` (morphing shapes)        |
 | `Timeline`                   | state symbols in system colours, steps in a `VStack`   | state symbols in tone colours, steps in a `Column`     |
+| `ConfirmDialog`              | `confirmationDialog` (action sheet; popover on iPad)   | `AlertDialog` with text buttons                        |
+| `Disclosure`                 | `DisclosureGroup`                                      | `ListItem` that expands with `AnimatedVisibility`      |
+| `CodeBlock`                  | selectable monospaced `Text`, horizontal scroll, `ShareLink` | tonal `Card`, monospaced `Text`, share `IconButton` |
 
 `examples/Gallery.tsx` renders all of them.
 
@@ -91,6 +94,7 @@ when `description` is undefined or empty, and `fill` centres it in its parent
 - [ ] Forms are `ListSection`s of `TextFieldRow`, `SelectRow`, `SliderRow` and `StepperRow` in a
       sheet with cancel and confirm in the toolbar; the label of a text field is its placeholder.
 - [ ] Notices inside content are a `Banner` in the matching tone, not an alert.
+- [ ] Destructive confirmations are a `ConfirmDialog` attached to the button that opens it.
 - [ ] Secondary actions of a row (rename, copy, delete) go in `menu` (long press) or
       `swipeActions` (swipe from the trailing edge), destructive ones last; the row's tap stays
       its primary action.

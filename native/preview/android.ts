@@ -13,6 +13,9 @@ import { LoadingState } from "../src/loading-state.android"
 import { MetricRow } from "../src/metric-row.android"
 import { StatusHero } from "../src/status-hero.android"
 import { Timeline } from "../src/timeline.android"
+import { CodeBlock } from "../src/code-block.android"
+import { ConfirmDialog } from "../src/confirm-dialog.android"
+import { Disclosure } from "../src/disclosure.android"
 import { BottomSheet } from "../src/bottom-sheet.android"
 import { Button } from "../src/button.android"
 import { EmptyState } from "../src/empty-state.android"
@@ -28,6 +31,9 @@ import { StatusBadge } from "../src/status-badge.android"
 import { Toolbar } from "../src/toolbar.android"
 
 export const androidKit: Kit = {
+  CodeBlock,
+  ConfirmDialog,
+  Disclosure,
   DateRow,
   LoadingState,
   MetricRow,
