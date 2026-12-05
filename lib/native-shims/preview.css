@@ -2141,3 +2141,16 @@
   flex-shrink: 0;
   border-radius: 50%;
 }
+
+/* Scroll in both directions, rectangles ---------------------------------------------------- */
+.sui-scroll[data-axes="both"] {
+  overflow: auto;
+}
+.sui-scroll[data-axes="both"] .sui-text {
+  white-space: pre;
+}
+.sui-rectangle {
+  display: block;
+  flex-shrink: 0;
+  align-self: stretch;
+}
