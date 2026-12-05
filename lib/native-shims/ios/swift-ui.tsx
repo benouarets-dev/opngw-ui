@@ -168,7 +168,9 @@ export function Group({ children }: Mods & { children?: ReactNode }) {
 }
 
 export function Spacer({ minLength }: { minLength?: number }) {
-  return <span style={{ flex: 1, minWidth: minLength }} />
+  return (
+    <span className="sui-spacer" style={{ flex: 1, minWidth: minLength }} />
+  )
 }
 
 function Stack({
