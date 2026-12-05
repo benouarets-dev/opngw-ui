@@ -130,7 +130,7 @@ export function SparklineTable<Row>({
   rowKey,
   columns,
   defaultSort,
-  locale = "en",
+  locale = "en-US",
   onRowClick,
   bare = false,
   labels: custom,

@@ -563,7 +563,7 @@ export function BlocklistManager({
   onRemoveAllow,
   now,
   initialNow,
-  locale = "en",
+  locale = "en-US",
   labels: custom,
   className,
 }: {

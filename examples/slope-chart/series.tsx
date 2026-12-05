@@ -13,7 +13,7 @@ export default function SlopeChartSeries() {
       toLabel="2026"
       color="series"
       height={200}
-      formatValue={(v) => `$${v}M`}
+      formatValue={(v) => `€${v}M`}
       items={[
         { key: "a", label: "Compute", before: 4.2, after: 5.8 },
         { key: "b", label: "Storage", before: 3.1, after: 2.9 },

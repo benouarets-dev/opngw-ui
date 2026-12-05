@@ -355,7 +355,7 @@ export function LeadList({
   explain = "popover",
   density = "default",
   locale = "en-US",
-  currency = "USD",
+  currency = "EUR",
   labels: custom,
   className,
 }: {

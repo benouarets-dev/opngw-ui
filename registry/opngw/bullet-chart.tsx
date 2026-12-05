@@ -74,7 +74,7 @@ export function BulletChart({
   orientation = "horizontal",
   compact = false,
   color = "var(--chart-1)",
-  locale = "en",
+  locale = "en-US",
   formatValue,
   bare,
   labels: custom,

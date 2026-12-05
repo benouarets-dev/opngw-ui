@@ -662,7 +662,7 @@ export function RateLimitRules({
   onSave,
   onDelete,
   onToggle,
-  locale = "en",
+  locale = "en-US",
   labels: custom,
   className,
 }: {

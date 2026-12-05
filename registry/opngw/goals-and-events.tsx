@@ -83,7 +83,7 @@ export function GoalsAndEvents({
   defaultSelected,
   onSelectedChange,
   onFilter,
-  locale = "en",
+  locale = "en-US",
   labels: custom,
   className,
 }: {

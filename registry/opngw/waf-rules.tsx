@@ -335,7 +335,7 @@ const valuesAt = (matches: WafMatch[], test: (location: string) => boolean) =>
  */
 export function RequestInspector({
   request,
-  locale = "en",
+  locale = "en-US",
   labels: custom,
 }: {
   request: InspectedRequest
@@ -696,7 +696,7 @@ export function WafRules({
   onRemoveExclusion,
   onTogglePatch,
   onTest,
-  locale = "en",
+  locale = "en-US",
   labels: custom,
   className,
 }: {

@@ -173,7 +173,7 @@ export function SubscriptionPlans({
   onValueChange,
   examplePrice = 3000,
   locale = "en-US",
-  currency = "USD",
+  currency = "EUR",
   labels: custom,
   className,
 }: MoneyFormat & {
@@ -542,7 +542,7 @@ export function SubscriptionPlanPicker({
   onValueChange,
   name,
   locale = "en-US",
-  currency = "USD",
+  currency = "EUR",
   labels: custom,
   className,
 }: MoneyFormat & {

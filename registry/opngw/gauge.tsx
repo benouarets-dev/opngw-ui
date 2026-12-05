@@ -58,7 +58,7 @@ export function Gauge({
   direction = "above",
   variant = "arc",
   formatValue,
-  locale = "en",
+  locale = "en-US",
   unit,
   size = 140,
   thickness = 10,

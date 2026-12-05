@@ -123,7 +123,7 @@ export function BreakdownTable({
   favicon,
   icon,
   title,
-  locale = "en",
+  locale = "en-US",
   labels: custom,
   className,
 }: {

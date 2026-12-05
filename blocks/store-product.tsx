@@ -183,7 +183,7 @@ export default function StoreProductBlock() {
           <ul className="grid gap-3 rounded-xl border p-4 text-sm sm:grid-cols-3">
             <li className="flex items-center gap-2">
               <TruckIcon aria-hidden className="size-4 text-muted-foreground" />{" "}
-              Free over $150
+              Free over €150
             </li>
             <li className="flex items-center gap-2">
               <RotateCcwIcon

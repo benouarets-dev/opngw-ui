@@ -167,7 +167,7 @@ export function DealForecast({
   teamFilter = true,
   now,
   locale = "en-US",
-  currency = "USD",
+  currency = "EUR",
   labels: custom,
   className,
 }: {

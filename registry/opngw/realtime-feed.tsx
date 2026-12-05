@@ -131,7 +131,7 @@ export function RealtimeFeed({
   liveState = "connected",
   favicon,
   onSelectPage,
-  locale = "en",
+  locale = "en-US",
   labels: custom,
   className,
 }: {

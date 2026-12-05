@@ -194,7 +194,7 @@ export function DealPipeline({
   swimlanes = "none",
   showClosed = false,
   locale = "en-US",
-  currency = "USD",
+  currency = "EUR",
   labels: custom,
   className,
 }: {

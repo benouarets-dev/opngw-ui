@@ -285,7 +285,7 @@ export function BotProtection({
   onChange,
   histogram,
   userAgents = [],
-  locale = "en",
+  locale = "en-US",
   labels: custom,
   className,
 }: {

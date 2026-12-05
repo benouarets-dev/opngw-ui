@@ -351,7 +351,7 @@ export function ChartSpecPreview({
   bare = false,
   onSelect,
   isDimmed,
-  locale = "en",
+  locale = "en-US",
   labels: custom,
   className,
 }: {
@@ -774,7 +774,7 @@ export function ChartBuilder({
   onChange,
   types = ["column", "bar", "line", "area", "pie", "table"],
   onSelect,
-  locale = "en",
+  locale = "en-US",
   labels: custom,
   className,
 }: {

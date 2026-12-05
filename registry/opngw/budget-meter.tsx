@@ -105,7 +105,7 @@ export function BudgetMeter({
   title,
   period,
   action,
-  currency = "USD",
+  currency = "EUR",
   warnAt = 0.8,
   loading = false,
   locale,

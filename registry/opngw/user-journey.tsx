@@ -81,7 +81,7 @@ export function UserJourney({
   onEntryChange,
   onSelect,
   height = 420,
-  locale = "en",
+  locale = "en-US",
   labels: custom,
   className,
 }: {

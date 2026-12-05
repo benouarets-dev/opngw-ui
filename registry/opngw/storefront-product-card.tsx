@@ -21,7 +21,7 @@ export interface StorefrontProduct {
   price: number
   /** The old price, struck through, for a sale. */
   compareAt?: number
-  /** "From $28" when variants cost differently. */
+  /** "From €28" when variants cost differently. */
   priceFrom?: boolean
   images: string[]
   imageAlt?: string

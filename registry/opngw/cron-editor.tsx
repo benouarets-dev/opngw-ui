@@ -145,7 +145,7 @@ export function CronEditor({
   name = "schedule",
   presets = CRON_PRESETS,
   now,
-  locale = "en",
+  locale = "en-US",
   labels: custom,
   className,
 }: {

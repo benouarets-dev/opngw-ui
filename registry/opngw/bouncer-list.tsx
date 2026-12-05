@@ -213,7 +213,7 @@ export function BouncerList({
   offlineAfter,
   now,
   initialNow,
-  locale = "en",
+  locale = "en-US",
   labels: custom,
   className,
 }: {

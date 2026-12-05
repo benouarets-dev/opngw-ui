@@ -69,7 +69,7 @@ export default function TradesMobileBlock() {
           <UserAvatar name={me.name} email={me.email!} />
           <div className="min-w-0 flex-1">
             <div className="text-sm font-semibold">
-              {formatDay(TODAY, "en-GB", {
+              {formatDay(TODAY, "en-US", {
                 weekday: "long",
                 day: "numeric",
                 month: "long",

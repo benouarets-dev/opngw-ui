@@ -105,7 +105,7 @@ export function CostBreakdown({
   defaultDimension = "agent",
   onDimensionChange,
   dimensions = ["agent", "model", "project"],
-  currency = "USD",
+  currency = "EUR",
   period,
   action,
   locale,

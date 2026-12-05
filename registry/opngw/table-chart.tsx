@@ -151,7 +151,7 @@ export function TableChart({
   dimmed,
   caption,
   dense = false,
-  locale = "en",
+  locale = "en-US",
   labels: custom,
   className,
 }: {

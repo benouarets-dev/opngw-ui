@@ -38,7 +38,7 @@ export function FunnelChart({
   steps,
   color = "var(--chart-1)",
   formatValue: formatValueProp,
-  locale = "en",
+  locale = "en-US",
   labels: custom,
   className,
 }: {

@@ -121,7 +121,7 @@ export function TreemapCard({
   data,
   color = "var(--chart-1)",
   formatValue: formatValueProp,
-  locale = "en",
+  locale = "en-US",
   loading = false,
   error,
   labels: custom,

@@ -303,7 +303,7 @@ export function CrmRecordTable({
   pageSize = 25,
   density = "default",
   locale = "en-US",
-  currency = "USD",
+  currency = "EUR",
   labels: custom,
   className,
 }: {

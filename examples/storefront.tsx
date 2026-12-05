@@ -546,7 +546,7 @@ export function applyDemoCode(code: string, subtotal: number): ApplyCodeResult {
         code: "SAVE5",
         kind: "discount",
         amount: 500,
-        description: "$5 off",
+        description: "€5 off",
       },
     }
   if (c === "6006123456789012")
@@ -878,7 +878,7 @@ export function StoreShell({
   return (
     <div className="relative min-h-svh bg-background">
       <p className="bg-foreground py-1.5 text-center text-xs text-background">
-        Free shipping on orders over $150 · 30-day returns
+        Free shipping on orders over €150 · 30-day returns
       </p>
       <SiteHeader
         brand={
@@ -915,7 +915,7 @@ export function StoreShell({
               onSubmit={() => undefined}
               onNavigate={() => undefined}
               locale="en-US"
-              currency="USD"
+              currency="EUR"
             />
             <CartButton
               count={cart.count}

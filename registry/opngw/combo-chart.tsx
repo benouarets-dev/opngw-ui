@@ -58,7 +58,7 @@ export function ComboChart({
   stackBars = false,
   curve = "monotone",
   showDots = false,
-  locale = "en",
+  locale = "en-US",
   formatValue,
   height = 288,
   bare,

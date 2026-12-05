@@ -327,7 +327,7 @@ export function formatMoney(
   amount: number,
   {
     locale = "en-US",
-    currency = "USD",
+    currency = "EUR",
     compact = false,
   }: { locale?: string; currency?: string; compact?: boolean } = {}
 ): string {

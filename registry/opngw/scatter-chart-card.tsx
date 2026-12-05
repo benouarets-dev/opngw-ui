@@ -68,7 +68,7 @@ export function ScatterChartCard({
   yLabel,
   formatX: formatXProp,
   formatY: formatYProp,
-  locale = "en",
+  locale = "en-US",
   legend = series.length > 1,
   loading = false,
   error,

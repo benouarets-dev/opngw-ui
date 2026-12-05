@@ -162,7 +162,7 @@ export function WebhookSettings({
   collections = [],
   onTest,
   onRedeliver,
-  locale = "en",
+  locale = "en-US",
   labels: custom,
   className,
 }: {

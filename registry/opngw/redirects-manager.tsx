@@ -267,7 +267,7 @@ export function RedirectsManager({
   defaultRules = [],
   onChange,
   brokenLinks = [],
-  locale = "en",
+  locale = "en-US",
   labels: custom,
   className,
 }: {

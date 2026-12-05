@@ -210,7 +210,7 @@ export function AttackMap({
   maxFlows = 12,
   now,
   initialNow,
-  locale = "en",
+  locale = "en-US",
   labels: custom,
   className,
 }: {

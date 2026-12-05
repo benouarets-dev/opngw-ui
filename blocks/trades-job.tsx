@@ -175,11 +175,11 @@ export default function TradesJobBlock() {
               <dl className="grid grid-cols-2 gap-4 text-sm sm:grid-cols-4">
                 <div>
                   <dt className="text-xs text-muted-foreground">Start</dt>
-                  <dd>{formatDay(job.start!, "en-GB")}</dd>
+                  <dd>{formatDay(job.start!, "en-US")}</dd>
                 </div>
                 <div>
                   <dt className="text-xs text-muted-foreground">Due</dt>
-                  <dd>{formatDay(job.due!, "en-GB")}</dd>
+                  <dd>{formatDay(job.due!, "en-US")}</dd>
                 </div>
                 <div>
                   <dt className="text-xs text-muted-foreground">Hours</dt>
@@ -221,7 +221,7 @@ export default function TradesJobBlock() {
                       className="size-4 text-muted-foreground"
                       aria-hidden
                     />
-                    {formatDay(d, "en-GB", {
+                    {formatDay(d, "en-US", {
                       weekday: "long",
                       day: "numeric",
                       month: "long",

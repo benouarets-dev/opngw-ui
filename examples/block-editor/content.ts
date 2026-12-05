@@ -153,7 +153,7 @@ export const LAUNCH_PAGE: JSONContent = {
     table(
       ["Plan", "Included requests", "Then"],
       ["Hobby", "100k / month", "Paused"],
-      ["Pro", "10M / month", "$0.30 per million"],
+      ["Pro", "10M / month", "€0.30 per million"],
       ["Enterprise", "Custom", "Committed use"]
     ),
     heading(2, "Deploy"),

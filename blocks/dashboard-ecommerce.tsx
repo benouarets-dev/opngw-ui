@@ -137,7 +137,7 @@ function EcommerceWidgets() {
         description="Last 400 orders"
         values={orderValues}
         binChoices={[8, 12, 20]}
-        formatValue={(v) => `$${Math.round(v)}`}
+        formatValue={(v) => `€${Math.round(v)}`}
       />
       <ProgressRings
         className="col-span-12 lg:col-span-6"

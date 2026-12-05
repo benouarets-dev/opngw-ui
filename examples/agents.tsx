@@ -84,7 +84,7 @@ export const AGENTS: AgentSummary[] = [
     reportsTo: "atlas",
     currentTask: {
       key: "FRN-31",
-      title: "Raise the marketing budget to $400",
+      title: "Raise the marketing budget to €400",
       href: "/tasks/FRN-31",
     },
     spend: 41.2,
@@ -156,7 +156,7 @@ export const AGENTS: AgentSummary[] = [
     },
     spend: 201.5,
     budget: 200,
-    error: "Budget reached: hard stop at $200.00",
+    error: "Budget reached: hard stop at €200.00",
     lastRunAt: "2026-12-05T09:40:00Z",
   },
   {
@@ -474,7 +474,7 @@ export const MODEL_OPTIONS = MODELS.map((m) => ({
   id: m.id,
   label: m.label,
   note: m.note,
-  price: `$${m.input} / $${m.output} per 1M tokens`,
+  price: `€${m.input} / $${m.output} per 1M tokens`,
 }))
 
 /** The saved configuration of Pixel, the frontend engineer. */
@@ -534,7 +534,7 @@ export const ACTIVITY: ActivityDay[] = [
       {
         id: "e4",
         actor: { name: "Rivet", email: "rivet@agents.fernhill.example" },
-        action: "was stopped at its budget of $200.00",
+        action: "was stopped at its budget of €200.00",
         time: "09:40",
       },
       {

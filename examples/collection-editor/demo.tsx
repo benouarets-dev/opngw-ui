@@ -3,7 +3,7 @@
 import { CollectionEditor } from "@/components/opngw/collection-editor"
 import { COLLECTION_PRODUCTS, CURRENCY, LOCALE } from "@/examples/commerce"
 
-/** An automated sale collection (tag is "sale" or price below $30): change a condition and watch the products update. */
+/** An automated sale collection (tag is "sale" or price below €30): change a condition and watch the products update. */
 export default function CollectionEditorDemo() {
   return (
     <CollectionEditor

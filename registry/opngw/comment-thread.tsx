@@ -333,7 +333,7 @@ export function CommentThread({
   onDelete,
   onReact,
   readOnly = false,
-  locale = "en",
+  locale = "en-US",
   labels: custom,
   reactionLabels,
   className,

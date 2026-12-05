@@ -122,7 +122,7 @@ export function Histogram({
   showMedian = true,
   highlight,
   highlightLabel,
-  locale = "en",
+  locale = "en-US",
   formatValue,
   height = 256,
   bare,

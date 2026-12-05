@@ -107,7 +107,7 @@ export function AlertList({
   pageSize = 25,
   now,
   initialNow,
-  locale = "en",
+  locale = "en-US",
   labels: custom,
   className,
 }: {

@@ -245,7 +245,7 @@ export function AgentName({
 /** Money as the agents items show it: "$12.40", and "<$0.01" for tiny amounts. */
 export function formatCost(
   value: number,
-  currency = "USD",
+  currency = "EUR",
   locale?: string
 ): string {
   const format = new Intl.NumberFormat(locale ?? "en-US", {

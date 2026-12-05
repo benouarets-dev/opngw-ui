@@ -355,7 +355,7 @@ export function formatBytes(bytes: number): string {
 /** A short date-time of an ISO string in a locale (UTC, so server and client agree). */
 export function formatDateTime(
   iso: string | undefined,
-  locale = "en",
+  locale = "en-US",
   withTime = true
 ): string {
   if (!iso) return ""

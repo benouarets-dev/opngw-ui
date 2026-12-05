@@ -21,7 +21,7 @@ import { chat, rooms } from "@/examples/use-cases"
 import { MockLink } from "./mock"
 
 const time = () =>
-  new Intl.DateTimeFormat("en-GB", {
+  new Intl.DateTimeFormat("en-US", {
     hour: "2-digit",
     minute: "2-digit",
   }).format(new Date())

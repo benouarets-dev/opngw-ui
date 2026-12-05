@@ -69,7 +69,7 @@ export function SlopeChart({
   toLabel,
   color = "direction",
   highlighted,
-  locale = "en",
+  locale = "en-US",
   formatValue,
   height = 280,
   bare,

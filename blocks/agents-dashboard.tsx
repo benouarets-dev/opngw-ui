@@ -57,9 +57,9 @@ export default function AgentsDashboardBlock() {
             label: "Spend this month",
             value: new Intl.NumberFormat("en-US", {
               style: "currency",
-              currency: "USD",
+              currency: "EUR",
             }).format(spend),
-            hint: "of $1,800.00",
+            hint: "of €1,800.00",
           },
         ]}
       />

@@ -189,7 +189,7 @@ export const GOALS: GoalNode[] = [
       {
         id: "g-runway",
         kind: "goal",
-        title: "Keep monthly spend under $2,000",
+        title: "Keep monthly spend under €2,000",
         owner: who("ledger"),
         status: "on_track",
         due: "2026-12-31",
@@ -481,7 +481,7 @@ export const AGENT_TASKS: AgentTask[] = [
     due: "Dec 4",
     overdue: true,
   }),
-  t("FRN-31", "Raise the marketing budget to $400", "todo", "ledger", {
+  t("FRN-31", "Raise the marketing budget to €400", "todo", "ledger", {
     goal: "Spend",
     blocked: true,
     priority: "high",

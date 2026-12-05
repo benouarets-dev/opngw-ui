@@ -283,7 +283,7 @@ const EVENT_TONE: Partial<
 export function formatEnvelopeTime(iso: string): string {
   const date = new Date(iso)
   if (Number.isNaN(date.getTime())) return iso
-  return `${date.toLocaleString("en-GB", {
+  return `${date.toLocaleString("en-US", {
     day: "numeric",
     month: "short",
     year: "numeric",
@@ -294,7 +294,7 @@ export function formatEnvelopeTime(iso: string): string {
 }
 
 function formatDay(iso: string) {
-  return new Date(iso).toLocaleDateString("en-GB", {
+  return new Date(iso).toLocaleDateString("en-US", {
     weekday: "long",
     day: "numeric",
     month: "long",

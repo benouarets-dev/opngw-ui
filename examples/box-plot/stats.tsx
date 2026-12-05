@@ -9,7 +9,7 @@ export default function BoxPlotStats() {
       className="w-full max-w-xl"
       title="Order value by channel"
       showOutliers={false}
-      formatValue={(v) => `$${Math.round(v)}`}
+      formatValue={(v) => `€${Math.round(v)}`}
       groups={[
         {
           key: "web",

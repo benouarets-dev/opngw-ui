@@ -78,7 +78,7 @@ export function AnalyticsOverview({
   live,
   liveState = "connected",
   previousLabel = "previous period",
-  locale = "en",
+  locale = "en-US",
   labels: custom,
   className,
 }: {

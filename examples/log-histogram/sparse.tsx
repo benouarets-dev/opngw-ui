@@ -20,7 +20,7 @@ export default function LogHistogramSparse() {
         buckets={days}
         okLabel="Builds"
         errorLabel="Failed"
-        locale="en"
+        locale="en-US"
         label="Builds over two weeks"
       />
     </div>

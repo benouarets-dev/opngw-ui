@@ -18,7 +18,7 @@ export default function MultiBarChartHorizontal() {
       data={revenueByPlan.slice(6)}
       categoryKey="month"
       series={PLAN_SERIES}
-      formatValue={(v) => `$${v}k`}
+      formatValue={(v) => `€${v}k`}
       showTotals
       selected={selected}
       onSelect={(m) => setSelected((s) => (s === m ? null : m))}

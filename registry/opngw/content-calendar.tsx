@@ -89,7 +89,7 @@ export function ContentCalendar({
   defaultMonth,
   onMonthChange,
   today,
-  locale = "en",
+  locale = "en-US",
   weekStartsOn = 1,
   maxPerDay = 3,
   labels: custom,

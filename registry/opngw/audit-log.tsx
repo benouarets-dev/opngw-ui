@@ -122,7 +122,7 @@ export function AuditLog({
   total: totalProp,
   onPageChange,
   onExport,
-  locale = "en",
+  locale = "en-US",
   timeZone = "UTC",
   loading = false,
   error,

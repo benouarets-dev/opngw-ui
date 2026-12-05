@@ -89,7 +89,7 @@ export function UptimeBars({
   label,
   days,
   uptime: fixedUptime,
-  locale = "en",
+  locale = "en-US",
   legend = false,
   labels: custom,
   className,

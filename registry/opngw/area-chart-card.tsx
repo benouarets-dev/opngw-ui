@@ -66,7 +66,7 @@ export function AreaChartCard({
   series: seriesProp,
   mode = "stacked",
   curve = "monotone",
-  locale = "en",
+  locale = "en-US",
   formatValue,
   height = 288,
   showAxis,

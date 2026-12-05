@@ -10,7 +10,7 @@ const rows = revenueByPlan.map((r) => ({
   selfServe: r.starter + r.pro,
 }))
 
-/** Stacked revenue by plan with the self-serve subtotal as a line, all in USD thousands. */
+/** Stacked revenue by plan with the self-serve subtotal as a line, all in EUR thousands. */
 export default function ComboChartStacked() {
   return (
     <ComboChart
@@ -20,7 +20,7 @@ export default function ComboChartStacked() {
       data={rows}
       categoryKey="month"
       stackBars
-      formatValue={(v) => `$${v}k`}
+      formatValue={(v) => `€${v}k`}
       series={[
         { key: "business", label: "Business", type: "bar" },
         { key: "enterprise", label: "Enterprise", type: "bar" },

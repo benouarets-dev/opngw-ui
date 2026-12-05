@@ -104,7 +104,7 @@ export function SectionBlog({
   description,
   posts,
   actions,
-  locale = "en",
+  locale = "en-US",
   linkAs,
   labels: custom,
   className,

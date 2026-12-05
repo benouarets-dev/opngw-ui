@@ -59,7 +59,7 @@ export function DotPlot({
   variant = "dot",
   series: seriesProp,
   domain,
-  locale = "en",
+  locale = "en-US",
   formatValue,
   bare,
   labels: custom,

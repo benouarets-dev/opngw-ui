@@ -139,7 +139,7 @@ export function AgentCard({
       </article>
     )
   }
-  const currency = agent.currency ?? "USD"
+  const currency = agent.currency ?? "EUR"
   const spend = agent.spend ?? 0
   const share = agent.budget ? spend / agent.budget : 0
   const tone = budgetTone(spend, agent.budget, warnAt)

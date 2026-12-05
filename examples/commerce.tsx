@@ -38,7 +38,7 @@ import type {
 export const TODAY = "2026-11-20"
 export const NOW = "2026-11-20T09:30:00Z"
 export const LOCALE = "en-US"
-export const CURRENCY = "USD"
+export const CURRENCY = "EUR"
 
 /** The image of a catalogue product. */
 export const img = (slug: string) => `/examples/commerce/${slug}.svg`
@@ -510,7 +510,7 @@ export const DEMO_ORDER: Order = {
     {
       id: "d-e3",
       at: daysAgo(1, 9, 14),
-      text: "Payment of $269.74 captured on Visa •••• 4242.",
+      text: "Payment of €269.74 captured on Visa •••• 4242.",
     },
     {
       id: "d-e2",

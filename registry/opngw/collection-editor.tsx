@@ -261,7 +261,7 @@ export function CollectionEditor({
   onValueChange,
   products,
   locale = "en-US",
-  currency = "USD",
+  currency = "EUR",
   labels: custom,
   className,
 }: MoneyFormat & {

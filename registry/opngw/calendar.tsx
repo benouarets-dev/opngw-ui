@@ -197,7 +197,7 @@ export function Calendar({
   max,
   disabled,
   weekStartsOn,
-  locale = "en",
+  locale = "en-US",
   today: todayProp,
   name,
   autoFocus = false,

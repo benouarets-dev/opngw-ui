@@ -27,12 +27,12 @@ export const MONTHS = [
 
 export const usd = new Intl.NumberFormat("en", {
   style: "currency",
-  currency: "USD",
+  currency: "EUR",
   maximumFractionDigits: 0,
 })
 export const usdCompact = new Intl.NumberFormat("en", {
   style: "currency",
-  currency: "USD",
+  currency: "EUR",
   notation: "compact",
   maximumFractionDigits: 1,
 })
@@ -45,7 +45,7 @@ export const pct = new Intl.NumberFormat("en", {
   maximumFractionDigits: 1,
 })
 
-/** Revenue by plan per month (USD k). */
+/** Revenue by plan per month (EUR k). */
 export const revenueByPlan = MONTHS.map((month, i) => ({
   month,
   starter: Math.round(42 + i * 1.6 + noise(i) * 6),
@@ -127,7 +127,7 @@ export const latencySamples = [
   ),
 }))
 
-/** Order values in USD (histogram). */
+/** Order values in EUR (histogram). */
 export const orderValues = Array.from({ length: 400 }, (_, i) =>
   Math.round(
     20 +
@@ -247,7 +247,7 @@ export const kpiTargets = [
   {
     key: "revenue",
     label: "Revenue",
-    unit: "USD k",
+    unit: "EUR k",
     value: 1_840,
     target: 2_000,
     ranges: [1_200, 1_700, 2_200],
@@ -478,7 +478,7 @@ export const builderDatasets = [
         key: "revenue",
         label: "Revenue",
         role: "measure" as const,
-        unit: "USD",
+        unit: "EUR",
       },
       {
         key: "orders",

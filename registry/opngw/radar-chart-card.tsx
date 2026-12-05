@@ -58,7 +58,7 @@ export function RadarChartCard({
   grid = "polygon",
   showDots = false,
   domain = [0, 100],
-  locale = "en",
+  locale = "en-US",
   formatValue,
   height = 300,
   bare,

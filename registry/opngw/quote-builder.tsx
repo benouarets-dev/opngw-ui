@@ -1722,7 +1722,7 @@ export function QuoteBuilder({
           options={{ de: "DE", en: "EN" }}
           titles={labels.languages}
           onChange={(language) =>
-            update({ language, locale: language === "en" ? "en-GB" : "de-DE" })
+            update({ language, locale: language === "en" ? "en-US" : "de-DE" })
           }
         />
         <div className="ml-auto flex flex-wrap items-center gap-1.5">

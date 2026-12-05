@@ -118,7 +118,7 @@ export function DuplicateMerge({
   layout = "columns",
   defaultOnlyConflicts = false,
   locale = "en-US",
-  currency = "USD",
+  currency = "EUR",
   labels: custom,
   className,
 }: {
