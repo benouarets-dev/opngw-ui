@@ -263,6 +263,23 @@ export const NATIVE_COMPONENTS: NativeComponent[] = [
     ios: "Rows with the redacted placeholder modifier",
     android: "Muted bars",
   },
+  {
+    name: "radio-group",
+    title: "Radio group",
+    exports: ["RadioGroup"],
+    description:
+      "One choice from a few options, each with an optional description.",
+    ios: "Picker in the inline style (checkmark rows)",
+    android: "ListItems with a RadioButton",
+  },
+  {
+    name: "toast",
+    title: "Toast",
+    exports: ["Toast"],
+    description: "A short confirmation near the bottom that hides itself.",
+    ios: "Liquid Glass capsule that fades in and hides itself",
+    android: "Material 3 Snackbar",
+  },
 ]
 
 export function getNativeComponent(name: string) {
