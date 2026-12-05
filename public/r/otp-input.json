@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "otp-input",
+  "title": "OTP input",
+  "description": "A one-time code in single boxes: auto-advance, paste of the whole code, numeric or alphanumeric.",
+  "registryDependencies": [
+    "input-otp"
+  ],
+  "files": [
+    {
+      "path": "registry/opngw/otp-input.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nimport {\n  InputOTP,\n  InputOTPGroup,\n  InputOTPSeparator,\n  InputOTPSlot,\n} from \"@/components/ui/input-otp\"\nimport { cn } from \"@/lib/utils\"\n\nconst PATTERNS = {\n  numeric: \"^\\\\d+$\",\n  alphanumeric: \"^[a-zA-Z0-9]+$\",\n} as const\n\nconst SIZES = {\n  sm: \"size-7 text-sm\",\n  default: \"size-9 text-base\",\n  lg: \"size-11 text-lg\",\n} as const\n\n/**\n * A one-time code in single boxes: typing moves to the next box, pasting fills them all, and the\n * browser can offer a code from SMS (`autocomplete=\"one-time-code\"`). Numeric or alphanumeric\n * (upper-cased); `onComplete` runs once every box is filled.\n */\nexport function OtpInput({\n  length = 6,\n  mode = \"numeric\",\n  groupSize,\n  value: valueProp,\n  defaultValue = \"\",\n  onValueChange,\n  onComplete,\n  name,\n  id,\n  disabled,\n  required,\n  autoFocus,\n  \"aria-invalid\": invalid,\n  \"aria-describedby\": describedBy,\n  \"aria-labelledby\": labelledBy,\n  \"aria-label\": ariaLabel,\n  size = \"default\",\n  className,\n}: {\n  /** The number of boxes. */\n  length?: number\n  mode?: \"numeric\" | \"alphanumeric\"\n  /** Boxes per group, with a dash between groups (e.g. 3 for “123–456”). */\n  groupSize?: number\n  /** Leave undefined for an uncontrolled field. */\n  value?: string\n  defaultValue?: string\n  onValueChange?: (value: string) => void\n  onComplete?: (code: string) => void\n  name?: string\n  id?: string\n  disabled?: boolean\n  required?: boolean\n  autoFocus?: boolean\n  \"aria-invalid\"?: boolean\n  \"aria-describedby\"?: string\n  \"aria-labelledby\"?: string\n  \"aria-label\"?: string\n  size?: keyof typeof SIZES\n  className?: string\n}) {\n  const [inner, setInner] = React.useState(defaultValue)\n  const value = valueProp ?? inner\n  const per = groupSize && groupSize > 0 ? groupSize : length\n  const groups = Array.from({ length: Math.ceil(length / per) }, (_, g) =>\n    Array.from(\n      { length: Math.min(per, length - g * per) },\n      (_, i) => g * per + i\n    )\n  )\n  return (\n    <InputOTP\n      data-slot=\"otp-input\"\n      id={id}\n      name={name}\n      maxLength={length}\n      value={value}\n      pattern={PATTERNS[mode]}\n      inputMode={mode === \"numeric\" ? \"numeric\" : \"text\"}\n      autoComplete=\"one-time-code\"\n      pasteTransformer={(text) =>\n        text.replace(/[\\s-]/g, \"\").toUpperCase().slice(0, length)\n      }\n      onChange={(next) => {\n        const code = next.toUpperCase()\n        if (valueProp === undefined) setInner(code)\n        onValueChange?.(code)\n      }}\n      onComplete={(code: string) => onComplete?.(code.toUpperCase())}\n      disabled={disabled}\n      required={required}\n      autoFocus={autoFocus}\n      aria-invalid={invalid || undefined}\n      aria-describedby={describedBy}\n      aria-labelledby={labelledBy}\n      aria-label={ariaLabel}\n      containerClassName={cn(\"gap-2\", className)}\n    >\n      {groups.map((slots, g) => (\n        <React.Fragment key={g}>\n          {g > 0 && <InputOTPSeparator className=\"text-muted-foreground\" />}\n          <InputOTPGroup>\n            {slots.map((index) => (\n              <InputOTPSlot\n                key={index}\n                index={index}\n                aria-invalid={invalid || undefined}\n                className={cn(\n                  SIZES[size],\n                  \"font-medium uppercase tabular-nums\"\n                )}\n              />\n            ))}\n          </InputOTPGroup>\n        </React.Fragment>\n      ))}\n    </InputOTP>\n  )\n}\n",
+      "type": "registry:ui",
+      "target": "@components/opngw/otp-input.tsx"
+    }
+  ],
+  "categories": [
+    "forms"
+  ],
+  "type": "registry:ui"
+}

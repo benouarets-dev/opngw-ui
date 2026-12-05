@@ -10,6 +10,11 @@ export interface Binding {
    * e.g. a resource that has no page); without a target the resource is external.
    */
   target?: { label: React.ReactNode; href?: string; icon?: LucideIcon }
+  /**
+   * The id of the resource node it points to in the application diagram (`AppDiagram`'s
+   * `resources`); without it the diagram derives the node from `target` and `kind`.
+   */
+  resource?: string
 }
 
 export interface BindingGroup {
