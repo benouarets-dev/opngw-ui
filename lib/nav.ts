@@ -171,6 +171,7 @@ const NATIVE_GROUPS: { title: string; names: string[] }[] = [
     names: [
       "button",
       "menu-button",
+      "share-button",
       "icon-button",
       "fab",
       "segmented-control",
@@ -204,6 +205,7 @@ const NATIVE_GROUPS: { title: string; names: string[] }[] = [
       "detail-list",
       "metric-tile",
       "metric-row",
+      "sparkline",
       "timeline",
       "code-block",
       "avatar",
