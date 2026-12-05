@@ -1,0 +1,36 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "trend-badge",
+  "title": "Trend badge",
+  "description": "A change against a previous period: arrow and value, green or red by whether up or down is good, with the direction and verdict for screen readers.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/opngw/trend-badge.tsx",
+      "content": "import { ArrowDownRightIcon, ArrowUpRightIcon, MinusIcon } from \"lucide-react\"\n\nimport { cn } from \"@/lib/utils\"\n\n/** Which way a figure moved against the previous period. */\nexport type TrendDirection = \"up\" | \"down\" | \"flat\"\n\n/** The screen-reader texts of a trend badge. */\nexport interface TrendBadgeLabels {\n  up: string\n  down: string\n  flat: string\n  better: string\n  worse: string\n}\n\nexport const TREND_BADGE_LABELS: TrendBadgeLabels = {\n  up: \"Up\",\n  down: \"Down\",\n  flat: \"Unchanged\",\n  better: \"better\",\n  worse: \"worse\",\n}\n\n/**\n * A change against a previous period: an arrow for the direction and the formatted change, green\n * when the move is good and red when it is bad. Whether up is good comes from `goodDirection`\n * (errors and latency are good going down). Screen readers hear the direction and the verdict, so\n * colour is never the only cue.\n */\nexport function TrendBadge({\n  value,\n  direction,\n  goodDirection = \"up\",\n  variant = \"text\",\n  labels: custom,\n  className,\n}: {\n  /** The formatted change, e.g. \"12 %\" or \"+340\". */\n  value: React.ReactNode\n  direction: TrendDirection\n  /** The direction that counts as an improvement; `\"none\"` keeps the badge neutral. */\n  goodDirection?: \"up\" | \"down\" | \"none\"\n  /** `pill` puts the change on a tinted background. */\n  variant?: \"text\" | \"pill\"\n  labels?: Partial<TrendBadgeLabels>\n  className?: string\n}) {\n  const labels = { ...TREND_BADGE_LABELS, ...custom }\n  const verdict =\n    direction === \"flat\" || goodDirection === \"none\"\n      ? undefined\n      : direction === goodDirection\n        ? \"better\"\n        : \"worse\"\n  const Icon =\n    direction === \"up\"\n      ? ArrowUpRightIcon\n      : direction === \"down\"\n        ? ArrowDownRightIcon\n        : MinusIcon\n  return (\n    <span\n      data-slot=\"trend-badge\"\n      data-direction={direction}\n      data-verdict={verdict}\n      className={cn(\n        \"inline-flex items-center gap-0.5 text-xs font-medium tabular-nums\",\n        verdict === \"better\" && \"text-success\",\n        verdict === \"worse\" && \"text-destructive\",\n        !verdict && \"text-muted-foreground\",\n        variant === \"pill\" && \"rounded-full px-1.5 py-0.5\",\n        variant === \"pill\" && verdict === \"better\" && \"bg-success/10\",\n        variant === \"pill\" && verdict === \"worse\" && \"bg-destructive/10\",\n        variant === \"pill\" && !verdict && \"bg-muted\",\n        className\n      )}\n    >\n      <Icon className=\"size-3.5\" aria-hidden />\n      <span className=\"sr-only\">{labels[direction]} </span>\n      {value}\n      {verdict && <span className=\"sr-only\">, {labels[verdict]}</span>}\n    </span>\n  )\n}\n",
+      "type": "registry:ui",
+      "target": "@components/opngw/trend-badge.tsx"
+    }
+  ],
+  "cssVars": {
+    "theme": {
+      "color-success": "var(--success)",
+      "color-warning": "var(--warning)"
+    },
+    "light": {
+      "success": "oklch(0.596 0.145 163.225)",
+      "warning": "oklch(0.666 0.179 58.318)"
+    },
+    "dark": {
+      "success": "oklch(0.696 0.17 162.48)",
+      "warning": "oklch(0.769 0.188 70.08)"
+    }
+  },
+  "categories": [
+    "dashboards"
+  ],
+  "type": "registry:ui"
+}

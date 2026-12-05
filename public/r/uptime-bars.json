@@ -1,0 +1,35 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "uptime-bars",
+  "title": "Uptime bars",
+  "description": "A status-page row of 90 daily bars in green, amber or red with the overall uptime and a tooltip of date, state and incident per day.",
+  "registryDependencies": [
+    "tooltip"
+  ],
+  "files": [
+    {
+      "path": "registry/opngw/uptime-bars.tsx",
+      "content": "\"use client\"\n\nimport {\n  Tooltip,\n  TooltipContent,\n  TooltipTrigger,\n} from \"@/components/ui/tooltip\"\nimport { cn } from \"@/lib/utils\"\n\n/** The state of one day. `none`: not monitored yet. */\nexport type UptimeStatus = \"up\" | \"degraded\" | \"down\" | \"none\"\n\n/** One day of the history. */\nexport interface UptimeDay {\n  /** `YYYY-MM-DD`. */\n  date: string\n  status: UptimeStatus\n  /** Share of the day the service was up, 0–1. */\n  uptime?: number\n  /** e.g. the incident of the day. */\n  note?: string\n}\n\n/** The texts of the uptime bars. */\nexport interface UptimeBarsLabels {\n  status: Record<UptimeStatus, string>\n  /** Under the left end: `{n}` days. */\n  ago: string\n  today: string\n  /** Next to the overall figure. */\n  uptime: string\n  /** Accessible name of the bar row: `{label}`. */\n  list: string\n}\n\nexport const UPTIME_BARS_LABELS: UptimeBarsLabels = {\n  status: {\n    up: \"Operational\",\n    degraded: \"Degraded\",\n    down: \"Outage\",\n    none: \"No data\",\n  },\n  ago: \"{n} days ago\",\n  today: \"Today\",\n  uptime: \"uptime\",\n  list: \"{label}, daily status\",\n}\n\nconst BAR: Record<UptimeStatus, string> = {\n  up: \"bg-success\",\n  degraded: \"bg-warning\",\n  down: \"bg-destructive\",\n  none: \"bg-muted\",\n}\n\nconst percent = new Intl.NumberFormat(\"en\", {\n  style: \"percent\",\n  maximumFractionDigits: 2,\n})\n\n/**\n * A status-page row: the service's name and overall uptime, then one bar per day (90 by default)\n * in green, amber or red, with a tooltip of the date, state, uptime and incident note per day.\n * The bar row is a list whose items carry the same text, so the history does not rest on colour.\n * Dates are read as UTC.\n */\nexport function UptimeBars({\n  label,\n  days,\n  uptime: fixedUptime,\n  locale = \"en\",\n  labels: custom,\n  className,\n}: {\n  /** The service, e.g. \"API\". */\n  label: React.ReactNode\n  /** Oldest first. */\n  days: UptimeDay[]\n  /** The overall figure; defaults to the mean of the days with an `uptime`. */\n  uptime?: number\n  /** BCP 47 locale of the dates. */\n  locale?: string\n  labels?: Partial<UptimeBarsLabels>\n  className?: string\n}) {\n  const labels = { ...UPTIME_BARS_LABELS, ...custom }\n  const measured = days.filter((d) => d.uptime !== undefined)\n  const overall =\n    fixedUptime ??\n    (measured.length\n      ? measured.reduce((s, d) => s + (d.uptime ?? 0), 0) / measured.length\n      : undefined)\n  const date = new Intl.DateTimeFormat(locale, {\n    dateStyle: \"medium\",\n    timeZone: \"UTC\",\n  })\n  const name = typeof label === \"string\" ? label : \"\"\n  return (\n    <div\n      data-slot=\"uptime-bars\"\n      className={cn(\"flex flex-col gap-2\", className)}\n    >\n      <div className=\"flex items-baseline gap-2 text-sm\">\n        <span className=\"min-w-0 flex-1 truncate font-medium\">{label}</span>\n        {overall !== undefined && (\n          <span className=\"text-muted-foreground tabular-nums\">\n            {percent.format(overall)} {labels.uptime}\n          </span>\n        )}\n      </div>\n      <ul\n        aria-label={labels.list.replace(\"{label}\", name)}\n        className=\"flex h-8 gap-px sm:gap-0.5\"\n      >\n        {days.map((d) => {\n          const text = [\n            date.format(Date.parse(`${d.date}T00:00:00Z`)),\n            labels.status[d.status],\n            d.uptime !== undefined ? percent.format(d.uptime) : undefined,\n            d.note,\n          ]\n            .filter(Boolean)\n            .join(\" · \")\n          return (\n            <Tooltip key={d.date}>\n              <TooltipTrigger\n                render={\n                  <li\n                    aria-label={text}\n                    className={cn(\n                      \"h-full min-w-0.5 flex-1 rounded-[2px] hover:opacity-80\",\n                      BAR[d.status]\n                    )}\n                  />\n                }\n              />\n              <TooltipContent>{text}</TooltipContent>\n            </Tooltip>\n          )\n        })}\n      </ul>\n      <div className=\"flex justify-between text-xs text-muted-foreground\">\n        <span>{labels.ago.replace(\"{n}\", String(days.length))}</span>\n        <span>{labels.today}</span>\n      </div>\n    </div>\n  )\n}\n",
+      "type": "registry:ui",
+      "target": "@components/opngw/uptime-bars.tsx"
+    }
+  ],
+  "cssVars": {
+    "theme": {
+      "color-success": "var(--success)",
+      "color-warning": "var(--warning)"
+    },
+    "light": {
+      "success": "oklch(0.596 0.145 163.225)",
+      "warning": "oklch(0.666 0.179 58.318)"
+    },
+    "dark": {
+      "success": "oklch(0.696 0.17 162.48)",
+      "warning": "oklch(0.769 0.188 70.08)"
+    }
+  },
+  "categories": [
+    "dashboards"
+  ],
+  "type": "registry:ui"
+}
