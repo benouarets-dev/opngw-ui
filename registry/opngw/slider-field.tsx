@@ -179,7 +179,7 @@ export function SliderField({
             max={max}
             step={step}
             disabled={disabled}
-            locale={locale}
+            locale={locale ?? "en-US"}
             format={format}
             aria-invalid={invalid || undefined}
             aria-describedby={describedBy}

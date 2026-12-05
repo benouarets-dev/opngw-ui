@@ -148,6 +148,9 @@ export const TIME_TRACKER_LABELS: TimeTrackerLabels = {
   invalid: "The end must be after the start.",
 }
 
+// A stable default: a fresh [] on every render would reset the entries state in a loop.
+const NO_ENTRIES: TimeEntry[] = []
+
 /**
  * Clock in and out on a job with a running timer (a ticking `useSyncExternalStore` clock, no
  * effects), switch between work, travel and break, and add or remove entries by hand. Shows the
@@ -157,7 +160,7 @@ export const TIME_TRACKER_LABELS: TimeTrackerLabels = {
 export function TimeTracker({
   employee,
   jobs = [],
-  entries: entriesProp = [],
+  entries: entriesProp = NO_ENTRIES,
   onEntriesChange,
   day,
   timeZone = "Europe/Berlin",

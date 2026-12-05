@@ -262,6 +262,7 @@ export function TaxSettings({
           </CardHeader>
           <CardContent className="flex flex-col gap-3 text-sm">
             <Progress
+              locale={locale}
               value={Math.min(100, (euDistanceSales / ossThreshold) * 100)}
               aria-label={labels.ossTitle}
             />
