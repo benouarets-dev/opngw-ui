@@ -86,7 +86,8 @@ The items are listed in `registry.json` and documented on [ui.opngw.com](https:/
   retention cohorts, user journey (SVG Sankey), website switcher, site settings with tracking
   snippet; website, realtime and funnels & retention blocks.
 - **Activity:** activity feed, notification center.
-- **Developer tools:** JSON viewer, diff viewer, tree view.
+- **Developer tools:** JSON viewer, diff viewer, tree view, browser live view (Browser Run screencast
+  with input forwarding).
 - **Databases:** data browser, SQL editor and result, database explorer, database studio (Prisma /
   Drizzle Studio style: grid with buffered edits, filter bar, relations, schema diagram; blocks).
 - **Trades:** job card and job board (Kanban and list along the job pipeline), dispatch board

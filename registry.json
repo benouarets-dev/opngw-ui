@@ -10230,6 +10230,37 @@
           "target": "@components/opngw/consent-banner.tsx"
         }
       ]
+    },
+    {
+      "name": "browser-live-view",
+      "type": "registry:ui",
+      "title": "Browser live view",
+      "description": "Live View of a Browser Run session: the headless Chromium's screencast over a WebSocket on a canvas, with tabs, address bar, back/forward/reload, device sizes and full screen; in interactive mode mouse, wheel, touch, keys and paste go to the page (audited), with focus capture released by Escape twice; reconnect countdown, stale, ended and link-expired states.",
+      "categories": [
+        "developer"
+      ],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "dropdown-menu",
+        "input",
+        "tooltip"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/opngw/browser-live-view.tsx",
+          "type": "registry:ui",
+          "target": "@components/opngw/browser-live-view.tsx"
+        },
+        {
+          "path": "registry/opngw/browser-live-view-client.ts",
+          "type": "registry:lib",
+          "target": "@components/opngw/browser-live-view-client.ts"
+        }
+      ]
     }
   ]
 }
