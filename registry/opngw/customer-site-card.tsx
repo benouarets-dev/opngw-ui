@@ -125,7 +125,8 @@ export function CustomerSiteCard({
   return (
     <article
       className={cn(
-        "grid gap-4 rounded-xl border bg-card p-4 text-card-foreground",
+        // grid-cols-1 (minmax(0, 1fr)): long, truncated job titles must not widen the card.
+        "grid grid-cols-1 gap-4 rounded-xl border bg-card p-4 text-card-foreground",
         className
       )}
       aria-label={`${customer.name}, ${formatAddress(site)}`}
@@ -232,12 +233,12 @@ export function CustomerSiteCard({
         )}
       </section>
 
-      <section aria-label={labels.history} className="grid gap-2">
+      <section aria-label={labels.history} className="grid grid-cols-1 gap-2">
         <h4 className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
           {labels.history}
         </h4>
         {history.length ? (
-          <ol className="grid gap-1">
+          <ol className="grid grid-cols-1 gap-1">
             {history.map((job) => {
               const body = (
                 <>

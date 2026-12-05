@@ -224,14 +224,18 @@ export function ContentCalendar({
         reschedule(item, addDays(item.at, delta), true)
       }}
       className={cn(
-        "flex w-full min-w-0 items-center gap-1.5 rounded border-l-[3px] bg-muted/60 px-1.5 py-0.5 text-left text-xs outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring",
+        "flex w-full min-w-0 items-center gap-1.5 rounded bg-muted/60 px-1.5 py-0.5 text-left text-xs outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring",
         onReschedule && "cursor-grab active:cursor-grabbing",
         dragging === item.id && "opacity-50",
         item.status === "published" && "opacity-75",
         !compact && "py-1.5 text-sm"
       )}
-      style={{ borderLeftColor: `var(--chart-${item.color ?? 1})` }}
     >
+      <span
+        aria-hidden
+        className="size-2 shrink-0 rounded-full"
+        style={{ background: `var(--chart-${item.color ?? 1})` }}
+      />
       {item.status === "scheduled" ? (
         <CalendarClockIcon aria-hidden className="size-3 shrink-0 text-info" />
       ) : null}

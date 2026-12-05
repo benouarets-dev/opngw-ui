@@ -15,6 +15,7 @@ import * as React from "react"
 import {
   formatDateTime,
   formatNumber,
+  pluralLabel,
 } from "@/components/opngw/commerce-format"
 import { StatusBadge, type Tone } from "@/components/opngw/status-badge"
 import {
@@ -149,6 +150,8 @@ export interface InventoryManagerLabels {
   outOfStock: string
   /** `{count}` items at or below their reorder point. */
   alertsTitle: string
+  /** `alertsTitle` when the count is singular. */
+  alertsTitleOne?: string
   alertsDescription: string
   reorderPoint: string
   adjustTitle: string
@@ -177,6 +180,8 @@ export interface InventoryManagerLabels {
   noTransfers: string
   /** `{count}` units. */
   units: string
+  /** `units` when the count is singular. */
+  unitsOne?: string
   noMovements: string
   when: string
   change: string
@@ -205,6 +210,7 @@ export const INVENTORY_MANAGER_LABELS: InventoryManagerLabels = {
   lowStock: "Low stock",
   outOfStock: "Out of stock",
   alertsTitle: "{count} items need reordering",
+  alertsTitleOne: "{count} item needs reordering",
   alertsDescription: "Available stock is at or below the reorder point.",
   reorderPoint: "Reorder point",
   adjustTitle: "Adjust stock",
@@ -231,6 +237,7 @@ export const INVENTORY_MANAGER_LABELS: InventoryManagerLabels = {
   cancelTransfer: "Cancel",
   noTransfers: "No transfers yet.",
   units: "{count} units",
+  unitsOne: "{count} unit",
   noMovements: "No stock movements.",
   when: "When",
   change: "Change",
@@ -480,7 +487,12 @@ export function InventoryManager({
           />
           <div className="flex-1">
             <p className="font-medium">
-              {labels.alertsTitle.replace("{count}", String(low.length))}
+              {pluralLabel(
+                low.length,
+                labels.alertsTitle,
+                labels.alertsTitleOne,
+                locale
+              ).replace("{count}", String(low.length))}
             </p>
             <p className="text-sm text-muted-foreground">
               {low
@@ -739,8 +751,13 @@ export function InventoryManager({
                           {locationName(t.to)}
                         </span>
                         <span className="text-sm text-muted-foreground">
-                          {labels.units.replace("{count}", num(count))} ·{" "}
-                          {formatDateTime(t.createdAt, locale)}
+                          {pluralLabel(
+                            count,
+                            labels.units,
+                            labels.unitsOne,
+                            locale
+                          ).replace("{count}", num(count))}{" "}
+                          · {formatDateTime(t.createdAt, locale)}
                         </span>
                         <StatusBadge tone={TRANSFER_TONE[t.status]}>
                           {labels.transferStatus[t.status]}

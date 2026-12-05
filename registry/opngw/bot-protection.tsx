@@ -306,7 +306,7 @@ export function BotProtection({
   return (
     <div
       data-slot="bot-protection"
-      className={cn("grid gap-4 xl:grid-cols-2", className)}
+      className={cn("grid grid-cols-1 gap-4 xl:grid-cols-2", className)}
     >
       <Card>
         <CardHeader className="flex items-start justify-between gap-3">

@@ -15,6 +15,7 @@ import {
   formatMoney,
   type MoneyFormat,
   useControlled,
+  pluralLabel,
 } from "@/components/opngw/commerce-format"
 import { MoneyInput } from "@/components/opngw/money-input"
 import { Badge } from "@/components/ui/badge"
@@ -106,6 +107,8 @@ export interface CollectionEditorLabels {
   products: string
   /** `{count}` products. */
   productsCount: string
+  /** `productsCount` when the count is singular. */
+  productsCountOne?: string
   sort: string
   sorts: Record<CollectionSort, string>
   addProducts: string
@@ -150,6 +153,7 @@ export const COLLECTION_EDITOR_LABELS: CollectionEditorLabels = {
   value: "Value",
   products: "Products",
   productsCount: "{count} products",
+  productsCountOne: "{count} product",
   sort: "Sort",
   sorts: {
     manual: "Manually",
@@ -379,7 +383,7 @@ export function CollectionEditor({
           </div>
           {c.type === "automated" && (
             <div className="flex flex-col gap-2">
-              <p className="flex flex-wrap items-center gap-2 text-sm">
+              <div className="flex flex-wrap items-center gap-2 text-sm">
                 <span className="font-medium">{labels.conditions}</span>
                 <NativeSelect
                   size="sm"
@@ -396,7 +400,7 @@ export function CollectionEditor({
                     {labels.matchAny}
                   </NativeSelectOption>
                 </NativeSelect>
-              </p>
+              </div>
               {c.rules.map((r) => (
                 <div
                   key={r.id}
@@ -505,7 +509,12 @@ export function CollectionEditor({
         <CardHeader className="border-b pb-4">
           <CardTitle>{labels.products}</CardTitle>
           <CardDescription>
-            {labels.productsCount.replace("{count}", String(list.length))}
+            {pluralLabel(
+              list.length,
+              labels.productsCount,
+              labels.productsCountOne,
+              locale
+            ).replace("{count}", String(list.length))}
           </CardDescription>
           <CardAction className="flex items-center gap-2">
             <NativeSelect

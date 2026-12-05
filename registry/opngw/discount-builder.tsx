@@ -16,6 +16,7 @@ import {
   formatNumber,
   type MoneyFormat,
   useControlled,
+  pluralLabel,
 } from "@/components/opngw/commerce-format"
 import { MoneyInput } from "@/components/opngw/money-input"
 import { type CardChoice, RadioCards } from "@/components/opngw/radio-cards"
@@ -136,6 +137,8 @@ export interface DiscountBuilderLabels {
   copyAll: string
   /** `{count}` codes. */
   generated: string
+  /** `generated` when the count is singular. */
+  generatedOne?: string
   summaryTitle: string
   save: string
   discard: string
@@ -148,8 +151,12 @@ export interface DiscountBuilderLabels {
   sumBxgy: string
   sumMinAmount: string
   sumMinQuantity: string
+  /** `sumMinQuantity` when the count is singular. */
+  sumMinQuantityOne?: string
   sumSegments: string
   sumLimit: string
+  /** `sumLimit` when the count is singular. */
+  sumLimitOne?: string
   sumOnce: string
   sumFrom: string
   sumUntil: string
@@ -214,6 +221,7 @@ export const DISCOUNT_BUILDER_LABELS: DiscountBuilderLabels = {
   generate: "Generate codes",
   copyAll: "Copy all",
   generated: "{count} codes",
+  generatedOne: "{count} code",
   summaryTitle: "Summary",
   save: "Save discount",
   discard: "Discard",
@@ -225,8 +233,10 @@ export const DISCOUNT_BUILDER_LABELS: DiscountBuilderLabels = {
   sumBxgy: "Buy {buy} items, get {get} at {percent} off",
   sumMinAmount: "Minimum purchase of {value}",
   sumMinQuantity: "Minimum of {value} items",
+  sumMinQuantityOne: "Minimum of {value} item",
   sumSegments: "For {value}",
   sumLimit: "Limit of {value} uses",
+  sumLimitOne: "Limit of {value} use",
   sumOnce: "One use per customer",
   sumFrom: "Active from {value}",
   sumUntil: "until {value}",
@@ -392,7 +402,12 @@ export function DiscountBuilder({
     summary.push(labels.sumMinAmount.replace("{value}", fmt(d.minimumValue)))
   if (d.minimum === "quantity")
     summary.push(
-      labels.sumMinQuantity.replace("{value}", String(d.minimumValue))
+      pluralLabel(
+        d.minimumValue,
+        labels.sumMinQuantity,
+        labels.sumMinQuantityOne,
+        locale
+      ).replace("{value}", String(d.minimumValue))
     )
   if (d.eligibility === "segments" && d.segments.length)
     summary.push(
@@ -405,7 +420,14 @@ export function DiscountBuilder({
       )
     )
   if (d.usageLimit !== null)
-    summary.push(labels.sumLimit.replace("{value}", String(d.usageLimit)))
+    summary.push(
+      pluralLabel(
+        d.usageLimit,
+        labels.sumLimit,
+        labels.sumLimitOne,
+        locale
+      ).replace("{value}", String(d.usageLimit))
+    )
   if (d.oncePerCustomer) summary.push(labels.sumOnce)
   if (d.method === "automatic") summary.push(labels.sumAutomatic)
   summary.push(
@@ -945,10 +967,12 @@ export function DiscountBuilder({
                 <div className="rounded-lg border">
                   <div className="flex items-center justify-between border-b px-3 py-2 text-sm">
                     <span>
-                      {labels.generated.replace(
-                        "{count}",
-                        String(codes.length)
-                      )}
+                      {pluralLabel(
+                        codes.length,
+                        labels.generated,
+                        labels.generatedOne,
+                        locale
+                      ).replace("{count}", String(codes.length))}
                     </span>
                     <Button
                       size="xs"

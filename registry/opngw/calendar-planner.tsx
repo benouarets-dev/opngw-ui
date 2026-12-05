@@ -548,13 +548,13 @@ export function CalendarPlanner({
                           event.stopPropagation()
                           onSelectEvent?.(item)
                         }}
-                        className="absolute flex flex-col overflow-hidden rounded-md border-l-[3px] px-1.5 py-0.5 text-left text-xs hover:z-10 hover:shadow-md"
+                        className="absolute flex flex-col overflow-hidden rounded-md border px-1.5 py-0.5 text-left text-xs hover:z-10 hover:shadow-md"
                         style={{
                           top,
                           height,
                           left: `calc(${(col / cols) * 100}% + 1px)`,
                           width: `calc(${100 / cols}% - 3px)`,
-                          borderColor: color,
+                          borderColor: `color-mix(in oklab, ${color} 45%, transparent)`,
                           backgroundColor: `color-mix(in oklab, ${color} 18%, var(--background))`,
                           opacity:
                             item.event.availability === "free" ? 0.75 : 1,

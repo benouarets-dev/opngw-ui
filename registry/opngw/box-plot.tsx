@@ -146,7 +146,7 @@ export function BoxPlot({
   const band = 40
   const labelW = horizontal ? 104 : 0
   const axisH = 22
-  const plotLen = horizontal ? W - labelW - 16 : 240
+  const plotLen = horizontal ? W - labelW - 32 : 240
   const H = horizontal ? groups.length * band + axisH : plotLen + axisH + 24
   const scale = (v: number) =>
     ((v - nice.min) / (nice.max - nice.min || 1)) * plotLen

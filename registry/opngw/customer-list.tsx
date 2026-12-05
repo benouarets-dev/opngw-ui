@@ -14,6 +14,7 @@ import {
   formatMoney,
   formatNumber,
   type MoneyFormat,
+  pluralLabel,
 } from "@/components/opngw/commerce-format"
 import type { Address } from "@/components/opngw/order-list"
 import { StatusBadge, type Tone } from "@/components/opngw/status-badge"
@@ -117,6 +118,8 @@ export interface CustomerListLabels {
   range: string
   /** `{count}` customers · `{amount}` spent. */
   summary: string
+  /** `summary` when the count is singular. */
+  summaryOne?: string
   sortBy: string
   consent: Record<ConsentState, string>
 }
@@ -141,6 +144,7 @@ export const CUSTOMER_LIST_LABELS: CustomerListLabels = {
   next: "Next page",
   range: "{from}–{to} of {total}",
   summary: "{count} customers · {amount} spent",
+  summaryOne: "{count} customer · {amount} spent",
   sortBy: "Sort by {column}",
   consent: CONSENT_LABELS,
 }
@@ -274,7 +278,7 @@ export function CustomerList({
         </InputGroup>
       </div>
       <p className="border-b px-3 py-1.5 text-xs text-muted-foreground tabular-nums">
-        {labels.summary
+        {pluralLabel(filtered.length, labels.summary, labels.summaryOne, locale)
           .replace("{count}", formatNumber(filtered.length, locale))
           .replace("{amount}", formatMoney(total, money))}
       </p>

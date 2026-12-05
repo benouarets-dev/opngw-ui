@@ -55,6 +55,8 @@ export interface HelpPanelLabels {
   sent: string
   /** `{n}` results. */
   count: string
+  /** `count` for a single result. */
+  countOne?: string
 }
 
 export const HELP_PANEL_LABELS: HelpPanelLabels = {
@@ -70,6 +72,7 @@ export const HELP_PANEL_LABELS: HelpPanelLabels = {
   send: "Send message",
   sent: "Thanks. We reply by email, usually within a few hours.",
   count: "{n} results",
+  countOne: "{n} result",
 }
 
 const CONTACT_ICONS = {
@@ -154,7 +157,12 @@ export function HelpPanel({
               {q ? labels.results : labels.suggested}
             </h3>
             <p role="status" className="sr-only">
-              {q ? labels.count.replace("{n}", String(results.length)) : ""}
+              {q
+                ? (results.length === 1 && labels.countOne !== undefined
+                    ? labels.countOne
+                    : labels.count
+                  ).replace("{n}", String(results.length))
+                : ""}
             </p>
             {results.length === 0 ? (
               <p className="text-sm text-muted-foreground">

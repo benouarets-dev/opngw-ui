@@ -8,6 +8,7 @@ import {
   formatNumber,
   type MoneyFormat,
   useControlled,
+  pluralLabel,
 } from "@/components/opngw/commerce-format"
 import { MoneyInput } from "@/components/opngw/money-input"
 import { Badge } from "@/components/ui/badge"
@@ -78,6 +79,8 @@ export interface SubscriptionPlansLabels {
   cancel: string
   /** `{count}` subscribers. */
   subscribers: string
+  /** `subscribers` when the count is singular. */
+  subscribersOne?: string
   /** Example for a `{price}` product. */
   example: string
   /** `{price}` every `{interval}`. */
@@ -120,6 +123,7 @@ export const SUBSCRIPTION_PLANS_LABELS: SubscriptionPlansLabels = {
   save: "Save plan",
   cancel: "Cancel",
   subscribers: "{count} subscribers",
+  subscribersOne: "{count} subscriber",
   example: "For a {price} product",
   perInterval: "{price} every {interval}",
   trialBadge: "{days}-day free trial",
@@ -276,7 +280,12 @@ export function SubscriptionPlans({
                 <div className="mt-auto flex items-center justify-between pt-2 text-xs text-muted-foreground">
                   <span>
                     {plan.subscribers !== undefined &&
-                      labels.subscribers.replace(
+                      pluralLabel(
+                        plan.subscribers,
+                        labels.subscribers,
+                        labels.subscribersOne,
+                        locale
+                      ).replace(
                         "{count}",
                         formatNumber(plan.subscribers, locale)
                       )}

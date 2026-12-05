@@ -45,7 +45,10 @@ export const SLOPE_CHART_LABELS: SlopeChartLabels = {
   summary: "{title}, {from} to {to}: {lines}",
 }
 
-const W = 640
+/** The drawing's width before the card is measured. */
+const INITIAL_W = 640
+/** Below this the drawing scales down instead of squeezing the labels. */
+const MIN_W = 420
 const PAD = 12
 
 /**
@@ -101,8 +104,20 @@ export function SlopeChart({
   const hi = Math.max(...all)
   const y = (v: number) =>
     PAD + (height - 2 * PAD) * (1 - (v - lo) / (hi - lo || 1))
-  const left = 200
-  const right = W - 200
+  const [measured, setMeasured] = React.useState(INITIAL_W)
+  // Lay out in real pixels so the text stays at its size in narrow cards.
+  const measure = React.useCallback((node: HTMLDivElement | null) => {
+    if (!node) return
+    const observer = new ResizeObserver(([entry]) =>
+      setMeasured(Math.round(entry.contentRect.width))
+    )
+    observer.observe(node)
+    return () => observer.disconnect()
+  }, [])
+  const W = Math.max(MIN_W, measured || INITIAL_W)
+  const side = Math.min(200, Math.round(W * 0.36))
+  const left = side
+  const right = W - side
   const change = (it: SlopeItem) => {
     const d = it.after - it.before
     return `${d > 0 ? "+" : d < 0 ? "−" : "±"}${format(Math.abs(d))}`
@@ -208,10 +223,10 @@ export function SlopeChart({
         ) : undefined
       }
     >
-      <div className="overflow-x-auto">
+      <div ref={measure}>
         <svg
           viewBox={`0 0 ${W} ${height + 28 + Math.max(0, extra)}`}
-          className="h-auto w-full min-w-[30rem] overflow-visible text-xs"
+          className="h-auto w-full overflow-visible text-xs"
           onPointerLeave={() => setHover(null)}
         >
           <g transform="translate(0 24)">
