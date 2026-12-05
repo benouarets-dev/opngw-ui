@@ -83,8 +83,12 @@ type ButtonProps = React.ComponentProps<typeof Button>
 /** Whether the surrounding action form's action is running (null outside an action form). */
 const PendingContext = React.createContext<boolean | null>(null)
 
-/** Pending from the action form, or from `useFormStatus` in a plain `<form action>`. */
-function usePending() {
+/**
+ * Whether the surrounding action form's action is running: pending from the action form, or
+ * from `useFormStatus` in a plain `<form action>`. Use it in fields inside an `ActionForm` to
+ * disable them or show progress while a save runs.
+ */
+export function usePending() {
   const status = useFormStatus()
   return React.useContext(PendingContext) ?? status.pending
 }

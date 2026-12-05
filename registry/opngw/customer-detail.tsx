@@ -52,6 +52,8 @@ export interface CustomerDetailLabels {
   recentOrders: string
   contact: string
   addresses: string
+  /** Shown while the customer has no address. */
+  noAddresses: string
   defaultAddress: string
   makeDefault: string
   removeAddress: string
@@ -87,6 +89,7 @@ export const CUSTOMER_DETAIL_LABELS: CustomerDetailLabels = {
   recentOrders: "Orders",
   contact: "Contact",
   addresses: "Addresses",
+  noAddresses: "No addresses yet.",
   defaultAddress: "Default",
   makeDefault: "Make default",
   removeAddress: "Remove address",
@@ -343,6 +346,11 @@ export function CustomerDetail({
               </CardAction>
             </CardHeader>
             <CardContent className="flex flex-col gap-3">
+              {c.addresses.length === 0 && !adding && (
+                <p className="text-sm text-muted-foreground">
+                  {labels.noAddresses}
+                </p>
+              )}
               {c.addresses.map((a) => (
                 <div
                   key={a.id}

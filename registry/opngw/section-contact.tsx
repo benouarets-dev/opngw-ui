@@ -177,9 +177,9 @@ export function SectionContact({
 
   const channelList = (
     <ul className="flex flex-col gap-6">
-      {channels.map((channel, index) => (
+      {channels.map((channel) => (
         <li key={channel.title} className="flex gap-4">
-          <IconTile name={channel.icon} color={(index % 5) + 1} />
+          <IconTile name={channel.icon} />
           <div className="flex flex-col gap-0.5">
             <h3 className="font-semibold">{channel.title}</h3>
             {channel.description && (
@@ -258,12 +258,12 @@ export function SectionContact({
           />
           {variant === "cards" && (
             <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {channels.map((channel, index) => (
+              {channels.map((channel) => (
                 <li
                   key={channel.title}
                   className="flex flex-col gap-3 rounded-2xl border bg-card p-6 shadow-xs"
                 >
-                  <IconTile name={channel.icon} color={(index % 5) + 1} />
+                  <IconTile name={channel.icon} />
                   <h3 className="font-semibold">{channel.title}</h3>
                   {channel.description && (
                     <p className="text-sm text-muted-foreground">

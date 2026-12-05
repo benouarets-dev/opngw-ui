@@ -16,6 +16,7 @@ export default function CardInputStatus() {
         labels={{
           number: "Kartennummer",
           expiry: "Gültig bis (MM/JJ)",
+          expiryPlaceholder: "MM / JJ",
           cvc: "Prüfnummer",
           invalidNumber: "Diese Kartennummer ist ungültig.",
           invalidExpiry: "Bitte als MM/JJ eingeben.",

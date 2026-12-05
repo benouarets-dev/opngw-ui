@@ -33,6 +33,7 @@ import {
   DropdownMenuLabel,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
+import { Skeleton } from "@/components/ui/skeleton"
 import { cn } from "@/lib/utils"
 
 /** What the list can ask for: one action on one or more threads. */
@@ -77,6 +78,7 @@ export interface MailListLabels {
   selected: string
   emptyTitle: string
   emptyDescription: string
+  loading: string
   announce: Record<MailListAction | "snooze", string>
 }
 
@@ -101,6 +103,7 @@ export const MAIL_LIST_LABELS: MailListLabels = {
   selected: "{count} selected",
   emptyTitle: "Nothing here",
   emptyDescription: "No conversations in this folder.",
+  loading: "Loading conversations",
   announce: {
     archive: "{count} conversations archived",
     delete: "{count} conversations moved to trash",
@@ -244,6 +247,7 @@ export function MailList({
   now: fixedNow,
   me,
   empty,
+  loading = false,
   toolbar,
   bulkActions,
   draggable = true,
@@ -273,6 +277,8 @@ export function MailList({
   me?: string
   /** Replaces the empty state, e.g. one per folder. */
   empty?: React.ReactNode
+  /** Skeleton rows at the density's height while the threads load. */
+  loading?: boolean
   /** Extra controls next to the select-all checkbox (refresh, density, pagination). */
   toolbar?: React.ReactNode
   /** Extra bulk controls, e.g. a "Move to" menu, for the selected ids. */
@@ -542,7 +548,43 @@ export function MailList({
       <div aria-live="polite" className="sr-only">
         {announcement}
       </div>
-      {threads.length === 0 ? (
+      {loading ? (
+        <div role="status" className="min-h-0 flex-1 overflow-hidden">
+          <span className="sr-only">{labels.loading}</span>
+          {Array.from({ length: 8 }, (_, i) => (
+            <div
+              key={i}
+              className="flex items-center gap-2 border-b px-3"
+              style={{ height }}
+            >
+              <span className="flex shrink-0 items-center gap-2 px-1">
+                <Skeleton className="size-4 rounded-sm" />
+                <Skeleton className="size-4 rounded-sm" />
+                <span className="w-4" />
+              </span>
+              <span
+                className={cn(
+                  "flex min-w-0 flex-1 gap-x-3",
+                  density === "compact"
+                    ? "items-center"
+                    : "flex-col justify-center gap-y-2"
+                )}
+              >
+                <Skeleton
+                  className={cn(
+                    "h-3.5 shrink-0",
+                    density === "compact" ? "w-40" : i % 2 ? "w-28" : "w-36"
+                  )}
+                />
+                <Skeleton
+                  className={cn("h-3.5", ["w-3/4", "w-1/2", "w-2/3"][i % 3])}
+                />
+              </span>
+              <Skeleton className="h-3 w-12 shrink-0" />
+            </div>
+          ))}
+        </div>
+      ) : threads.length === 0 ? (
         (empty ?? (
           <div className="flex flex-1 flex-col items-center justify-center gap-2 p-8 text-center">
             <InboxIcon className="size-10 text-muted-foreground/60" />

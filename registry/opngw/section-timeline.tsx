@@ -123,9 +123,9 @@ export function SectionTimeline({
         )}
         {variant === "steps" && (
           <ol className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {items.map((item, index) => (
+            {items.map((item) => (
               <li key={item.title} className="flex flex-col gap-3">
-                <IconTile name={item.icon ?? "check"} color={(index % 5) + 1} />
+                <IconTile name={item.icon ?? "check"} />
                 {item.date && (
                   <p className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
                     {item.date}

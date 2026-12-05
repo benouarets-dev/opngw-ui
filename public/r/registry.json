@@ -1726,6 +1726,9 @@
       "categories": [
         "support"
       ],
+      "dependencies": [
+        "lucide-react"
+      ],
       "registryDependencies": [
         "native-select",
         "@opngw/action-form",
@@ -1867,7 +1870,9 @@
       "categories": [
         "chat"
       ],
-      "registryDependencies": [],
+      "registryDependencies": [
+        "skeleton"
+      ],
       "dependencies": [
         "lucide-react"
       ],
@@ -1996,7 +2001,8 @@
         "button",
         "dropdown-menu",
         "@opngw/issue-badges",
-        "@opngw/issue-card"
+        "@opngw/issue-card",
+        "skeleton"
       ],
       "dependencies": [
         "lucide-react"
@@ -4041,13 +4047,14 @@
       "name": "scatter-chart-card",
       "type": "registry:ui",
       "title": "Scatter chart card",
-      "description": "A card with a scatter chart of two measures per item, one colour per series with a legend and a tooltip of both values.",
+      "description": "A card with a scatter chart of two measures per item, one colour per series with a legend, a tooltip of both values, a table view and loading and error states.",
       "categories": [
         "dashboards"
       ],
       "registryDependencies": [
         "card",
-        "chart"
+        "chart",
+        "@opngw/chart-card"
       ],
       "dependencies": [
         "recharts"
@@ -5390,7 +5397,8 @@
       "registryDependencies": [
         "button",
         "checkbox",
-        "dropdown-menu"
+        "dropdown-menu",
+        "skeleton"
       ],
       "dependencies": [
         "lucide-react"
@@ -6276,7 +6284,8 @@
       "registryDependencies": [
         "button",
         "checkbox",
-        "@opngw/user-avatar"
+        "@opngw/user-avatar",
+        "skeleton"
       ],
       "files": [
         {
@@ -6334,7 +6343,8 @@
       ],
       "registryDependencies": [
         "button",
-        "input"
+        "input",
+        "skeleton"
       ],
       "files": [
         {

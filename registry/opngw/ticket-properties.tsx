@@ -1,6 +1,12 @@
 "use client"
 
-import { type Action, ActionForm } from "@/components/opngw/action-form"
+import { LoaderCircleIcon } from "lucide-react"
+
+import {
+  type Action,
+  ActionForm,
+  usePending,
+} from "@/components/opngw/action-form"
 import {
   TICKET_PRIORITY_LABELS,
   TICKET_STATUS_LABELS,
@@ -17,6 +23,8 @@ export interface TicketPropertiesLabels {
   assignee: string
   unassigned: string
   saved: string
+  /** Read while a change is being saved. */
+  saving: string
   statuses?: Partial<Record<TicketStatus, string>>
   priorities?: Partial<Record<TicketPriority, string>>
 }
@@ -27,20 +35,64 @@ export const TICKET_PROPERTIES_LABELS: TicketPropertiesLabels = {
   assignee: "Assignee",
   unassigned: "Unassigned",
   saved: "Ticket updated",
+  saving: "Saving…",
 }
 
 const STATUSES: TicketStatus[] = ["open", "pending", "solved", "closed"]
 const PRIORITIES: TicketPriority[] = ["low", "normal", "high", "urgent"]
 
-/** One select that saves as soon as it changes. */
-function AutoSelect({
-  update,
+/** The select of an `AutoSelect`: disabled with a spinner while its form saves. */
+function PendingSelect({
   name,
   label,
   value,
   options,
-  saved,
+  saving,
   disabled,
+}: {
+  name: string
+  label: string
+  value: string
+  options: { value: string; label: string }[]
+  saving: string
+  disabled?: boolean
+}) {
+  const pending = usePending()
+  return (
+    <label className="flex flex-col gap-1.5">
+      <span className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
+        {label}
+        {pending && (
+          <>
+            <LoaderCircleIcon aria-hidden className="size-3 animate-spin" />
+            <span className="sr-only">{saving}</span>
+          </>
+        )}
+      </span>
+      <NativeSelect
+        name={name}
+        defaultValue={value}
+        key={value}
+        className="w-full"
+        disabled={disabled || pending}
+        aria-busy={pending || undefined}
+        onChange={(event) => event.currentTarget.form?.requestSubmit()}
+      >
+        {options.map((option) => (
+          <NativeSelectOption key={option.value} value={option.value}>
+            {option.label}
+          </NativeSelectOption>
+        ))}
+      </NativeSelect>
+    </label>
+  )
+}
+
+/** One select that saves as soon as it changes. */
+function AutoSelect({
+  update,
+  saved,
+  ...select
 }: {
   update: Action
   name: string
@@ -48,29 +100,17 @@ function AutoSelect({
   value: string
   options: { value: string; label: string }[]
   saved: string
+  saving: string
   disabled?: boolean
 }) {
   return (
-    <ActionForm action={update} submit={label} hideSubmit success={saved}>
-      <label className="flex flex-col gap-1.5">
-        <span className="text-xs font-medium text-muted-foreground">
-          {label}
-        </span>
-        <NativeSelect
-          name={name}
-          defaultValue={value}
-          key={value}
-          className="w-full"
-          disabled={disabled}
-          onChange={(event) => event.currentTarget.form?.requestSubmit()}
-        >
-          {options.map((option) => (
-            <NativeSelectOption key={option.value} value={option.value}>
-              {option.label}
-            </NativeSelectOption>
-          ))}
-        </NativeSelect>
-      </label>
+    <ActionForm
+      action={update}
+      submit={select.label}
+      hideSubmit
+      success={saved}
+    >
+      <PendingSelect {...select} />
     </ActionForm>
   )
 }
@@ -120,6 +160,7 @@ export function TicketProperties({
         label={labels.status}
         value={status}
         saved={labels.saved}
+        saving={labels.saving}
         disabled={disabled}
         options={STATUSES.map((s) => ({ value: s, label: statuses[s] }))}
       />
@@ -129,6 +170,7 @@ export function TicketProperties({
         label={labels.priority}
         value={priority}
         saved={labels.saved}
+        saving={labels.saving}
         disabled={disabled}
         options={PRIORITIES.map((p) => ({ value: p, label: priorities[p] }))}
       />
@@ -138,6 +180,7 @@ export function TicketProperties({
         label={labels.assignee}
         value={assignee ?? ""}
         saved={labels.saved}
+        saving={labels.saving}
         disabled={disabled}
         options={[
           { value: "", label: labels.unassigned },

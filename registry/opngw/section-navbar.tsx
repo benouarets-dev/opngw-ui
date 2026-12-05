@@ -135,7 +135,7 @@ function MegaMenu({
                   {column.title}
                 </p>
                 <ul className="flex flex-col gap-1">
-                  {column.links.map((link, index) => (
+                  {column.links.map((link) => (
                     <li key={link.href}>
                       <SectionLink
                         href={link.href}
@@ -143,11 +143,7 @@ function MegaMenu({
                         onClick={() => setOpen(false)}
                         className="flex gap-3 rounded-lg p-2 outline-none hover:bg-muted focus-visible:ring-[3px] focus-visible:ring-ring/50"
                       >
-                        <IconTile
-                          name={link.icon}
-                          color={(index % 5) + 1}
-                          className="size-9"
-                        />
+                        <IconTile name={link.icon} className="size-9" />
                         <span className="flex flex-col">
                           <span className="text-sm font-medium">
                             {link.label}

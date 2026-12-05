@@ -142,7 +142,17 @@ export function BoxPlot({
   ])
   const nice = niceTicks(Math.min(...extent), Math.max(...extent), 5)
   const horizontal = orientation === "horizontal"
-  const W = 640
+  const [measured, setMeasured] = React.useState(640)
+  // Lay out in real pixels so the labels keep their size in narrow cards (a phone).
+  const measure = React.useCallback((node: HTMLDivElement | null) => {
+    if (!node) return
+    const observer = new ResizeObserver(([entry]) =>
+      setMeasured(Math.round(entry.contentRect.width))
+    )
+    observer.observe(node)
+    return () => observer.disconnect()
+  }, [])
+  const W = Math.max(320, measured || 640)
   const band = 40
   const labelW = horizontal ? 104 : 0
   const axisH = 22
@@ -207,9 +217,10 @@ export function BoxPlot({
         className="relative overflow-x-auto"
         onPointerLeave={hide}
       >
+        <div ref={measure} aria-hidden className="h-0 w-full" />
         <svg
           viewBox={`0 0 ${W} ${H}`}
-          className="h-auto w-full min-w-[28rem] overflow-visible text-xs"
+          className="h-auto w-full min-w-[20rem] overflow-visible text-xs"
         >
           {nice.ticks.map((t) => {
             const a = pt(t, 0)

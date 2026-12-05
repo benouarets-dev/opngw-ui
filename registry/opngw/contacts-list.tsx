@@ -24,6 +24,7 @@ import {
 import { UserAvatar } from "@/components/opngw/user-avatar"
 import { Button } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"
+import { Skeleton } from "@/components/ui/skeleton"
 import { cn } from "@/lib/utils"
 
 export interface ContactsListLabels {
@@ -46,6 +47,7 @@ export interface ContactsListLabels {
   empty: string
   noMatch: string
   members: string
+  loading: string
 }
 
 export const CONTACTS_LIST_LABELS: ContactsListLabels = {
@@ -68,6 +70,7 @@ export const CONTACTS_LIST_LABELS: ContactsListLabels = {
   empty: "No contacts yet.",
   noMatch: "No contacts match.",
   members: "{count} members",
+  loading: "Loading contacts",
 }
 
 const fill = (s: string, v: Record<string, string | number>) =>
@@ -202,6 +205,7 @@ export function ContactsList({
   onExport,
   onDelete,
   locale,
+  loading = false,
   labels: custom,
   className,
 }: {
@@ -218,6 +222,8 @@ export function ContactsList({
   onExport?: (ids: string[]) => void
   onDelete?: (ids: string[]) => void
   locale?: string
+  /** Skeleton rows under a letter heading while the contacts load. */
+  loading?: boolean
   labels?: Partial<ContactsListLabels>
   className?: string
 }) {
@@ -393,7 +399,35 @@ export function ContactsList({
           ) : null}
         </div>
       </div>
-      {filtered.length === 0 ? (
+      {loading ? (
+        <div role="status" className="min-h-0 flex-1 overflow-hidden">
+          <span className="sr-only">{labels.loading}</span>
+          {[0, 1, 2, 3, 4, 5, 6].map((i) =>
+            i === 0 || i === 4 ? (
+              <div
+                key={i}
+                className="flex items-center px-4"
+                style={{ height: HEADER }}
+              >
+                <Skeleton className="h-3 w-3" />
+              </div>
+            ) : (
+              <div
+                key={i}
+                className="flex items-center gap-3 px-3"
+                style={{ height: ROW }}
+              >
+                <span className="size-4 shrink-0" />
+                <Skeleton className="size-9 shrink-0 rounded-full" />
+                <span className="flex flex-1 flex-col gap-1.5">
+                  <Skeleton className={cn("h-3.5", i % 2 ? "w-32" : "w-40")} />
+                  <Skeleton className={cn("h-3", i % 3 ? "w-44" : "w-28")} />
+                </span>
+              </div>
+            )
+          )}
+        </div>
+      ) : filtered.length === 0 ? (
         <p className="p-8 text-center text-sm text-muted-foreground">
           {q ? labels.noMatch : labels.empty}
         </p>
