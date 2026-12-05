@@ -16,6 +16,7 @@ import {
   formatDateTime,
   formatMoney,
   type MoneyFormat,
+  pluralLabel,
 } from "@/components/opngw/commerce-format"
 import { MoneyInput } from "@/components/opngw/money-input"
 import {
@@ -98,6 +99,8 @@ export interface OrderDetailLabels {
   notifyCustomer: string
   notifyRefund: string
   createFulfillment: string
+  /** `createFulfillment` when the count is singular. */
+  createFulfillmentOne?: string
   cancel: string
   track: string
   inTransit: string
@@ -132,6 +135,8 @@ export interface OrderDetailLabels {
   customer: string
   /** `{count}` orders. */
   ordersCount: string
+  /** `ordersCount` when the count is singular. */
+  ordersCountOne?: string
   contact: string
   shippingAddress: string
   billingAddress: string
@@ -141,8 +146,12 @@ export interface OrderDetailLabels {
   fulfillments: typeof FULFILLMENT_STATUS_LABELS
   /** Timeline texts; `{n}`, `{carrier}`, `{amount}` are replaced. */
   eventFulfilled: string
+  /** `eventFulfilled` when the count is singular. */
+  eventFulfilledOne?: string
   eventRefunded: string
   eventRestocked: string
+  /** `eventRestocked` when the count is singular. */
+  eventRestockedOne?: string
 }
 
 export const ORDER_DETAIL_LABELS: OrderDetailLabels = {
@@ -162,6 +171,7 @@ export const ORDER_DETAIL_LABELS: OrderDetailLabels = {
   notifyCustomer: "Send a shipping notice to the customer",
   notifyRefund: "Send a refund notice to the customer",
   createFulfillment: "Fulfill {n} items",
+  createFulfillmentOne: "Fulfill {n} item",
   cancel: "Cancel",
   track: "Track",
   inTransit: "In transit",
@@ -195,6 +205,7 @@ export const ORDER_DETAIL_LABELS: OrderDetailLabels = {
   saveNote: "Save",
   customer: "Customer",
   ordersCount: "{count} orders",
+  ordersCountOne: "{count} order",
   contact: "Contact",
   shippingAddress: "Shipping address",
   billingAddress: "Billing address",
@@ -203,8 +214,10 @@ export const ORDER_DETAIL_LABELS: OrderDetailLabels = {
   payments: PAYMENT_STATUS_LABELS,
   fulfillments: FULFILLMENT_STATUS_LABELS,
   eventFulfilled: "{n} items fulfilled with {carrier}.",
+  eventFulfilledOne: "{n} item fulfilled with {carrier}.",
   eventRefunded: "Refunded {amount}.",
   eventRestocked: "{n} items restocked.",
+  eventRestockedOne: "{n} item restocked.",
 }
 
 const remaining = (line: OrderLine) =>
@@ -333,7 +346,12 @@ export function OrderDetail({
       fulfillments: [...(o.fulfillments ?? []), fulfillment],
       timeline: [
         event(
-          labels.eventFulfilled
+          pluralLabel(
+            count,
+            labels.eventFulfilled,
+            labels.eventFulfilledOne,
+            locale
+          )
             .replace("{n}", String(count))
             .replace("{carrier}", input.carrier)
         ),
@@ -372,7 +390,16 @@ export function OrderDetail({
         refunds: [...(o.refunds ?? []), record],
         timeline: [
           ...(restocked > 0
-            ? [event(labels.eventRestocked.replace("{n}", String(restocked)))]
+            ? [
+                event(
+                  pluralLabel(
+                    restocked,
+                    labels.eventRestocked,
+                    labels.eventRestockedOne,
+                    locale
+                  ).replace("{n}", String(restocked))
+                ),
+              ]
             : []),
           event(labels.eventRefunded.replace("{amount}", fmt(input.amount))),
           ...(o.timeline ?? []),
@@ -801,10 +828,12 @@ export function OrderDetail({
                   )}
                   {order.customer.ordersCount !== undefined && (
                     <p className="text-xs text-muted-foreground">
-                      {labels.ordersCount.replace(
-                        "{count}",
-                        String(order.customer.ordersCount)
-                      )}
+                      {pluralLabel(
+                        order.customer.ordersCount,
+                        labels.ordersCount,
+                        labels.ordersCountOne,
+                        locale
+                      ).replace("{count}", String(order.customer.ordersCount))}
                     </p>
                   )}
                 </div>
@@ -1030,7 +1059,11 @@ function FulfillForm({
           {labels.cancel}
         </Button>
         <Button type="submit" disabled={count === 0}>
-          {labels.createFulfillment.replace("{n}", String(count))}
+          {pluralLabel(
+            count,
+            labels.createFulfillment,
+            labels.createFulfillmentOne
+          ).replace("{n}", String(count))}
         </Button>
       </DialogFooter>
     </form>

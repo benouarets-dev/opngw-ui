@@ -283,7 +283,7 @@ export function MaterialList({
                 aria-label={labels.scan}
                 placeholder={labels.scan}
                 className="pl-8 font-mono"
-                inputMode="numeric"
+                autoCapitalize="characters"
                 autoComplete="off"
                 onKeyDown={(e) => {
                   if (e.key !== "Enter") return
@@ -310,7 +310,7 @@ export function MaterialList({
         <table className="w-full min-w-[52rem] text-sm">
           <thead className="bg-muted/60 text-xs text-muted-foreground">
             <tr>
-              <th className="px-3 py-2 text-left font-medium">
+              <th className="min-w-48 px-3 py-2 text-left font-medium">
                 {labels.article}
               </th>
               <th className="w-36 px-2 py-2 text-left font-medium">
@@ -607,7 +607,7 @@ function ArticleSearch({
           if (e.key === "ArrowDown") {
             e.preventDefault()
             setOpen(true)
-            setActive(Math.min(active + 1, results.length - 1))
+            setActive(Math.max(0, Math.min(active + 1, results.length - 1)))
           } else if (e.key === "ArrowUp") {
             e.preventDefault()
             setActive(Math.max(active - 1, 0))

@@ -11,7 +11,11 @@ import {
   XIcon,
 } from "lucide-react"
 
-import { formatDate, formatNumber } from "@/components/opngw/commerce-format"
+import {
+  formatDate,
+  formatNumber,
+  pluralLabel,
+} from "@/components/opngw/commerce-format"
 import { Rating } from "@/components/opngw/rating"
 import { RatingStars } from "@/components/opngw/storefront-product-card"
 import { Button } from "@/components/ui/button"
@@ -62,6 +66,8 @@ export interface ReviewDraft {
 export interface ProductReviewsLabels {
   title: string
   basedOn: string
+  /** `basedOn` when the count is singular. */
+  basedOnOne?: string
   stars: string
   filterStars: string
   clearFilter: string
@@ -105,6 +111,7 @@ export interface ProductReviewsLabels {
 export const PRODUCT_REVIEWS_LABELS: ProductReviewsLabels = {
   title: "Customer reviews",
   basedOn: "Based on {count} reviews",
+  basedOnOne: "Based on {count} review",
   stars: "{stars} stars",
   filterStars: "Show {stars}-star reviews ({count})",
   clearFilter: "Show all reviews",
@@ -201,7 +208,12 @@ export function ReviewSummary({
         <div className="flex flex-col gap-1">
           <RatingStars rating={average} size="default" locale={locale} />
           <span className="text-sm text-muted-foreground">
-            {labels.basedOn.replace("{count}", formatNumber(count, locale))}
+            {pluralLabel(
+              count,
+              labels.basedOn,
+              labels.basedOnOne,
+              locale
+            ).replace("{count}", formatNumber(count, locale))}
           </span>
         </div>
       </div>
@@ -394,7 +406,7 @@ export function ReviewList({
                 </div>
               )}
               {r.reply && (
-                <div className="ml-4 flex flex-col gap-1 rounded-lg border-l-2 border-primary bg-muted/50 p-3 text-sm">
+                <div className="ml-4 flex flex-col gap-1 rounded-lg bg-muted/50 p-3 text-sm">
                   <p className="flex items-center gap-1.5 text-xs font-medium">
                     <MessageSquareIcon aria-hidden className="size-3.5" />
                     {labels.reply.replace("{author}", r.reply.author)}

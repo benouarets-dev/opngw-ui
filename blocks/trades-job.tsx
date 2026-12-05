@@ -149,10 +149,10 @@ export default function TradesJobBlock() {
 
           <UnderlineTabsContent
             value="overview"
-            className="grid gap-6 lg:grid-cols-[1fr_24rem]"
+            className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_24rem]"
           >
             <section
-              className="grid h-fit gap-4 rounded-xl border bg-card p-4"
+              className="grid h-fit grid-cols-1 gap-4 rounded-xl border bg-card p-4"
               aria-label="Job"
             >
               <dl className="grid grid-cols-2 gap-4 text-sm sm:grid-cols-4">
@@ -196,7 +196,7 @@ export default function TradesJobBlock() {
           </UnderlineTabsContent>
 
           <UnderlineTabsContent value="appointments">
-            <ol className="grid gap-4">
+            <ol className="grid grid-cols-1 gap-4">
               {days.map((d) => (
                 <li key={d} className="rounded-xl border bg-card">
                   <h3 className="flex items-center gap-2 border-b px-4 py-2 text-sm font-medium">
@@ -234,7 +234,7 @@ export default function TradesJobBlock() {
 
           <UnderlineTabsContent
             value="times"
-            className="grid gap-6 lg:grid-cols-[24rem_1fr]"
+            className="grid grid-cols-1 gap-6 lg:grid-cols-[24rem_minmax(0,1fr)]"
           >
             <TimeTracker
               employee={employees[0]!}

@@ -218,136 +218,138 @@ export function DrilldownPie({
         </nav>
       }
     >
-      <div className="flex flex-col items-center gap-4 sm:flex-row">
-        <ChartContainer
-          config={config}
-          className="aspect-square w-full max-w-60 shrink-0"
-          style={{ height }}
-        >
-          <PieChart>
-            <ChartTooltip
-              content={
-                <ChartTooltipContent
-                  hideLabel
-                  formatter={(value, name) => (
-                    <span className="flex w-full items-center justify-between gap-4">
-                      <span className="inline-flex items-center gap-1.5 text-muted-foreground">
-                        <span
-                          aria-hidden
-                          className="size-2.5 rounded-[2px]"
-                          style={{ background: config[String(name)]?.color }}
-                        />
-                        {config[String(name)]?.label}
+      <div className="@container">
+        <div className="flex flex-col items-center gap-4 @md:flex-row">
+          <ChartContainer
+            config={config}
+            className="aspect-square w-full max-w-60 min-w-0"
+            style={{ height }}
+          >
+            <PieChart>
+              <ChartTooltip
+                content={
+                  <ChartTooltipContent
+                    hideLabel
+                    formatter={(value, name) => (
+                      <span className="flex w-full items-center justify-between gap-4">
+                        <span className="inline-flex items-center gap-1.5 text-muted-foreground">
+                          <span
+                            aria-hidden
+                            className="size-2.5 rounded-[2px]"
+                            style={{ background: config[String(name)]?.color }}
+                          />
+                          {config[String(name)]?.label}
+                        </span>
+                        <span className="font-mono font-medium text-foreground tabular-nums">
+                          {format(Number(value))} ·{" "}
+                          {percent(Number(value) / (total || 1))}
+                        </span>
                       </span>
-                      <span className="font-mono font-medium text-foreground tabular-nums">
-                        {format(Number(value))} ·{" "}
-                        {percent(Number(value) / (total || 1))}
-                      </span>
-                    </span>
-                  )}
-                />
-              }
-            />
-            <Pie
-              data={slices}
-              dataKey="value"
-              nameKey="key"
-              innerRadius={variant === "donut" ? "62%" : 0}
-              outerRadius="96%"
-              paddingAngle={slices.length > 1 ? 1 : 0}
-              stroke="var(--card)"
-              strokeWidth={2}
-              isAnimationActive={false}
-              onClick={(_, index) => open(slices[index].node)}
-            >
-              {slices.map((s) => (
-                <Cell
-                  key={s.key}
-                  fill={s.color}
-                  className={cn(s.node.children?.length && "cursor-pointer")}
-                />
-              ))}
-              {variant === "donut" && (
-                <Label
-                  content={({ viewBox }) => {
-                    const box = viewBox as { cx?: number; cy?: number }
-                    if (box?.cx === undefined) return null
-                    return (
-                      <text
-                        x={box.cx}
-                        y={box.cy}
-                        textAnchor="middle"
-                        dominantBaseline="middle"
-                      >
-                        <tspan
+                    )}
+                  />
+                }
+              />
+              <Pie
+                data={slices}
+                dataKey="value"
+                nameKey="key"
+                innerRadius={variant === "donut" ? "62%" : 0}
+                outerRadius="96%"
+                paddingAngle={slices.length > 1 ? 1 : 0}
+                stroke="var(--card)"
+                strokeWidth={2}
+                isAnimationActive={false}
+                onClick={(_, index) => open(slices[index].node)}
+              >
+                {slices.map((s) => (
+                  <Cell
+                    key={s.key}
+                    fill={s.color}
+                    className={cn(s.node.children?.length && "cursor-pointer")}
+                  />
+                ))}
+                {variant === "donut" && (
+                  <Label
+                    content={({ viewBox }) => {
+                      const box = viewBox as { cx?: number; cy?: number }
+                      if (box?.cx === undefined) return null
+                      return (
+                        <text
                           x={box.cx}
-                          y={(box.cy ?? 0) - 6}
-                          className="fill-foreground text-lg font-semibold tabular-nums"
+                          y={box.cy}
+                          textAnchor="middle"
+                          dominantBaseline="middle"
                         >
-                          {format(total)}
-                        </tspan>
-                        <tspan
-                          x={box.cx}
-                          y={(box.cy ?? 0) + 14}
-                          className="fill-muted-foreground text-xs"
-                        >
-                          {labels.total}
-                        </tspan>
-                      </text>
-                    )
-                  }}
-                />
-              )}
-            </Pie>
-          </PieChart>
-        </ChartContainer>
-        <ul className="flex w-full min-w-0 flex-col gap-1 text-sm">
-          {slices.map((s) => {
-            const can = !!s.node.children?.length
-            const inner = (
-              <>
-                <span
-                  aria-hidden
-                  className="size-2.5 shrink-0 rounded-[2px]"
-                  style={{ background: s.color }}
-                />
-                <span className="min-w-0 flex-1 truncate text-left">
-                  {s.label}
-                </span>
-                <span className="font-mono text-xs text-muted-foreground tabular-nums">
-                  {percent(s.share)}
-                </span>
-                <span className="min-w-14 text-right font-mono whitespace-nowrap tabular-nums">
-                  {format(s.value)}
-                </span>
-                {can && (
-                  <ChevronRightIcon
-                    aria-hidden
-                    className="size-3.5 text-muted-foreground"
+                          <tspan
+                            x={box.cx}
+                            y={(box.cy ?? 0) - 6}
+                            className="fill-foreground text-lg font-semibold tabular-nums"
+                          >
+                            {format(total)}
+                          </tspan>
+                          <tspan
+                            x={box.cx}
+                            y={(box.cy ?? 0) + 14}
+                            className="fill-muted-foreground text-xs"
+                          >
+                            {labels.total}
+                          </tspan>
+                        </text>
+                      )
+                    }}
                   />
                 )}
-              </>
-            )
-            return (
-              <li key={s.key}>
-                {can ? (
-                  <button
-                    type="button"
-                    onClick={() => open(s.node)}
-                    aria-label={fill(labels.open, { label: s.label })}
-                    className="flex w-full items-center gap-2 rounded-md px-2 py-1 outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring"
-                  >
-                    {inner}
-                  </button>
-                ) : (
-                  <div className="flex items-center gap-2 px-2 py-1">
-                    {inner}
-                  </div>
-                )}
-              </li>
-            )
-          })}
-        </ul>
+              </Pie>
+            </PieChart>
+          </ChartContainer>
+          <ul className="flex w-full min-w-0 flex-col gap-1 text-sm @md:min-w-60 @md:flex-1 @md:basis-0">
+            {slices.map((s) => {
+              const can = !!s.node.children?.length
+              const inner = (
+                <>
+                  <span
+                    aria-hidden
+                    className="size-2.5 shrink-0 rounded-[2px]"
+                    style={{ background: s.color }}
+                  />
+                  <span className="min-w-0 flex-1 truncate text-left">
+                    {s.label}
+                  </span>
+                  <span className="font-mono text-xs text-muted-foreground tabular-nums">
+                    {percent(s.share)}
+                  </span>
+                  <span className="min-w-14 text-right font-mono whitespace-nowrap tabular-nums">
+                    {format(s.value)}
+                  </span>
+                  {can && (
+                    <ChevronRightIcon
+                      aria-hidden
+                      className="size-3.5 text-muted-foreground"
+                    />
+                  )}
+                </>
+              )
+              return (
+                <li key={s.key}>
+                  {can ? (
+                    <button
+                      type="button"
+                      onClick={() => open(s.node)}
+                      aria-label={fill(labels.open, { label: s.label })}
+                      className="flex w-full items-center gap-2 rounded-md px-2 py-1 outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring"
+                    >
+                      {inner}
+                    </button>
+                  ) : (
+                    <div className="flex items-center gap-2 px-2 py-1">
+                      {inner}
+                    </div>
+                  )}
+                </li>
+              )
+            })}
+          </ul>
+        </div>
       </div>
     </ChartCard>
   )

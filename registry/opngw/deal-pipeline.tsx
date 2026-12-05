@@ -330,7 +330,9 @@ export function DealPipeline({
   return (
     <div
       data-slot="deal-pipeline"
-      className={cn("flex min-h-0 flex-col gap-3", className)}
+      // min-w-0: as a grid or flex child the board would otherwise widen the pipeline tabs to
+      // its full width instead of scrolling inside the region below.
+      className={cn("flex min-h-0 min-w-0 flex-col gap-3", className)}
     >
       {pipelines.length > 1 && (
         <UnderlineTabs value={pipeline.id} onValueChange={choosePipeline}>
@@ -356,7 +358,9 @@ export function DealPipeline({
       <div
         role="region"
         aria-label={labels.label}
-        className="flex min-h-0 [scrollbar-width:thin] flex-col gap-4 overflow-x-auto pb-2"
+        // relative: keeps the absolutely positioned sr-only totals inside the scroller, so they
+        // cannot widen the page.
+        className="relative flex min-h-0 [scrollbar-width:thin] flex-col gap-4 overflow-x-auto pb-2"
       >
         {/* Stage headers with totals. */}
         <div className="flex gap-3">
@@ -619,7 +623,7 @@ export function DealCard({
       data-rotting={rotting || undefined}
       className={cn(
         "relative flex flex-col gap-1.5 rounded-lg border bg-card p-2.5 pr-8 shadow-xs transition-opacity",
-        rotting && "border-l-4 border-l-destructive",
+        rotting && "border-destructive/50",
         dragging && "opacity-40"
       )}
     >

@@ -142,6 +142,9 @@ export function WaterfallChart({
   const format = formatValue ?? compactNumber(locale)
   const signed = (v: number) => (v > 0 ? `+${format(v)}` : format(v))
   const rows = waterfallRows(steps)
+  const valueText = (r: Row) =>
+    r.kind === "total" ? format(r.value) : signed(r.value)
+  const longest = Math.max(0, ...rows.map((r) => valueText(r).length))
   const color = (r: Row) =>
     r.kind === "total"
       ? totalColor
@@ -205,7 +208,10 @@ export function WaterfallChart({
         className="aspect-auto w-full"
         style={{ height }}
       >
-        <BarChart data={rows} margin={{ left: 0, right: 8, top: 20 }}>
+        <BarChart
+          data={rows}
+          margin={{ left: 0, right: 8, top: showValues ? 34 : 12 }}
+        >
           <CartesianGrid vertical={false} />
           <XAxis
             dataKey="label"
@@ -217,7 +223,7 @@ export function WaterfallChart({
           <YAxis
             tickLine={false}
             axisLine={false}
-            width={52}
+            width="auto"
             tickFormatter={(v: number) => format(v)}
           />
           <ChartTooltip
@@ -267,14 +273,29 @@ export function WaterfallChart({
             {showValues && (
               <LabelList
                 dataKey="value"
-                position="top"
-                offset={6}
-                className="fill-foreground text-xs tabular-nums"
-                formatter={(v: unknown) => {
-                  const n = Number(v)
-                  return rows.find((r) => r.value === n)?.kind === "total"
-                    ? format(n)
-                    : signed(n)
+                content={(props) => {
+                  const index = Number(props.index)
+                  const r = rows[index]
+                  if (!r) return null
+                  const x = Number(props.x)
+                  const top = Number(props.y)
+                  const width = Number(props.width)
+                  const text = valueText(r)
+                  // A bar fills 90% of its category. When the longest label is
+                  // wider than that, all labels leave the bars for two
+                  // alternating lanes above the plot, so neighbours never overlap.
+                  const crowded = longest * 7 + 4 > width / 0.9
+                  const y = crowded ? 12 + (index % 2) * 14 : top - 6
+                  return (
+                    <text
+                      x={x + width / 2}
+                      y={y}
+                      textAnchor="middle"
+                      className="fill-foreground text-xs tabular-nums"
+                    >
+                      {text}
+                    </text>
+                  )
                 }}
               />
             )}

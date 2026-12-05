@@ -59,17 +59,17 @@ const SOLID: Record<AlertTone, string> = {
 }
 
 const BAR: Record<AlertTone, string> = {
-  info: "before:bg-info [&_[data-icon]]:text-info",
-  success: "before:bg-success [&_[data-icon]]:text-success",
-  warning: "before:bg-warning [&_[data-icon]]:text-warning",
-  danger: "before:bg-destructive [&_[data-icon]]:text-destructive",
-  neutral: "before:bg-muted-foreground [&_[data-icon]]:text-muted-foreground",
+  info: "[&_[data-icon]]:bg-info/10 [&_[data-icon]]:text-info",
+  success: "[&_[data-icon]]:bg-success/10 [&_[data-icon]]:text-success",
+  warning: "[&_[data-icon]]:bg-warning/15 [&_[data-icon]]:text-warning",
+  danger: "[&_[data-icon]]:bg-destructive/10 [&_[data-icon]]:text-destructive",
+  neutral: "[&_[data-icon]]:bg-muted [&_[data-icon]]:text-muted-foreground",
 }
 
 /**
  * An alert inside the page: an icon by `tone` (info, success, warning, danger, neutral), a title,
  * text, actions and an optional dismiss button. Variants: `subtle` (tinted), `outline` (only the
- * border), `solid` (filled, for one urgent message) and `accent` (a coloured bar on the left).
+ * border), `solid` (filled, for one urgent message) and `accent` (the icon on a tinted tile).
  * `size="sm"` is a single line for forms and tables. Danger and warning are announced
  * (`role="alert"`), the others are a polite `status`.
  */
@@ -120,7 +120,7 @@ export function InlineAlert({
         variant === "solid" && SOLID[tone],
         variant === "accent" &&
           cn(
-            "overflow-hidden bg-card pl-5 before:absolute before:inset-y-0 before:left-0 before:w-1",
+            "bg-card [&_[data-icon]]:box-content [&_[data-icon]]:rounded-md [&_[data-icon]]:p-1.5",
             BAR[tone]
           ),
         className

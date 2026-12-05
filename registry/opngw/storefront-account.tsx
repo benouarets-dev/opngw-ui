@@ -22,6 +22,7 @@ import {
   formatDate,
   formatMoney,
   type MoneyFormat,
+  pluralLabel,
 } from "@/components/opngw/commerce-format"
 import { StatusBadge, type Tone } from "@/components/opngw/status-badge"
 import { AddressBlock } from "@/components/opngw/order-confirmation"
@@ -53,6 +54,8 @@ export interface StorefrontAccountLabels {
   order: string
   placedOn: string
   items: string
+  /** `items` when the count is singular. */
+  itemsOne?: string
   total: string
   view: string
   reorder: string
@@ -121,6 +124,7 @@ export const STOREFRONT_ACCOUNT_LABELS: StorefrontAccountLabels = {
   order: "Order {number}",
   placedOn: "Placed {date}",
   items: "{count} items",
+  itemsOne: "{count} item",
   total: "Total",
   view: "View order",
   reorder: "Buy again",
@@ -442,7 +446,12 @@ export function AccountOrders({
                   )}
                   <span className="ml-auto text-right text-sm">
                     <span className="block text-xs text-muted-foreground">
-                      {labels.items.replace("{count}", String(o.itemCount))}
+                      {pluralLabel(
+                        o.itemCount,
+                        labels.items,
+                        labels.itemsOne,
+                        locale
+                      ).replace("{count}", String(o.itemCount))}
                     </span>
                     <span className="font-semibold tabular-nums">
                       {formatMoney(o.total, { locale, currency })}

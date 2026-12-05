@@ -6,6 +6,7 @@ import { ShoppingBagIcon, TruckIcon } from "lucide-react"
 import {
   formatMoney,
   type MoneyFormat,
+  pluralLabel,
 } from "@/components/opngw/commerce-format"
 import { QuantityStepper } from "@/components/opngw/quantity-stepper"
 import { Button } from "@/components/ui/button"
@@ -44,8 +45,12 @@ export interface StorefrontCartLine {
 /** The texts of the cart drawer; `{count}` and `{amount}` are filled in. */
 export interface CartDrawerLabels {
   open: string
+  /** `open` when the count is singular. */
+  openOne?: string
   title: string
   count: string
+  /** `count` when the count is singular. */
+  countOne?: string
   remove: string
   subtotal: string
   taxNote: string
@@ -63,8 +68,10 @@ export interface CartDrawerLabels {
 
 export const CART_DRAWER_LABELS: CartDrawerLabels = {
   open: "Open cart, {count} items",
+  openOne: "Open cart, {count} item",
   title: "Your cart",
   count: "{count} items",
+  countOne: "{count} item",
   remove: "Remove",
   subtotal: "Subtotal",
   taxNote: "Taxes and shipping calculated at checkout.",
@@ -263,7 +270,10 @@ export function CartButton({
     <Button
       variant="ghost"
       size="icon"
-      aria-label={labels.open.replace("{count}", String(count))}
+      aria-label={pluralLabel(count, labels.open, labels.openOne).replace(
+        "{count}",
+        String(count)
+      )}
       className={cn("relative", className)}
       {...props}
     >
@@ -326,7 +336,12 @@ export function CartDrawer({
         <SheetHeader className="border-b">
           <SheetTitle>{labels.title}</SheetTitle>
           <SheetDescription>
-            {labels.count.replace("{count}", String(count))}
+            {pluralLabel(
+              count,
+              labels.count,
+              labels.countOne,
+              panel.locale
+            ).replace("{count}", String(count))}
           </SheetDescription>
         </SheetHeader>
         <CartPanelBody {...panel} onContinue={() => onOpenChange(false)} />

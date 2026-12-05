@@ -18,7 +18,7 @@ export default function InlineAlertVariants() {
         For one urgent message per page.
       </InlineAlert>
       <InlineAlert variant="accent" tone="warning" title="Accent">
-        A bar on the left edge.
+        The icon on a tinted tile.
       </InlineAlert>
       <InlineAlert size="sm" tone="success">
         Saved 2 minutes ago.

@@ -15,6 +15,7 @@ import {
   formatNumber,
   type MoneyFormat,
   useControlled,
+  pluralLabel,
 } from "@/components/opngw/commerce-format"
 import { MoneyInput } from "@/components/opngw/money-input"
 import { TagInput } from "@/components/opngw/tag-input"
@@ -84,6 +85,8 @@ export interface ProductVariantsEditorLabels {
   variantsTitle: string
   /** `{count}` variants. */
   variantsCount: string
+  /** `variantsCount` when the count is singular. */
+  variantsCountOne?: string
   variant: string
   image: string
   noImage: string
@@ -125,6 +128,7 @@ export const PRODUCT_VARIANTS_EDITOR_LABELS: ProductVariantsEditorLabels = {
   moveDown: "Move down",
   variantsTitle: "Variants",
   variantsCount: "{count} variants",
+  variantsCountOne: "{count} variant",
   variant: "Variant",
   image: "Image",
   noImage: "No image",
@@ -424,10 +428,12 @@ export function ProductVariantsEditor({
         <CardHeader className="border-b pb-4">
           <CardTitle>{labels.variantsTitle}</CardTitle>
           <CardDescription>
-            {labels.variantsCount.replace(
-              "{count}",
-              String(value.variants.length)
-            )}{" "}
+            {pluralLabel(
+              value.variants.length,
+              labels.variantsCount,
+              labels.variantsCountOne,
+              locale
+            ).replace("{count}", String(value.variants.length))}{" "}
             · {labels.totalStock}: {formatNumber(totalStock, locale)}
           </CardDescription>
           <CardAction>

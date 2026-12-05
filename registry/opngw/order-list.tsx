@@ -15,6 +15,7 @@ import {
   formatMoney,
   formatNumber,
   type MoneyFormat,
+  pluralLabel,
 } from "@/components/opngw/commerce-format"
 import { StatusBadge, type Tone } from "@/components/opngw/status-badge"
 import {
@@ -236,6 +237,8 @@ export interface OrderListLabels {
   items: string
   /** `{count}` items. */
   itemsCount: string
+  /** `itemsCount` when the count is singular. */
+  itemsCountOne?: string
   selectAll: string
   selectOrder: string
   /** `{count}` selected. */
@@ -268,6 +271,7 @@ export const ORDER_LIST_LABELS: OrderListLabels = {
   fulfillment: "Fulfillment",
   items: "Items",
   itemsCount: "{count} items",
+  itemsCountOne: "{count} item",
   selectAll: "Select all orders on this page",
   selectOrder: "Select order {number}",
   selected: "{count} selected",
@@ -604,7 +608,12 @@ export function OrderList({
                   {!compact && (
                     <td className="hidden px-3 py-2 text-muted-foreground md:table-cell">
                       <span className="whitespace-nowrap">
-                        {labels.itemsCount.replace(
+                        {pluralLabel(
+                          totals.items,
+                          labels.itemsCount,
+                          labels.itemsCountOne,
+                          locale
+                        ).replace(
                           "{count}",
                           formatNumber(totals.items, locale)
                         )}

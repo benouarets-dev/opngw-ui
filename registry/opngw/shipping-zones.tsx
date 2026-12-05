@@ -14,6 +14,7 @@ import {
   formatNumber,
   type MoneyFormat,
   useControlled,
+  pluralLabel,
 } from "@/components/opngw/commerce-format"
 import { MoneyInput } from "@/components/opngw/money-input"
 import { MultiSelect } from "@/components/opngw/multi-select"
@@ -86,6 +87,8 @@ export interface ShippingZonesLabels {
   countries: string
   /** `{count}` countries. */
   countriesCount: string
+  /** `countriesCount` when the count is singular. */
+  countriesCountOne?: string
   rates: string
   addRate: string
   editRate: string
@@ -128,6 +131,7 @@ export const SHIPPING_ZONES_LABELS: ShippingZonesLabels = {
   zoneName: "Zone name",
   countries: "Countries",
   countriesCount: "{count} countries",
+  countriesCountOne: "{count} country",
   rates: "Rates",
   addRate: "Add rate",
   editRate: "Edit rate",
@@ -320,10 +324,12 @@ export function ShippingZones({
               />
             </CardTitle>
             <CardDescription>
-              {labels.countriesCount.replace(
-                "{count}",
-                String(zone.countries.length)
-              )}
+              {pluralLabel(
+                zone.countries.length,
+                labels.countriesCount,
+                labels.countriesCountOne,
+                locale
+              ).replace("{count}", String(zone.countries.length))}
             </CardDescription>
             <CardAction>
               <Button

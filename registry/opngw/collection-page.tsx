@@ -14,6 +14,7 @@ import {
   formatMoney,
   formatNumber,
   type MoneyFormat,
+  pluralLabel,
 } from "@/components/opngw/commerce-format"
 import {
   StorefrontProductCard,
@@ -78,10 +79,14 @@ export interface CollectionPageLabels {
   filtersCount: string
   sort: string
   results: string
+  /** `results` when the count is singular. */
+  resultsOne?: string
   clearAll: string
   remove: string
   apply: string
   showResults: string
+  /** `showResults` when the count is singular. */
+  showResultsOne?: string
   priceFrom: string
   priceTo: string
   starsUp: string
@@ -102,10 +107,12 @@ export const COLLECTION_PAGE_LABELS: CollectionPageLabels = {
   filtersCount: "Filters ({count})",
   sort: "Sort by",
   results: "{count} products",
+  resultsOne: "{count} product",
   clearAll: "Clear all",
   remove: "Remove filter {filter}",
   apply: "Apply",
   showResults: "Show {count} results",
+  showResultsOne: "Show {count} result",
   priceFrom: "Min",
   priceTo: "Max",
   starsUp: "{stars} & up",
@@ -380,7 +387,12 @@ export function CollectionPage({
                 : labels.filters}
             </Button>
             <p aria-live="polite" className="text-sm text-muted-foreground">
-              {labels.results.replace("{count}", formatNumber(total, locale))}
+              {pluralLabel(
+                total,
+                labels.results,
+                labels.resultsOne,
+                locale
+              ).replace("{count}", formatNumber(total, locale))}
             </p>
             <div className="ml-auto flex items-center gap-2">
               <label className="flex items-center gap-2 text-sm">
@@ -607,7 +619,12 @@ export function CollectionPage({
               {labels.clearAll}
             </Button>
             <Button className="flex-1" onClick={() => setDrawer(false)}>
-              {labels.showResults.replace("{count}", String(total))}
+              {pluralLabel(
+                total,
+                labels.showResults,
+                labels.showResultsOne,
+                locale
+              ).replace("{count}", String(total))}
             </Button>
           </SheetFooter>
         </SheetContent>

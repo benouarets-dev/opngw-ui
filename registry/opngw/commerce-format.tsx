@@ -90,6 +90,28 @@ export function formatNumber(
   ).format(value)
 }
 
+const pluralCache = new Map<string, Intl.PluralRules>()
+
+/**
+ * Picks the label for a count: `one` when the locale's plural rules call the
+ * count singular ("1 item"), `other` otherwise ("2 items"). Without `one` the
+ * plural label is used for every count, so older label objects keep working.
+ */
+export function pluralLabel(
+  count: number,
+  other: string,
+  one: string | undefined,
+  locale = "en-US"
+) {
+  if (one === undefined) return other
+  let rules = pluralCache.get(locale)
+  if (!rules) {
+    rules = new Intl.PluralRules(locale)
+    pluralCache.set(locale, rules)
+  }
+  return rules.select(count) === "one" ? one : other
+}
+
 /** Formats an ISO date or date-time (`dateStyle: "medium"` by default) in UTC. */
 export function formatDate(
   iso: string,
