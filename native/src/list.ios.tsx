@@ -1,5 +1,6 @@
 import {
   Button,
+  ContextMenu,
   Divider,
   HStack,
   Host,
@@ -7,6 +8,7 @@ import {
   List,
   Section,
   Spacer,
+  SwipeActions,
   Text,
   Toggle,
   VStack,
@@ -33,12 +35,13 @@ import {
   scrollEdgeEffectStyle,
   shapes,
   truncationMode,
+  tint,
 } from "@expo/ui/swift-ui/modifiers"
-import { Children, Fragment, isValidElement } from "react"
+import { Children, Fragment, isValidElement, type ReactElement } from "react"
 
 import { SwiftUIRoot, system } from "./internal/apple"
 import { NativeTreeProvider, useNativeTree } from "./internal/tree"
-import type { ListRowProps, ListScreenProps, ListSectionProps } from "./list.types"
+import type { ListRowProps, ListScreenProps, ListSectionProps, RowAction } from "./list.types"
 
 /** Leading inset of the separators: the text column of a row with or without an icon. */
 const TEXT_INSET = 16
@@ -223,6 +226,8 @@ export function ListRow({
   disabled,
   accessibilityLabel,
   accessibilityHint,
+  menu,
+  swipeActions,
 }: ListRowProps) {
   const hasSwitch = switchValue !== undefined
   const a11y = [
@@ -331,5 +336,49 @@ export function ListRow({
     ) : (
       content
     )
-  return <SwiftUIRoot>{row}</SwiftUIRoot>
+  return <SwiftUIRoot>{withActions(row, menu, swipeActions)}</SwiftUIRoot>
+}
+
+/** A SwiftUI button for a row action (role destructive: red, and the system's placement). */
+function ActionButton({ action, tinted }: { action: RowAction; tinted?: boolean }) {
+  return (
+    <Button
+      label={action.label}
+      systemImage={action.icon?.sf}
+      role={action.destructive ? "destructive" : "default"}
+      onPress={action.onPress}
+      modifiers={tinted && !action.destructive ? [tint(system.blue)] : []}
+    />
+  )
+}
+
+/** Wraps a row in its context menu and swipe actions, when it has any. */
+function withActions(row: ReactElement, menu?: RowAction[], swipe?: RowAction[]) {
+  let out = row
+  if (menu && menu.length > 0) {
+    const ordered = [...menu.filter((a) => !a.destructive), ...menu.filter((a) => a.destructive)]
+    out = (
+      <ContextMenu>
+        <ContextMenu.Items>
+          {ordered.map((action) => (
+            <ActionButton key={action.label} action={action} />
+          ))}
+        </ContextMenu.Items>
+        <ContextMenu.Trigger>{out}</ContextMenu.Trigger>
+      </ContextMenu>
+    )
+  }
+  if (swipe && swipe.length > 0) {
+    out = (
+      <SwipeActions>
+        {out}
+        <SwipeActions.Actions edge="trailing">
+          {swipe.map((action) => (
+            <ActionButton key={action.label} action={action} tinted />
+          ))}
+        </SwipeActions.Actions>
+      </SwipeActions>
+    )
+  }
+  return out
 }

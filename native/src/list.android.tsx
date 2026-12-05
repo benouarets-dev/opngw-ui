@@ -1,6 +1,8 @@
 import {
   Box,
   Column,
+  DropdownMenu,
+  DropdownMenuItem,
   Host,
   LazyColumn,
   ListItem,
@@ -14,6 +16,7 @@ import {
   background,
   clickable,
   clip,
+  combinedClickable,
   fillMaxSize,
   fillMaxWidth,
   padding,
@@ -25,7 +28,7 @@ import { Children, useState } from "react"
 
 import { ComposeSymbol } from "./internal/compose"
 import { NativeTreeProvider, useNativeTree } from "./internal/tree"
-import type { ListRowProps, ListScreenProps, ListSectionProps } from "./list.types"
+import type { ListRowProps, ListScreenProps, ListSectionProps, RowAction } from "./list.types"
 import { m3Shape, useTheme } from "./theme"
 
 const OUTER = m3Shape.largeIncreased
@@ -155,15 +158,24 @@ export function ListRow({
   destructive,
   disabled,
   accessibilityLabel,
+  menu,
+  swipeActions,
 }: ListRowProps) {
   const { colors } = useTheme()
+  const [menuOpen, setMenuOpen] = useState(false)
   const hasSwitch = switchValue !== undefined
   const press = hasSwitch ? () => onSwitchChange?.(!switchValue) : onPress
-  return (
+  // Swipe actions have no Material equivalent in a list row: they join the long-press menu.
+  const actions = [...(menu ?? []), ...(swipeActions ?? [])]
+  const item = (
     <ListItem
       colors={{ containerColor: "transparent" }}
       modifiers={[
-        ...(press && !disabled ? [clickable(press)] : []),
+        ...(actions.length > 0 && !disabled
+          ? [combinedClickable({ onClick: press, onLongClick: () => setMenuOpen(true) })]
+          : press && !disabled
+            ? [clickable(press)]
+            : []),
         ...(disabled ? [alpha(0.38)] : []),
         ...(accessibilityLabel
           ? [semantics({ contentDescription: accessibilityLabel })]
@@ -237,5 +249,51 @@ export function ListRow({
         </ListItem.TrailingContent>
       ) : null}
     </ListItem>
+  )
+  if (actions.length === 0) return item
+  return (
+    <DropdownMenu expanded={menuOpen} onDismissRequest={() => setMenuOpen(false)}>
+      <DropdownMenu.Trigger>{item}</DropdownMenu.Trigger>
+      <DropdownMenu.Items>
+        {actions.map((action) => (
+          <MenuAction
+            key={action.label}
+            action={action}
+            color={action.destructive ? colors.destructive : colors.foreground}
+            onDone={() => setMenuOpen(false)}
+          />
+        ))}
+      </DropdownMenu.Items>
+    </DropdownMenu>
+  )
+}
+
+/** A Material menu item for a row action. */
+function MenuAction({
+  action,
+  color,
+  onDone,
+}: {
+  action: RowAction
+  color: string
+  onDone: () => void
+}) {
+  return (
+    <DropdownMenuItem
+      onClick={() => {
+        onDone()
+        action.onPress()
+      }}
+      elementColors={{ textColor: color, leadingIconColor: color }}
+    >
+      <DropdownMenuItem.Text>
+        <Text color={color}>{action.label}</Text>
+      </DropdownMenuItem.Text>
+      {action.icon ? (
+        <DropdownMenuItem.LeadingIcon>
+          <ComposeSymbol icon={action.icon} size={20} color={color} />
+        </DropdownMenuItem.LeadingIcon>
+      ) : null}
+    </DropdownMenuItem>
   )
 }

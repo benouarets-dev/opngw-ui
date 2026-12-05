@@ -20,7 +20,7 @@ This package is private and separate from the shadcn registry in this repository
 | `IconButton`                 | SwiftUI `Button`, icon only, circle                    | `IconButton`, `FilledIconButton`, `FilledTonalIconButton`, `OutlinedIconButton` |
 | `FAB`                        | prominent glass `Button`, circle or capsule            | `SmallFloatingActionButton`, `FloatingActionButton`, `LargeFloatingActionButton`, `ExtendedFloatingActionButton` |
 | `ListScreen`                 | `List` (`insetGrouped`), `refreshable`, soft scroll edge | `LazyColumn` in a `PullToRefreshBox`                  |
-| `ListSection`, `ListRow`     | `Section`; rows as `HStack`, plain `Button`, `Toggle`  | segmented list: `ListItem` in rounded `Box`es, `Switch` |
+| `ListSection`, `ListRow`     | `Section`; rows as `HStack`, plain `Button`, `Toggle`; `menu` as `ContextMenu`, `swipeActions` as `SwipeActions` | segmented list: `ListItem` in rounded `Box`es, `Switch`; `menu` and `swipeActions` as a long-press `DropdownMenu` |
 | `StatusBadge`                | capsule tinted with the tone's system colour           | `Surface` with a pill `Shape`                          |
 | `MetricTile`                 | `VStack` with `glassEffect`, `title2` monospaced digits | `Card` with the large-increased corner                |
 | `SegmentedControl`           | `Picker` with `pickerStyle("segmented")`               | `SingleChoiceSegmentedButtonRow`                       |
@@ -75,6 +75,9 @@ when `description` is undefined or empty, and `fill` centres it in its parent
 - [ ] Navigation rows have the chevron; action rows do not; destructive actions use
       `destructive` (system red).
 - [ ] Switch rows use `switchValue`, never a chevron, and do not navigate.
+- [ ] Secondary actions of a row (rename, copy, delete) go in `menu` (long press) or
+      `swipeActions` (swipe from the trailing edge), destructive ones last; the row's tap stays
+      its primary action.
 - [ ] Prominent actions are `Button variant="filled"` (`glassProminent`, accent colour); one per
       screen.
 - [ ] Status uses `StatusBadge` tones, never colour alone: the label says it too.

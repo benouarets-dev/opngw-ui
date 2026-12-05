@@ -29,6 +29,15 @@ export type ListSectionProps = {
   children: ReactNode
 }
 
+/** An action of a row: in its long-press menu or behind a swipe. */
+export type RowAction = {
+  label: string
+  icon?: Icon
+  /** Red, and last in a menu. */
+  destructive?: boolean
+  onPress: () => void
+}
+
 export type ListRowProps = {
   title: string
   subtitle?: string
@@ -54,4 +63,14 @@ export type ListRowProps = {
   /** Overrides what screen readers announce for the row. */
   accessibilityLabel?: string
   accessibilityHint?: string
+  /**
+   * Actions on a long press: a SwiftUI context menu on iOS (lifting the row), a Material
+   * dropdown menu on Android.
+   */
+  menu?: RowAction[]
+  /**
+   * Actions revealed by swiping the row from its trailing edge (iOS, a full swipe runs the
+   * first); on Android they join the long-press menu.
+   */
+  swipeActions?: RowAction[]
 }
