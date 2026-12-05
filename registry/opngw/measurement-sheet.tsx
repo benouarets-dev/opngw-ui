@@ -208,7 +208,7 @@ export function MeasurementSheet({
   units = ["m", "m2", "m3", "pcs"],
   vatRate = 19,
   readOnly,
-  locale = "de-DE",
+  locale = "en-US",
   currency = "EUR",
   labels: custom,
   className,

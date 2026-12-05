@@ -191,7 +191,7 @@ export function JobBoard({
   filters: filtersProp,
   onFiltersChange,
   pageSize = 10,
-  locale = "de-DE",
+  locale = "en-US",
   currency = "EUR",
   labels: custom,
   className,

@@ -172,7 +172,7 @@ export function BusinessDocumentList({
   pageSize = 20,
   onOpen,
   onBulkAction,
-  locale = "de-DE",
+  locale = "en-US",
   currency = "EUR",
   labels: custom,
   className,

@@ -641,7 +641,7 @@ export interface QuoteBuilderProps {
   vatRates?: number[]
   /** `YYYY-MM-DD`; enables the “overdue” status. */
   today?: string
-  /** Formatting in the editor; defaults to the draft's locale, then de-DE. */
+  /** Formatting in the editor; defaults to the draft's locale, then en-US. */
   locale?: string
   /** Defaults to the draft's currency, then EUR. */
   currency?: string
@@ -703,7 +703,7 @@ export function QuoteBuilder({
 }: QuoteBuilderProps) {
   const labels: QuoteBuilderLabels = { ...QUOTE_BUILDER_LABELS, ...custom }
   const [draft, setDraft] = React.useState(defaultDraft)
-  const locale = localeProp ?? draft.locale ?? "de-DE"
+  const locale = localeProp ?? draft.locale ?? "en-US"
   const currency = currencyProp ?? draft.currency ?? "EUR"
   const options: PreviewOptions = { labels: pdfLabels, fontUrls }
   const [preview] = React.useState(() => createPreview(defaultDraft, options))

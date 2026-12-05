@@ -329,7 +329,7 @@ export function SiteDocumentation({
   author,
   captureLocation = false,
   timeZone = "Europe/Berlin",
-  locale = "de-DE",
+  locale = "en-US",
   labels: custom,
   className,
 }: {

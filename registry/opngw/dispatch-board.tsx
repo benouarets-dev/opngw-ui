@@ -295,7 +295,7 @@ export function DispatchBoard({
   onAssignmentChange,
   onAssign,
   onAssignmentOpen,
-  locale = "de-DE",
+  locale = "en-US",
   labels: custom,
   className,
 }: {

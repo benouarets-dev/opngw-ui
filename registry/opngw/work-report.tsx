@@ -173,7 +173,7 @@ export function WorkReport({
   requireSignature = true,
   units = ["pcs", "m", "kg", "l", "set"],
   timeZone = "Europe/Berlin",
-  locale = "de-DE",
+  locale = "en-US",
   labels: custom,
   className,
 }: {
@@ -815,7 +815,7 @@ export function WorkReportSummary({
   job,
   people,
   action,
-  locale = "de-DE",
+  locale = "en-US",
   labels: custom,
   className,
 }: {
