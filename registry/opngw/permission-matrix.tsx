@@ -39,13 +39,19 @@ export function PermissionMatrix({
   label = "Permissions",
   className,
 }: {
+  /** The roles, columns of the matrix. */
   roles: PermissionRole[]
+  /** The permissions in groups, rows of the matrix. */
   groups: PermissionGroup[]
+  /** The value of an uncontrolled field. */
   defaultValue?: PermissionGrants
+  /** Called with the whole grant map after each change. */
   onChange?: (grants: PermissionGrants) => void
+  /** Posts the value under this name inside a form. */
   name?: string
   /** The table's caption, for screen readers. */
   label?: string
+  /** Classes of the outer element. */
   className?: string
 }) {
   const [grants, setGrants] = React.useState(() =>

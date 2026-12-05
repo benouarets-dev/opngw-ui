@@ -19,6 +19,7 @@ import {
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog"
 import { Button } from "@/components/ui/button"
+import { Checkbox } from "@/components/ui/checkbox"
 import { Input } from "@/components/ui/input"
 import { cn } from "@/lib/utils"
 
@@ -28,8 +29,11 @@ export interface ConfirmDialogLabels {
   cancel: string
   /** `{text}` to type. */
   typeToConfirm: string
+  /** The checkbox text with `acknowledge`. */
   acknowledge: string
+  /** The confirm button while `onConfirm` runs. */
   working: string
+  /** The heading of the `consequences` list. */
   consequences: string
 }
 
@@ -43,8 +47,8 @@ export const CONFIRM_DIALOG_LABELS: ConfirmDialogLabels = {
 }
 
 /**
- * A confirmation dialog for actions that matter. `tone="destructive"` paints the confirm button
- * red with a warning icon; `confirmText` asks to type a value (a project name) before the button
+ * A confirmation dialog for actions that matter. `tone="danger"` paints the confirm button
+ * red with a warning icon (`"destructive"` is the older name of `"danger"`); `confirmText` asks to type a value (a project name) before the button
  * enables (type-to-confirm, case-sensitive, paste allowed); `consequences` lists what happens;
  * `acknowledge` adds a checkbox. `onConfirm` may be async: the button spins, the dialog stays open
  * and shows the error if it throws, and closes on success. Pass a `trigger` element or control it
@@ -64,25 +68,36 @@ export function ConfirmDialog({
   acknowledge = false,
   icon,
   labels: custom,
+  className,
 }: {
   title: React.ReactNode
   description?: React.ReactNode
-  /** The element that opens the dialog. */
+  /** The element that opens the dialog; focus returns to it on close. */
   trigger?: React.ReactElement
+  /** Controlled open state. */
   open?: boolean
   onOpenChange?: (open: boolean) => void
+  /** Runs on confirm; may be async (a thrown error stays in the dialog). */
   onConfirm: () => void | Promise<void>
+  /** The confirm button's text, e.g. "Delete project". */
   confirmLabel?: string
-  tone?: "default" | "destructive" | "warning"
+  /** `danger` paints the confirm button red; `destructive` is its deprecated alias. */
+  tone?: "default" | "danger" | "destructive" | "warning"
   /** The value the user has to type. */
   confirmText?: string
   /** What the action does, as a list. */
   consequences?: React.ReactNode[]
+  /** Require a "cannot be undone" checkbox. */
   acknowledge?: boolean
+  /** Replaces the tone's icon. */
   icon?: LucideIcon
+  /** Texts; see `CONFIRM_DIALOG_LABELS`. */
   labels?: Partial<ConfirmDialogLabels>
+  /** Classes of the dialog content. */
+  className?: string
 }) {
   const labels = { ...CONFIRM_DIALOG_LABELS, ...custom }
+  const danger = tone === "danger" || tone === "destructive"
   const [openState, setOpenState] = React.useState(false)
   const open = openProp ?? openState
   const [typed, setTyped] = React.useState("")
@@ -104,11 +119,7 @@ export function ConfirmDialog({
     (!confirmText || typed === confirmText) && (!acknowledge || checked)
   const Icon =
     icon ??
-    (tone === "destructive"
-      ? CircleAlertIcon
-      : tone === "warning"
-        ? TriangleAlertIcon
-        : null)
+    (danger ? CircleAlertIcon : tone === "warning" ? TriangleAlertIcon : null)
   const run = async () => {
     setBusy(true)
     setError(null)
@@ -128,12 +139,12 @@ export function ConfirmDialog({
   return (
     <AlertDialog open={open} onOpenChange={setOpen}>
       {trigger && <AlertDialogTrigger render={trigger} />}
-      <AlertDialogContent className="sm:max-w-md">
+      <AlertDialogContent className={cn("sm:max-w-md", className)}>
         <AlertDialogHeader>
           {Icon && (
             <AlertDialogMedia
               className={cn(
-                tone === "destructive" && "bg-destructive/10 text-destructive",
+                danger && "bg-destructive/10 text-destructive",
                 tone === "warning" && "bg-warning/15 text-warning"
               )}
             >
@@ -179,11 +190,10 @@ export function ConfirmDialog({
         )}
         {acknowledge && (
           <label className="flex items-start gap-2 text-sm">
-            <input
-              type="checkbox"
+            <Checkbox
               checked={checked}
-              onChange={(e) => setChecked(e.target.checked)}
-              className="mt-0.5 size-4 accent-[var(--destructive)]"
+              onCheckedChange={(next) => setChecked(next === true)}
+              className="mt-0.5"
             />
             {labels.acknowledge}
           </label>
@@ -202,7 +212,7 @@ export function ConfirmDialog({
             {labels.cancel}
           </Button>
           <Button
-            variant={tone === "destructive" ? "destructive" : "default"}
+            variant={danger ? "destructive" : "default"}
             disabled={!ready || busy}
             onClick={() => void run()}
           >

@@ -16,6 +16,7 @@ export function ViewToggle({
   labels = VIEW_TOGGLE_LABELS,
   label = "View",
   linkAs: LinkAs = "a",
+  className,
 }: {
   /** The current view. */
   view: View
@@ -27,6 +28,8 @@ export function ViewToggle({
   label?: string
   /** A framework link (e.g. Next.js `Link`); defaults to `<a>`. */
   linkAs?: React.ElementType
+  /** Classes of the group. */
+  className?: string
 }) {
   const option = (value: View, Icon: typeof ListIcon) => (
     <LinkAs
@@ -35,7 +38,7 @@ export function ViewToggle({
       title={labels[value]}
       aria-current={view === value ? "true" : undefined}
       className={cn(
-        "flex size-7 items-center justify-center rounded-sm text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 [&_svg]:size-4",
+        "flex size-8 items-center justify-center rounded-[5px] text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 [&_svg]:size-4",
         view === value && "bg-accent text-foreground"
       )}
     >
@@ -46,7 +49,11 @@ export function ViewToggle({
     <div
       role="group"
       aria-label={label}
-      className="flex h-9 shrink-0 items-center gap-0.5 rounded-md border bg-background p-0.5 shadow-xs"
+      // 32px options inside the 36px toolbar height: touch targets stay at least 32px.
+      className={cn(
+        "flex h-9 shrink-0 items-center gap-px rounded-md border bg-background p-px shadow-xs dark:bg-input/30",
+        className
+      )}
     >
       {option("grid", LayoutGridIcon)}
       {option("list", ListIcon)}

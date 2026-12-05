@@ -59,8 +59,8 @@ export const PASSWORD_RULES: PasswordRule[] = [
 
 const SIZES = {
   sm: "h-7 text-xs",
-  default: "h-8 text-sm",
-  lg: "h-9 text-sm",
+  default: "h-8 text-base md:text-sm",
+  lg: "h-9 text-base md:text-sm",
 } as const
 
 const LEVEL_COLORS = [
@@ -96,24 +96,39 @@ export function PasswordInput({
 }: {
   /** Leave undefined for an uncontrolled field. */
   value?: string
+  /** The value of an uncontrolled field. */
   defaultValue?: string
+  /** Called with the new value on every change. */
   onValueChange?: (value: string) => void
+  /** Posts the value under this name inside a form. */
   name?: string
+  /** The control's id, so `<Label htmlFor>` names it. */
   id?: string
+  /** Shown while the field is empty. */
   placeholder?: string
   /** `new-password` for sign-up and change forms. */
   autoComplete?: "current-password" | "new-password" | "off"
+  /** Dims the control and blocks changes. */
   disabled?: boolean
+  /** Marks the field required; an empty value stops a form submit (native validation). */
   required?: boolean
+  /** Shows the destructive border and ring, like the shadcn Input. */
   "aria-invalid"?: boolean
+  /** Ids of the description and error under the field. */
   "aria-describedby"?: string
+  /** Ids of the elements that name the field (set by `FormField`). */
   "aria-labelledby"?: string
+  /** The accessible name when no label is tied to the field. */
   "aria-label"?: string
+  /** `sm` (h-7), `default` (h-8) as the shadcn Input, or `lg` (h-9). */
   size?: keyof typeof SIZES
   /** The strength meter and the rules checklist. */
   showStrength?: boolean
+  /** The checklist of the strength meter; see `PASSWORD_RULES`. */
   rules?: PasswordRule[]
+  /** Texts; see `PASSWORD_INPUT_LABELS`. */
   labels?: Partial<PasswordInputLabels>
+  /** Classes of the outer element. */
   className?: string
 }) {
   const labels = { ...PASSWORD_INPUT_LABELS, ...custom }
@@ -147,7 +162,7 @@ export function PasswordInput({
           "flex w-full min-w-0 items-center rounded-lg border border-input bg-transparent pr-1 transition-colors focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/50 dark:bg-input/30",
           invalid &&
             "border-destructive ring-3 ring-destructive/20 dark:border-destructive/50 dark:ring-destructive/40",
-          disabled && "opacity-50",
+          disabled && "bg-input/50 opacity-50 dark:bg-input/80",
           SIZES[size]
         )}
       >
@@ -181,7 +196,7 @@ export function PasswordInput({
           aria-pressed={visible}
           disabled={disabled}
           onClick={() => setVisible((v) => !v)}
-          className="flex size-6 shrink-0 items-center justify-center rounded-md text-muted-foreground outline-none hover:bg-muted hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50"
+          className="relative flex size-6 shrink-0 items-center justify-center rounded-md text-muted-foreground outline-none after:absolute after:-inset-1 after:content-[''] hover:bg-muted hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50"
         >
           {visible ? (
             <EyeOffIcon className="size-4" />

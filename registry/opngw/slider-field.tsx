@@ -63,15 +63,21 @@ export function SliderField({
   value?: number[]
   /** Defaults to `[min]`; pass two numbers for a range. */
   defaultValue?: number[]
+  /** Called with the new value on every change. */
   onValueChange?: (value: number[]) => void
   /** Called when dragging ends or a key changed the value. */
   onValueCommitted?: (value: number[]) => void
+  /** The start of the scale. */
   min?: number
+  /** The end of the scale. */
   max?: number
+  /** The distance between values. */
   step?: number
+  /** Points under the track, numbers or `{ value, label }`. */
   marks?: SliderMark[]
   /** A suffix such as “%” or “GB”. */
   unit?: string
+  /** The locale of formatting and parsing (BCP 47, e.g. `de-DE`); the browser's by default. */
   locale?: string
   /** Intl options of the shown values. */
   format?: Intl.NumberFormatOptions
@@ -79,14 +85,23 @@ export function SliderField({
   showValue?: boolean
   /** Number fields next to the track. */
   showInputs?: boolean
+  /** Posts the value under this name inside a form. */
   name?: string
+  /** The control's id, so `<Label htmlFor>` names it. */
   id?: string
+  /** Dims the control and blocks changes. */
   disabled?: boolean
+  /** Shows the destructive border and ring, like the shadcn Input. */
   "aria-invalid"?: boolean
+  /** Ids of the description and error under the field. */
   "aria-describedby"?: string
+  /** Ids of the elements that name the field (set by `FormField`). */
   "aria-labelledby"?: string
+  /** The accessible name when no label is tied to the field. */
   "aria-label"?: string
+  /** Texts; see `SLIDER_FIELD_LABELS`. */
   labels?: Partial<SliderFieldLabels>
+  /** Classes of the outer element. */
   className?: string
 }) {
   const labels = { ...SLIDER_FIELD_LABELS, ...custom }

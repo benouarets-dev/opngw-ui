@@ -5,6 +5,7 @@ import * as React from "react"
 
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
+import { Skeleton } from "@/components/ui/skeleton"
 import { cn } from "@/lib/utils"
 
 /** An entry of the master list. */
@@ -16,16 +17,24 @@ export interface MasterItem {
   subtitle?: React.ReactNode
   /** On the right: a time, a badge, a count. */
   meta?: React.ReactNode
+  /** Left of the title: an avatar, an icon, a status dot. */
   leading?: React.ReactNode
 }
 
 /** The texts of the master-detail layout. */
 export interface MasterDetailLabels {
+  /** Accessible name of the list. */
   list: string
+  /** Placeholder and name of the filter box. */
   search: string
+  /** The back button on phones. */
   back: string
+  /** When the filter matches nothing. */
   empty: string
+  /** The detail pane without a selection. */
   noSelection: string
+  /** Announced while `loading`. */
+  loading: string
 }
 
 export const MASTER_DETAIL_LABELS: MasterDetailLabels = {
@@ -34,6 +43,7 @@ export const MASTER_DETAIL_LABELS: MasterDetailLabels = {
   back: "Back",
   empty: "Nothing matches the filter.",
   noSelection: "Select an item to see its details.",
+  loading: "Loading…",
 }
 
 /**
@@ -54,20 +64,34 @@ export function MasterDetail({
   header,
   footer,
   emptyDetail,
+  emptyList,
+  loading = false,
   labels: custom,
   className,
 }: {
+  /** The entries of the list. */
   items: MasterItem[]
+  /** The detail of the selected entry. */
   renderDetail: (id: string) => React.ReactNode
+  /** Controlled selection; `null` for none. */
   selected?: string | null
   defaultSelected?: string | null
   onSelect?: (id: string | null) => void
+  /** Show the filter box. */
   searchable?: boolean
+  /** Width of the list column from `md` up. */
   listWidth?: string
+  /** Above the list, e.g. a "New" button. */
   header?: React.ReactNode
+  /** Under the list, e.g. a pager. */
   footer?: React.ReactNode
   /** Shown on large screens when nothing is selected. */
   emptyDetail?: React.ReactNode
+  /** Shown in the list when `items` is empty (e.g. an `EmptyState size="sm"`). */
+  emptyList?: React.ReactNode
+  /** Skeleton rows instead of the list while data loads. */
+  loading?: boolean
+  /** Texts; see `MASTER_DETAIL_LABELS`. */
   labels?: Partial<MasterDetailLabels>
   className?: string
 }) {
@@ -88,6 +112,16 @@ export function MasterDetail({
       )
     : items
   const listId = React.useId()
+  const list = React.useRef<HTMLUListElement>(null)
+  const move = (to: number) => {
+    const item = shown[Math.max(0, Math.min(shown.length - 1, to))]
+    if (item) {
+      select(item.id)
+      document
+        .getElementById(`${listId}-${item.id}`)
+        ?.scrollIntoView({ block: "nearest" })
+    }
+  }
   return (
     <div
       data-slot="master-detail"
@@ -127,25 +161,47 @@ export function MasterDetail({
           </div>
         )}
         <ul
+          ref={list}
           id={listId}
           role="listbox"
           aria-label={labels.list}
+          aria-busy={loading || undefined}
           tabIndex={0}
-          aria-activedescendant={selected ? `${listId}-${selected}` : undefined}
+          aria-activedescendant={
+            selected && shown.some((x) => x.id === selected)
+              ? `${listId}-${selected}`
+              : undefined
+          }
           onKeyDown={(event) => {
-            if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return
-            event.preventDefault()
             const i = shown.findIndex((x) => x.id === selected)
-            const next =
-              event.key === "ArrowDown"
-                ? Math.min(shown.length - 1, i + 1)
-                : Math.max(0, i - 1)
-            if (shown[next]) select(shown[next].id)
+            if (event.key === "ArrowDown") move(i + 1)
+            else if (event.key === "ArrowUp") move(i < 0 ? 0 : i - 1)
+            else if (event.key === "Home") move(0)
+            else if (event.key === "End") move(shown.length - 1)
+            else return
+            event.preventDefault()
           }}
           className="flex min-h-0 flex-1 flex-col gap-0.5 overflow-y-auto p-1.5 outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
         >
-          {shown.length === 0 ? (
-            <li className="p-4 text-center text-sm text-muted-foreground">
+          {loading ? (
+            <li role="presentation" className="flex flex-col gap-1">
+              <span className="sr-only">{labels.loading}</span>
+              {Array.from({ length: 6 }, (_, i) => (
+                <span key={i} className="flex flex-col gap-1.5 px-2.5 py-2">
+                  <Skeleton className="h-4 w-2/3" />
+                  <Skeleton className="h-3 w-1/2" />
+                </span>
+              ))}
+            </li>
+          ) : items.length === 0 && emptyList ? (
+            <li role="presentation" className="p-2">
+              {emptyList}
+            </li>
+          ) : shown.length === 0 ? (
+            <li
+              role="presentation"
+              className="p-4 text-center text-sm text-muted-foreground"
+            >
               {labels.empty}
             </li>
           ) : (
@@ -195,7 +251,15 @@ export function MasterDetail({
         {selected ? (
           <>
             <div className="border-b p-2 md:hidden">
-              <Button variant="ghost" size="sm" onClick={() => select(null)}>
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => {
+                  select(null)
+                  // The list shows again on the next frame; move focus back to it.
+                  requestAnimationFrame(() => list.current?.focus())
+                }}
+              >
                 <ArrowLeftIcon data-icon="inline-start" />
                 {labels.back}
               </Button>

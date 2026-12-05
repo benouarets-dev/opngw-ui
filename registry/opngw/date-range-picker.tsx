@@ -101,6 +101,7 @@ export function DateRangePicker({
   defaultRange = {},
   onRangeChange,
   name,
+  id,
   label,
   presets = DATE_RANGE_PRESETS,
   numberOfMonths = 2,
@@ -111,11 +112,18 @@ export function DateRangePicker({
   locale = "en",
   today: todayProp,
   disabled,
+  required,
+  "aria-invalid": invalid,
+  "aria-describedby": describedBy,
+  "aria-labelledby": labelledBy,
   labels: custom,
   className,
 }: {
+  /** The range `{ from, to }` of ISO dates. Leave undefined for an uncontrolled picker. */
   range?: DateRange
+  /** The range of an uncontrolled picker. */
   defaultRange?: DateRange
+  /** Called with the range on every change. */
   onRangeChange?: (range: DateRange) => void
   /** Posts the start and the end date under this name. */
   name?: string
@@ -123,15 +131,35 @@ export function DateRangePicker({
   label?: string
   /** `[]` hides the preset list. */
   presets?: DateRangePreset[]
+  /** Months shown side by side. */
   numberOfMonths?: number
+  /** The earliest day that can be picked (ISO date). */
   min?: string
+  /** The latest day that can be picked (ISO date). */
   max?: string
+  /** Days that cannot be picked: a list or a test. */
   disabledDays?: string[] | ((date: string) => boolean)
+  /** The first day of the week (0 = Sunday); from `locale` by default. */
   weekStartsOn?: number
+  /** The locale of formatting and parsing (BCP 47, e.g. `de-DE`). */
   locale?: string
+  /** Today as an ISO date (the browser's date after hydration by default). */
   today?: string
+  /** Dims the control and blocks changes. */
   disabled?: boolean
+  /** The trigger's id, so `<Label htmlFor>` names it. */
+  id?: string
+  /** Stops a form submit while no start date is picked (native validation). */
+  required?: boolean
+  /** Shows the destructive border and ring on the trigger. */
+  "aria-invalid"?: boolean
+  /** Ids of the description and error under the field. */
+  "aria-describedby"?: string
+  /** Ids of the elements that name the field (set by `FormField`); the range is read after it. */
+  "aria-labelledby"?: string
+  /** Texts; see `DATE_RANGE_PICKER_LABELS`. */
   labels?: Partial<DateRangePickerLabels>
+  /** Classes of the outer element. */
   className?: string
 }) {
   const labels = { ...DATE_RANGE_PICKER_LABELS, ...custom }
@@ -144,6 +172,8 @@ export function DateRangePicker({
   const [drafts, setDrafts] = React.useState<{ from?: string; to?: string }>({})
   const [error, setError] = React.useState<string>()
   const errorId = React.useId()
+  const textId = React.useId()
+  const triggerRef = React.useRef<HTMLButtonElement>(null)
 
   const format = new Intl.DateTimeFormat(locale, {
     dateStyle: "medium",
@@ -237,7 +267,10 @@ export function DateRangePicker({
   )
 
   return (
-    <div data-slot="date-range-picker" className={cn("inline-flex", className)}>
+    <div
+      data-slot="date-range-picker"
+      className={cn("relative inline-flex", className)}
+    >
       <Popover
         open={open}
         onOpenChange={(next) => {
@@ -250,11 +283,19 @@ export function DateRangePicker({
         }}
       >
         <PopoverTrigger
+          ref={triggerRef}
+          id={id}
           disabled={disabled}
+          aria-invalid={invalid || undefined}
+          aria-required={required || undefined}
+          aria-describedby={describedBy}
+          aria-labelledby={labelledBy ? `${labelledBy} ${textId}` : undefined}
           render={
             <Button
               variant="outline"
-              aria-label={label ? `${label}: ${text}` : undefined}
+              aria-label={
+                label && !labelledBy ? `${label}: ${text}` : undefined
+              }
               className={cn(
                 "justify-start font-normal tabular-nums",
                 !from && "text-muted-foreground"
@@ -263,7 +304,9 @@ export function DateRangePicker({
           }
         >
           <CalendarRangeIcon aria-hidden />
-          {text}
+          <span id={textId} className="truncate">
+            {text}
+          </span>
         </PopoverTrigger>
         <PopoverContent
           align="start"
@@ -359,6 +402,18 @@ export function DateRangePicker({
           <input type="hidden" name={name} value={current.from ?? ""} />
           <input type="hidden" name={name} value={current.to ?? ""} />
         </>
+      )}
+      {required && !disabled && !current.from && (
+        // Invalid while no range is picked; its focus goes to the trigger.
+        <input
+          aria-hidden
+          tabIndex={-1}
+          required
+          value=""
+          onChange={() => {}}
+          onFocus={() => triggerRef.current?.focus()}
+          className="pointer-events-none absolute bottom-0 left-4 size-px opacity-0"
+        />
       )}
     </div>
   )

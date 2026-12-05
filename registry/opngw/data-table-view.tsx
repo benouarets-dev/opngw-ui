@@ -178,17 +178,27 @@ export function DataTableView({
   storageKey = "opngw.table",
   linkAs: LinkAs = "a",
 }: {
+  /** The control's id, so `<Label htmlFor>` names it. */
   id?: string
+  /** The columns in order: id, header, sorting and alignment. */
   columns: DataTableColumn[]
+  /** The rows: an id and pre-rendered cells by column id. */
   rows: DataTableRow[]
+  /** Above the table; the Columns menu follows it. */
   toolbar?: React.ReactNode
+  /** The Columns menu; by default shown with a toolbar or with more than three columns. */
   columnsMenu?: boolean
   /** Rendered instead of the table when there are no rows. */
   emptyState: React.ReactNode
+  /** Under the card, e.g. the pager. */
   footer?: React.ReactNode
+  /** Only the table, without the card around it. */
   bare?: boolean
+  /** Classes of the outer element. */
   className?: string
+  /** The text and name of the Columns menu. */
   columnsLabel?: string
+  /** Shows the Columns menu's text next to its icon. */
   showColumnsLabel?: string
   /** Prefix of the localStorage key of the hidden columns. */
   storageKey?: string

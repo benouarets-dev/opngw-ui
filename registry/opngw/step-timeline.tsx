@@ -32,6 +32,8 @@ export interface TimelineStep {
 
 /** The texts of the timeline. */
 export interface StepTimelineLabels {
+  /** Accessible name of the list. */
+  label: string
   /** Accessible names of the states. */
   states: Record<StepState, string>
   /** "Attempt 3"; `{n}` is the number. */
@@ -39,6 +41,7 @@ export interface StepTimelineLabels {
 }
 
 export const STEP_TIMELINE_LABELS: StepTimelineLabels = {
+  label: "Steps",
   states: {
     done: "Done",
     running: "Running",
@@ -80,16 +83,23 @@ export function StepTimeline({
   labels: custom,
   className,
 }: {
+  /** The steps in order. */
   steps: TimelineStep[]
-  /** Accessible name of the list. */
-  label: string
+  /** @deprecated Use `labels.label`. */
+  label?: string
+  /** Texts; see `STEP_TIMELINE_LABELS`. */
   labels?: Partial<StepTimelineLabels>
   className?: string
 }) {
-  const labels = { ...STEP_TIMELINE_LABELS, ...custom }
+  const labels = {
+    ...STEP_TIMELINE_LABELS,
+    ...(label ? { label } : null),
+    ...custom,
+    states: { ...STEP_TIMELINE_LABELS.states, ...custom?.states },
+  }
   return (
     <ol
-      aria-label={label}
+      aria-label={labels.label}
       data-slot="step-timeline"
       className={cn("flex flex-col", className)}
     >
@@ -97,7 +107,12 @@ export function StepTimeline({
         const Icon = ICON[step.state]
         const last = i === steps.length - 1
         return (
-          <li key={step.id} className="relative flex gap-3 pb-5 last:pb-0">
+          <li
+            key={step.id}
+            data-state={step.state}
+            aria-current={step.state === "running" ? "step" : undefined}
+            className="relative flex gap-3 pb-5 last:pb-0"
+          >
             {!last && (
               <span
                 aria-hidden
@@ -117,7 +132,8 @@ export function StepTimeline({
                 aria-hidden
                 className={cn(
                   "size-3.5",
-                  step.state === "running" && "animate-spin"
+                  step.state === "running" &&
+                    "animate-spin motion-reduce:animate-none"
                 )}
               />
               <span className="sr-only">{labels.states[step.state]}</span>

@@ -51,21 +51,32 @@ export function EmptyState({
   illustration,
   size = "default",
   bordered = true,
+  actions,
   className,
   children,
 }: {
+  /** What is missing, e.g. "No domains yet". */
   title: React.ReactNode
+  /** What to do about it, one or two sentences. */
   description?: React.ReactNode
+  /** Replaces the variant's icon. */
   icon?: LucideIcon
+  /** Picks the default icon and accent; `error` is announced as an alert. */
   variant?: EmptyStateVariant
-  /** Shown instead of the icon. */
+  /** Shown instead of the icon (an SVG, an image); hidden from screen readers. */
   illustration?: React.ReactNode
+  /** `sm` for panels and table bodies, `lg` for whole pages. */
   size?: "sm" | "default" | "lg"
+  /** Dashed frame around the state. */
   bordered?: boolean
+  /** The buttons that change the state; same as `children`. */
+  actions?: React.ReactNode
   className?: string
+  /** The buttons that change the state. */
   children?: React.ReactNode
 }) {
   const Icon = icon ?? ICONS[variant]
+  const content = actions ?? children
   return (
     <Empty
       data-slot="empty-state"
@@ -91,7 +102,7 @@ export function EmptyState({
         <EmptyTitle>{title}</EmptyTitle>
         {description && <EmptyDescription>{description}</EmptyDescription>}
       </EmptyHeader>
-      {children && <EmptyContent>{children}</EmptyContent>}
+      {content && <EmptyContent>{content}</EmptyContent>}
     </Empty>
   )
 }

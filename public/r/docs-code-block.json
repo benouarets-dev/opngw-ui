@@ -29,7 +29,7 @@
       "color-success": "var(--success)"
     },
     "light": {
-      "success": "oklch(0.596 0.145 163.225)"
+      "success": "oklch(0.53 0.13 163.2)"
     },
     "dark": {
       "success": "oklch(0.696 0.17 162.48)"

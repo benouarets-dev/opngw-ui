@@ -1,6 +1,8 @@
 "use client"
 
 import {
+  CircleAlertIcon,
+  ClockAlertIcon,
   MailIcon,
   MoreHorizontalIcon,
   SearchIcon,
@@ -28,22 +30,30 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { Input } from "@/components/ui/input"
+import { Skeleton } from "@/components/ui/skeleton"
 import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select"
 import { Textarea } from "@/components/ui/textarea"
 import { cn } from "@/lib/utils"
 
 /** A role a member can have. */
 export interface TeamRole {
+  /** Stable value, stored on members and invites. */
   value: string
+  /** Display name. */
   label: string
+  /** What the role may do, shown in the invite dialog. */
   description?: string
 }
 
 /** A member of the team. */
 export interface TeamMember {
+  /** Stable id, passed to the callbacks and compared with `me`. */
   id: string
+  /** Full name. */
   name: string
+  /** Email address. */
   email: string
+  /** A `TeamRole` value. */
   role: string
   /** ISO timestamp. */
   lastActive?: string
@@ -51,12 +61,17 @@ export interface TeamMember {
 
 /** An invitation not yet accepted. */
 export interface TeamInvite {
+  /** Stable id, passed to `onResend` and `onRevoke`. */
   id: string
+  /** Invited address. */
   email: string
+  /** A `TeamRole` value. */
   role: string
+  /** Name of the person who invited. */
   invitedBy?: string
-  /** ISO timestamps. */
+  /** ISO timestamp. */
   sentAt: string
+  /** ISO timestamp; past ones are marked expired. */
   expiresAt: string
 }
 
@@ -94,6 +109,14 @@ export interface TeamInviteLabels {
   seats: string
   actions: string
   empty: string
+  /** Placeholder of the email field. */
+  emailsPlaceholder?: string
+  /** More addresses than seats left, `{n}`. */
+  overSeats?: string
+  /** Shown when `onInvite` throws. */
+  inviteError?: string
+  /** Accessible name of the loading placeholder. */
+  loading?: string
 }
 
 export const TEAM_INVITE_LABELS: TeamInviteLabels = {
@@ -126,6 +149,10 @@ export const TEAM_INVITE_LABELS: TeamInviteLabels = {
   seats: "{used} of {total} seats used",
   actions: "Actions for {name}",
   empty: "No members match the search.",
+  emailsPlaceholder: "name@company.com",
+  overSeats: "Only {n} seats left. Remove some addresses or add seats.",
+  inviteError: "The invitations were not sent. Please try again.",
+  loading: "Loading members",
 }
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
@@ -145,20 +172,32 @@ export function InviteDialog({
   onInvite,
   seatsLeft,
   labels: custom,
+  className,
 }: {
+  /** Whether the dialog is shown. */
   open: boolean
+  /** Called on cancel, Esc and after sending. */
   onOpenChange: (open: boolean) => void
+  /** The roles to choose from. */
   roles: TeamRole[]
+  /** The preselected role; defaults to the last (least privileged) one. */
   defaultRole?: string
+  /** Sends the invitations; may be async. Throwing keeps the dialog open with an error. */
   onInvite: (invite: {
     emails: string[]
     role: string
     message: string
   }) => void | Promise<void>
+  /** Seats still free; more addresses block sending. */
   seatsLeft?: number
+  /** Texts; defaults to `TEAM_INVITE_LABELS`. */
   labels?: Partial<TeamInviteLabels>
+  /** Classes for the dialog content. */
+  className?: string
 }) {
   const labels = { ...TEAM_INVITE_LABELS, ...custom }
+  const [pending, setPending] = React.useState(false)
+  const [failed, setFailed] = React.useState(false)
   const [emails, setEmails] = React.useState<string[]>([])
   const [text, setText] = React.useState("")
   const [role, setRole] = React.useState(
@@ -182,12 +221,13 @@ export function InviteDialog({
       setEmails([])
       setText("")
       setMessage("")
+      setFailed(false)
     }
   }
   const roleInfo = roles.find((r) => r.value === role)
   return (
     <Dialog open={open} onOpenChange={close}>
-      <DialogContent className="sm:max-w-lg">
+      <DialogContent className={cn("sm:max-w-lg", className)}>
         <DialogHeader>
           <DialogTitle>{labels.inviteTitle}</DialogTitle>
           <DialogDescription>{labels.inviteDescription}</DialogDescription>
@@ -205,8 +245,16 @@ export function InviteDialog({
                 ]
               : emails
             if (!all.length || all.some((e) => !EMAIL.test(e)) || over) return
-            await onInvite({ emails: all, role, message })
-            close(false)
+            setPending(true)
+            setFailed(false)
+            try {
+              await onInvite({ emails: all, role, message })
+              close(false)
+            } catch {
+              setFailed(true)
+            } finally {
+              setPending(false)
+            }
           }}
         >
           <div className="flex flex-col gap-1.5">
@@ -228,7 +276,7 @@ export function InviteDialog({
                     type="button"
                     aria-label={fill(labels.removeEmail, { email: e })}
                     onClick={() => setEmails(emails.filter((x) => x !== e))}
-                    className="rounded p-0.5 hover:bg-background"
+                    className="rounded p-0.5 outline-none hover:bg-background focus-visible:ring-2 focus-visible:ring-ring"
                   >
                     <XIcon className="size-3" aria-hidden />
                   </button>
@@ -241,7 +289,7 @@ export function InviteDialog({
                 type="text"
                 inputMode="email"
                 autoComplete="off"
-                placeholder={emails.length ? "" : "name@company.com"}
+                placeholder={emails.length ? "" : labels.emailsPlaceholder}
                 onChange={(e) => {
                   const v = e.target.value
                   if (/[\s,;]$/.test(v)) commit(v)
@@ -267,9 +315,15 @@ export function InviteDialog({
                 {fill(labels.invalidEmail, { email: invalid.join(", ") })}
               </p>
             ) : (
-              <p className="text-xs text-muted-foreground">
+              <p
+                className={cn(
+                  "text-xs",
+                  over ? "text-destructive" : "text-muted-foreground"
+                )}
+              >
                 {over
-                  ? fill(labels.seats, {
+                  ? fill(labels.overSeats ?? labels.seats, {
+                      n: seatsLeft ?? 0,
                       used: emails.length,
                       total: seatsLeft ?? 0,
                     })
@@ -323,6 +377,15 @@ export function InviteDialog({
               className="font-normal"
             />
           </label>
+          {failed && (
+            <p
+              role="alert"
+              className="flex items-center gap-1.5 text-sm text-destructive"
+            >
+              <CircleAlertIcon className="size-4 shrink-0" aria-hidden />
+              {labels.inviteError}
+            </p>
+          )}
           <DialogFooter>
             <Button
               type="button"
@@ -334,6 +397,7 @@ export function InviteDialog({
             <Button
               type="submit"
               disabled={
+                pending ||
                 (emails.length === 0 && !text.trim()) ||
                 invalid.length > 0 ||
                 over
@@ -370,30 +434,46 @@ export function TeamMembers({
   onResend,
   onRevoke,
   now,
+  loading = false,
   locale = "en",
   labels: custom,
   className,
 }: {
+  /** The members of the team. */
   members: TeamMember[]
+  /** Pending invitations. */
   invites?: TeamInvite[]
+  /** The roles, most privileged first. */
   roles: TeamRole[]
   /** The viewer's member id. */
   me?: string
+  /** `false` shows the list read-only: no role selects, menus, resend or invite. */
   canManage?: boolean
   /** Total seats of the plan. */
   seats?: number
+  /** Adds "Invite members" and the dialog. */
   onInvite?: (invite: {
     emails: string[]
     role: string
     message: string
   }) => void | Promise<void>
+  /** Adds a role select to each other member. */
   onRoleChange?: (id: string, role: string) => void
+  /** Adds "Remove from team" to each other member. */
   onRemove?: (id: string) => void
+  /** Adds "Resend" to invitations. */
   onResend?: (id: string) => void
+  /** Adds "Revoke" to invitations. */
   onRevoke?: (id: string) => void
+  /** "Now" in ms for relative times (pass it for stable server renders). */
   now: number
+  /** Shows placeholder rows instead of the members. */
+  loading?: boolean
+  /** BCP 47 locale for the times. */
   locale?: string
+  /** Texts; defaults to `TEAM_INVITE_LABELS`. */
   labels?: Partial<TeamInviteLabels>
+  /** Classes for the root. */
   className?: string
 }) {
   const labels = { ...TEAM_INVITE_LABELS, ...custom }
@@ -455,79 +535,95 @@ export function TeamMembers({
             {members.length}
           </span>
         </h2>
-        <ul className="divide-y rounded-xl border">
-          {shown.length === 0 && (
+        <ul
+          className="divide-y rounded-xl border"
+          aria-busy={loading || undefined}
+          aria-label={loading ? labels.loading : undefined}
+        >
+          {loading &&
+            [0, 1, 2].map((i) => (
+              <li key={i} className="flex items-center gap-3 p-3">
+                <Skeleton className="size-8 rounded-full" />
+                <div className="flex flex-1 flex-col gap-1.5">
+                  <Skeleton className="h-4 w-36" />
+                  <Skeleton className="h-3 w-52" />
+                </div>
+                <Skeleton className="h-8 w-32" />
+              </li>
+            ))}
+          {!loading && shown.length === 0 && (
             <li className="p-6 text-center text-sm text-muted-foreground">
               {labels.empty}
             </li>
           )}
-          {shown.map((m) => {
-            const self = m.id === me
-            return (
-              <li
-                key={m.id}
-                className="flex flex-wrap items-center gap-3 p-3 sm:flex-nowrap"
-              >
-                <UserAvatar name={m.name} email={m.email} />
-                <div className="flex min-w-0 flex-1 flex-col text-sm">
-                  <span className="flex items-center gap-2 font-medium">
-                    <span className="truncate">{m.name}</span>
-                    {self && <Badge variant="secondary">{labels.you}</Badge>}
-                  </span>
-                  <span className="truncate text-xs text-muted-foreground">
-                    {m.email}
-                    {" · "}
-                    {m.lastActive
-                      ? fill(labels.lastActive, { time: ago(m.lastActive) })
-                      : labels.never}
-                  </span>
-                </div>
-                {canManage && !self && onRoleChange ? (
-                  <NativeSelect
-                    aria-label={fill(labels.changeRole, { name: m.name })}
-                    value={m.role}
-                    onChange={(e) => onRoleChange(m.id, e.target.value)}
-                    className="h-8 w-32"
-                  >
-                    {roles.map((r) => (
-                      <NativeSelectOption key={r.value} value={r.value}>
-                        {r.label}
-                      </NativeSelectOption>
-                    ))}
-                  </NativeSelect>
-                ) : (
-                  <span className="w-32 text-sm text-muted-foreground">
-                    {roleLabel(m.role)}
-                  </span>
-                )}
-                {canManage && !self && onRemove && (
-                  <DropdownMenu>
-                    <DropdownMenuTrigger
-                      render={
-                        <Button
-                          variant="ghost"
-                          size="icon-sm"
-                          aria-label={fill(labels.actions, { name: m.name })}
-                        />
-                      }
+          {!loading &&
+            shown.map((m) => {
+              const self = m.id === me
+              return (
+                <li
+                  key={m.id}
+                  className="flex flex-wrap items-center gap-3 p-3 sm:flex-nowrap"
+                >
+                  <UserAvatar name={m.name} email={m.email} />
+                  <div className="flex min-w-0 flex-1 flex-col text-sm">
+                    <span className="flex items-center gap-2 font-medium">
+                      <span className="truncate">{m.name}</span>
+                      {self && <Badge variant="secondary">{labels.you}</Badge>}
+                    </span>
+                    <span className="truncate text-xs text-muted-foreground">
+                      {m.email}
+                      {" · "}
+                      {m.lastActive
+                        ? fill(labels.lastActive, { time: ago(m.lastActive) })
+                        : labels.never}
+                    </span>
+                  </div>
+                  {canManage && !self && onRoleChange ? (
+                    <NativeSelect
+                      aria-label={fill(labels.changeRole, { name: m.name })}
+                      value={m.role}
+                      onChange={(e) => onRoleChange(m.id, e.target.value)}
+                      className="h-8 w-32"
                     >
-                      <MoreHorizontalIcon />
-                    </DropdownMenuTrigger>
-                    <DropdownMenuContent align="end">
-                      <DropdownMenuGroup>
-                        <DropdownMenuItem
-                          variant="destructive"
-                          onClick={() => onRemove(m.id)}
-                        >
-                          {labels.remove}
-                        </DropdownMenuItem>
-                      </DropdownMenuGroup>
-                    </DropdownMenuContent>
-                  </DropdownMenu>
-                )}
-              </li>
-            )
-          })}
+                      {roles.map((r) => (
+                        <NativeSelectOption key={r.value} value={r.value}>
+                          {r.label}
+                        </NativeSelectOption>
+                      ))}
+                    </NativeSelect>
+                  ) : (
+                    <span className="w-32 text-sm text-muted-foreground">
+                      {roleLabel(m.role)}
+                    </span>
+                  )}
+                  {canManage && !self && onRemove && (
+                    <DropdownMenu>
+                      <DropdownMenuTrigger
+                        render={
+                          <Button
+                            variant="ghost"
+                            size="icon-sm"
+                            aria-label={fill(labels.actions, { name: m.name })}
+                          />
+                        }
+                      >
+                        <MoreHorizontalIcon />
+                      </DropdownMenuTrigger>
+                      <DropdownMenuContent align="end">
+                        <DropdownMenuGroup>
+                          <DropdownMenuItem
+                            variant="destructive"
+                            onClick={() => onRemove(m.id)}
+                          >
+                            {labels.remove}
+                          </DropdownMenuItem>
+                        </DropdownMenuGroup>
+                      </DropdownMenuContent>
+                    </DropdownMenu>
+                  )}
+                </li>
+              )
+            })}
         </ul>
       </section>
       {invites.length > 0 && (
@@ -557,6 +653,7 @@ export function TeamMembers({
                       {" · "}
                       {expired ? (
                         <Badge variant="destructive" className="ml-0.5">
+                          <ClockAlertIcon data-icon="inline-start" />
                           {labels.expired}
                         </Badge>
                       ) : (

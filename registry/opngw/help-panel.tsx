@@ -2,6 +2,8 @@
 
 import {
   BookOpenIcon,
+  CircleAlertIcon,
+  CircleCheckIcon,
   ExternalLinkIcon,
   LifeBuoyIcon,
   MailIcon,
@@ -24,39 +26,62 @@ import { cn } from "@/lib/utils"
 
 /** A help article. */
 export interface HelpArticle {
+  /** Stable id, referenced by `suggested`. */
   id: string
+  /** Title of the article. */
   title: string
+  /** Link to the article (rendered with `linkAs`). */
   href: string
+  /** The docs section, searched and shown when there is no excerpt. */
   section?: string
+  /** A line of the article, shown under the title. */
   excerpt?: string
 }
 
 /** A way to reach support. */
 export interface HelpContact {
+  /** Stable id. */
   id: string
+  /** Name of the channel. */
   label: string
+  /** A line under the name, e.g. response times. */
   description?: string
+  /** Where it leads (chat, `mailto:`, status page). */
   href?: string
+  /** One of the built-in icons. */
   icon?: "chat" | "mail" | "docs" | "status"
 }
 
 /** The texts of the help panel. */
 export interface HelpPanelLabels {
+  /** Heading of the panel. */
   title: string
+  /** Line under the heading. */
   description: string
+  /** Placeholder and name of the search box. */
   search: string
+  /** Heading of the suggested articles. */
   suggested: string
+  /** Heading while searching. */
   results: string
+  /** Shown when the search finds nothing. */
   noResults: string
+  /** Heading of the contact channels. */
   contact: string
+  /** Label of the message box. */
   message: string
+  /** Placeholder of the message box. */
   messagePlaceholder: string
+  /** Send button. */
   send: string
+  /** Confirmation after sending. */
   sent: string
   /** `{n}` results. */
   count: string
   /** `count` for a single result. */
   countOne?: string
+  /** Shown when `onSend` throws. */
+  sendError?: string
 }
 
 export const HELP_PANEL_LABELS: HelpPanelLabels = {
@@ -73,6 +98,7 @@ export const HELP_PANEL_LABELS: HelpPanelLabels = {
   sent: "Thanks. We reply by email, usually within a few hours.",
   count: "{n} results",
   countOne: "{n} result",
+  sendError: "Your message was not sent. Please try again.",
 }
 
 const CONTACT_ICONS = {
@@ -99,24 +125,37 @@ export function HelpPanel({
   side = "right",
   linkAs: LinkAs = "a",
   labels: custom,
+  className,
 }: {
+  /** Whether the panel is shown. */
   open: boolean
+  /** Called on close, Esc and outside click. */
   onOpenChange: (open: boolean) => void
+  /** The articles to search. */
   articles: HelpArticle[]
   /** Ids of the articles suggested for the current page. */
   suggested?: string[]
+  /** Ways to reach support. */
   contacts?: HelpContact[]
   /** For a server search: returns the matching articles. */
   onSearch?: (query: string) => HelpArticle[]
-  /** Shows the message form. */
+  /** Shows the message form; may be async. Throwing shows `labels.sendError`. */
   onSend?: (message: string) => void | Promise<void>
+  /** The edge the panel slides in from. */
   side?: "right" | "left"
+  /** The link component, e.g. Next's `Link`. */
   linkAs?: React.ElementType
+  /** Texts; defaults to `HELP_PANEL_LABELS`. */
   labels?: Partial<HelpPanelLabels>
+  /** Classes for the sheet content. */
+  className?: string
 }) {
   const labels = { ...HELP_PANEL_LABELS, ...custom }
   const [query, setQuery] = React.useState("")
   const [sent, setSent] = React.useState(false)
+  const [pending, setPending] = React.useState(false)
+  const [failed, setFailed] = React.useState(false)
+  const messageId = React.useId()
   const q = query.trim().toLowerCase()
   const results = q
     ? onSearch
@@ -132,7 +171,10 @@ export function HelpPanel({
       : articles.slice(0, 5)
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
-      <SheetContent side={side} className="w-full gap-0 sm:max-w-md">
+      <SheetContent
+        side={side}
+        className={cn("w-full gap-0 sm:max-w-md", className)}
+      >
         <SheetHeader className="border-b">
           <SheetTitle>{labels.title}</SheetTitle>
           <SheetDescription>{labels.description}</SheetDescription>
@@ -174,7 +216,7 @@ export function HelpPanel({
                   <li key={a.id}>
                     <LinkAs
                       href={a.href}
-                      className="flex items-start gap-2 rounded-md px-2 py-2 text-sm outline-none hover:bg-muted focus-visible:bg-muted"
+                      className="flex items-start gap-2 rounded-md px-2 py-2 text-sm outline-none hover:bg-muted focus-visible:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50"
                     >
                       <BookOpenIcon
                         className="mt-0.5 size-4 shrink-0 text-muted-foreground"
@@ -206,7 +248,7 @@ export function HelpPanel({
                     <li key={c.id}>
                       <LinkAs
                         href={c.href}
-                        className="flex items-center gap-3 rounded-lg border p-3 text-sm outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring"
+                        className="flex items-center gap-3 rounded-lg border p-3 text-sm outline-none hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50"
                       >
                         <Icon
                           className="size-4 text-muted-foreground"
@@ -236,8 +278,12 @@ export function HelpPanel({
               {sent ? (
                 <p
                   role="status"
-                  className="rounded-lg bg-success/10 p-3 text-sm text-success"
+                  className="flex items-start gap-2 rounded-lg border border-success/30 bg-success/10 p-3 text-sm"
                 >
+                  <CircleCheckIcon
+                    className="mt-0.5 size-4 shrink-0 text-success"
+                    aria-hidden
+                  />
                   {labels.sent}
                 </p>
               ) : (
@@ -249,24 +295,48 @@ export function HelpPanel({
                       new FormData(event.currentTarget).get("message") ?? ""
                     )
                     if (!message.trim()) return
-                    await onSend(message)
-                    setSent(true)
+                    setPending(true)
+                    setFailed(false)
+                    try {
+                      await onSend(message)
+                      setSent(true)
+                    } catch {
+                      setFailed(true)
+                    } finally {
+                      setPending(false)
+                    }
                   }}
                 >
                   <label
-                    htmlFor="help-message"
-                    className={cn("text-xs font-medium text-muted-foreground")}
+                    htmlFor={messageId}
+                    className="text-xs font-medium text-muted-foreground"
                   >
                     {labels.message}
                   </label>
                   <Textarea
-                    id="help-message"
+                    id={messageId}
                     name="message"
                     rows={4}
                     required
+                    disabled={pending}
+                    aria-invalid={failed || undefined}
+                    aria-describedby={failed ? `${messageId}-error` : undefined}
                     placeholder={labels.messagePlaceholder}
                   />
-                  <Button type="submit" className="self-end">
+                  {failed && (
+                    <p
+                      id={`${messageId}-error`}
+                      role="alert"
+                      className="flex items-center gap-1.5 text-xs text-destructive"
+                    >
+                      <CircleAlertIcon
+                        className="size-3.5 shrink-0"
+                        aria-hidden
+                      />
+                      {labels.sendError}
+                    </p>
+                  )}
+                  <Button type="submit" className="self-end" disabled={pending}>
                     {labels.send}
                   </Button>
                 </form>

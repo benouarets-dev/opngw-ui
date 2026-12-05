@@ -32,6 +32,7 @@ export function SegmentedControl({
   onValueChange,
   multiple = false,
   name,
+  id,
   disabled,
   "aria-invalid": invalid,
   "aria-describedby": describedBy,
@@ -42,25 +43,37 @@ export function SegmentedControl({
   stretch = false,
   className,
 }: {
+  /** The segments in order. */
   segments: Segment[]
   /** The pressed values. Leave undefined for an uncontrolled control. */
   value?: string[]
   /** Defaults to the first segment for a single control. */
   defaultValue?: string[]
+  /** Called with the new value on every change. */
   onValueChange?: (value: string[]) => void
   /** Several segments can be pressed at once. */
   multiple?: boolean
+  /** Posts each pressed value under this name inside a form. */
   name?: string
+  /** The group's id, the target of `<Label htmlFor>` (pair it with `aria-labelledby`). */
+  id?: string
+  /** Dims the control and blocks changes. */
   disabled?: boolean
+  /** Shows the destructive border and ring, like the shadcn Input. */
   "aria-invalid"?: boolean
+  /** Ids of the description and error under the field. */
   "aria-describedby"?: string
+  /** Ids of the elements that name the field (set by `FormField`). */
   "aria-labelledby"?: string
+  /** The accessible name when no label is tied to the field. */
   "aria-label"?: string
+  /** Segment height: `sm` (h-6), `default` (h-7) or `lg` (h-8), plus 4px of track. */
   size?: keyof typeof SIZES
   /** Only icons are shown; labels become accessible names and tooltips. */
   iconOnly?: boolean
   /** The segments share the full width. */
   stretch?: boolean
+  /** Classes of the outer element. */
   className?: string
 }) {
   const [inner, setInner] = React.useState<string[]>(
@@ -71,6 +84,7 @@ export function SegmentedControl({
     <>
       <ToggleGroup
         data-slot="segmented-control"
+        id={id}
         value={value}
         multiple={multiple}
         disabled={disabled}

@@ -124,6 +124,7 @@ export function DatePicker({
   defaultValue = null,
   onValueChange,
   name,
+  id,
   label,
   placeholder,
   min,
@@ -134,29 +135,54 @@ export function DatePicker({
   today: todayProp,
   required,
   disabled,
+  "aria-invalid": invalidProp,
+  "aria-describedby": describedBy,
+  "aria-labelledby": labelledBy,
+  "aria-label": ariaLabel,
   labels: custom,
   className,
 }: {
   /** The picked day as `YYYY-MM-DD`; `null` for none. */
   value?: string | null
+  /** The value of an uncontrolled field. */
   defaultValue?: string | null
+  /** Called with the new value on every change. */
   onValueChange?: (value: string | null) => void
   /** Posts the ISO date under this name. */
   name?: string
-  /** Accessible name of the field. */
-  label: string
+  /** The text field's id, so `<Label htmlFor>` names it. */
+  id?: string
+  /** Accessible name of the field; prefer a `<Label htmlFor>` or `aria-labelledby`. */
+  label?: string
   /** Defaults to an example date in `locale`'s format. */
   placeholder?: string
+  /** The earliest day that can be picked (ISO date). */
   min?: string
+  /** The latest day that can be picked (ISO date). */
   max?: string
   /** Days that cannot be picked: a list or a test. */
   disabledDays?: string[] | ((date: string) => boolean)
+  /** The first day of the week (0 = Sunday); from `locale` by default. */
   weekStartsOn?: number
+  /** The locale of formatting and parsing (BCP 47, e.g. `de-DE`). */
   locale?: string
+  /** Today as an ISO date (the browser's date after hydration by default). */
   today?: string
+  /** Marks the field required; an empty value stops a form submit (native validation). */
   required?: boolean
+  /** Dims the control and blocks changes. */
   disabled?: boolean
+  /** Shows the destructive border and ring (an unreadable typed date always does). */
+  "aria-invalid"?: boolean
+  /** Ids of the description and error under the field. */
+  "aria-describedby"?: string
+  /** Ids of the elements that name the field (set by `FormField`). */
+  "aria-labelledby"?: string
+  /** The accessible name when no label is tied to the field. */
+  "aria-label"?: string
+  /** Texts; see `DATE_PICKER_LABELS`. */
   labels?: Partial<DatePickerLabels>
+  /** Classes of the outer element. */
   className?: string
 }) {
   const labels = { ...DATE_PICKER_LABELS, ...custom }
@@ -216,11 +242,16 @@ export function DatePicker({
         <InputGroup>
           <InputGroupInput
             ref={inputRef}
+            id={id}
             value={draft ?? show(current)}
             placeholder={placeholder ?? example}
-            aria-label={label}
-            aria-invalid={!!error || undefined}
-            aria-describedby={error ? errorId : undefined}
+            aria-label={ariaLabel ?? (labelledBy ? undefined : label)}
+            aria-labelledby={labelledBy}
+            aria-invalid={!!error || invalidProp || undefined}
+            aria-describedby={
+              [describedBy, error && errorId].filter(Boolean).join(" ") ||
+              undefined
+            }
             required={required}
             disabled={disabled}
             autoComplete="off"
@@ -275,7 +306,14 @@ export function DatePicker({
           />
         </PopoverContent>
       </Popover>
-      {name && <input type="hidden" name={name} value={current ?? ""} />}
+      {name && (
+        <input
+          type="hidden"
+          name={name}
+          value={current ?? ""}
+          disabled={disabled}
+        />
+      )}
       {error && (
         <p id={errorId} role="alert" className="text-xs text-destructive">
           {error}

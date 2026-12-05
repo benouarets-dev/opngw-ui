@@ -12,11 +12,15 @@ export type TourPlacement = "top" | "bottom" | "left" | "right" | "center"
 
 /** One step of a product tour. */
 export interface TourStep {
+  /** Stable id of the step. */
   id: string
   /** A CSS selector of the element to spotlight; without it the card is centred. */
   target?: string
+  /** Heading of the card. */
   title: string
+  /** Text of the card. */
   body: React.ReactNode
+  /** Side of the target the card sits on; flipped when there is no room. Defaults to `bottom`. */
   placement?: TourPlacement
   /** Extra room around the spotlight, in pixels. */
   padding?: number
@@ -24,10 +28,15 @@ export interface TourStep {
 
 /** The texts of the product tour. */
 export interface ProductTourLabels {
+  /** Primary button on all steps but the last. */
   next: string
+  /** Goes one step back. */
   back: string
+  /** Primary button on the last step. */
   done: string
+  /** Ends the tour from the first step. */
   skip: string
+  /** Accessible name of the close button. */
   close: string
   /** `{n}`, `{total}`. */
   progress: string
@@ -46,6 +55,27 @@ export const PRODUCT_TOUR_LABELS: ProductTourLabels = {
 }
 
 const CARD_W = 320
+
+const subscribeNothing = () => () => {}
+
+/** `true` on the client after hydration, `false` on the server (no effect needed). */
+function useMounted() {
+  return React.useSyncExternalStore(
+    subscribeNothing,
+    () => true,
+    () => false
+  )
+}
+
+const FOCUSABLE =
+  'a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])'
+
+/** Smooth scrolling unless the user asked for reduced motion. */
+function scrollBehavior(): ScrollBehavior {
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ? "auto"
+    : "smooth"
+}
 const GAP = 12
 
 type Rect = { top: number; left: number; width: number; height: number }
@@ -92,7 +122,8 @@ function place(
  * A guided product tour with coach marks: the page dims, the current step's target is cut out as a
  * spotlight, and a card next to it (top, bottom, left, right or centred; flipped when there is no
  * room) shows the step with Back / Next and a progress count. Keyboard: → / Enter next, ← back,
- * Esc closes; focus moves to the card on every step. Targets are CSS selectors, scrolled into view
+ * Esc closes; focus moves to the card on every step, Tab stays inside the card, and focus returns to
+ * the element that had it when the tour closes. Targets are CSS selectors, scrolled into view
  * and re-measured on scroll and resize (ref callbacks, no effects). Controlled with `open`,
  * `step` and their callbacks; `onFinish` runs after the last step.
  */
@@ -106,17 +137,28 @@ export function ProductTour({
   onFinish,
   spotlight = true,
   labels: custom,
+  className,
 }: {
+  /** The steps in order. */
   steps: TourStep[]
+  /** Whether the tour is shown. */
   open: boolean
+  /** Called with `false` on Esc, close, skip and after the last step. */
   onOpenChange: (open: boolean) => void
+  /** The current step (controlled), 0-based. */
   step?: number
+  /** The first step when uncontrolled. */
   defaultStep?: number
+  /** Called with the new step index. */
   onStepChange?: (step: number) => void
+  /** Called after "Done" on the last step (e.g. to store that the tour was seen). */
   onFinish?: () => void
   /** Dim the page around the target; `false` shows only a ring (coach mark). */
   spotlight?: boolean
+  /** Texts; defaults to `PRODUCT_TOUR_LABELS`. */
   labels?: Partial<ProductTourLabels>
+  /** Classes for the step card. */
+  className?: string
 }) {
   const labels = { ...PRODUCT_TOUR_LABELS, ...custom }
   const [stepState, setStepState] = React.useState(defaultStep)
@@ -125,6 +167,17 @@ export function ProductTour({
   const [rect, setRect] = React.useState<Rect | null>(null)
   const [card, setCard] = React.useState({ w: CARD_W, h: 180 })
   const titleId = React.useId()
+  const mounted = useMounted()
+
+  // Remembers the focused element when the tour opens and gives focus back when it closes. This
+  // node comes before the card, so its ref runs before the card takes focus.
+  const returnFocus = React.useCallback((node: HTMLDivElement | null) => {
+    if (!node) return
+    const previous = document.activeElement as HTMLElement | null
+    return () => {
+      if (previous?.isConnected) previous.focus({ preventScroll: true })
+    }
+  }, [])
 
   const go = React.useCallback(
     (n: number) => {
@@ -158,11 +211,12 @@ export function ProductTour({
           height: r.height + pad * 2,
         })
       }
-      target?.scrollIntoView({ block: "center", behavior: "smooth" })
+      target?.scrollIntoView({ block: "center", behavior: scrollBehavior() })
       measure()
       const frame = requestAnimationFrame(measure)
       const later = setTimeout(measure, 350)
       const onKey = (event: KeyboardEvent) => {
+        if (event.defaultPrevented) return
         if (event.key === "Escape") onOpenChange(false)
         else if (event.key === "ArrowRight") go(index + 1)
         else if (event.key === "ArrowLeft") go(index - 1)
@@ -195,7 +249,7 @@ export function ProductTour({
     [index]
   )
 
-  if (!open || !step || typeof document === "undefined") return null
+  if (!open || !step || !mounted) return null
   const pos = place(
     rect,
     step.target ? (step.placement ?? "bottom") : "center",
@@ -205,12 +259,12 @@ export function ProductTour({
   return createPortal(
     <div ref={layer} data-slot="product-tour" className="fixed inset-0 z-[60]">
       {/* Click outside the card does nothing, so a stray click does not lose the tour. */}
-      <div className="absolute inset-0" aria-hidden />
+      <div ref={returnFocus} className="absolute inset-0" aria-hidden />
       {rect ? (
         <div
           aria-hidden
           className={cn(
-            "pointer-events-none absolute rounded-lg ring-2 ring-primary transition-all duration-200",
+            "pointer-events-none absolute rounded-lg ring-2 ring-primary transition-all duration-200 motion-reduce:transition-none",
             spotlight && "shadow-[0_0_0_9999px_rgb(0_0_0/0.55)]"
           )}
           style={rect}
@@ -230,12 +284,35 @@ export function ProductTour({
         onKeyDown={(event) => {
           if (event.key === "Enter" && event.target === event.currentTarget)
             go(index + 1)
+          // Keeps Tab inside the card while the tour is open.
+          if (event.key === "Tab") {
+            const items = [
+              ...event.currentTarget.querySelectorAll<HTMLElement>(FOCUSABLE),
+            ]
+            if (items.length === 0) return event.preventDefault()
+            const first = items[0]
+            const lastItem = items[items.length - 1]
+            const active = document.activeElement
+            if (
+              event.shiftKey &&
+              (active === first || active === event.currentTarget)
+            ) {
+              event.preventDefault()
+              lastItem.focus()
+            } else if (!event.shiftKey && active === lastItem) {
+              event.preventDefault()
+              first.focus()
+            }
+          }
         }}
-        className="absolute flex flex-col gap-3 rounded-xl border bg-popover p-4 text-popover-foreground shadow-xl transition-[top,left] duration-200 outline-none"
+        className={cn(
+          "absolute flex flex-col gap-3 rounded-xl border bg-popover p-4 text-popover-foreground shadow-xl transition-[top,left] duration-200 outline-none motion-reduce:transition-none",
+          className
+        )}
         style={{ top: pos.top, left: pos.left, width: pos.w }}
       >
         <div className="flex items-start justify-between gap-2">
-          <h2 id={titleId} className="font-semibold">
+          <h2 id={titleId} className="leading-snug font-semibold">
             {step.title}
           </h2>
           <Button

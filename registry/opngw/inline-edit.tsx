@@ -13,10 +13,15 @@ import { cn } from "@/lib/utils"
 export interface InlineEditLabels {
   /** `{field}`. */
   edit: string
+  /** Accessible name of the save button. */
   save: string
+  /** Accessible name of the cancel button. */
   cancel: string
+  /** Shown for an empty value without `placeholder`. */
   empty: string
+  /** Announced while `onSave` runs. */
   saving: string
+  /** Announced after saving. */
   saved: string
 }
 
@@ -35,6 +40,8 @@ export const INLINE_EDIT_LABELS: InlineEditLabels = {
  * `number`, `textarea` or `select` (with `options`). `validate` returns an error text; `onSave`
  * may be async: the field shows a spinner and stays open with the error if it throws. `format`
  * renders the read view (e.g. a number in the `locale`). `variant="ghost"` blends into headings.
+ * Focus returns to the value after saving or cancelling; `disabled` (or `readOnly`) shows the value
+ * without the edit affordance.
  */
 export function InlineEdit({
   value,
@@ -45,28 +52,52 @@ export function InlineEdit({
   placeholder,
   validate,
   format,
-  disabled = false,
+  disabled: disabledProp = false,
+  readOnly = false,
   variant = "default",
   locale = "en",
   labels: custom,
   className,
 }: {
+  /** The saved value. */
   value: string
+  /** Saves the new value; may be async. Throwing keeps the field open with the error. */
   onSave: (value: string) => void | Promise<void>
   /** Name of the field, for the accessible names. */
   label: string
+  /** The kind of field. */
   type?: "text" | "number" | "textarea" | "select"
+  /** The choices of `type="select"`. */
   options?: { value: string; label: string }[]
+  /** Shown for an empty value and in the empty field. */
   placeholder?: string
+  /** Returns an error text, or `null` when the value is fine. */
   validate?: (value: string) => string | null
+  /** Renders the read view. */
   format?: (value: string) => React.ReactNode
+  /** Shows the value without the edit affordance. */
   disabled?: boolean
+  /** Same as `disabled`, for values the viewer may not change. */
+  readOnly?: boolean
+  /** `ghost` has no hover border, for headings. */
   variant?: "default" | "ghost"
+  /** BCP 47 locale for numbers. */
   locale?: string
+  /** Texts; defaults to `INLINE_EDIT_LABELS`. */
   labels?: Partial<InlineEditLabels>
+  /** Classes for the root. */
   className?: string
 }) {
   const labels = { ...INLINE_EDIT_LABELS, ...custom }
+  const disabled = disabledProp || readOnly
+  // Set when the editor closes, so the read view takes focus back.
+  const refocus = React.useRef(false)
+  const focusBack = React.useCallback((el: HTMLButtonElement | null) => {
+    if (el && refocus.current) {
+      refocus.current = false
+      el.focus()
+    }
+  }, [])
   const [editing, setEditing] = React.useState(false)
   const [draft, setDraft] = React.useState(value)
   const [error, setError] = React.useState<string | null>(null)
@@ -79,16 +110,21 @@ export function InlineEdit({
     setEditing(true)
   }
   const cancel = () => {
+    refocus.current = true
     setEditing(false)
     setError(null)
   }
   const save = async () => {
     const problem = validate?.(draft) ?? null
     if (problem) return setError(problem)
-    if (draft === value) return setEditing(false)
+    if (draft === value) {
+      refocus.current = true
+      return setEditing(false)
+    }
     setState("saving")
     try {
       await onSave(draft)
+      refocus.current = true
       setEditing(false)
       setState("saved")
       setTimeout(() => setState("idle"), 1500)
@@ -108,11 +144,13 @@ export function InlineEdit({
             ? (options.find((o) => o.value === value)?.label ?? value)
             : value
   // Focuses and selects the field when it opens.
-  const focus = (el: HTMLInputElement | HTMLTextAreaElement | null) => {
+  const focus = (
+    el: HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement | null
+  ) => {
     if (el && el.dataset.focused !== "1") {
       el.dataset.focused = "1"
       el.focus()
-      if ("select" in el && type !== "textarea") el.select()
+      if (el instanceof HTMLInputElement) el.select()
     }
   }
   const onKeyDown = (event: React.KeyboardEvent) => {
@@ -137,6 +175,7 @@ export function InlineEdit({
         )}
       >
         <button
+          ref={focusBack}
           type="button"
           disabled={disabled}
           onClick={start}
@@ -164,12 +203,14 @@ export function InlineEdit({
             className="size-3.5 shrink-0 text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100"
           />
         )}
-        {state === "saved" && (
-          <span role="status" className="text-xs text-success">
-            <CheckIcon className="inline size-3.5" aria-hidden />{" "}
-            <span className="sr-only">{labels.saved}</span>
-          </span>
-        )}
+        <span role="status" className="text-xs text-success empty:hidden">
+          {state === "saved" && (
+            <>
+              <CheckIcon className="inline size-3.5" aria-hidden />
+              <span className="sr-only">{labels.saved}</span>
+            </>
+          )}
+        </span>
       </span>
     )
   const common = {
@@ -198,6 +239,7 @@ export function InlineEdit({
           />
         ) : type === "select" ? (
           <NativeSelect
+            ref={focus}
             aria-label={label}
             value={draft}
             disabled={state === "saving"}
@@ -229,7 +271,7 @@ export function InlineEdit({
           disabled={state === "saving"}
         >
           {state === "saving" ? (
-            <Loader2Icon className="animate-spin" />
+            <Loader2Icon className="animate-spin motion-reduce:animate-none" />
           ) : (
             <CheckIcon />
           )}

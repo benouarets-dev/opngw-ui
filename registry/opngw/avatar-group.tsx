@@ -13,6 +13,7 @@ export interface AvatarGroupLabels {
   group: string
   /** The overflow avatar; `{count}` more people. */
   more: string
+  /** Accessible name of the overflow avatar. */
   moreLabel: string
 }
 
@@ -31,7 +32,10 @@ const SIZES = {
 /** A person of an avatar group. */
 export interface AvatarPerson {
   name: string
-  email: string
+  /** Picks the colour and keys the list; the name is used without it. */
+  email?: string
+  /** A picture URL; the initials remain the fallback. */
+  src?: string
 }
 
 /**
@@ -45,10 +49,12 @@ export function AvatarGroup({
   labels: custom,
   className,
 }: {
+  /** The people, most relevant first. */
   people: AvatarPerson[]
-  /** Avatars shown before “+n”. */
+  /** Avatars shown including “+n”. */
   max?: number
   size?: keyof typeof SIZES
+  /** Texts; see `AVATAR_GROUP_LABELS`. */
   labels?: Partial<AvatarGroupLabels>
   className?: string
 }) {
@@ -63,16 +69,17 @@ export function AvatarGroup({
       aria-label={labels.group.replace("{count}", String(people.length))}
       className={cn("flex items-center -space-x-2", className)}
     >
-      {shown.map((person) => (
-        <Tooltip key={person.email}>
+      {shown.map((person, i) => (
+        <Tooltip key={person.email ?? `${person.name}-${i}`}>
           <TooltipTrigger
-            render={<span tabIndex={0} />}
+            render={<span role="img" tabIndex={0} />}
             aria-label={person.name}
             className="rounded-lg outline-none hover:z-10 focus-visible:z-10 focus-visible:ring-3 focus-visible:ring-ring/50"
           >
             <UserAvatar
               name={person.name}
               email={person.email}
+              src={person.src}
               className={cn(SIZES[size], ring)}
             />
           </TooltipTrigger>
@@ -82,7 +89,7 @@ export function AvatarGroup({
       {rest.length > 0 && (
         <Tooltip>
           <TooltipTrigger
-            render={<span tabIndex={0} />}
+            render={<span role="img" tabIndex={0} />}
             aria-label={labels.moreLabel.replace(
               "{count}",
               String(rest.length)
@@ -97,8 +104,8 @@ export function AvatarGroup({
           </TooltipTrigger>
           <TooltipContent>
             <ul className="flex flex-col gap-0.5">
-              {rest.map((p) => (
-                <li key={p.email}>{p.name}</li>
+              {rest.map((p, i) => (
+                <li key={p.email ?? `${p.name}-${i}`}>{p.name}</li>
               ))}
             </ul>
           </TooltipContent>

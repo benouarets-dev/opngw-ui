@@ -11,6 +11,18 @@ export interface PageHeaderStat {
   hint?: React.ReactNode
 }
 
+export interface PageHeaderLabels {
+  /** The docs link next to the title. */
+  docs: string
+  /** Read after the docs link (it opens a new tab). */
+  newTab: string
+}
+
+export const PAGE_HEADER_LABELS: PageHeaderLabels = {
+  docs: "Docs",
+  newTab: "(opens in a new tab)",
+}
+
 /**
  * The head of every page: title with an optional status badge and docs link, the description
  * below, a line of facts, and actions on the right (one primary button at most, the others outline).
@@ -24,7 +36,7 @@ export function PageHeader({
   description,
   badge,
   docs,
-  docsLabel = "Docs",
+  docsLabel,
   meta,
   breadcrumbs,
   stats,
@@ -32,15 +44,21 @@ export function PageHeader({
   icon,
   variant = "default",
   sticky = false,
+  titleAs: Title = "h1",
+  actions,
+  labels: custom,
   className,
   children,
 }: {
+  /** The page title. */
   title: React.ReactNode
+  /** One or two sentences under the title. */
   description?: React.ReactNode
   /** E.g. a StatusBadge next to the title. */
   badge?: React.ReactNode
   /** URL of the guide for this page; opens in a new tab. */
   docs?: string
+  /** @deprecated Use `labels.docs`. */
   docsLabel?: string
   /** A line of facts under the description (environment, created, id). */
   meta?: React.ReactNode
@@ -52,14 +70,27 @@ export function PageHeader({
   tabs?: React.ReactNode
   /** A logo or icon tile left of the title. */
   icon?: React.ReactNode
+  /** `compact` is a single dense row for sub-pages and panels. */
   variant?: "default" | "compact"
   /** Stick to the top of the scroll container. */
   sticky?: boolean
+  /** The heading element; `h2` when the header sits inside a page that has its own `h1`. */
+  titleAs?: "h1" | "h2"
+  /** Actions on the right; same as `children`. */
+  actions?: React.ReactNode
+  /** Texts; see `PAGE_HEADER_LABELS`. */
+  labels?: Partial<PageHeaderLabels>
   className?: string
   /** Actions on the right. */
   children?: React.ReactNode
 }) {
+  const labels = {
+    ...PAGE_HEADER_LABELS,
+    ...(docsLabel ? { docs: docsLabel } : null),
+    ...custom,
+  }
   const compact = variant === "compact"
+  const right = actions ?? children
   return (
     <div
       data-slot="page-header"
@@ -89,14 +120,14 @@ export function PageHeader({
             )}
           >
             <div className="flex flex-wrap items-center gap-2">
-              <h1
+              <Title
                 className={cn(
-                  "font-semibold tracking-tight text-balance",
-                  compact ? "text-xl" : "text-3xl"
+                  "min-w-0 font-semibold tracking-tight text-balance break-words",
+                  compact ? "text-xl" : "text-2xl sm:text-3xl"
                 )}
               >
                 {title}
-              </h1>
+              </Title>
               {badge}
               {docs && (
                 <Button
@@ -107,7 +138,8 @@ export function PageHeader({
                   className="text-muted-foreground"
                 >
                   <BookOpenIcon />
-                  {docsLabel}
+                  {labels.docs}
+                  <span className="sr-only"> {labels.newTab}</span>
                 </Button>
               )}
             </div>
@@ -123,9 +155,9 @@ export function PageHeader({
             )}
           </div>
         </div>
-        {children && (
-          <div className="flex shrink-0 flex-wrap items-center gap-2">
-            {children}
+        {right && (
+          <div className="flex flex-wrap items-center gap-2 md:shrink-0">
+            {right}
           </div>
         )}
       </div>

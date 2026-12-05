@@ -6,8 +6,10 @@ import * as React from "react"
 import {
   FIELD_SIZES,
   FIELD_TRIGGER_CLASS,
+  HIT_AREA_CLASS,
   OptionIcon,
   OptionList,
+  RequiredMarker,
   SELECT_BOX_LABELS,
   type SelectBoxLabels,
   type SelectOption,
@@ -43,21 +45,33 @@ export const MULTI_SELECT_LABELS: MultiSelectLabels = {
 }
 
 export interface MultiSelectProps {
+  /** The choices; ignored while `onSearch` loads them instead. */
   options?: SelectOption[]
   /** The chosen values. Leave undefined for an uncontrolled select. */
   value?: string[]
+  /** The values of an uncontrolled select. */
   defaultValue?: string[]
+  /** Called with the whole list after each change. */
   onValueChange?: (value: string[]) => void
   /** Posts every value under this name inside a form. */
   name?: string
+  /** The trigger's id; a `<Label htmlFor>` with it names the field and focuses it on click. */
   id?: string
+  /** Dims the trigger, hides the chips' × and keeps the popup closed. */
   disabled?: boolean
+  /** Stops a form submit while nothing is chosen (native validation) and sets `aria-required`. */
   required?: boolean
+  /** Shows the destructive border and ring, like the shadcn Input. */
   "aria-invalid"?: boolean
+  /** Ids of the description and error under the field. */
   "aria-describedby"?: string
+  /** Ids of the elements that name the field (set by `FormField`). */
   "aria-labelledby"?: string
+  /** The accessible name when no label is tied to the field. */
   "aria-label"?: string
+  /** `sm` (h-7), `default` (h-8) as the shadcn Input, or `lg` (h-9); grows with the chips. */
   size?: keyof typeof FIELD_SIZES
+  /** A search field above the options (cmdk filtering). */
   searchable?: boolean
   /** Chips shown in the trigger before the rest collapses into “+n”. */
   maxVisible?: number
@@ -65,19 +79,55 @@ export interface MultiSelectProps {
   maxSelected?: number
   /** “Select all” and “Clear” under the list. */
   showActions?: boolean
+  /** Loads options per query instead of `options`; debounced, with a loading row. */
   onSearch?: (query: string) => Promise<SelectOption[]>
+  /** Milliseconds between the last keystroke and `onSearch`. */
   searchDebounce?: number
+  /** Offers “Create …” for a query that matches no option. */
   creatable?: boolean
+  /** Turns a typed label into an option (default: value = label). May be async. */
   onCreate?: (
     label: string
   ) => SelectOption | void | Promise<SelectOption | void>
+  /** Renders one option of the list instead of its icon, label and description. */
   renderOption?: (
     option: SelectOption,
     state: { selected: boolean }
   ) => React.ReactNode
+  /** Texts; see `MULTI_SELECT_LABELS`. */
   labels?: Partial<MultiSelectLabels>
+  /** Classes of the wrapper, e.g. a width. */
   className?: string
+  /** Classes of the popup, e.g. a width other than the trigger's. */
   contentClassName?: string
+}
+
+/**
+ * Ties a `<label for={id}>` to a trigger that is not a labelable element (a `div` with
+ * `role="combobox"`): a click on the label focuses the trigger, and unless the trigger is named
+ * otherwise (`named`), the label names it through `aria-labelledby`. Returns a ref callback.
+ */
+function useLabelFor(id: string | undefined, named: boolean) {
+  return React.useCallback(
+    (trigger: HTMLElement | null) => {
+      if (!trigger || !id) return
+      const label = trigger.ownerDocument.querySelector<HTMLLabelElement>(
+        `label[for="${CSS.escape(id)}"]`
+      )
+      if (!label) return
+      if (!named) {
+        if (!label.id) label.id = `${id}-label`
+        trigger.setAttribute("aria-labelledby", label.id)
+      }
+      const focus = () => trigger.focus()
+      label.addEventListener("click", focus)
+      return () => {
+        label.removeEventListener("click", focus)
+        if (!named) trigger.removeAttribute("aria-labelledby")
+      }
+    },
+    [id, named]
+  )
 }
 
 /**
@@ -122,6 +172,15 @@ export function MultiSelect({
     debounce: searchDebounce,
   })
   const listRef = React.useRef<HTMLDivElement>(null)
+  const triggerRef = React.useRef<HTMLElement>(null)
+  const labelFor = useLabelFor(id, !!labelledBy || !!ariaLabel)
+  const attachTrigger = React.useCallback(
+    (node: HTMLElement | null) => {
+      triggerRef.current = node
+      return labelFor(node)
+    },
+    [labelFor]
+  )
   const full = maxSelected !== undefined && values.length >= maxSelected
   const withInput = searchable || !!onSearch || creatable
 
@@ -173,6 +232,7 @@ export function MultiSelect({
         }}
       >
         <PopoverTrigger
+          ref={attachTrigger}
           nativeButton={false}
           render={<div />}
           id={id}
@@ -224,7 +284,10 @@ export function MultiSelect({
                       event.stopPropagation()
                       change(values.filter((v) => v !== value))
                     }}
-                    className="flex size-5 shrink-0 items-center justify-center rounded-sm text-muted-foreground hover:bg-background hover:text-foreground"
+                    className={cn(
+                      HIT_AREA_CLASS,
+                      "flex size-5 shrink-0 items-center justify-center rounded-sm text-muted-foreground hover:bg-background hover:text-foreground"
+                    )}
                   >
                     <XIcon className="size-3" />
                   </button>
@@ -303,6 +366,9 @@ export function MultiSelect({
             disabled={disabled}
           />
         ))}
+      {required && !disabled && values.length === 0 && (
+        <RequiredMarker focus={() => triggerRef.current?.focus()} />
+      )}
     </div>
   )
 }

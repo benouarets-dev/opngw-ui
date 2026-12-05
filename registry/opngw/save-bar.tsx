@@ -3,18 +3,20 @@
 import { CircleAlertIcon, Loader2Icon } from "lucide-react"
 import * as React from "react"
 
+import { ShortcutHint } from "@/components/opngw/shortcut-hint"
 import { Button } from "@/components/ui/button"
-import { Kbd } from "@/components/ui/kbd"
 import { cn } from "@/lib/utils"
 
 /** The texts of the save bar. */
 export interface SaveBarLabels {
+  /** The message without a count; also the bar's region name. */
   unsaved: string
   /** `{n}` changes. */
   changes: string
   save: string
   saving: string
   discard: string
+  /** The default text for `error={true}`. */
   error: string
 }
 
@@ -47,18 +49,25 @@ export function SaveBar({
   labels: custom,
   className,
 }: {
+  /** Whether there are unsaved changes; the bar shows only then. */
   dirty: boolean
+  /** Saving in progress: spinner, buttons disabled. */
   saving?: boolean
   /** An error text, or `true` for the default one. */
   error?: string | boolean
   /** Number of changed fields. */
   count?: number
+  /** Called by the Save button and ⌘/Ctrl S. */
   onSave: () => void
+  /** Shows a Discard button. */
   onDiscard?: () => void
+  /** `floating` pill, or a full-width bar stuck to the `bottom` or `top`. */
   position?: "floating" | "bottom" | "top"
   /** Ask before leaving the page with unsaved changes. */
   guard?: boolean
+  /** Replaces the default message (not the error). */
   message?: React.ReactNode
+  /** Texts; see `SAVE_BAR_LABELS`. */
   labels?: Partial<SaveBarLabels>
   className?: string
 }) {
@@ -122,7 +131,7 @@ export function SaveBar({
         role="region"
         aria-label={labels.unsaved}
         className={cn(
-          "pointer-events-auto flex items-center gap-3 bg-popover text-sm text-popover-foreground",
+          "pointer-events-auto flex flex-wrap items-center gap-x-3 gap-y-2 bg-popover text-sm text-popover-foreground",
           position === "floating"
             ? "w-full max-w-xl rounded-xl border py-2 pr-2 pl-4 shadow-lg"
             : "border-y px-4 py-2.5",
@@ -141,9 +150,11 @@ export function SaveBar({
         >
           {text}
         </p>
-        <span className="hidden items-center gap-1 text-xs text-muted-foreground sm:flex">
-          <Kbd>⌘S</Kbd>
-        </span>
+        <ShortcutHint
+          keys="mod+s"
+          size="sm"
+          className="hidden text-muted-foreground sm:inline-flex"
+        />
         {onDiscard && (
           <Button
             size="sm"

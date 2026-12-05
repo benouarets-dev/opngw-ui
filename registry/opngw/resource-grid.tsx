@@ -1,11 +1,28 @@
 import type { LucideIcon } from "lucide-react"
 
 import { Card } from "@/components/ui/card"
+import { cn } from "@/lib/utils"
 
 /** A responsive grid of resource cards (applications, buckets). */
-export function ResourceGrid({ children }: { children: React.ReactNode }) {
+export function ResourceGrid({
+  children,
+  className,
+  ...props
+}: Omit<React.ComponentProps<"ul">, "children"> & {
+  /** The `ResourceCard`s. */
+  children: React.ReactNode
+  /** Classes of the list, e.g. other columns. */
+  className?: string
+}) {
   return (
-    <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
+    <ul
+      data-slot="resource-grid"
+      className={cn(
+        "grid gap-4 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4",
+        className
+      )}
+      {...props}
+    >
       {children}
     </ul>
   )

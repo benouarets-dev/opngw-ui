@@ -31,6 +31,8 @@ export function Rating({
   onValueChange,
   max = 5,
   name,
+  id,
+  required,
   disabled,
   readOnly,
   clearable = true,
@@ -44,20 +46,37 @@ export function Rating({
 }: {
   /** 0 for none. Leave undefined for an uncontrolled rating. */
   value?: number
+  /** The value of an uncontrolled field. */
   defaultValue?: number
+  /** Called with the new value on every change. */
   onValueChange?: (value: number) => void
+  /** The number of stars. */
   max?: number
+  /** Posts the value under this name inside a form. */
   name?: string
+  /** The group's id, the target of `<Label htmlFor>` (pair it with `aria-labelledby`). */
+  id?: string
+  /** Stops a form submit while no star is chosen (native validation); sets `aria-required`. */
+  required?: boolean
+  /** Dims the control and blocks changes. */
   disabled?: boolean
+  /** Shows the value without letting it change. */
   readOnly?: boolean
   /** Choosing the current value again sets 0. */
   clearable?: boolean
+  /** Shows the destructive border and ring, like the shadcn Input. */
   "aria-invalid"?: boolean
+  /** Ids of the description and error under the field. */
   "aria-describedby"?: string
+  /** Ids of the elements that name the field (set by `FormField`). */
   "aria-labelledby"?: string
+  /** The accessible name when no label is tied to the field. */
   "aria-label"?: string
+  /** Star size: `sm` (16px), `default` (20px) or `lg` (24px). */
   size?: keyof typeof SIZES
+  /** Texts; see `RATING_LABELS`. */
   labels?: Partial<RatingLabels>
+  /** Classes of the outer element. */
   className?: string
 }) {
   const labels = { ...RATING_LABELS, ...custom }
@@ -119,15 +138,17 @@ export function Rating({
 
   return (
     <div
+      id={id}
       role="radiogroup"
       data-slot="rating"
+      aria-required={required || undefined}
       aria-disabled={disabled || undefined}
       aria-invalid={invalid || undefined}
       aria-describedby={describedBy}
       aria-labelledby={labelledBy}
       aria-label={ariaLabel}
       className={cn(
-        "inline-flex items-center gap-0.5 rounded-md aria-disabled:opacity-50",
+        "relative inline-flex items-center gap-0.5 rounded-md aria-disabled:opacity-50",
         invalid && "ring-2 ring-destructive/40",
         className
       )}
@@ -164,7 +185,7 @@ export function Rating({
             disabled={disabled}
             onPointerEnter={() => interactive && setHover(star)}
             onClick={() => set(clearable && value === star ? 0 : star)}
-            className="rounded-sm p-0.5 outline-none focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed"
+            className="rounded-sm p-0.5 outline-none focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed max-sm:p-1.5"
           >
             <StarIcon
               aria-hidden
@@ -180,6 +201,22 @@ export function Rating({
       })}
       {name && (
         <input type="hidden" name={name} value={value} disabled={disabled} />
+      )}
+      {required && !disabled && value === 0 && (
+        // Invalid while no star is chosen; its focus goes to the first star.
+        <input
+          aria-hidden
+          tabIndex={-1}
+          required
+          value=""
+          onChange={() => {}}
+          onFocus={(event) =>
+            event.currentTarget.parentElement
+              ?.querySelector<HTMLElement>('[data-star="1"]')
+              ?.focus()
+          }
+          className="pointer-events-none absolute bottom-0 left-2 size-px opacity-0"
+        />
       )}
     </div>
   )

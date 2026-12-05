@@ -6,33 +6,47 @@ import * as React from "react"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
+import { Skeleton } from "@/components/ui/skeleton"
 import { cn } from "@/lib/utils"
 
 /** One release or update in the changelog. */
 export interface ChangelogEntry {
+  /** Stable id of the entry. */
   id: string
   /** `YYYY-MM-DD`. */
   date: string
+  /** Heading of the entry. */
   title: string
+  /** Shown as `v<version>` next to the date. */
   version?: string
+  /** What changed. */
   body: React.ReactNode
   /** e.g. "feature", "fix", "improvement", "breaking", or an area. */
   tags?: string[]
   /** A screenshot. */
   media?: React.ReactNode
+  /** Link to the full post (rendered with `linkAs`). */
   href?: string
 }
 
 /** The texts of the changelog. */
 export interface ChangelogLabels {
+  /** The chip that clears the tag filter. */
   all: string
+  /** Accessible name of the tag chips. */
   filter: string
+  /** Placeholder and name of the search box. */
   search: string
+  /** Shown when nothing matches. */
   empty: string
+  /** The subscribe button (`subscribeHref`). */
   subscribe: string
   /** `{n}` entries shown. */
   count: string
+  /** Display names of tags by id. */
   tags: Record<string, string>
+  /** Accessible name of the loading placeholder. */
+  loading?: string
 }
 
 export const CHANGELOG_LABELS: ChangelogLabels = {
@@ -48,6 +62,7 @@ export const CHANGELOG_LABELS: ChangelogLabels = {
     fix: "Fix",
     breaking: "Breaking",
   },
+  loading: "Loading updates",
 }
 
 /** Colour of the well-known tags; others are neutral. */
@@ -62,7 +77,8 @@ const TAG_TONE: Record<string, string> = {
  * A changelog as a timeline: each entry with its date (and version) on the side, tags, title,
  * text and an optional picture, newest first. Tag chips above filter the entries (several tags
  * combine with OR), with a search box over titles and an optional subscribe link (RSS, email).
- * `variant="compact"` is a dense list for a side panel. The filter is controlled or internal.
+ * `variant="compact"` is a dense list for a side panel. The filter is controlled or internal;
+ * `loading` shows placeholders while the entries load.
  */
 export function Changelog({
   entries,
@@ -74,22 +90,36 @@ export function Changelog({
   subscribeHref,
   variant = "timeline",
   locale = "en",
+  loading = false,
   linkAs: LinkAs = "a",
   labels: custom,
   className,
 }: {
+  /** Newest first. */
   entries: ChangelogEntry[]
   /** Tags offered as filters; defaults to all tags of the entries. */
   tags?: string[]
+  /** The selected tags (controlled). */
   selected?: string[]
+  /** The selected tags when uncontrolled. */
   defaultSelected?: string[]
+  /** Called with the new tag selection. */
   onSelectedChange?: (tags: string[]) => void
+  /** Shows the search box over titles. */
   searchable?: boolean
+  /** Adds a subscribe button (RSS feed, newsletter). */
   subscribeHref?: string
+  /** A timeline with dates on the side, or a dense list. */
   variant?: "timeline" | "compact"
+  /** BCP 47 locale for the dates. */
   locale?: string
+  /** Shows placeholders instead of the entries. */
+  loading?: boolean
+  /** The link component, e.g. Next's `Link`. */
   linkAs?: React.ElementType
+  /** Texts; defaults to `CHANGELOG_LABELS`. */
   labels?: Partial<ChangelogLabels>
+  /** Classes for the root. */
   className?: string
 }) {
   const labels = {
@@ -183,9 +213,33 @@ export function Changelog({
         </div>
       </div>
       <p className="sr-only" role="status">
-        {labels.count.replace("{n}", String(shown.length))}
+        {loading ? "" : labels.count.replace("{n}", String(shown.length))}
       </p>
-      {shown.length === 0 ? (
+      {loading ? (
+        <div
+          role="status"
+          aria-busy
+          aria-label={labels.loading}
+          className={cn("flex flex-col", compact ? "gap-4" : "gap-10")}
+        >
+          {[0, 1, 2].map((i) => (
+            <div
+              key={i}
+              className={cn(
+                "grid gap-2",
+                !compact && "md:grid-cols-[10rem_1fr] md:gap-8"
+              )}
+            >
+              <Skeleton className="h-4 w-24" />
+              <div className="flex flex-col gap-2">
+                <Skeleton className="h-5 w-2/3" />
+                <Skeleton className="h-4 w-full" />
+                {!compact && <Skeleton className="h-4 w-5/6" />}
+              </div>
+            </div>
+          ))}
+        </div>
+      ) : shown.length === 0 ? (
         <p className="rounded-lg border border-dashed p-8 text-center text-sm text-muted-foreground">
           {labels.empty}
         </p>
