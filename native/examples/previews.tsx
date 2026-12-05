@@ -528,6 +528,40 @@ function AvatarRowsPreview() {
   )
 }
 
+function CarouselPreview() {
+  const { Carousel } = useKit()
+  return (
+    <Carousel
+      items={[
+        { key: "uptime", title: "Uptime", subtitle: "last 30 days", value: "99.98%", icon: { sf: "checkmark.seal.fill", md: "verified" }, tone: "success" },
+        { key: "deploys", title: "Deployments", subtitle: "this week", value: "42", icon: { sf: "paperplane.fill", md: "send" } },
+        { key: "failed", title: "Failed builds", subtitle: "since Monday", value: "3", icon: { sf: "xmark.octagon.fill", md: "error" }, tone: "danger" },
+      ]}
+    />
+  )
+}
+
+function StepIndicatorPreview() {
+  const { Button, StepIndicator } = useKit()
+  const steps = ["Source", "Environment", "Resources", "Review"]
+  const [current, setCurrent] = useState(1)
+  return (
+    <View style={{ gap: 12 }}>
+      <StepIndicator steps={steps} current={current} />
+      <Button label="Next" size="small" onPress={() => setCurrent((current + 1) % steps.length)} />
+    </View>
+  )
+}
+
+function EmptyCompactPreview() {
+  const { EmptyState, ListSection } = useKit()
+  return (
+    <ListSection title="Webhooks">
+      <EmptyState compact title="No webhooks" description="Get delivery events at your endpoint." actionLabel="Add webhook" onAction={() => {}} />
+    </ListSection>
+  )
+}
+
 export const PREVIEWS: Record<string, () => React.ReactNode> = {
   "glass-card": GlassCardPreview,
   button: ButtonPreview,
@@ -566,4 +600,7 @@ export const PREVIEWS: Record<string, () => React.ReactNode> = {
   "metric-trend": MetricTrendPreview,
   "share-button": ShareButtonPreview,
   "avatar-rows": AvatarRowsPreview,
+  carousel: CarouselPreview,
+  "step-indicator": StepIndicatorPreview,
+  "empty-compact": EmptyCompactPreview,
 }

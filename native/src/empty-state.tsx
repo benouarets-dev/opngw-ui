@@ -13,19 +13,20 @@ export function EmptyState({
   actionLabel = "Create",
   onAction,
   fill,
+  compact,
 }: EmptyStateProps) {
   const { colors, radius } = useTheme()
   return (
     <View
       style={[
-        { alignItems: "center", gap: 12, padding: 24 },
+        { alignItems: "center", gap: compact ? 6 : 12, padding: compact ? 12 : 24 },
         fill ? { flex: 1, justifyContent: "center" } : null,
       ]}
     >
       <View
         style={{
-          width: 56,
-          height: 56,
+          width: compact ? 36 : 56,
+          height: compact ? 36 : 56,
           borderRadius: radius.xl,
           alignItems: "center",
           justifyContent: "center",
@@ -36,7 +37,7 @@ export function EmptyState({
       </View>
       <Text
         accessibilityRole="header"
-        style={{ fontSize: 17, fontWeight: "600", color: colors.foreground, textAlign: "center" }}
+        style={{ fontSize: compact ? 15 : 17, fontWeight: "600", color: colors.foreground, textAlign: "center" }}
       >
         {title}
       </Text>

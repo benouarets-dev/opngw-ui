@@ -108,3 +108,9 @@ export type { SparklineProps } from "./sparkline.types"
 
 export { ShareButton } from "./share-button"
 export type { ShareButtonProps } from "./share-button.types"
+
+export { Carousel } from "./carousel"
+export type { CarouselItem, CarouselProps } from "./carousel.types"
+
+export { StepIndicator } from "./step-indicator"
+export type { StepIndicatorProps } from "./step-indicator.types"

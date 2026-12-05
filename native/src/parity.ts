@@ -65,6 +65,10 @@ import type * as SparklineAndroid from "./sparkline.android"
 import type * as SparklineIos from "./sparkline.ios"
 import type * as ShareButtonAndroid from "./share-button.android"
 import type * as ShareButtonIos from "./share-button.ios"
+import type * as CarouselAndroid from "./carousel.android"
+import type * as CarouselIos from "./carousel.ios"
+import type * as StepIndicatorAndroid from "./step-indicator.android"
+import type * as StepIndicatorIos from "./step-indicator.ios"
 import type * as Fallback from "./index"
 
 type Same<A extends (...args: never[]) => unknown, B extends (...args: never[]) => unknown> =
@@ -148,4 +152,8 @@ export type Parity = [
   Check<Same<typeof SparklineAndroid.Sparkline, typeof Fallback.Sparkline>>,
   Check<Same<typeof ShareButtonIos.ShareButton, typeof Fallback.ShareButton>>,
   Check<Same<typeof ShareButtonAndroid.ShareButton, typeof Fallback.ShareButton>>,
+  Check<Same<typeof CarouselIos.Carousel, typeof Fallback.Carousel>>,
+  Check<Same<typeof CarouselAndroid.Carousel, typeof Fallback.Carousel>>,
+  Check<Same<typeof StepIndicatorIos.StepIndicator, typeof Fallback.StepIndicator>>,
+  Check<Same<typeof StepIndicatorAndroid.StepIndicator, typeof Fallback.StepIndicator>>,
 ]

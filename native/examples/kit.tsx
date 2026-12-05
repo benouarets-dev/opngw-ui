@@ -4,6 +4,10 @@
 import { createContext, useContext, type ReactNode } from "react"
 
 import {
+  Carousel,
+  type CarouselProps,
+  StepIndicator,
+  type StepIndicatorProps,
   ShareButton,
   type ShareButtonProps,
   Sparkline,
@@ -86,6 +90,8 @@ type Component<P> = (props: P) => ReactNode
 
 /** Every component of the kit, in one platform's variant. */
 export type Kit = {
+  Carousel: Component<CarouselProps>
+  StepIndicator: Component<StepIndicatorProps>
   ShareButton: Component<ShareButtonProps>
   Sparkline: Component<SparklineProps>
   RadioGroup: <T extends string>(props: RadioGroupProps<T>) => ReactNode
@@ -128,6 +134,8 @@ export type Kit = {
 
 /** The components as "../src" resolves them (the platform's file in an app). */
 export const defaultKit: Kit = {
+  Carousel,
+  StepIndicator,
   ShareButton,
   Sparkline,
   RadioGroup,

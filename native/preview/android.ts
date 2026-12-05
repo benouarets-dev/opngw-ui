@@ -23,6 +23,8 @@ import { RadioGroup } from "../src/radio-group.android"
 import { Toast } from "../src/toast.android"
 import { ShareButton } from "../src/share-button.android"
 import { Sparkline } from "../src/sparkline.android"
+import { Carousel } from "../src/carousel.android"
+import { StepIndicator } from "../src/step-indicator.android"
 import { BottomSheet } from "../src/bottom-sheet.android"
 import { Button } from "../src/button.android"
 import { EmptyState } from "../src/empty-state.android"
@@ -38,6 +40,8 @@ import { StatusBadge } from "../src/status-badge.android"
 import { Toolbar } from "../src/toolbar.android"
 
 export const androidKit: Kit = {
+  Carousel,
+  StepIndicator,
   ShareButton,
   Sparkline,
   RadioGroup,
