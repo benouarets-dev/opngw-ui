@@ -9,7 +9,8 @@
   "registryDependencies": [
     "@opngw/data-table",
     "@opngw/empty-state",
-    "@opngw/resource-grid"
+    "@opngw/resource-grid",
+    "@opngw/view-toggle"
   ],
   "files": [
     {

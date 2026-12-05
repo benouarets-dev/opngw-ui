@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "underline-tabs",
+  "title": "Underline tabs",
+  "description": "Tabs as a hairline row with the current tab underlined and optional count pills; keyboard and ARIA from the tabs primitive, scrolls sideways on phones.",
+  "registryDependencies": [
+    "tabs"
+  ],
+  "files": [
+    {
+      "path": "registry/opngw/underline-tabs.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nimport { Tabs, TabsContent, TabsList, TabsTrigger } from \"@/components/ui/tabs\"\nimport { cn } from \"@/lib/utils\"\n\n/**\n * Underline tabs: a hairline across the full width, muted labels, the current tab in the\n * foreground with a 2px primary underline and an optional count pill. Built on the tabs\n * primitive, so arrow keys, Home/End, roving focus and the tab/panel ARIA wiring stay intact.\n * On narrow screens the list scrolls sideways (scrollbar hidden) instead of wrapping.\n */\nexport function UnderlineTabs({\n  className,\n  ...props\n}: React.ComponentProps<typeof Tabs>) {\n  return (\n    <Tabs\n      data-slot=\"underline-tabs\"\n      className={cn(\"min-w-0 gap-3\", className)}\n      {...props}\n    />\n  )\n}\n\n/** The row of tabs; give it an `aria-label` when no heading names it. */\nexport function UnderlineTabsList({\n  className,\n  ...props\n}: Omit<React.ComponentProps<typeof TabsList>, \"variant\">) {\n  return (\n    <TabsList\n      data-slot=\"underline-tabs-list\"\n      // No variant: the underline look below replaces both built-in ones.\n      variant={null}\n      className={cn(\n        // The hairline is an inset shadow, so the active underline paints over it inside the\n        // scroll container instead of being clipped like a border would be. `relative` makes the\n        // list the tabs' offset parent, which the primitive needs to scroll the active tab into view.\n        \"relative flex w-full min-w-0 justify-start gap-1 overflow-x-auto overflow-y-hidden rounded-none p-0 text-muted-foreground shadow-[inset_0_-1px_0_var(--color-border)] group-data-horizontal/tabs:h-auto\",\n        \"[scrollbar-width:none] [&::-webkit-scrollbar]:hidden\",\n        className\n      )}\n      {...props}\n    />\n  )\n}\n\n/** One tab: a label (icons allowed) and an optional `count` shown as a pill. */\nexport function UnderlineTabsTrigger({\n  className,\n  count,\n  children,\n  ...props\n}: React.ComponentProps<typeof TabsTrigger> & {\n  /** Shown as a small pill after the label, e.g. the number of rows behind the tab. */\n  count?: number\n}) {\n  return (\n    <TabsTrigger\n      data-slot=\"underline-tabs-trigger\"\n      className={cn(\n        \"h-9 flex-none shrink-0 justify-center gap-1.5 rounded-none border-0 border-b-2 border-transparent px-3 py-0 text-sm font-medium text-muted-foreground transition-colors outline-none after:hidden hover:text-foreground\",\n        \"focus-visible:border-transparent focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none\",\n        \"data-active:border-primary data-active:bg-transparent data-active:text-foreground focus-visible:data-active:border-primary\",\n        \"dark:data-active:border-primary dark:data-active:bg-transparent\",\n        className\n      )}\n      {...props}\n    >\n      {children}\n      {count !== undefined && (\n        <span className=\"rounded-full bg-muted px-1.5 text-xs tabular-nums\">\n          {count}\n        </span>\n      )}\n    </TabsTrigger>\n  )\n}\n\n/** The panel of one tab; `value` matches its trigger. */\nexport function UnderlineTabsContent(\n  props: React.ComponentProps<typeof TabsContent>\n) {\n  return <TabsContent data-slot=\"underline-tabs-content\" {...props} />\n}\n",
+      "type": "registry:ui",
+      "target": "@components/opngw/underline-tabs.tsx"
+    }
+  ],
+  "categories": [
+    "lists"
+  ],
+  "type": "registry:ui"
+}
