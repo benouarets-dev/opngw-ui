@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "docs-area-cards",
+  "title": "Docs area cards",
+  "description": "The areas of a docs site as cards for its landing page: icon, title, description and quick links, the whole card clickable.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/opngw/docs-area-cards.tsx",
+      "content": "import { ArrowRightIcon } from \"lucide-react\"\n\nimport { cn } from \"@/lib/utils\"\n\n/** An area on the docs landing page, with a few popular pages under it. */\nexport interface DocsAreaCard {\n  title: React.ReactNode\n  href: string\n  description?: React.ReactNode\n  /** An icon element, e.g. `<BookOpenIcon />`. */\n  icon?: React.ReactNode\n  links?: { title: React.ReactNode; href: string }[]\n}\n\n/**\n * The areas of a docs site as a grid of cards for its landing page: icon, title, description and\n * optional quick links. The whole card links to the area (a stretched link), while the quick\n * links stay separately reachable.\n */\nexport function DocsAreaCards({\n  areas,\n  linkAs: LinkAs = \"a\",\n  className,\n}: {\n  areas: DocsAreaCard[]\n  linkAs?: React.ElementType\n  className?: string\n}) {\n  return (\n    <ul\n      data-slot=\"docs-area-cards\"\n      className={cn(\"grid gap-4 sm:grid-cols-2 lg:grid-cols-3\", className)}\n    >\n      {areas.map((area) => (\n        <li\n          key={area.href}\n          className=\"group/card relative flex flex-col gap-3 rounded-xl border bg-card p-5 text-card-foreground transition-colors has-[a:focus-visible]:ring-3 has-[a:focus-visible]:ring-ring/50 has-[>div>a:first-child:hover]:bg-muted/40\"\n        >\n          {area.icon && (\n            <span\n              aria-hidden\n              className=\"flex size-9 items-center justify-center rounded-lg border bg-muted/50 [&_svg]:size-4.5\"\n            >\n              {area.icon}\n            </span>\n          )}\n          <div className=\"flex flex-col gap-1\">\n            <LinkAs\n              href={area.href}\n              className=\"flex items-center gap-1.5 font-semibold tracking-tight outline-none after:absolute after:inset-0 after:rounded-xl\"\n            >\n              {area.title}\n              <ArrowRightIcon\n                aria-hidden\n                className=\"size-4 text-muted-foreground transition-transform group-hover/card:translate-x-0.5\"\n              />\n            </LinkAs>\n            {area.description && (\n              <p className=\"text-sm leading-6 text-muted-foreground\">\n                {area.description}\n              </p>\n            )}\n          </div>\n          {area.links && area.links.length > 0 && (\n            <ul className=\"relative z-10 mt-auto flex flex-col gap-1 border-t pt-3 text-sm\">\n              {area.links.map((link) => (\n                <li key={link.href}>\n                  <LinkAs\n                    href={link.href}\n                    className=\"text-muted-foreground underline-offset-4 outline-none hover:text-foreground hover:underline focus-visible:underline\"\n                  >\n                    {link.title}\n                  </LinkAs>\n                </li>\n              ))}\n            </ul>\n          )}\n        </li>\n      ))}\n    </ul>\n  )\n}\n",
+      "type": "registry:ui",
+      "target": "@components/opngw/docs-area-cards.tsx"
+    }
+  ],
+  "categories": [
+    "docs"
+  ],
+  "type": "registry:ui"
+}

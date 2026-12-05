@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "docs-pager",
+  "title": "Docs pager",
+  "description": "Previous and next page at the end of a docs article, as two cards with the neighbouring pages' titles.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/opngw/docs-pager.tsx",
+      "content": "import { ArrowLeftIcon, ArrowRightIcon } from \"lucide-react\"\n\nimport { cn } from \"@/lib/utils\"\n\n/** A neighbouring page of the pager. */\nexport interface DocsPagerLink {\n  title: React.ReactNode\n  href: string\n}\n\n/** The texts of the docs pager. */\nexport interface DocsPagerLabels {\n  label: string\n  previous: string\n  next: string\n}\n\nexport const DOCS_PAGER_LABELS: DocsPagerLabels = {\n  label: \"Previous and next page\",\n  previous: \"Previous\",\n  next: \"Next\",\n}\n\nfunction PagerCard({\n  link,\n  direction,\n  label,\n  linkAs: LinkAs,\n}: {\n  link: DocsPagerLink\n  direction: \"prev\" | \"next\"\n  label: string\n  linkAs: React.ElementType\n}) {\n  const next = direction === \"next\"\n  const Icon = next ? ArrowRightIcon : ArrowLeftIcon\n  return (\n    <LinkAs\n      href={link.href}\n      rel={direction}\n      className={cn(\n        \"flex min-w-0 flex-1 flex-col gap-1 rounded-xl border px-4 py-3 transition-colors outline-none hover:bg-muted/50 focus-visible:ring-3 focus-visible:ring-ring/50 sm:max-w-[50%]\",\n        next ? \"items-end text-right\" : \"items-start\"\n      )}\n    >\n      <span className=\"flex items-center gap-1 text-xs text-muted-foreground\">\n        {!next && <Icon className=\"size-3.5\" aria-hidden />}\n        {label}\n        {next && <Icon className=\"size-3.5\" aria-hidden />}\n      </span>\n      <span className=\"max-w-full truncate font-medium\">{link.title}</span>\n    </LinkAs>\n  )\n}\n\n/**\n * \"Previous\" and \"Next\" at the end of a docs article, as two cards with the neighbouring pages'\n * titles (usually in sidebar order). Renders nothing when there is neither.\n */\nexport function DocsPager({\n  previous,\n  next,\n  labels: custom,\n  linkAs = \"a\",\n  className,\n}: {\n  previous?: DocsPagerLink\n  next?: DocsPagerLink\n  labels?: Partial<DocsPagerLabels>\n  linkAs?: React.ElementType\n  className?: string\n}) {\n  const labels = { ...DOCS_PAGER_LABELS, ...custom }\n  if (!previous && !next) return null\n  return (\n    <nav\n      aria-label={labels.label}\n      data-slot=\"docs-pager\"\n      className={cn(\"flex gap-4 border-t pt-6\", className)}\n    >\n      {previous ? (\n        <PagerCard\n          link={previous}\n          direction=\"prev\"\n          label={labels.previous}\n          linkAs={linkAs}\n        />\n      ) : (\n        <span className=\"flex-1\" />\n      )}\n      {next ? (\n        <PagerCard\n          link={next}\n          direction=\"next\"\n          label={labels.next}\n          linkAs={linkAs}\n        />\n      ) : (\n        <span className=\"flex-1\" />\n      )}\n    </nav>\n  )\n}\n",
+      "type": "registry:ui",
+      "target": "@components/opngw/docs-pager.tsx"
+    }
+  ],
+  "categories": [
+    "docs"
+  ],
+  "type": "registry:ui"
+}

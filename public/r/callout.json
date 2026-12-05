@@ -1,0 +1,39 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "callout",
+  "title": "Callout",
+  "description": "A highlighted aside in a docs article: note, tip, important, warning or danger (caution), each with its icon and color; GitHub's [!NOTE] callouts map one to one.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/opngw/callout.tsx",
+      "content": "import {\n  CircleAlertIcon,\n  InfoIcon,\n  LightbulbIcon,\n  MessageSquareWarningIcon,\n  OctagonAlertIcon,\n  type LucideIcon,\n} from \"lucide-react\"\n\nimport { cn } from \"@/lib/utils\"\n\n/** The kinds of callout; `caution` is an alias of `danger` (GitHub's `> [!CAUTION]`). */\nexport type CalloutType =\n  \"note\" | \"tip\" | \"important\" | \"warning\" | \"danger\" | \"caution\"\n\n/** The default titles of the callout kinds. */\nexport interface CalloutLabels {\n  note: string\n  tip: string\n  important: string\n  warning: string\n  danger: string\n}\n\nexport const CALLOUT_LABELS: CalloutLabels = {\n  note: \"Note\",\n  tip: \"Tip\",\n  important: \"Important\",\n  warning: \"Warning\",\n  danger: \"Danger\",\n}\n\nconst KINDS: Record<\n  keyof CalloutLabels,\n  { Icon: LucideIcon; className: string }\n> = {\n  note: { Icon: InfoIcon, className: \"[&_[data-icon]]:text-info\" },\n  tip: { Icon: LightbulbIcon, className: \"[&_[data-icon]]:text-success\" },\n  important: {\n    Icon: MessageSquareWarningIcon,\n    className: \"[&_[data-icon]]:text-foreground\",\n  },\n  warning: {\n    Icon: CircleAlertIcon,\n    className: \"border-warning/40 [&_[data-icon]]:text-warning\",\n  },\n  danger: {\n    Icon: OctagonAlertIcon,\n    className: \"border-destructive/40 [&_[data-icon]]:text-destructive\",\n  },\n}\n\n/**\n * A highlighted aside in a docs article: note, tip, important, warning or danger, each with its\n * icon and color (GitHub's `> [!NOTE]` callouts map one to one). The title defaults to the kind's\n * label; `title={null}` hides it. Warnings and dangers are announced as `role=\"note\"` asides, not\n * as alerts, since they are part of the page and not a live message.\n */\nexport function Callout({\n  type = \"note\",\n  title,\n  icon,\n  labels: custom,\n  className,\n  children,\n}: {\n  type?: CalloutType\n  /** Replaces the kind's label; `null` hides the title line. */\n  title?: React.ReactNode\n  /** Replaces the kind's icon. */\n  icon?: LucideIcon\n  labels?: Partial<CalloutLabels>\n  className?: string\n  children?: React.ReactNode\n}) {\n  const labels = { ...CALLOUT_LABELS, ...custom }\n  const kind = type === \"caution\" ? \"danger\" : type\n  const { Icon: KindIcon, className: tone } = KINDS[kind] ?? KINDS.note\n  const Icon = icon ?? KindIcon\n  const heading = title === undefined ? labels[kind] : title\n  return (\n    <aside\n      role=\"note\"\n      data-slot=\"callout\"\n      data-type={kind}\n      className={cn(\n        \"flex gap-3 rounded-xl border bg-muted/40 px-4 py-3 text-sm dark:bg-muted/20\",\n        tone,\n        className\n      )}\n    >\n      <Icon data-icon=\"\" aria-hidden className=\"mt-0.5 size-4 shrink-0\" />\n      <div className=\"flex min-w-0 flex-1 flex-col gap-2\">\n        {heading !== null && <p className=\"font-medium\">{heading}</p>}\n        <div className=\"leading-6 [&_a]:font-medium [&_a]:underline [&_a]:underline-offset-4 [&>*+*]:mt-3\">\n          {children}\n        </div>\n      </div>\n    </aside>\n  )\n}\n",
+      "type": "registry:ui",
+      "target": "@components/opngw/callout.tsx"
+    }
+  ],
+  "cssVars": {
+    "theme": {
+      "color-success": "var(--success)",
+      "color-warning": "var(--warning)",
+      "color-info": "var(--info)"
+    },
+    "light": {
+      "success": "oklch(0.596 0.145 163.225)",
+      "warning": "oklch(0.666 0.179 58.318)",
+      "info": "oklch(0.546 0.245 262.881)"
+    },
+    "dark": {
+      "success": "oklch(0.696 0.17 162.48)",
+      "warning": "oklch(0.769 0.188 70.08)",
+      "info": "oklch(0.707 0.165 254.624)"
+    }
+  },
+  "categories": [
+    "docs"
+  ],
+  "type": "registry:ui"
+}

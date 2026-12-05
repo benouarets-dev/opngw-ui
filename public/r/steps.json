@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "steps",
+  "title": "Steps",
+  "description": "A numbered sequence of steps in a docs article: counters in circles on a vertical line, each step a heading with its content.",
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/opngw/steps.tsx",
+      "content": "import { cn } from \"@/lib/utils\"\n\n/**\n * A numbered sequence of steps in a docs article (install, configure, deploy): a counter in a\n * circle per step on a vertical line that joins them. Render `Step`s as its children; the\n * numbers come from CSS counters, so steps can be added or removed freely.\n */\nexport function Steps({\n  className,\n  children,\n}: {\n  className?: string\n  children?: React.ReactNode\n}) {\n  return (\n    <ol\n      data-slot=\"steps\"\n      className={cn(\"flex list-none flex-col [counter-reset:step]\", className)}\n    >\n      {children}\n    </ol>\n  )\n}\n\n/**\n * One step of `Steps`: a title (rendered as a heading of `level`, default `h3`, so it shows in an\n * \"On this page\" list when it has an `id`) and its content.\n */\nexport function Step({\n  title,\n  id,\n  level = 3,\n  className,\n  children,\n}: {\n  title: React.ReactNode\n  /** Anchor of the step's heading. */\n  id?: string\n  level?: 2 | 3 | 4\n  className?: string\n  children?: React.ReactNode\n}) {\n  const Heading = `h${level}` as \"h2\" | \"h3\" | \"h4\"\n  return (\n    <li\n      data-slot=\"step\"\n      className={cn(\n        \"relative ml-0! flex flex-col gap-3 pb-8 pl-11 [counter-increment:step] last:pb-0\",\n        \"before:absolute before:top-0 before:left-0 before:flex before:size-7 before:items-center before:justify-center before:rounded-full before:border before:bg-background before:font-mono before:text-xs before:font-medium before:content-[counter(step)]\",\n        \"after:absolute after:top-9 after:bottom-1 after:left-3.5 after:w-px after:bg-border last:after:hidden\",\n        className\n      )}\n    >\n      <Heading\n        id={id}\n        className=\"mt-0! scroll-mt-20 pt-0.5 text-base font-semibold tracking-tight\"\n      >\n        {title}\n      </Heading>\n      <div className=\"flex min-w-0 flex-col gap-4\">{children}</div>\n    </li>\n  )\n}\n",
+      "type": "registry:ui",
+      "target": "@components/opngw/steps.tsx"
+    }
+  ],
+  "categories": [
+    "docs"
+  ],
+  "type": "registry:ui"
+}

@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "figure",
+  "title": "Figure",
+  "description": "An image in a docs article with a caption; a light and a dark screenshot swap with the theme, without JavaScript.",
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/opngw/figure.tsx",
+      "content": "import { cn } from \"@/lib/utils\"\n\n/**\n * An image in a docs article with an optional caption. A screenshot can come as a light and a\n * dark file: the one of the current theme shows (by the `dark` class, so it follows a theme\n * toggle without JavaScript). `framed` adds a border and rounded corners.\n */\nexport function Figure({\n  src,\n  srcDark,\n  alt,\n  caption,\n  width,\n  height,\n  framed = true,\n  className,\n}: {\n  /** The image, or its light variant when `srcDark` is given. */\n  src: string\n  srcDark?: string\n  /** Describes the image; empty only for a decorative one. */\n  alt: string\n  caption?: React.ReactNode\n  width?: number\n  height?: number\n  framed?: boolean\n  className?: string\n}) {\n  const image = cn(\n    \"h-auto w-full\",\n    framed && \"rounded-lg border bg-muted/40 dark:bg-muted/20\"\n  )\n  return (\n    <figure data-slot=\"figure\" className={cn(\"flex flex-col gap-2\", className)}>\n      {/* eslint-disable-next-line @next/next/no-img-element -- any framework, files as they are */}\n      <img\n        src={src}\n        alt={alt}\n        width={width}\n        height={height}\n        loading=\"lazy\"\n        decoding=\"async\"\n        className={cn(image, srcDark && \"dark:hidden\")}\n      />\n      {srcDark && (\n        // eslint-disable-next-line @next/next/no-img-element -- see above\n        <img\n          src={srcDark}\n          alt={alt}\n          width={width}\n          height={height}\n          loading=\"lazy\"\n          decoding=\"async\"\n          className={cn(image, \"hidden dark:block\")}\n        />\n      )}\n      {caption && (\n        <figcaption className=\"text-center text-sm text-muted-foreground\">\n          {caption}\n        </figcaption>\n      )}\n    </figure>\n  )\n}\n",
+      "type": "registry:ui",
+      "target": "@components/opngw/figure.tsx"
+    }
+  ],
+  "categories": [
+    "docs"
+  ],
+  "type": "registry:ui"
+}
