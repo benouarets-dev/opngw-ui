@@ -12,6 +12,9 @@ type Range = "24h" | "7d" | "30d"
  */
 export default function Gallery({ backgroundColor }: { backgroundColor?: string } = {}) {
   const {
+    CodeBlock,
+    ConfirmDialog,
+    Disclosure,
     DateRow,
     LoadingState,
     MetricRow,
@@ -42,6 +45,7 @@ export default function Gallery({ backgroundColor }: { backgroundColor?: string 
   } = useKit()
   const { colors } = useTheme()
   const [region, setRegion] = useState("eu-central")
+  const [confirming, setConfirming] = useState(false)
   const [when, setWhen] = useState(() => new Date(2026, 11, 5, 14, 30))
   const [share, setShare] = useState(0.25)
   const [replicas, setReplicas] = useState(3)
@@ -258,6 +262,26 @@ export default function Gallery({ backgroundColor }: { backgroundColor?: string 
       </ListSection>
 
       <LoadingState label="Loading deployments…" />
+
+      <ListSection>
+        <Disclosure title="Advanced">
+          <ListRow title="Keep-alive" value="60 s" />
+        </Disclosure>
+      </ListSection>
+
+      <CodeBlock title="curl" code="curl -H 'authorization: Bearer …' https://api.example.com/v1/apps" />
+
+      <ConfirmDialog
+        open={confirming}
+        title="Revoke this key?"
+        message="Tools that use it lose access at once."
+        confirmLabel="Revoke"
+        destructive
+        onConfirm={() => setConfirming(false)}
+        onClose={() => setConfirming(false)}
+      >
+        <Button label="Revoke key" variant="destructive" onPress={() => setConfirming(true)} />
+      </ConfirmDialog>
 
       <Banner
         tone="warning"

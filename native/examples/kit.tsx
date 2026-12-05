@@ -4,6 +4,12 @@
 import { createContext, useContext, type ReactNode } from "react"
 
 import {
+  CodeBlock,
+  type CodeBlockProps,
+  ConfirmDialog,
+  type ConfirmDialogProps,
+  Disclosure,
+  type DisclosureProps,
   DateRow,
   LoadingState,
   MetricRow,
@@ -66,6 +72,9 @@ type Component<P> = (props: P) => ReactNode
 
 /** Every component of the kit, in one platform's variant. */
 export type Kit = {
+  CodeBlock: Component<CodeBlockProps>
+  ConfirmDialog: Component<ConfirmDialogProps>
+  Disclosure: Component<DisclosureProps>
   DateRow: Component<DateRowProps>
   LoadingState: Component<LoadingStateProps>
   MetricRow: Component<MetricRowProps>
@@ -98,6 +107,9 @@ export type Kit = {
 
 /** The components as "../src" resolves them (the platform's file in an app). */
 export const defaultKit: Kit = {
+  CodeBlock,
+  ConfirmDialog,
+  Disclosure,
   DateRow,
   LoadingState,
   MetricRow,

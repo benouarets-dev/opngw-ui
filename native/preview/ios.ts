@@ -13,6 +13,9 @@ import { LoadingState } from "../src/loading-state.ios"
 import { MetricRow } from "../src/metric-row.ios"
 import { StatusHero } from "../src/status-hero.ios"
 import { Timeline } from "../src/timeline.ios"
+import { CodeBlock } from "../src/code-block.ios"
+import { ConfirmDialog } from "../src/confirm-dialog.ios"
+import { Disclosure } from "../src/disclosure.ios"
 import { BottomSheet } from "../src/bottom-sheet.ios"
 import { Button } from "../src/button.ios"
 import { EmptyState } from "../src/empty-state.ios"
@@ -28,6 +31,9 @@ import { StatusBadge } from "../src/status-badge.ios"
 import { Toolbar } from "../src/toolbar.ios"
 
 export const iosKit: Kit = {
+  CodeBlock,
+  ConfirmDialog,
+  Disclosure,
   DateRow,
   LoadingState,
   MetricRow,
