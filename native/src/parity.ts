@@ -73,6 +73,8 @@ import type * as InfoButtonAndroid from "./info-button.android"
 import type * as InfoButtonIos from "./info-button.ios"
 import type * as LegendAndroid from "./legend.android"
 import type * as LegendIos from "./legend.ios"
+import type * as LogViewAndroid from "./log-view.android"
+import type * as LogViewIos from "./log-view.ios"
 import type * as Fallback from "./index"
 
 type Same<A extends (...args: never[]) => unknown, B extends (...args: never[]) => unknown> =
@@ -164,4 +166,6 @@ export type Parity = [
   Check<Same<typeof InfoButtonAndroid.InfoButton, typeof Fallback.InfoButton>>,
   Check<Same<typeof LegendIos.Legend, typeof Fallback.Legend>>,
   Check<Same<typeof LegendAndroid.Legend, typeof Fallback.Legend>>,
+  Check<Same<typeof LogViewIos.LogView, typeof Fallback.LogView>>,
+  Check<Same<typeof LogViewAndroid.LogView, typeof Fallback.LogView>>,
 ]
