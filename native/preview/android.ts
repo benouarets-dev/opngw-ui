@@ -21,6 +21,8 @@ import { MenuButton } from "../src/menu-button.android"
 import { Skeleton } from "../src/skeleton.android"
 import { RadioGroup } from "../src/radio-group.android"
 import { Toast } from "../src/toast.android"
+import { ShareButton } from "../src/share-button.android"
+import { Sparkline } from "../src/sparkline.android"
 import { BottomSheet } from "../src/bottom-sheet.android"
 import { Button } from "../src/button.android"
 import { EmptyState } from "../src/empty-state.android"
@@ -36,6 +38,8 @@ import { StatusBadge } from "../src/status-badge.android"
 import { Toolbar } from "../src/toolbar.android"
 
 export const androidKit: Kit = {
+  ShareButton,
+  Sparkline,
   RadioGroup,
   Toast,
   DetailList,

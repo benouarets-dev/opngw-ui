@@ -485,6 +485,49 @@ function BadgeSizesPreview() {
   )
 }
 
+const TREND = [12, 14, 13, 18, 22, 19, 24, 28, 26, 31, 35, 33]
+
+function SparklinePreview() {
+  const { Sparkline } = useKit()
+  return (
+    <View style={{ gap: 12 }}>
+      <Sparkline data={TREND} />
+      <Sparkline data={TREND} type="area" tone="success" />
+      <Sparkline data={TREND} type="bar" tone="warning" height={40} />
+    </View>
+  )
+}
+
+function MetricTrendPreview() {
+  const { MetricTile } = useKit()
+  return (
+    <View style={{ flexDirection: "row", gap: 10 }}>
+      <MetricTile label="Requests" value="1.2M" delta="+8%" deltaTone="success" trend={TREND} style={{ flex: 1 }} />
+      <MetricTile label="Errors" value="0.4%" delta="+0.1" deltaTone="danger" trend={[3, 4, 3, 5, 4, 6, 7]} style={{ flex: 1 }} />
+    </View>
+  )
+}
+
+function ShareButtonPreview() {
+  const { ShareButton } = useKit()
+  return (
+    <Row>
+      <ShareButton item="https://shop.example.com" label="Share link" />
+      <ShareButton item="https://shop.example.com" />
+    </Row>
+  )
+}
+
+function AvatarRowsPreview() {
+  const { ListRow, ListSection } = useKit()
+  return (
+    <ListSection title="Members">
+      <ListRow title="Ada Lovelace" subtitle="Admin" avatar="Ada Lovelace" chevron />
+      <ListRow title="Grace Hopper" subtitle="Operator" avatar="Grace Hopper" badge={2} chevron />
+    </ListSection>
+  )
+}
+
 export const PREVIEWS: Record<string, () => React.ReactNode> = {
   "glass-card": GlassCardPreview,
   button: ButtonPreview,
@@ -519,4 +562,8 @@ export const PREVIEWS: Record<string, () => React.ReactNode> = {
   "radio-group": RadioGroupPreview,
   toast: ToastPreview,
   "badge-sizes": BadgeSizesPreview,
+  sparkline: SparklinePreview,
+  "metric-trend": MetricTrendPreview,
+  "share-button": ShareButtonPreview,
+  "avatar-rows": AvatarRowsPreview,
 }

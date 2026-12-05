@@ -17,6 +17,8 @@ export type MetricTileProps = {
   /** A note under the value, e.g. "last 24 h". */
   caption?: string
   icon?: Icon
+  /** Recent values, oldest first: a sparkline under the figure in the delta's tone. */
+  trend?: number[]
   onPress?: () => void
   /** Defaults to "<label>: <value>". */
   accessibilityLabel?: string

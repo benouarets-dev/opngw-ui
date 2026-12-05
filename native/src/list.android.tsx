@@ -27,6 +27,7 @@ import {
 } from "@expo/ui/jetpack-compose/modifiers"
 import { Children, useState } from "react"
 
+import { Avatar } from "./avatar.android"
 import { ComposeSymbol } from "./internal/compose"
 import { NativeTreeProvider, useNativeTree } from "./internal/tree"
 import type { ListRowProps, ListScreenProps, ListSectionProps, RowAction } from "./list.types"
@@ -149,6 +150,7 @@ export function ListRow({
   value,
   valueColor,
   badge,
+  avatar,
   icon,
   iconColor,
   iconTile,
@@ -201,7 +203,11 @@ export function ListRow({
           </Text>
         </ListItem.SupportingContent>
       ) : null}
-      {icon ? (
+      {avatar ? (
+        <ListItem.LeadingContent>
+          <Avatar name={avatar} size={40} />
+        </ListItem.LeadingContent>
+      ) : icon ? (
         <ListItem.LeadingContent>
           {iconTile ? (
             <Box

@@ -1,6 +1,7 @@
 import { Pressable, StyleSheet, Text, View } from "react-native"
 
 import { SymbolIcon } from "./internal/symbol"
+import { Sparkline } from "./sparkline"
 import type { MetricTileProps } from "./metric-tile.types"
 import { toneColor, useTheme } from "./theme"
 
@@ -13,6 +14,7 @@ export function MetricTile({
   deltaTone = "neutral",
   caption,
   icon,
+  trend,
   onPress,
   accessibilityLabel,
   style,
@@ -64,6 +66,7 @@ export function MetricTile({
           {caption}
         </Text>
       ) : null}
+      {trend && trend.length > 1 ? <Sparkline data={trend} tone={deltaTone} height={28} /> : null}
     </Pressable>
   )
 }

@@ -47,6 +47,8 @@ export type ListRowProps = {
   badge?: string | number
   valueColor?: ColorValue
   icon?: Icon
+  /** A person's or team's name: their initials in a circle instead of the icon. */
+  avatar?: string
   /** The icon colour; on a tile, the tile's fill (the glyph is white). Defaults to the accent colour. */
   iconColor?: ColorValue
   /** Draws the icon white on a rounded, filled square, like the rows of the Settings app. */
