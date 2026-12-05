@@ -5,7 +5,7 @@ import { useState } from "react"
 import { ChipGroup } from "./chip-group.android"
 import { ComposeRoot } from "./internal/compose"
 import { NativeTreeProvider } from "./internal/tree"
-import { LEVELS, LEVEL_TONE, levelChips, visibleLines } from "./log-view.shared"
+import { LEVEL_TONE, levelChips, visibleLines } from "./log-view.shared"
 import type { LogLevel, LogViewProps } from "./log-view.types"
 import { m3Shape, toneColor, toneContainer, useTheme } from "./theme"
 
@@ -23,16 +23,17 @@ export function LogView({
   maxLines = 500,
 }: LogViewProps) {
   const { colors } = useTheme()
-  const [levels, setLevels] = useState<LogLevel[]>(LEVELS)
+  // No chip chosen shows every level; choosing chips narrows the log to them.
+  const [only, setOnly] = useState<LogLevel[]>([])
   const chips = filter ? levelChips(lines) : []
-  const shown = visibleLines(lines, levels, maxLines)
+  const shown = visibleLines(lines, only, maxLines)
   const ordered = follow ? [...shown].reverse() : shown
   return (
     <ComposeRoot>
       <NativeTreeProvider tree="compose">
         <Column verticalArrangement={{ spacedBy: 8 }} modifiers={[fillMaxWidth()]}>
           {chips.length > 0 ? (
-            <ChipGroup multiple chips={chips} selected={levels} onChange={(keys) => setLevels(keys as LogLevel[])} />
+            <ChipGroup multiple chips={chips} selected={only} onChange={(keys) => setOnly(keys as LogLevel[])} />
           ) : null}
           <Box modifiers={[fillMaxWidth(), heightModifier(height), clip(Shapes.RoundedCorner(m3Shape.medium)), background(colors.muted)]}>
             <LazyColumn contentPadding={{ start: 10, top: 10, end: 10, bottom: 10 }} verticalArrangement={{ spacedBy: 2 }}>
@@ -43,7 +44,11 @@ export function LogView({
                   <Row
                     key={line.key ?? i}
                     horizontalArrangement={{ spacedBy: 8 }}
-                    modifiers={[fillMaxWidth(), ...(level === "error" ? [background(toneContainer(colors, "danger"))] : [])]}
+                    modifiers={[
+                      fillMaxWidth(),
+                      ...(level === "error" ? [clip(Shapes.RoundedCorner(4)), background(toneContainer(colors, "danger"))] : []),
+                      padding(4, 1, 4, 1),
+                    ]}
                   >
                     <Box modifiers={[padding(0, 6, 0, 0), size(6, 6), clip(Shapes.Circle), background(loud ? toneColor(colors, LEVEL_TONE[level]) : colors.border)]} />
                     {showTime && line.time ? (

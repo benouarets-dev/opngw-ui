@@ -2,7 +2,7 @@ import { useState } from "react"
 import { ScrollView, Text, View } from "react-native"
 
 import { ChipGroup } from "./chip-group"
-import { LEVELS, LEVEL_TONE, levelChips, visibleLines } from "./log-view.shared"
+import { LEVEL_TONE, levelChips, visibleLines } from "./log-view.shared"
 import type { LogLevel, LogViewProps } from "./log-view.types"
 import { radius, toneColor, toneContainer, useTheme } from "./theme"
 
@@ -17,13 +17,14 @@ export function LogView({
   maxLines = 500,
 }: LogViewProps) {
   const { colors } = useTheme()
-  const [levels, setLevels] = useState<LogLevel[]>(LEVELS)
+  // No chip chosen shows every level; choosing chips narrows the log to them.
+  const [only, setOnly] = useState<LogLevel[]>([])
   const chips = filter ? levelChips(lines) : []
-  const shown = visibleLines(lines, levels, maxLines)
+  const shown = visibleLines(lines, only, maxLines)
   return (
     <View style={{ gap: 8 }}>
       {chips.length > 0 ? (
-        <ChipGroup multiple chips={chips} selected={levels} onChange={(keys) => setLevels(keys as LogLevel[])} />
+        <ChipGroup multiple chips={chips} selected={only} onChange={(keys) => setOnly(keys as LogLevel[])} />
       ) : null}
       <ScrollView
         ref={(node) => {
@@ -38,7 +39,7 @@ export function LogView({
           return (
             <View
               key={line.key ?? i}
-              style={{ flexDirection: "row", gap: 8, borderRadius: 4, backgroundColor: level === "error" ? toneContainer(colors, "danger") : "transparent" }}
+              style={{ flexDirection: "row", gap: 8, paddingHorizontal: 4, paddingVertical: 1, borderRadius: 4, backgroundColor: level === "error" ? toneContainer(colors, "danger") : "transparent" }}
             >
               <View style={{ width: 6, height: 6, borderRadius: 3, marginTop: 5, backgroundColor: loud ? toneColor(colors, LEVEL_TONE[level]) : colors.border }} />
               {showTime && line.time ? (

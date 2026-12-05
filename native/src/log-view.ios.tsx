@@ -1,4 +1,4 @@
-import { Circle, HStack, LazyVStack, ScrollView, Text, VStack } from "@expo/ui/swift-ui"
+import { Circle, HStack, LazyVStack, ScrollView, Spacer, Text, VStack } from "@expo/ui/swift-ui"
 import {
   background,
   defaultScrollAnchor,
@@ -15,7 +15,7 @@ import { PlatformColor } from "react-native"
 
 import { ChipGroup } from "./chip-group.ios"
 import { SwiftUIRoot, system, toneFill, toneSystemColor } from "./internal/apple"
-import { LEVELS, LEVEL_TONE, levelChips, visibleLines } from "./log-view.shared"
+import { LEVEL_TONE, levelChips, visibleLines } from "./log-view.shared"
 import type { LogLevel, LogViewProps } from "./log-view.types"
 
 const FILL = PlatformColor("tertiarySystemFill")
@@ -33,24 +33,25 @@ export function LogView({
   filter = true,
   maxLines = 500,
 }: LogViewProps) {
-  const [levels, setLevels] = useState<LogLevel[]>(LEVELS)
+  // No chip chosen shows every level; choosing chips narrows the log to them.
+  const [only, setOnly] = useState<LogLevel[]>([])
   const chips = filter ? levelChips(lines) : []
-  const shown = visibleLines(lines, levels, maxLines)
+  const shown = visibleLines(lines, only, maxLines)
   return (
     <SwiftUIRoot>
       <VStack alignment="leading" spacing={8}>
         {chips.length > 0 ? (
-          <ChipGroup multiple chips={chips} selected={levels} onChange={(keys) => setLevels(keys as LogLevel[])} />
+          <ChipGroup multiple chips={chips} selected={only} onChange={(keys) => setOnly(keys as LogLevel[])} />
         ) : null}
         <ScrollView
-          axes={wrap ? "vertical" : "both"}
+          axes="vertical"
           modifiers={[
             frame({ maxHeight: height }),
             defaultScrollAnchor(follow ? "bottom" : "top"),
             background(FILL, shapes.roundedRectangle({ cornerRadius: 12 })),
           ]}
         >
-          <LazyVStack alignment="leading" spacing={2} modifiers={[padding({ all: 10 })]}>
+          <LazyVStack alignment="leading" spacing={2} modifiers={[padding({ all: 6 })]}>
             {shown.map((line, i) => {
               const level = line.level ?? "info"
               const loud = level === "error" || level === "warn"
@@ -59,7 +60,10 @@ export function LogView({
                   key={line.key ?? i}
                   alignment="top"
                   spacing={8}
-                  modifiers={level === "error" ? [background(toneFill("danger"), shapes.roundedRectangle({ cornerRadius: 4 }))] : []}
+                  modifiers={[
+                    padding({ horizontal: 4, vertical: 1 }),
+                    ...(level === "error" ? [background(toneFill("danger"), shapes.roundedRectangle({ cornerRadius: 4 }))] : []),
+                  ]}
                 >
                   <Circle
                     modifiers={[
@@ -88,6 +92,8 @@ export function LogView({
                   >
                     {line.message}
                   </Text>
+                  {/* Rows take the full width, so a tinted row is tinted edge to edge. */}
+                  <Spacer minLength={0} />
                 </HStack>
               )
             })}
