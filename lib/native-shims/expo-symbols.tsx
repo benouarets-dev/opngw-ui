@@ -2,6 +2,7 @@
 // mapped to lucide icons, so the previews need no icon font. In the iOS frame the SF name is
 // used, in the Android frame the Material name (both map to the same glyphs here).
 import {
+  ChartColumnIcon,
   ArrowUpDownIcon,
   SquareIcon,
   Undo2Icon,
@@ -48,6 +49,9 @@ import {
 import { usePreview } from "./platform"
 
 const ICONS: Record<string, typeof CircleIcon> = {
+  "chart.bar": ChartColumnIcon,
+  bar_chart: ChartColumnIcon,
+  "info.circle": InfoIcon,
   "arrow.up.arrow.down": ArrowUpDownIcon,
   sort: ArrowUpDownIcon,
   "arrow.uturn.backward": Undo2Icon,
