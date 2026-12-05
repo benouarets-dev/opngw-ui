@@ -258,6 +258,14 @@ export interface LineItemsEditorProps {
   className?: string
 }
 
+/** Grid placement of the cells when a row is a card (below @3xl). */
+const AT = {
+  grip: "@max-3xl:col-start-1 @max-3xl:row-start-1",
+  menu: "@max-3xl:col-start-4 @max-3xl:row-start-1 @max-3xl:justify-self-end",
+  label:
+    "@max-3xl:before:mb-0.5 @max-3xl:before:block @max-3xl:before:text-left @max-3xl:before:text-xs @max-3xl:before:font-normal @max-3xl:before:text-muted-foreground @max-3xl:before:content-[attr(data-label)]",
+}
+
 /**
  * The positions table of a quote or invoice: number, article or description (several lines),
  * quantity, unit, unit price, discount, VAT rate and line total per row. Rows reorder by drag and
@@ -502,7 +510,7 @@ export function LineItemsEditor({
   let position = 0
 
   return (
-    <div className={cn("flex min-w-0 flex-col gap-4", className)}>
+    <div className={cn("@container flex min-w-0 flex-col gap-4", className)}>
       {name && (
         <>
           <input type="hidden" name={name} value={JSON.stringify(items)} />
@@ -520,12 +528,14 @@ export function LineItemsEditor({
       <div className="relative overflow-x-auto rounded-lg border">
         <table
           ref={table}
-          className="w-full min-w-[56rem] border-collapse text-sm"
+          // Below @3xl every row becomes a card: the cells flow into a grid with their column
+          // name above them (data-label), so nothing scrolls sideways on phones.
+          className="w-full border-collapse text-sm @max-3xl:block @3xl:min-w-[56rem]"
           onDragOver={(event) => dragging && event.preventDefault()}
           onDrop={dropRow}
         >
           <caption className="sr-only">{labels.caption}</caption>
-          <thead className="bg-muted/50 text-xs text-muted-foreground">
+          <thead className="bg-muted/50 text-xs text-muted-foreground @max-3xl:hidden">
             <tr className="border-b">
               <th scope="col" className="w-16 px-2 py-2 text-left font-medium">
                 {labels.position}
@@ -562,6 +572,7 @@ export function LineItemsEditor({
             </tr>
           </thead>
           <tbody
+            className="@max-3xl:block"
             onKeyDown={(event) => {
               const row = (event.target as HTMLElement).closest<HTMLElement>(
                 "[data-row]"
@@ -572,10 +583,10 @@ export function LineItemsEditor({
             }}
           >
             {items.length === 0 && (
-              <tr>
+              <tr className="@max-3xl:block">
                 <td
                   colSpan={columns}
-                  className="px-3 py-8 text-center text-muted-foreground"
+                  className="px-3 py-8 text-center text-muted-foreground @max-3xl:block"
                 >
                   {labels.empty}
                 </td>
@@ -690,7 +701,7 @@ export function LineItemsEditor({
                   dragOver(event, item.id),
                 onDragEnd: endDrag,
                 className: cn(
-                  "border-b align-top last:border-b-0",
+                  "border-b align-top last:border-b-0 @max-3xl:grid @max-3xl:grid-cols-[2.5rem_minmax(0,1fr)_minmax(0,1fr)_2rem] @max-3xl:gap-x-2 @max-3xl:gap-y-1.5 @max-3xl:p-2 @max-3xl:*:block @max-3xl:*:p-0",
                   dragging === item.id && "opacity-40",
                   indicator
                 ),
@@ -699,18 +710,18 @@ export function LineItemsEditor({
               if (item.kind === "subtotal") {
                 return (
                   <tr key={item.id} {...rowProps}>
-                    <td className="px-2 py-2">{grip}</td>
+                    <td className={cn("px-2 py-2", AT.grip)}>{grip}</td>
                     <th
                       scope="row"
                       colSpan={6}
-                      className="px-2 py-2.5 text-right text-xs font-medium tracking-wide text-muted-foreground uppercase"
+                      className="px-2 py-2.5 text-right text-xs font-medium tracking-wide text-muted-foreground uppercase @max-3xl:col-start-2 @max-3xl:self-center @max-3xl:text-left"
                     >
                       {labels.subtotal}
                     </th>
-                    <td className="px-2 py-2.5 text-right font-medium tabular-nums">
+                    <td className="px-2 py-2.5 text-right font-medium tabular-nums @max-3xl:col-start-3 @max-3xl:self-center">
                       {money(totals.subtotals[item.id] ?? 0)}
                     </td>
-                    <td className="px-1 py-1.5">{menu}</td>
+                    <td className={cn("px-1 py-1.5", AT.menu)}>{menu}</td>
                   </tr>
                 )
               }
@@ -723,10 +734,13 @@ export function LineItemsEditor({
                     {...rowProps}
                     className={cn(rowProps.className, "bg-muted/20")}
                   >
-                    <td className="px-2 py-2">{grip}</td>
-                    <td colSpan={7} className="px-2 py-1.5">
-                      <div className="flex items-start gap-2">
-                        <span className="mt-1.5 inline-flex shrink-0 items-center gap-1 text-xs text-muted-foreground">
+                    <td className={cn("px-2 py-2", AT.grip)}>{grip}</td>
+                    <td
+                      colSpan={7}
+                      className="px-2 py-1.5 @max-3xl:col-span-2 @max-3xl:col-start-2 @max-3xl:row-start-1"
+                    >
+                      <div className="flex items-start gap-2 @max-3xl:flex-col @max-3xl:items-stretch @max-3xl:gap-1">
+                        <span className="mt-1.5 inline-flex shrink-0 items-center gap-1 text-xs text-muted-foreground @max-3xl:mt-0">
                           {heading ? (
                             <HeadingIcon className="size-3.5" aria-hidden />
                           ) : (
@@ -753,7 +767,7 @@ export function LineItemsEditor({
                         />
                       </div>
                     </td>
-                    <td className="px-1 py-1.5">{menu}</td>
+                    <td className={cn("px-1 py-1.5", AT.menu)}>{menu}</td>
                   </tr>
                 )
               }
@@ -762,8 +776,13 @@ export function LineItemsEditor({
                 customRates.has(item.id) || !vatRates.includes(item.vatRate)
               return (
                 <tr key={item.id} {...rowProps}>
-                  <td className="px-2 py-2">{grip}</td>
-                  <td className="px-2 py-1.5">
+                  <td className={cn("px-2 py-2", AT.grip)}>{grip}</td>
+                  <td
+                    className={cn(
+                      "px-2 py-1.5",
+                      "@max-3xl:col-span-2 @max-3xl:col-start-2 @max-3xl:row-start-1"
+                    )}
+                  >
                     <div className="flex flex-col gap-1.5">
                       {onSearchArticles && (
                         <SelectBox
@@ -791,7 +810,14 @@ export function LineItemsEditor({
                       />
                     </div>
                   </td>
-                  <td className="px-2 py-1.5">
+                  <td
+                    data-label={labels.quantity}
+                    className={cn(
+                      "px-2 py-1.5",
+                      AT.label,
+                      "@max-3xl:col-start-2"
+                    )}
+                  >
                     <NumberInput
                       size="sm"
                       stepper={false}
@@ -807,7 +833,14 @@ export function LineItemsEditor({
                       className="[&_input]:text-right"
                     />
                   </td>
-                  <td className="px-2 py-1.5">
+                  <td
+                    data-label={labels.unit}
+                    className={cn(
+                      "px-2 py-1.5",
+                      AT.label,
+                      "@max-3xl:col-start-3"
+                    )}
+                  >
                     <NativeSelect
                       size="sm"
                       className="w-full"
@@ -829,7 +862,18 @@ export function LineItemsEditor({
                       ))}
                     </NativeSelect>
                   </td>
-                  <td className="px-2 py-1.5">
+                  <td
+                    data-label={
+                      value.priceMode === "gross"
+                        ? labels.unitPriceGross
+                        : labels.unitPriceNet
+                    }
+                    className={cn(
+                      "px-2 py-1.5",
+                      AT.label,
+                      "@max-3xl:col-start-2"
+                    )}
+                  >
                     <NumberInput
                       size="sm"
                       stepper={false}
@@ -850,7 +894,14 @@ export function LineItemsEditor({
                       className="[&_input]:text-right"
                     />
                   </td>
-                  <td className="px-2 py-1.5">
+                  <td
+                    data-label={labels.discount}
+                    className={cn(
+                      "px-2 py-1.5",
+                      AT.label,
+                      "@max-3xl:col-start-3"
+                    )}
+                  >
                     <NumberInput
                       size="sm"
                       stepper={false}
@@ -867,7 +918,14 @@ export function LineItemsEditor({
                       className="[&_input]:text-right"
                     />
                   </td>
-                  <td className="px-2 py-1.5">
+                  <td
+                    data-label={labels.vat}
+                    className={cn(
+                      "px-2 py-1.5",
+                      AT.label,
+                      "@max-3xl:col-start-2"
+                    )}
+                  >
                     <div className="flex flex-col gap-1">
                       <NativeSelect
                         size="sm"
@@ -916,10 +974,17 @@ export function LineItemsEditor({
                       )}
                     </div>
                   </td>
-                  <td className="px-2 py-2.5 text-right font-medium tabular-nums">
+                  <td
+                    data-label={labels.total}
+                    className={cn(
+                      "px-2 py-2.5 text-right font-medium tabular-nums",
+                      AT.label,
+                      "@max-3xl:col-start-3 @max-3xl:self-end @max-3xl:pb-1.5"
+                    )}
+                  >
                     {money(totals.lines[item.id] ?? 0)}
                   </td>
-                  <td className="px-1 py-1.5">{menu}</td>
+                  <td className={cn("px-1 py-1.5", AT.menu)}>{menu}</td>
                 </tr>
               )
             })}
@@ -969,12 +1034,12 @@ export function LineItemsEditor({
             onPick={addArticle}
           />
         )}
-        <p className="ml-auto hidden self-center text-xs text-muted-foreground lg:block">
+        <p className="ml-auto hidden self-center text-xs text-muted-foreground pointer-fine:@3xl:block">
           {labels.shortcuts}
         </p>
       </div>
 
-      <div className="grid gap-6 md:grid-cols-[1fr_minmax(16rem,22rem)]">
+      <div className="grid gap-6 @2xl:grid-cols-[1fr_minmax(16rem,22rem)]">
         {settings ? (
           <div className="flex flex-col gap-4">
             <div className="flex flex-wrap items-center gap-3">

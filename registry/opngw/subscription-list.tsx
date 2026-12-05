@@ -394,7 +394,10 @@ export function SubscriptionList({
             <table className="w-full min-w-[52rem] text-sm">
               <thead className="text-left text-xs text-muted-foreground">
                 <tr className="border-b">
-                  <th className="px-3 py-2 font-medium">{labels.customer}</th>
+                  {/* The customer stays in view while the other columns scroll. */}
+                  <th className="sticky left-0 z-10 bg-card px-3 py-2 font-medium shadow-[inset_-1px_0_0_var(--color-border)]">
+                    {labels.customer}
+                  </th>
                   <th className="px-3 py-2 font-medium">{labels.product}</th>
                   <th className="px-3 py-2 font-medium">{labels.plan}</th>
                   <th className="px-3 py-2 font-medium">{labels.next}</th>
@@ -417,9 +420,9 @@ export function SubscriptionList({
                 )}
                 {visible.map((s) => (
                   <tr key={s.id} className="border-b last:border-0">
-                    <td className="px-3 py-2">
-                      <p className="font-medium">{s.customer.name}</p>
-                      <p className="text-xs text-muted-foreground">
+                    <td className="sticky left-0 z-10 max-w-40 bg-card px-3 py-2 shadow-[inset_-1px_0_0_var(--color-border)] sm:max-w-none">
+                      <p className="truncate font-medium">{s.customer.name}</p>
+                      <p className="truncate text-xs text-muted-foreground">
                         {s.customer.email}
                       </p>
                     </td>

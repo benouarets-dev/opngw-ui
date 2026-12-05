@@ -170,7 +170,7 @@ export function OrderConfirmation({
     </div>
   )
   const details = (
-    <div className="grid grid-cols-1 gap-6 rounded-xl border p-5 sm:grid-cols-2">
+    <div className="grid grid-cols-1 gap-6 rounded-xl border p-5 @lg:grid-cols-2">
       <div className="flex flex-col gap-1.5">
         <h3 className="text-sm font-medium">{labels.shippingAddress}</h3>
         <AddressBlock
@@ -204,9 +204,9 @@ export function OrderConfirmation({
   return (
     <div
       data-slot="order-confirmation"
-      className={cn("flex flex-col gap-8", className)}
+      className={cn("@container flex flex-col gap-8", className)}
     >
-      <header className="flex flex-col items-start gap-3 sm:flex-row sm:items-center">
+      <header className="flex flex-col items-start gap-3 @lg:flex-row @lg:items-center">
         <CheckCircle2Icon
           aria-hidden
           className="size-12 shrink-0 text-success"
@@ -219,7 +219,7 @@ export function OrderConfirmation({
             {labels.thanks.replace("{name}", order.firstName)}
           </h1>
         </div>
-        <div className="flex gap-2 sm:ml-auto print:hidden">
+        <div className="flex gap-2 @lg:ml-auto print:hidden">
           <Button variant="outline" size="sm" onClick={() => window.print()}>
             {labels.print}
           </Button>
@@ -262,14 +262,14 @@ export function OrderConfirmation({
       </div>
       <div
         className={cn(
-          "grid grid-cols-1 gap-8",
-          variant === "split" && "lg:grid-cols-[1fr_22rem]"
+          "grid grid-cols-[minmax(0,1fr)] gap-8",
+          variant === "split" && "@3xl:grid-cols-[minmax(0,1fr)_22rem]"
         )}
       >
         <div className="flex flex-col gap-6">
           {details}
           {onCreateAccount && (
-            <div className="flex flex-col gap-3 rounded-xl border border-dashed p-5 sm:flex-row sm:items-center">
+            <div className="flex flex-col gap-3 rounded-xl border border-dashed p-5 @lg:flex-row @lg:items-center">
               <UserPlusIcon
                 aria-hidden
                 className="size-6 shrink-0 text-primary"
@@ -347,7 +347,7 @@ export function OrderConfirmation({
           </p>
         </section>
       </div>
-      <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end print:hidden">
+      <div className="flex flex-col-reverse gap-2 @lg:flex-row @lg:justify-end print:hidden">
         {onTrack && (
           <Button variant="outline" size="lg" onClick={onTrack}>
             {labels.trackOrder}

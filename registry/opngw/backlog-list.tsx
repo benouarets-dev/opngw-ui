@@ -318,7 +318,7 @@ export function BacklogList({
                               "{issue}",
                               issue.key
                             )}
-                            className="opacity-0 group-hover/row:opacity-100 focus-visible:opacity-100 data-popup-open:opacity-100"
+                            className="group-hover/row:opacity-100 focus-visible:opacity-100 data-popup-open:opacity-100 pointer-fine:opacity-0"
                           />
                         }
                       >

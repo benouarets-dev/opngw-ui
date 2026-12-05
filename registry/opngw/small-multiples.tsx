@@ -41,7 +41,7 @@ const PH = 72
  * Small multiples: one small chart per series in a grid, all with the same x positions and,
  * with `sharedScale`, the same y scale, so shapes compare honestly (instead of a spaghetti
  * line chart or a dual axis). `kind` is line, area or bars; hovering any panel moves a synced
- * crosshair through all panels and shows each value; `columns` sets the grid on wide screens.
+ * crosshair through all panels and shows each value; `columns` sets the grid when the chart is wide (by its own width, not the screen's).
  * Panels with different units turn `sharedScale` off and pass their own `format`.
  */
 export function SmallMultiples({
@@ -109,10 +109,10 @@ export function SmallMultiples({
     panels: panels.map(panelText).join("; "),
   })
   const grid = {
-    2: "sm:grid-cols-2",
-    3: "sm:grid-cols-2 lg:grid-cols-3",
-    4: "sm:grid-cols-2 lg:grid-cols-4",
-    6: "sm:grid-cols-3 lg:grid-cols-6",
+    2: "@md/multiples:grid-cols-2",
+    3: "@md/multiples:grid-cols-2 @3xl/multiples:grid-cols-3",
+    4: "@md/multiples:grid-cols-2 @4xl/multiples:grid-cols-4",
+    6: "@md/multiples:grid-cols-3 @5xl/multiples:grid-cols-6",
   }[columns]
   const pick = (e: React.PointerEvent<SVGSVGElement>) => {
     const box = e.currentTarget.getBoundingClientRect()
@@ -147,124 +147,130 @@ export function SmallMultiples({
         })),
       }}
     >
-      <div
-        className={cn("grid grid-cols-1 gap-4", grid)}
-        onPointerLeave={() => setIndex(null)}
-      >
-        {panels.map((p, k) => {
-          const m = measured(p)
-          const lo = sharedScale ? gMin : Math.min(0, ...m)
-          const hi = sharedScale ? gMax : Math.max(...m)
-          const ys = (v: number) =>
-            PH - 4 - ((v - lo) / (hi - lo || 1)) * (PH - 8)
-          const f = p.format ?? fmt
-          const dim = highlight?.length && !highlight.includes(p.key)
-          const color = dim
-            ? "var(--muted-foreground)"
-            : colorBy === "series"
-              ? seriesColor(k)
-              : "var(--chart-1)"
-          const pts = p.values.map((v, i) =>
-            v === null ? null : ([xs(i), ys(v)] as const)
-          )
-          const runs: (readonly [number, number])[][] = []
-          let run: (readonly [number, number])[] = []
-          for (const pt of pts) {
-            if (pt) run.push(pt)
-            else if (run.length) {
-              runs.push(run)
-              run = []
+      <div className="@container/multiples">
+        <div
+          className={cn("grid grid-cols-1 gap-4", grid)}
+          onPointerLeave={() => setIndex(null)}
+        >
+          {panels.map((p, k) => {
+            const m = measured(p)
+            const lo = sharedScale ? gMin : Math.min(0, ...m)
+            const hi = sharedScale ? gMax : Math.max(...m)
+            const ys = (v: number) =>
+              PH - 4 - ((v - lo) / (hi - lo || 1)) * (PH - 8)
+            const f = p.format ?? fmt
+            const dim = highlight?.length && !highlight.includes(p.key)
+            const color = dim
+              ? "var(--muted-foreground)"
+              : colorBy === "series"
+                ? seriesColor(k)
+                : "var(--chart-1)"
+            const pts = p.values.map((v, i) =>
+              v === null ? null : ([xs(i), ys(v)] as const)
+            )
+            const runs: (readonly [number, number])[][] = []
+            let run: (readonly [number, number])[] = []
+            for (const pt of pts) {
+              if (pt) run.push(pt)
+              else if (run.length) {
+                runs.push(run)
+                run = []
+              }
             }
-          }
-          if (run.length) runs.push(run)
-          const current = index !== null ? p.values[index] : m.at(-1)
-          return (
-            <figure
-              key={p.key}
-              className="flex min-w-0 flex-col gap-1"
-              aria-label={panelText(p)}
-            >
-              <figcaption className="flex items-baseline justify-between gap-2">
-                <span className="min-w-0 truncate text-sm font-medium">
-                  {p.label}
-                  {p.unit && (
-                    <span className="ml-1 text-xs font-normal text-muted-foreground">
-                      {p.unit}
-                    </span>
-                  )}
-                </span>
-                <span className="font-mono text-sm tabular-nums">
-                  {current === null || current === undefined ? "–" : f(current)}
-                </span>
-              </figcaption>
-              <svg
-                viewBox={`0 0 ${PW} ${PH}`}
-                preserveAspectRatio="none"
-                className="h-20 w-full overflow-visible"
-                onPointerMove={pick}
-                aria-hidden
+            if (run.length) runs.push(run)
+            const current = index !== null ? p.values[index] : m.at(-1)
+            return (
+              <figure
+                key={p.key}
+                className="flex min-w-0 flex-col gap-1"
+                aria-label={panelText(p)}
               >
-                <line
-                  x1={0}
-                  x2={PW}
-                  y1={ys(lo)}
-                  y2={ys(lo)}
-                  className="stroke-border"
-                  vectorEffect="non-scaling-stroke"
-                />
-                {kind === "bar"
-                  ? p.values.map((v, i) =>
-                      v === null ? null : (
-                        <rect
-                          key={i}
-                          x={xs(i) - PW / n / 2 + 0.5}
-                          width={Math.max(0.5, PW / n - 1)}
-                          y={Math.min(ys(v), ys(Math.max(lo, 0)))}
-                          height={Math.abs(ys(Math.max(lo, 0)) - ys(v))}
-                          fill={color}
-                          fillOpacity={index === null || index === i ? 1 : 0.55}
-                        />
-                      )
-                    )
-                  : runs.map((r, i) => (
-                      <g key={i}>
-                        {kind === "area" && (
-                          <path
-                            d={`M${r[0][0]} ${ys(lo)}L${r.map((q) => q.join(" ")).join("L")}L${r.at(-1)![0]} ${ys(lo)}Z`}
-                            fill={color}
-                            fillOpacity={0.16}
-                          />
-                        )}
-                        <path
-                          d={`M${r.map((q) => q.join(" ")).join("L")}`}
-                          fill="none"
-                          stroke={color}
-                          strokeWidth={2}
-                          vectorEffect="non-scaling-stroke"
-                        />
-                      </g>
-                    ))}
-                {index !== null && (
+                <figcaption className="flex items-baseline justify-between gap-2">
+                  <span className="min-w-0 truncate text-sm font-medium">
+                    {p.label}
+                    {p.unit && (
+                      <span className="ml-1 text-xs font-normal text-muted-foreground">
+                        {p.unit}
+                      </span>
+                    )}
+                  </span>
+                  <span className="font-mono text-sm tabular-nums">
+                    {current === null || current === undefined
+                      ? "–"
+                      : f(current)}
+                  </span>
+                </figcaption>
+                <svg
+                  viewBox={`0 0 ${PW} ${PH}`}
+                  preserveAspectRatio="none"
+                  className="h-20 w-full overflow-visible"
+                  onPointerMove={pick}
+                  aria-hidden
+                >
                   <line
-                    x1={xs(index)}
-                    x2={xs(index)}
-                    y1={0}
-                    y2={PH}
-                    className="stroke-foreground/40"
+                    x1={0}
+                    x2={PW}
+                    y1={ys(lo)}
+                    y2={ys(lo)}
+                    className="stroke-border"
                     vectorEffect="non-scaling-stroke"
                   />
-                )}
-              </svg>
-              <div
-                aria-hidden
-                className="flex justify-between text-[10px] text-muted-foreground"
-              >
-                <span>{index !== null ? x[index] : x[0]}</span>
-                {index === null && <span>{x.at(-1)}</span>}
-              </div>
-            </figure>
-          )
-        })}
+                  {kind === "bar"
+                    ? p.values.map((v, i) =>
+                        v === null ? null : (
+                          <rect
+                            key={i}
+                            x={xs(i) - PW / n / 2 + 0.5}
+                            width={Math.max(0.5, PW / n - 1)}
+                            y={Math.min(ys(v), ys(Math.max(lo, 0)))}
+                            height={Math.abs(ys(Math.max(lo, 0)) - ys(v))}
+                            fill={color}
+                            fillOpacity={
+                              index === null || index === i ? 1 : 0.55
+                            }
+                          />
+                        )
+                      )
+                    : runs.map((r, i) => (
+                        <g key={i}>
+                          {kind === "area" && (
+                            <path
+                              d={`M${r[0][0]} ${ys(lo)}L${r.map((q) => q.join(" ")).join("L")}L${r.at(-1)![0]} ${ys(lo)}Z`}
+                              fill={color}
+                              fillOpacity={0.16}
+                            />
+                          )}
+                          <path
+                            d={`M${r.map((q) => q.join(" ")).join("L")}`}
+                            fill="none"
+                            stroke={color}
+                            strokeWidth={2}
+                            vectorEffect="non-scaling-stroke"
+                          />
+                        </g>
+                      ))}
+                  {index !== null && (
+                    <line
+                      x1={xs(index)}
+                      x2={xs(index)}
+                      y1={0}
+                      y2={PH}
+                      className="stroke-foreground/40"
+                      vectorEffect="non-scaling-stroke"
+                    />
+                  )}
+                </svg>
+                <div
+                  aria-hidden
+                  className="flex justify-between text-[10px] text-muted-foreground"
+                >
+                  <span>{index !== null ? x[index] : x[0]}</span>
+                  {index === null && <span>{x.at(-1)}</span>}
+                </div>
+              </figure>
+            )
+          })}
+        </div>
       </div>
     </ChartCard>
   )

@@ -28,6 +28,7 @@ import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
 import { Checkbox } from "@/components/ui/checkbox"
+import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select"
 import {
   InputGroup,
   InputGroupAddon,
@@ -124,6 +125,8 @@ export interface CustomerListLabels {
   /** `summary` when the count is singular. */
   summaryOne?: string
   sortBy: string
+  /** The sort select on narrow widths. */
+  sort: string
   consent: Record<ConsentState, string>
 }
 
@@ -150,6 +153,7 @@ export const CUSTOMER_LIST_LABELS: CustomerListLabels = {
   summary: "{count} customers · {amount} spent",
   summaryOne: "{count} customer · {amount} spent",
   sortBy: "Sort by {column}",
+  sort: "Sort",
   consent: CONSENT_LABELS,
 }
 
@@ -254,15 +258,36 @@ export function CustomerList({
   )
 
   return (
-    <Card data-slot="customer-list" className={cn("gap-0 py-0", className)}>
-      <div className="flex flex-col-reverse gap-2 px-2 pt-2 shadow-[inset_0_-1px_0_var(--color-border)] sm:flex-row sm:items-end sm:pt-0">
+    <Card
+      data-slot="customer-list"
+      className={cn("@container gap-0 py-0", className)}
+    >
+      <div className="flex gap-2 p-2 shadow-[inset_0_-1px_0_var(--color-border)] @xl:items-end @xl:py-0">
+        {segments.length > 0 && (
+          <NativeSelect
+            size="sm"
+            aria-label={labels.segments}
+            value={segment}
+            onChange={(event) => {
+              setSegment(event.currentTarget.value)
+              setPage(1)
+            }}
+            className="w-36 shrink-0 @xl:hidden"
+          >
+            {[{ id: "", label: labels.all }, ...segments].map((s) => (
+              <NativeSelectOption key={s.id} value={s.id}>
+                {s.label}
+              </NativeSelectOption>
+            ))}
+          </NativeSelect>
+        )}
         <UnderlineTabs
           value={segment}
           onValueChange={(value) => {
             setSegment(value)
             setPage(1)
           }}
-          className="min-w-0"
+          className="hidden min-w-0 @xl:flex"
         >
           <UnderlineTabsList aria-label={labels.segments}>
             {[{ id: "", label: labels.all }, ...segments].map((s) => (
@@ -272,7 +297,7 @@ export function CustomerList({
             ))}
           </UnderlineTabsList>
         </UnderlineTabs>
-        <InputGroup className="h-7 sm:my-1 sm:ml-auto sm:w-60">
+        <InputGroup className="h-7 min-w-0 flex-1 @xl:my-1 @xl:ml-auto @xl:w-60 @xl:flex-none">
           <InputGroupAddon>
             <SearchIcon />
           </InputGroupAddon>
@@ -288,11 +313,43 @@ export function CustomerList({
           />
         </InputGroup>
       </div>
-      <p className="border-b px-3 py-1.5 text-xs text-muted-foreground tabular-nums">
-        {pluralLabel(filtered.length, labels.summary, labels.summaryOne, locale)
-          .replace("{count}", formatNumber(filtered.length, locale))
-          .replace("{amount}", formatMoney(total, money))}
-      </p>
+      <div className="flex items-center gap-2 border-b px-3 py-1.5">
+        <p className="min-w-0 flex-1 text-xs text-muted-foreground tabular-nums">
+          {pluralLabel(
+            filtered.length,
+            labels.summary,
+            labels.summaryOne,
+            locale
+          )
+            .replace("{count}", formatNumber(filtered.length, locale))
+            .replace("{amount}", formatMoney(total, money))}
+        </p>
+        <NativeSelect
+          size="sm"
+          aria-label={labels.sort}
+          value={sort.key}
+          onChange={(event) =>
+            setSort({
+              key: event.currentTarget.value as SortKey,
+              desc: event.currentTarget.value !== "name",
+            })
+          }
+          className="w-36 shrink-0 @2xl:hidden"
+        >
+          {(
+            [
+              ["spent", labels.spent],
+              ["orders", labels.orders],
+              ["last", labels.lastOrder],
+              ["name", labels.customer],
+            ] as const
+          ).map(([key, label]) => (
+            <NativeSelectOption key={key} value={key}>
+              {label}
+            </NativeSelectOption>
+          ))}
+        </NativeSelect>
+      </div>
       {selected.size > 0 && onBulkAction && (
         <div className="flex items-center gap-2 border-b bg-muted/50 px-3 py-2">
           <Badge variant="secondary">
@@ -313,7 +370,87 @@ export function CustomerList({
           ))}
         </div>
       )}
-      <div className="relative overflow-x-auto">
+      <ul
+        aria-label={labels.customer}
+        className="divide-y text-sm @2xl:hidden"
+        data-slot="customer-list-cards"
+      >
+        {rows.length === 0 && (
+          <li className="p-10 text-center text-muted-foreground">
+            {customers.length === 0 && labels.noCustomers
+              ? labels.noCustomers
+              : labels.empty}
+          </li>
+        )}
+        {rows.map((c) => {
+          const name = <span className="font-medium">{c.name}</span>
+          const href = hrefFor?.(c)
+          return (
+            <li
+              key={c.id}
+              data-state={c.id === selectedId ? "open" : undefined}
+              className="flex items-start gap-3 px-3 py-2.5 data-[state=open]:bg-muted"
+            >
+              {onBulkAction && (
+                <Checkbox
+                  className="mt-1.5"
+                  aria-label={labels.selectCustomer.replace("{name}", c.name)}
+                  checked={selected.has(c.id)}
+                  onCheckedChange={(on) => {
+                    const next = new Set(selected)
+                    if (on) next.add(c.id)
+                    else next.delete(c.id)
+                    setSelected(next)
+                  }}
+                />
+              )}
+              <UserAvatar name={c.name} email={c.email} className="size-8" />
+              <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+                <div className="flex items-baseline gap-2">
+                  <span className="min-w-0 truncate" title={c.name}>
+                    {href ? (
+                      <LinkAs href={href} className="hover:underline">
+                        {name}
+                      </LinkAs>
+                    ) : onOpen ? (
+                      <button
+                        type="button"
+                        className="hover:underline"
+                        onClick={() => onOpen(c)}
+                      >
+                        {name}
+                      </button>
+                    ) : (
+                      name
+                    )}
+                  </span>
+                  <span className="ml-auto font-medium whitespace-nowrap tabular-nums">
+                    {formatMoney(c.totalSpent, money)}
+                  </span>
+                </div>
+                <p className="truncate text-xs text-muted-foreground">
+                  {c.email}
+                </p>
+                <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground">
+                  <span className="tabular-nums">
+                    {labels.orders} {formatNumber(c.ordersCount, locale)}
+                  </span>
+                  {c.lastOrderAt && (
+                    <span className="whitespace-nowrap">
+                      {labels.lastOrder} {formatDate(c.lastOrderAt, locale)}
+                    </span>
+                  )}
+                  <ConsentBadge
+                    state={c.marketing.email}
+                    labels={labels.consent}
+                  />
+                </div>
+              </div>
+            </li>
+          )
+        })}
+      </ul>
+      <div className="relative hidden overflow-x-auto @2xl:block">
         <table className="w-full min-w-[44rem] text-sm">
           <thead className="text-left text-xs text-muted-foreground">
             <tr className="border-b">
@@ -333,7 +470,7 @@ export function CustomerList({
                 </th>
               )}
               {head("name", labels.customer)}
-              <th className="hidden px-3 py-2 font-medium md:table-cell">
+              <th className="hidden px-3 py-2 font-medium @3xl:table-cell">
                 {labels.location}
               </th>
               {head("orders", labels.orders, true)}
@@ -415,7 +552,7 @@ export function CustomerList({
                       ))}
                     </div>
                   </td>
-                  <td className="hidden px-3 py-2 text-muted-foreground md:table-cell">
+                  <td className="hidden px-3 py-2 text-muted-foreground @3xl:table-cell">
                     {c.location}
                   </td>
                   <td className="px-3 py-2 text-right tabular-nums">

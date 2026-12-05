@@ -431,7 +431,7 @@ export function MenuPreview({
   return (
     <section
       aria-label={label}
-      className={cn("flex flex-col gap-2", className)}
+      className={cn("@container flex flex-col gap-2", className)}
     >
       <h3 className="text-sm font-medium text-muted-foreground">{label}</h3>
       <nav
@@ -458,7 +458,10 @@ export function MenuPreview({
                 <div
                   className={cn(
                     "invisible absolute z-10 mt-1 rounded-lg border bg-popover p-3 opacity-0 shadow-lg transition-opacity group-focus-within/nav:visible group-focus-within/nav:opacity-100 group-hover/nav:visible group-hover/nav:opacity-100",
-                    item.mega ? "inset-x-3" : "min-w-56"
+                    // Narrow: every dropdown spans the preview, so none sticks out of it.
+                    item.mega
+                      ? "inset-x-3"
+                      : "inset-x-3 @xl:inset-x-auto @xl:min-w-56"
                   )}
                 >
                   {item.mega ? (

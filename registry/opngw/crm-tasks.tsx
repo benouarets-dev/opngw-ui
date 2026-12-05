@@ -681,7 +681,7 @@ function FocusQueue({
       data-slot="crm-tasks-focus"
       aria-label={f.title}
       className={cn(
-        "flex flex-col gap-4 rounded-2xl border bg-card p-4 sm:p-6",
+        "@container flex min-w-0 flex-col gap-4 rounded-2xl border bg-card p-4 sm:p-6",
         className
       )}
       onKeyDown={(e) => {
@@ -731,7 +731,7 @@ function FocusQueue({
       ) : (
         <div
           key={task.id}
-          className="grid gap-6 md:grid-cols-[1fr_18rem]"
+          className="grid grid-cols-[minmax(0,1fr)] gap-6 @2xl:grid-cols-[minmax(0,1fr)_18rem]"
           ref={focusFirstButton}
         >
           <div className="flex flex-col gap-4">

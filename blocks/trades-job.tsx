@@ -38,6 +38,7 @@ import {
 } from "@/components/opngw/underline-tabs"
 import { WorkReport } from "@/components/opngw/work-report"
 import { Button } from "@/components/ui/button"
+import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select"
 import {
   assignments,
   COMPANY,
@@ -57,6 +58,16 @@ import {
 
 import { MockLink } from "./mock"
 
+const JOB_TABS = [
+  ["overview", "Overview"],
+  ["appointments", "Appointments"],
+  ["times", "Times"],
+  ["materials", "Materials"],
+  ["measurements", "Measurements"],
+  ["docs", "Documentation"],
+  ["reports", "Reports"],
+] as const
+
 const job = jobs[0]!
 const slots = assignments
   .filter((a) => a.jobId === job.id)
@@ -75,6 +86,7 @@ const QUOTE_HREF = `/business/quotes/new?job=${job.number}`
  */
 export default function TradesJobBlock() {
   const [status, setStatus] = React.useState<JobStatus>(job.status)
+  const [tab, setTab] = React.useState("overview")
   const [handover, setHandover] = React.useState<TradesLineItem[] | null>(null)
   return (
     <div className="flex min-h-svh flex-col bg-background">
@@ -126,25 +138,30 @@ export default function TradesJobBlock() {
           </div>
         )}
 
-        <UnderlineTabs defaultValue="overview" className="gap-4">
-          <UnderlineTabsList>
-            <UnderlineTabsTrigger value="overview">
-              Overview
-            </UnderlineTabsTrigger>
-            <UnderlineTabsTrigger value="appointments">
-              Appointments
-            </UnderlineTabsTrigger>
-            <UnderlineTabsTrigger value="times">Times</UnderlineTabsTrigger>
-            <UnderlineTabsTrigger value="materials">
-              Materials
-            </UnderlineTabsTrigger>
-            <UnderlineTabsTrigger value="measurements">
-              Measurements
-            </UnderlineTabsTrigger>
-            <UnderlineTabsTrigger value="docs">
-              Documentation
-            </UnderlineTabsTrigger>
-            <UnderlineTabsTrigger value="reports">Reports</UnderlineTabsTrigger>
+        {/* Seven tabs: a select on phones, the tab strip from sm. */}
+        <UnderlineTabs
+          value={tab}
+          onValueChange={(v) => setTab(String(v))}
+          className="gap-4"
+        >
+          <NativeSelect
+            aria-label="Section"
+            value={tab}
+            onChange={(e) => setTab(e.currentTarget.value)}
+            className="w-full sm:hidden"
+          >
+            {JOB_TABS.map(([value, label]) => (
+              <NativeSelectOption key={value} value={value}>
+                {label}
+              </NativeSelectOption>
+            ))}
+          </NativeSelect>
+          <UnderlineTabsList className="hidden sm:flex">
+            {JOB_TABS.map(([value, label]) => (
+              <UnderlineTabsTrigger key={value} value={value}>
+                {label}
+              </UnderlineTabsTrigger>
+            ))}
           </UnderlineTabsList>
 
           <UnderlineTabsContent

@@ -382,7 +382,7 @@ export function EventEditor({
   }
 
   const row =
-    "grid items-start gap-x-3 gap-y-1.5 sm:grid-cols-[7.5rem_minmax(0,1fr)]"
+    "grid items-start gap-x-3 gap-y-1.5 @md/event:grid-cols-[7.5rem_minmax(0,1fr)]"
   const lbl = "pt-1.5 text-sm text-muted-foreground"
 
   return (
@@ -392,7 +392,7 @@ export function EventEditor({
         e.preventDefault()
         save()
       }}
-      className={cn("flex flex-col gap-4 text-sm", className)}
+      className={cn("@container/event flex flex-col gap-4 text-sm", className)}
     >
       <Input
         aria-label={labels.title}

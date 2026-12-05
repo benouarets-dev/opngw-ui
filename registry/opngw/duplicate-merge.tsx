@@ -390,13 +390,16 @@ export function DuplicateMerge({
             ))}
           </div>
           {rows.map((def) => (
-            <fieldset key={def.key} className="rounded-xl border bg-card p-3">
+            <fieldset
+              key={def.key}
+              className="min-w-0 rounded-xl border bg-card p-3"
+            >
               <legend className="px-1 text-xs font-medium text-muted-foreground">
                 {def.label}
               </legend>
-              <div className="grid gap-1 sm:grid-cols-3">
+              <div className="grid grid-cols-[minmax(0,1fr)] gap-1 sm:grid-cols-3">
                 {records.map((r) => (
-                  <div key={r.id} className="flex items-center gap-1">
+                  <div key={r.id} className="flex min-w-0 items-center gap-1">
                     <RecordAvatar
                       type={type}
                       name={r.name}

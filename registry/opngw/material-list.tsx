@@ -161,6 +161,10 @@ export function materialTotals(materials: Material[]) {
   }
 }
 
+/** A cell's column name above it when the row is a card (below @3xl). */
+const LABEL =
+  "@max-3xl:before:mb-0.5 @max-3xl:before:block @max-3xl:before:text-left @max-3xl:before:text-xs @max-3xl:before:font-normal @max-3xl:before:text-muted-foreground @max-3xl:before:content-[attr(data-label)]"
+
 /**
  * The materials used on a job (Materialerfassung): add articles through the search callback or a
  * barcode (a scanner that types and presses Enter, or a camera reader in the `scanner` slot),
@@ -260,10 +264,10 @@ export function MaterialList({
   return (
     <section
       aria-label={labels.label}
-      className={cn("flex flex-col gap-3", className)}
+      className={cn("@container flex flex-col gap-3", className)}
     >
       {!readOnly && (
-        <div className="grid gap-2 sm:grid-cols-[1fr_16rem]">
+        <div className="grid gap-2 @xl:grid-cols-[1fr_16rem]">
           {onSearch && (
             <ArticleSearch
               onSearch={onSearch}
@@ -296,7 +300,7 @@ export function MaterialList({
             </div>
           )}
           {scanner && (
-            <div className="sm:col-span-2">
+            <div className="@xl:col-span-2">
               {scanner((code) => void lookup(code))}
             </div>
           )}
@@ -307,8 +311,9 @@ export function MaterialList({
       </p>
 
       <div className="overflow-x-auto rounded-xl border">
-        <table className="w-full min-w-[52rem] text-sm">
-          <thead className="bg-muted/60 text-xs text-muted-foreground">
+        {/* Below @3xl every material is a card with labelled fields (data-label). */}
+        <table className="w-full text-sm @max-3xl:block @3xl:min-w-[52rem]">
+          <thead className="bg-muted/60 text-xs text-muted-foreground @max-3xl:hidden">
             <tr>
               <th className="min-w-48 px-3 py-2 text-left font-medium">
                 {labels.article}
@@ -334,10 +339,13 @@ export function MaterialList({
               {!readOnly && <th className="w-10" />}
             </tr>
           </thead>
-          <tbody>
+          <tbody className="@max-3xl:block">
             {materials.map((m) => (
-              <tr key={m.id} className="border-t align-middle">
-                <td className="px-3 py-2">
+              <tr
+                key={m.id}
+                className="border-t align-middle first:border-t-0 @max-3xl:grid @max-3xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto] @max-3xl:gap-x-2 @max-3xl:gap-y-2 @max-3xl:p-3 @max-3xl:*:block @max-3xl:*:p-0 @3xl:first:border-t"
+              >
+                <td className="px-3 py-2 @max-3xl:col-span-2 @max-3xl:row-start-1">
                   <div className="font-medium">{m.name}</div>
                   {m.articleNumber && (
                     <div className="font-mono text-xs text-muted-foreground">
@@ -345,7 +353,10 @@ export function MaterialList({
                     </div>
                   )}
                 </td>
-                <td className="px-2 py-2">
+                <td
+                  data-label={labels.quantity}
+                  className={cn("px-2 py-2 @max-3xl:col-start-1", LABEL)}
+                >
                   {readOnly ? (
                     <span className="tabular-nums">
                       {m.quantity.toLocaleString(locale)}
@@ -362,7 +373,10 @@ export function MaterialList({
                     />
                   )}
                 </td>
-                <td className="px-2 py-2">
+                <td
+                  data-label={labels.unit}
+                  className={cn("px-2 py-2 @max-3xl:col-start-2", LABEL)}
+                >
                   {readOnly ? (
                     m.unit
                   ) : (
@@ -381,7 +395,19 @@ export function MaterialList({
                   )}
                 </td>
                 {(["purchasePrice", "salePrice"] as const).map((field) => (
-                  <td key={field} className="px-2 py-2 text-right">
+                  <td
+                    key={field}
+                    data-label={
+                      field === "purchasePrice" ? labels.purchase : labels.sale
+                    }
+                    className={cn(
+                      "px-2 py-2 text-right @max-3xl:text-left",
+                      field === "purchasePrice"
+                        ? "@max-3xl:col-start-1"
+                        : "@max-3xl:col-start-2",
+                      LABEL
+                    )}
+                  >
                     {readOnly ? (
                       <span className="tabular-nums">
                         {money(m[field], locale, currency)}
@@ -407,7 +433,10 @@ export function MaterialList({
                     )}
                   </td>
                 ))}
-                <td className="px-2 py-2">
+                <td
+                  data-label={labels.source}
+                  className={cn("px-2 py-2 @max-3xl:col-start-1", LABEL)}
+                >
                   {readOnly ? (
                     <SourceTag source={m.source} labels={labels} />
                   ) : (
@@ -430,7 +459,13 @@ export function MaterialList({
                     </NativeSelect>
                   )}
                 </td>
-                <td className="px-3 py-2 text-right font-medium tabular-nums">
+                <td
+                  data-label={labels.total}
+                  className={cn(
+                    "px-3 py-2 text-right font-medium tabular-nums @max-3xl:col-start-2 @max-3xl:self-end",
+                    LABEL
+                  )}
+                >
                   {money(
                     Math.round(m.quantity * m.salePrice),
                     locale,
@@ -438,7 +473,7 @@ export function MaterialList({
                   )}
                 </td>
                 {!readOnly && (
-                  <td className="pr-2">
+                  <td className="pr-2 @max-3xl:col-start-3 @max-3xl:row-start-1">
                     <Button
                       variant="ghost"
                       size="icon-xs"
@@ -454,10 +489,10 @@ export function MaterialList({
               </tr>
             ))}
             {!materials.length && (
-              <tr>
+              <tr className="@max-3xl:block">
                 <td
                   colSpan={8}
-                  className="px-3 py-10 text-center text-muted-foreground"
+                  className="px-3 py-10 text-center text-muted-foreground @max-3xl:block"
                 >
                   <PackageIcon className="mx-auto mb-2 size-5" aria-hidden />
                   {labels.empty}

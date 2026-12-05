@@ -227,7 +227,12 @@ export function InviteDialog({
   const roleInfo = roles.find((r) => r.value === role)
   return (
     <Dialog open={open} onOpenChange={close}>
-      <DialogContent className={cn("sm:max-w-lg", className)}>
+      <DialogContent
+        className={cn(
+          "max-h-[calc(100svh-2rem)] overflow-y-auto sm:max-w-lg",
+          className
+        )}
+      >
         <DialogHeader>
           <DialogTitle>{labels.inviteTitle}</DialogTitle>
           <DialogDescription>{labels.inviteDescription}</DialogDescription>

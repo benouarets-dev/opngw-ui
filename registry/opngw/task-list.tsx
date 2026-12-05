@@ -322,7 +322,7 @@ export function TaskList({
               size="icon-xs"
               aria-label={labels.addSubtask}
               title={labels.addSubtask}
-              className="opacity-0 group-hover/task:opacity-100 focus-visible:opacity-100"
+              className="group-hover/task:opacity-100 focus-visible:opacity-100 pointer-fine:opacity-0"
               onClick={() => setAdding(adding === t.id ? undefined : t.id)}
             >
               <PlusIcon />
@@ -332,7 +332,7 @@ export function TaskList({
             variant="ghost"
             size="icon-xs"
             aria-label={fill(labels.delete, { title: t.title })}
-            className="opacity-0 group-hover/task:opacity-100 focus-visible:opacity-100"
+            className="group-hover/task:opacity-100 focus-visible:opacity-100 pointer-fine:opacity-0"
             onClick={() =>
               onTasksChange(
                 tasks.filter((x) => x.id !== t.id && x.parentId !== t.id)

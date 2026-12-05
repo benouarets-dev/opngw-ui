@@ -4,6 +4,7 @@ import { FilterIcon, XIcon } from "lucide-react"
 import * as React from "react"
 
 import { Button } from "@/components/ui/button"
+import { Checkbox } from "@/components/ui/checkbox"
 import {
   DropdownMenu,
   DropdownMenuCheckboxItem,
@@ -13,6 +14,17 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
+import { Label } from "@/components/ui/label"
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
+import {
+  Sheet,
+  SheetClose,
+  SheetContent,
+  SheetFooter,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet"
 import { cn } from "@/lib/utils"
 
 /** The active filters: selected values per dimension key. */
@@ -174,6 +186,10 @@ export interface DashboardFiltersLabels {
   /** Announced when the filters change: `{count}`. */
   active: string
   none: string
+  /** The button that opens the filters in a sheet on narrow widths. */
+  filters: string
+  /** Closes the filter sheet. */
+  done: string
 }
 
 export const DASHBOARD_FILTERS_LABELS: DashboardFiltersLabels = {
@@ -191,6 +207,8 @@ export const DASHBOARD_FILTERS_LABELS: DashboardFiltersLabels = {
   },
   active: "{count} filters active",
   none: "No filters",
+  filters: "Filters",
+  done: "Done",
 }
 
 /**
@@ -198,6 +216,9 @@ export const DASHBOARD_FILTERS_LABELS: DashboardFiltersLabels = {
  * dimension (multi-select), the active filters as removable chips (a click on a chart adds one
  * too, through the same `CrossFilterProvider`), "Clear all", and a comparison-period toggle.
  * `start` holds controls before the filters (a time range picker), `end` after them.
+ *
+ * The bar is a container: below 42rem of its own width the filter menus and the comparison toggle
+ * move into a bottom sheet behind one "Filters (n)" button; the chips stay in the bar.
  */
 export function DashboardFilterBar({
   dimensions,
@@ -236,64 +257,76 @@ export function DashboardFilterBar({
       role="toolbar"
       aria-label={labels.label}
       data-slot="dashboard-filter-bar"
-      className={cn("flex flex-wrap items-center gap-2", className)}
+      className={cn(
+        "@container/filters flex w-full min-w-0 flex-wrap items-center gap-2",
+        className
+      )}
     >
       {start}
-      {dimensions.map((d) => {
-        const selected = state.filters[d.key] ?? []
-        return (
-          <DropdownMenu key={d.key}>
-            <DropdownMenuTrigger
-              render={
-                <Button
-                  variant="outline"
-                  size="sm"
-                  className={cn(
-                    "border-dashed",
-                    selected.length && "border-solid"
-                  )}
-                />
-              }
-            >
-              <FilterIcon data-icon="inline-start" />
-              {d.label}
-              {selected.length > 0 && (
-                <span className="rounded-sm bg-muted px-1 font-mono text-xs tabular-nums">
-                  {selected.length}
-                </span>
-              )}
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="start" className="min-w-48">
-              <DropdownMenuGroup>
-                <DropdownMenuLabel>{d.label}</DropdownMenuLabel>
-                {d.options.map((o) => (
-                  <DropdownMenuCheckboxItem
-                    key={o.value}
-                    checked={selected.includes(o.value)}
-                    onCheckedChange={() => state.toggle(d.key, o.value)}
-                    closeOnClick={false}
-                  >
-                    {o.label}
-                  </DropdownMenuCheckboxItem>
-                ))}
-              </DropdownMenuGroup>
-              {selected.length > 0 && (
-                <>
-                  <DropdownMenuSeparator />
-                  <DropdownMenuGroup>
+      <FilterSheet
+        dimensions={dimensions}
+        comparison={comparison}
+        comparisons={comparisons}
+        labels={labels}
+        className="@2xl/filters:hidden"
+      />
+      <span className="hidden @2xl/filters:contents">
+        {dimensions.map((d) => {
+          const selected = state.filters[d.key] ?? []
+          return (
+            <DropdownMenu key={d.key}>
+              <DropdownMenuTrigger
+                render={
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    className={cn(
+                      "border-dashed",
+                      selected.length && "border-solid"
+                    )}
+                  />
+                }
+              >
+                <FilterIcon data-icon="inline-start" />
+                {d.label}
+                {selected.length > 0 && (
+                  <span className="rounded-sm bg-muted px-1 font-mono text-xs tabular-nums">
+                    {selected.length}
+                  </span>
+                )}
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="start" className="min-w-48">
+                <DropdownMenuGroup>
+                  <DropdownMenuLabel>{d.label}</DropdownMenuLabel>
+                  {d.options.map((o) => (
                     <DropdownMenuCheckboxItem
-                      checked={false}
-                      onCheckedChange={() => state.clear(d.key)}
+                      key={o.value}
+                      checked={selected.includes(o.value)}
+                      onCheckedChange={() => state.toggle(d.key, o.value)}
+                      closeOnClick={false}
                     >
-                      {labels.clearAll}
+                      {o.label}
                     </DropdownMenuCheckboxItem>
-                  </DropdownMenuGroup>
-                </>
-              )}
-            </DropdownMenuContent>
-          </DropdownMenu>
-        )
-      })}
+                  ))}
+                </DropdownMenuGroup>
+                {selected.length > 0 && (
+                  <>
+                    <DropdownMenuSeparator />
+                    <DropdownMenuGroup>
+                      <DropdownMenuCheckboxItem
+                        checked={false}
+                        onCheckedChange={() => state.clear(d.key)}
+                      >
+                        {labels.clearAll}
+                      </DropdownMenuCheckboxItem>
+                    </DropdownMenuGroup>
+                  </>
+                )}
+              </DropdownMenuContent>
+            </DropdownMenu>
+          )
+        })}
+      </span>
       {chips.map(([key, values]) => {
         const d = dimensions.find((x) => x.key === key)
         const names = values.map((v) => (d ? optionLabel(d, v) : v))
@@ -335,6 +368,7 @@ export function DashboardFilterBar({
       <div className="ml-auto flex max-w-full min-w-0 flex-wrap items-center gap-2">
         {comparison && (
           <ComparisonToggle
+            className="hidden @2xl/filters:inline-flex"
             options={comparisons}
             labels={labels}
             value={state.comparison}
@@ -344,6 +378,114 @@ export function DashboardFilterBar({
         {end}
       </div>
     </div>
+  )
+}
+
+/** The filters of the bar in a bottom sheet, for narrow widths: checkboxes per dimension. */
+function FilterSheet({
+  dimensions,
+  comparison,
+  comparisons,
+  labels,
+  className,
+}: {
+  dimensions: FilterDimension[]
+  comparison: boolean
+  comparisons: ComparisonPeriod[]
+  labels: DashboardFiltersLabels
+  className?: string
+}) {
+  const state = useCrossFilter()
+  const id = React.useId()
+  return (
+    <Sheet>
+      <SheetTrigger
+        render={
+          <Button
+            variant="outline"
+            size="sm"
+            className={cn(state.count === 0 && "border-dashed", className)}
+          />
+        }
+      >
+        <FilterIcon data-icon="inline-start" />
+        {labels.filters}
+        {state.count > 0 && (
+          <span className="rounded-sm bg-muted px-1 font-mono text-xs tabular-nums">
+            {state.count}
+          </span>
+        )}
+      </SheetTrigger>
+      <SheetContent side="bottom" className="max-h-[85dvh]">
+        <SheetHeader>
+          <SheetTitle>{labels.filters}</SheetTitle>
+        </SheetHeader>
+        <div className="flex min-h-0 flex-col gap-5 overflow-y-auto px-4">
+          {dimensions.map((d) => (
+            <fieldset key={d.key} className="flex flex-col gap-1">
+              <legend className="mb-1 text-xs font-medium text-muted-foreground">
+                {d.label}
+              </legend>
+              {d.options.map((o) => {
+                const optionId = `${id}-${d.key}-${o.value}`
+                return (
+                  <div
+                    key={o.value}
+                    className="flex min-h-9 items-center gap-3"
+                  >
+                    <Checkbox
+                      id={optionId}
+                      checked={state.isSelected(d.key, o.value)}
+                      onCheckedChange={() => state.toggle(d.key, o.value)}
+                    />
+                    <Label htmlFor={optionId} className="flex-1 font-normal">
+                      {o.label}
+                    </Label>
+                  </div>
+                )
+              })}
+            </fieldset>
+          ))}
+          {comparison && (
+            <fieldset className="flex flex-col gap-1">
+              <legend className="mb-1 text-xs font-medium text-muted-foreground">
+                {labels.compare}
+              </legend>
+              <RadioGroup
+                value={state.comparison}
+                onValueChange={(v) =>
+                  state.setComparison(v as ComparisonPeriod)
+                }
+                aria-label={labels.compare}
+                className="gap-0"
+              >
+                {comparisons.map((o) => (
+                  <div key={o} className="flex min-h-9 items-center gap-3">
+                    <RadioGroupItem value={o} id={`${id}-compare-${o}`} />
+                    <Label
+                      htmlFor={`${id}-compare-${o}`}
+                      className="flex-1 font-normal"
+                    >
+                      {labels.comparison[o]}
+                    </Label>
+                  </div>
+                ))}
+              </RadioGroup>
+            </fieldset>
+          )}
+        </div>
+        <SheetFooter className="flex-row justify-between">
+          <Button
+            variant="ghost"
+            disabled={state.count === 0}
+            onClick={() => state.clear()}
+          >
+            {labels.clearAll}
+          </Button>
+          <SheetClose render={<Button />}>{labels.done}</SheetClose>
+        </SheetFooter>
+      </SheetContent>
+    </Sheet>
   )
 }
 

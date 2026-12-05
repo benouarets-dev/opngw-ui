@@ -133,11 +133,11 @@ export function FileBrowser({
 }) {
   const labels = { ...FILE_BROWSER_LABELS, ...custom }
   const row =
-    "grid grid-cols-[1fr_auto] items-center gap-3 px-4 py-2.5 transition-colors hover:bg-muted/50 sm:grid-cols-[1fr_6rem_9rem]"
+    "grid grid-cols-[1fr_auto] items-center gap-3 px-4 py-2.5 transition-colors hover:bg-muted/50 @lg/files:grid-cols-[1fr_6rem_9rem]"
   return (
     <div
       data-slot="file-browser"
-      className={cn("flex flex-col gap-3", className)}
+      className={cn("@container/files flex flex-col gap-3", className)}
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <FolderBreadcrumb
@@ -162,8 +162,10 @@ export function FileBrowser({
             )}
           >
             <span>{labels.name}</span>
-            <span className="text-right sm:text-left">{labels.size}</span>
-            <span className="hidden sm:block">{labels.updated}</span>
+            <span className="text-right @lg/files:text-left">
+              {labels.size}
+            </span>
+            <span className="hidden @lg/files:block">{labels.updated}</span>
           </div>
           <ul className="divide-y">
             {folders.map((folder) => (
@@ -178,10 +180,10 @@ export function FileBrowser({
                       {folder.name}
                     </span>
                   </span>
-                  <span className="text-right text-xs text-muted-foreground sm:text-left">
+                  <span className="text-right text-xs text-muted-foreground @lg/files:text-left">
                     {folder.meta}
                   </span>
-                  <span className="hidden sm:block" />
+                  <span className="hidden @lg/files:block" />
                 </LinkAs>
               </li>
             ))}
@@ -229,10 +231,10 @@ export function FileBrowser({
                         </span>
                       )}
                     </span>
-                    <span className="text-right text-xs text-muted-foreground tabular-nums sm:text-left">
+                    <span className="text-right text-xs text-muted-foreground tabular-nums @lg/files:text-left">
                       {file.size}
                     </span>
-                    <span className="hidden text-xs text-muted-foreground tabular-nums sm:block">
+                    <span className="hidden text-xs text-muted-foreground tabular-nums @lg/files:block">
                       {file.updated}
                     </span>
                   </LinkAs>

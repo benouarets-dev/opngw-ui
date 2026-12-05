@@ -338,7 +338,7 @@ export function AnalyticsFilterBar({
         {filters.map((f, i) => (
           <li
             key={`${f.dimension}:${f.operator}:${f.value}`}
-            className="inline-flex h-7 items-center rounded-md border bg-background text-xs shadow-xs"
+            className="inline-flex h-7 max-w-full min-w-0 items-center rounded-md border bg-background text-xs shadow-xs pointer-coarse:h-9"
           >
             <Popover
               open={editing === i}
@@ -349,11 +349,11 @@ export function AnalyticsFilterBar({
                   <button
                     type="button"
                     aria-label={`${labels.edit}: ${chipText(f)}`}
-                    className="flex h-full items-center gap-1 rounded-l-md pr-1 pl-2 outline-none hover:bg-muted focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                    className="flex h-full min-w-0 items-center gap-1 rounded-l-md pr-1 pl-2 outline-none hover:bg-muted focus-visible:ring-[3px] focus-visible:ring-ring/50"
                   />
                 }
               >
-                <span className="text-muted-foreground">
+                <span className="shrink-0 text-muted-foreground">
                   {dimensionLabel(f.dimension)}
                 </span>
                 <span
@@ -364,7 +364,7 @@ export function AnalyticsFilterBar({
                 >
                   {labels[f.operator]}
                 </span>
-                <span className="max-w-48 truncate font-medium">
+                <span className="max-w-48 min-w-0 truncate font-medium">
                   {formatValue?.(f.dimension, f.value) ?? f.value}
                 </span>
               </PopoverTrigger>
@@ -385,7 +385,7 @@ export function AnalyticsFilterBar({
               type="button"
               aria-label={`${labels.remove}: ${chipText(f)}`}
               onClick={() => onFiltersChange(filters.filter((_, j) => j !== i))}
-              className="flex h-full items-center rounded-r-md px-1.5 text-muted-foreground outline-none hover:bg-muted hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50"
+              className="flex h-full items-center rounded-r-md px-1.5 text-muted-foreground outline-none hover:bg-muted hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50 pointer-coarse:px-3"
             >
               <XIcon className="size-3" />
             </button>

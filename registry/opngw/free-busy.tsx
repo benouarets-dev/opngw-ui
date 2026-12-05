@@ -182,7 +182,7 @@ export function FreeBusy({
           <ChevronRightIcon />
         </Button>
       </div>
-      <div className="overflow-x-auto">
+      <div className="relative overflow-x-auto">
         <div className="min-w-[36rem]">
           <div className="ml-40 flex text-[10px] text-muted-foreground">
             {Array.from({ length: h1 - h0 }, (_, i) => (

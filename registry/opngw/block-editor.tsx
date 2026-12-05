@@ -1241,7 +1241,7 @@ function PageCover({
       style={{ background }}
     >
       {!readOnly && (
-        <div className="absolute right-4 bottom-3 flex gap-1 opacity-0 group-hover/cover:opacity-100 focus-within:opacity-100 has-data-popup-open:opacity-100">
+        <div className="absolute right-4 bottom-3 flex gap-1 group-hover/cover:opacity-100 focus-within:opacity-100 has-data-popup-open:opacity-100 pointer-fine:opacity-0">
           <CoverPicker
             labels={labels}
             onUploadImage={onUploadImage}
@@ -1394,7 +1394,7 @@ function PageHeader({
         />
       )}
       {!readOnly && (
-        <div className="mt-2 flex h-7 flex-wrap gap-1 opacity-0 group-hover/page:opacity-100 focus-within:opacity-100 has-data-popup-open:opacity-100">
+        <div className="mt-2 flex h-7 flex-wrap gap-1 group-hover/page:opacity-100 focus-within:opacity-100 has-data-popup-open:opacity-100 pointer-fine:opacity-0">
           {!page.icon && (
             <EmojiButton
               value=""

@@ -11,6 +11,7 @@ import {
   HistoryIcon,
   LanguagesIcon,
   LoaderIcon,
+  PanelRightIcon,
   RotateCcwIcon,
   SendIcon,
   XIcon,
@@ -57,11 +58,20 @@ import {
 } from "@/components/ui/dialog"
 import { Input } from "@/components/ui/input"
 import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select"
+import {
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet"
 import { cn } from "@/lib/utils"
 
 /** The texts of the entry editor. */
 export interface EntryEditorLabels {
   untitled: string
+  /** The button and sheet that hold the document panel below @4xl. */
+  details: string
   status: string
   publish: string
   publishChanges: string
@@ -123,6 +133,7 @@ export const ENTRY_EDITOR_LABELS: EntryEditorLabels = {
   published: "Published",
   document: "Document",
   history: "History",
+  details: "Details",
   saving: "Saving…",
   saved: "All changes saved",
   savedAt: "Saved {time}",
@@ -417,6 +428,229 @@ export function EntryEditor({
     </form>
   )
 
+  // The document and history panel: beside the form from @4xl, in a sheet below.
+  const sidebar = (where: "aside" | "sheet") => (
+    <>
+      <UnderlineTabs defaultValue="document" className="gap-3">
+        <UnderlineTabsList>
+          <UnderlineTabsTrigger value="document">
+            {labels.document}
+          </UnderlineTabsTrigger>
+          <UnderlineTabsTrigger value="history">
+            <HistoryIcon /> {labels.history}
+          </UnderlineTabsTrigger>
+        </UnderlineTabsList>
+        <UnderlineTabsContent value="document" className="flex flex-col gap-4">
+          <section className="flex flex-col gap-3 rounded-xl border p-3">
+            <div className="flex items-center justify-between">
+              <span className="text-sm text-muted-foreground">
+                {labels.status}
+              </span>
+              <StatusBadge tone={CMS_STATUS_TONE[entry.status]}>
+                {labels.statuses[entry.status]}
+              </StatusBadge>
+            </div>
+            {entry.status === "scheduled" && entry.scheduledAt ? (
+              <p className="flex items-center gap-1.5 text-xs text-info">
+                <CalendarClockIcon className="size-3.5" />
+                {fmt(labels.scheduledFor, {
+                  date: formatDateTime(entry.scheduledAt, entry.locale),
+                })}
+              </p>
+            ) : null}
+            <div className="flex flex-col gap-2">
+              <Button type="button" onClick={publish}>
+                <SendIcon />
+                {entry.status === "changed"
+                  ? labels.publishChanges
+                  : labels.publish}
+              </Button>
+              <Button
+                type="button"
+                variant="outline"
+                onClick={() => {
+                  const next = commit({}, labels.saved)
+                  setSaveState("saved")
+                  setSavedAt(clock())
+                  onSaveDraft?.(next)
+                }}
+              >
+                {labels.saveDraft}
+              </Button>
+              {isLive ? (
+                <Button
+                  type="button"
+                  variant="ghost"
+                  onClick={() =>
+                    onUnpublish?.(
+                      commit(
+                        { status: "draft", publishedAt: undefined },
+                        labels.statuses.draft
+                      )
+                    )
+                  }
+                >
+                  <EyeOffIcon /> {labels.unpublish}
+                </Button>
+              ) : null}
+            </div>
+            <div className="flex flex-col gap-2 border-t pt-3">
+              <label
+                htmlFor={`${id}-${where}-schedule`}
+                className="text-sm font-medium"
+              >
+                {labels.scheduleAt}
+              </label>
+              <Input
+                id={`${id}-${where}-schedule`}
+                type="datetime-local"
+                value={scheduleAt}
+                min={clock().slice(0, 16)}
+                onChange={(e) => setScheduleAt(e.target.value)}
+              />
+              <div className="flex gap-2">
+                <Button
+                  type="button"
+                  variant="secondary"
+                  size="sm"
+                  className="flex-1"
+                  disabled={!scheduleAt}
+                  onClick={schedule}
+                >
+                  <CalendarClockIcon /> {labels.schedule}
+                </Button>
+                {entry.status === "scheduled" ? (
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="sm"
+                    onClick={() => {
+                      setScheduleAt("")
+                      onSchedule?.(
+                        commit(
+                          { status: "draft", scheduledAt: undefined },
+                          labels.cancelSchedule
+                        ),
+                        undefined
+                      )
+                    }}
+                  >
+                    {labels.cancelSchedule}
+                  </Button>
+                ) : null}
+              </div>
+            </div>
+          </section>
+          <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-2 rounded-xl border p-3 text-sm">
+            {entry.slug !== undefined ? (
+              <>
+                <dt className="text-muted-foreground">{labels.slug}</dt>
+                <dd className="truncate font-mono text-xs leading-5">
+                  /{entry.slug}
+                </dd>
+              </>
+            ) : null}
+            <dt className="flex items-center text-muted-foreground">
+              {labels.locale}
+            </dt>
+            <dd>
+              {locales && locales.length > 1 && onLocaleChange ? (
+                <span className="flex items-center gap-1.5">
+                  <LanguagesIcon className="size-4 text-muted-foreground" />
+                  <NativeSelect
+                    size="sm"
+                    aria-label={labels.locale}
+                    value={entry.locale}
+                    onChange={(e) => onLocaleChange(e.target.value)}
+                  >
+                    {locales.map((l) => (
+                      <NativeSelectOption key={l.code} value={l.code}>
+                        {l.name}
+                      </NativeSelectOption>
+                    ))}
+                  </NativeSelect>
+                </span>
+              ) : (
+                entry.locale
+              )}
+            </dd>
+            <dt className="text-muted-foreground">{labels.author}</dt>
+            <dd className="flex items-center gap-2">
+              {entry.author.avatar ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={entry.author.avatar}
+                  alt=""
+                  className="size-5 rounded-full"
+                />
+              ) : null}
+              <span className="truncate">{entry.author.name}</span>
+            </dd>
+            {entry.createdAt ? (
+              <>
+                <dt className="text-muted-foreground">{labels.created}</dt>
+                <dd>{formatDateTime(entry.createdAt, entry.locale)}</dd>
+              </>
+            ) : null}
+            <dt className="text-muted-foreground">{labels.updated}</dt>
+            <dd>{formatDateTime(entry.updatedAt, entry.locale)}</dd>
+            {entry.publishedAt ? (
+              <>
+                <dt className="text-muted-foreground">{labels.published}</dt>
+                <dd>{formatDateTime(entry.publishedAt, entry.locale)}</dd>
+              </>
+            ) : null}
+          </dl>
+        </UnderlineTabsContent>
+        <UnderlineTabsContent value="history">
+          <ol className="flex flex-col gap-1">
+            {versions.map((v, i) => {
+              const diff = changedFields(type.fields, v.data, entry.data)
+              return (
+                <li key={v.id}>
+                  <button
+                    type="button"
+                    onClick={() => setCompare(v)}
+                    aria-label={`${labels.compare}: ${formatDateTime(v.at, entry.locale)}`}
+                    className="flex w-full items-start gap-2 rounded-lg p-2 text-left text-sm outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring"
+                  >
+                    {v.author.avatar ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        src={v.author.avatar}
+                        alt=""
+                        className="mt-0.5 size-6 rounded-full"
+                      />
+                    ) : null}
+                    <span className="flex min-w-0 flex-1 flex-col">
+                      <span className="font-medium">
+                        {formatDateTime(v.at, entry.locale)}
+                      </span>
+                      <span className="truncate text-xs text-muted-foreground">
+                        {v.author.name}
+                        {v.label ? ` · ${v.label}` : ""}
+                      </span>
+                      <span className="text-xs text-muted-foreground">
+                        {diff.length
+                          ? fmt(labels.fieldsChanged, { n: diff.length })
+                          : labels.noDifferences}
+                      </span>
+                    </span>
+                    {i === 0 ? (
+                      <span className="rounded bg-muted px-1.5 py-0.5 text-[10px]">
+                        {labels.latest}
+                      </span>
+                    ) : null}
+                  </button>
+                </li>
+              )
+            })}
+          </ol>
+        </UnderlineTabsContent>
+      </UnderlineTabs>
+    </>
+  )
+
   return (
     <div
       ref={rootRef}
@@ -471,6 +705,30 @@ export function EntryEditor({
             <span className="sr-only sm:not-sr-only">{labels.openPreview}</span>
           </Button>
         ) : null}
+        <Sheet>
+          <SheetTrigger
+            render={
+              <Button
+                type="button"
+                variant="outline"
+                size="icon-sm"
+                aria-label={labels.details}
+                title={labels.details}
+                className="@4xl:hidden"
+              />
+            }
+          >
+            <PanelRightIcon />
+          </SheetTrigger>
+          <SheetContent className="w-full gap-0 sm:max-w-sm">
+            <SheetHeader className="border-b">
+              <SheetTitle>{labels.details}</SheetTitle>
+            </SheetHeader>
+            <div className="flex flex-col gap-4 overflow-y-auto p-4">
+              {sidebar("sheet")}
+            </div>
+          </SheetContent>
+        </Sheet>
         <Button type="button" onClick={publish}>
           <SendIcon />
           {entry.status === "changed" ? labels.publishChanges : labels.publish}
@@ -506,229 +764,8 @@ export function EntryEditor({
             {renderPreview(entry)}
           </section>
         ) : null}
-        <aside className="flex flex-col gap-4">
-          <UnderlineTabs defaultValue="document" className="gap-3">
-            <UnderlineTabsList>
-              <UnderlineTabsTrigger value="document">
-                {labels.document}
-              </UnderlineTabsTrigger>
-              <UnderlineTabsTrigger value="history">
-                <HistoryIcon /> {labels.history}
-              </UnderlineTabsTrigger>
-            </UnderlineTabsList>
-            <UnderlineTabsContent
-              value="document"
-              className="flex flex-col gap-4"
-            >
-              <section className="flex flex-col gap-3 rounded-xl border p-3">
-                <div className="flex items-center justify-between">
-                  <span className="text-sm text-muted-foreground">
-                    {labels.status}
-                  </span>
-                  <StatusBadge tone={CMS_STATUS_TONE[entry.status]}>
-                    {labels.statuses[entry.status]}
-                  </StatusBadge>
-                </div>
-                {entry.status === "scheduled" && entry.scheduledAt ? (
-                  <p className="flex items-center gap-1.5 text-xs text-info">
-                    <CalendarClockIcon className="size-3.5" />
-                    {fmt(labels.scheduledFor, {
-                      date: formatDateTime(entry.scheduledAt, entry.locale),
-                    })}
-                  </p>
-                ) : null}
-                <div className="flex flex-col gap-2">
-                  <Button type="button" onClick={publish}>
-                    <SendIcon />
-                    {entry.status === "changed"
-                      ? labels.publishChanges
-                      : labels.publish}
-                  </Button>
-                  <Button
-                    type="button"
-                    variant="outline"
-                    onClick={() => {
-                      const next = commit({}, labels.saved)
-                      setSaveState("saved")
-                      setSavedAt(clock())
-                      onSaveDraft?.(next)
-                    }}
-                  >
-                    {labels.saveDraft}
-                  </Button>
-                  {isLive ? (
-                    <Button
-                      type="button"
-                      variant="ghost"
-                      onClick={() =>
-                        onUnpublish?.(
-                          commit(
-                            { status: "draft", publishedAt: undefined },
-                            labels.statuses.draft
-                          )
-                        )
-                      }
-                    >
-                      <EyeOffIcon /> {labels.unpublish}
-                    </Button>
-                  ) : null}
-                </div>
-                <div className="flex flex-col gap-2 border-t pt-3">
-                  <label
-                    htmlFor={`${id}-schedule`}
-                    className="text-sm font-medium"
-                  >
-                    {labels.scheduleAt}
-                  </label>
-                  <Input
-                    id={`${id}-schedule`}
-                    type="datetime-local"
-                    value={scheduleAt}
-                    min={clock().slice(0, 16)}
-                    onChange={(e) => setScheduleAt(e.target.value)}
-                  />
-                  <div className="flex gap-2">
-                    <Button
-                      type="button"
-                      variant="secondary"
-                      size="sm"
-                      className="flex-1"
-                      disabled={!scheduleAt}
-                      onClick={schedule}
-                    >
-                      <CalendarClockIcon /> {labels.schedule}
-                    </Button>
-                    {entry.status === "scheduled" ? (
-                      <Button
-                        type="button"
-                        variant="ghost"
-                        size="sm"
-                        onClick={() => {
-                          setScheduleAt("")
-                          onSchedule?.(
-                            commit(
-                              { status: "draft", scheduledAt: undefined },
-                              labels.cancelSchedule
-                            ),
-                            undefined
-                          )
-                        }}
-                      >
-                        {labels.cancelSchedule}
-                      </Button>
-                    ) : null}
-                  </div>
-                </div>
-              </section>
-              <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-2 rounded-xl border p-3 text-sm">
-                {entry.slug !== undefined ? (
-                  <>
-                    <dt className="text-muted-foreground">{labels.slug}</dt>
-                    <dd className="truncate font-mono text-xs leading-5">
-                      /{entry.slug}
-                    </dd>
-                  </>
-                ) : null}
-                <dt className="flex items-center text-muted-foreground">
-                  {labels.locale}
-                </dt>
-                <dd>
-                  {locales && locales.length > 1 && onLocaleChange ? (
-                    <span className="flex items-center gap-1.5">
-                      <LanguagesIcon className="size-4 text-muted-foreground" />
-                      <NativeSelect
-                        size="sm"
-                        aria-label={labels.locale}
-                        value={entry.locale}
-                        onChange={(e) => onLocaleChange(e.target.value)}
-                      >
-                        {locales.map((l) => (
-                          <NativeSelectOption key={l.code} value={l.code}>
-                            {l.name}
-                          </NativeSelectOption>
-                        ))}
-                      </NativeSelect>
-                    </span>
-                  ) : (
-                    entry.locale
-                  )}
-                </dd>
-                <dt className="text-muted-foreground">{labels.author}</dt>
-                <dd className="flex items-center gap-2">
-                  {entry.author.avatar ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
-                      src={entry.author.avatar}
-                      alt=""
-                      className="size-5 rounded-full"
-                    />
-                  ) : null}
-                  <span className="truncate">{entry.author.name}</span>
-                </dd>
-                {entry.createdAt ? (
-                  <>
-                    <dt className="text-muted-foreground">{labels.created}</dt>
-                    <dd>{formatDateTime(entry.createdAt, entry.locale)}</dd>
-                  </>
-                ) : null}
-                <dt className="text-muted-foreground">{labels.updated}</dt>
-                <dd>{formatDateTime(entry.updatedAt, entry.locale)}</dd>
-                {entry.publishedAt ? (
-                  <>
-                    <dt className="text-muted-foreground">
-                      {labels.published}
-                    </dt>
-                    <dd>{formatDateTime(entry.publishedAt, entry.locale)}</dd>
-                  </>
-                ) : null}
-              </dl>
-            </UnderlineTabsContent>
-            <UnderlineTabsContent value="history">
-              <ol className="flex flex-col gap-1">
-                {versions.map((v, i) => {
-                  const diff = changedFields(type.fields, v.data, entry.data)
-                  return (
-                    <li key={v.id}>
-                      <button
-                        type="button"
-                        onClick={() => setCompare(v)}
-                        aria-label={`${labels.compare}: ${formatDateTime(v.at, entry.locale)}`}
-                        className="flex w-full items-start gap-2 rounded-lg p-2 text-left text-sm outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring"
-                      >
-                        {v.author.avatar ? (
-                          // eslint-disable-next-line @next/next/no-img-element
-                          <img
-                            src={v.author.avatar}
-                            alt=""
-                            className="mt-0.5 size-6 rounded-full"
-                          />
-                        ) : null}
-                        <span className="flex min-w-0 flex-1 flex-col">
-                          <span className="font-medium">
-                            {formatDateTime(v.at, entry.locale)}
-                          </span>
-                          <span className="truncate text-xs text-muted-foreground">
-                            {v.author.name}
-                            {v.label ? ` · ${v.label}` : ""}
-                          </span>
-                          <span className="text-xs text-muted-foreground">
-                            {diff.length
-                              ? fmt(labels.fieldsChanged, { n: diff.length })
-                              : labels.noDifferences}
-                          </span>
-                        </span>
-                        {i === 0 ? (
-                          <span className="rounded bg-muted px-1.5 py-0.5 text-[10px]">
-                            {labels.latest}
-                          </span>
-                        ) : null}
-                      </button>
-                    </li>
-                  )
-                })}
-              </ol>
-            </UnderlineTabsContent>
-          </UnderlineTabs>
+        <aside className="hidden flex-col gap-4 @4xl:flex">
+          {sidebar("aside")}
         </aside>
       </div>
       <p role="status" aria-live="polite" className="sr-only">

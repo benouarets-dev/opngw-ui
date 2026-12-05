@@ -85,7 +85,7 @@ export function TopBar({
     <header
       data-slot="top-bar"
       className={cn(
-        "sticky top-0 z-20 grid h-14 shrink-0 grid-cols-[minmax(0,1fr)_minmax(0,auto)_minmax(0,1fr)] items-center gap-2 border-b bg-background/80 px-3 backdrop-blur-md supports-[backdrop-filter]:bg-background/60 lg:px-4",
+        "sticky top-0 z-20 grid h-14 shrink-0 grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-2 border-b bg-background/80 px-3 backdrop-blur-md supports-[backdrop-filter]:bg-background/60 md:grid-cols-[minmax(0,1fr)_minmax(0,auto)_minmax(0,1fr)] lg:px-4",
         className
       )}
     >
@@ -98,7 +98,7 @@ export function TopBar({
                 <Button
                   variant="ghost"
                   size="sm"
-                  className="min-w-0 gap-1 font-medium"
+                  className="min-w-0 gap-1 font-medium max-md:max-w-32"
                 />
               }
             >
@@ -128,7 +128,8 @@ export function TopBar({
           </DropdownMenu>
         )}
       </div>
-      <div className="flex min-w-0 items-center gap-2 text-sm font-medium">
+      {/* Phones: the title takes the room the buttons leave and truncates; centred from md. */}
+      <div className="flex min-w-0 items-center gap-2 text-sm font-medium max-md:justify-center">
         <span className="truncate">{title}</span>
         {live && <StatusDot tone="success" pulse label={labels.live} />}
       </div>

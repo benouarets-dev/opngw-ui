@@ -285,7 +285,7 @@ export function MeasurementSheet({
   return (
     <section
       aria-label={labels.label}
-      className={cn("flex flex-col gap-4", className)}
+      className={cn("flex min-w-0 flex-col gap-4", className)}
     >
       <p id={hintId} className="sr-only">
         {labels.formulaHint}

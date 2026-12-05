@@ -474,12 +474,12 @@ export function InventoryManager({
   return (
     <div
       data-slot="inventory-manager"
-      className={cn("flex flex-col gap-4", className)}
+      className={cn("@container flex flex-col gap-4", className)}
     >
       {low.length > 0 && (
         <div
           role="status"
-          className="flex flex-col gap-2 rounded-xl border border-warning/40 bg-warning/10 p-4 sm:flex-row sm:items-center"
+          className="flex flex-col gap-2 rounded-xl border border-warning/40 bg-warning/10 p-4 @xl:flex-row @xl:items-center"
         >
           <AlertTriangleIcon
             aria-hidden
@@ -541,7 +541,7 @@ export function InventoryManager({
                   </NativeSelectOption>
                 ))}
               </NativeSelect>
-              <InputGroup className="h-7 w-full sm:w-64">
+              <InputGroup className="h-7 w-full @xl:w-64">
                 <InputGroupAddon>
                   <SearchIcon />
                 </InputGroupAddon>
@@ -562,7 +562,9 @@ export function InventoryManager({
               <table className="w-full min-w-[40rem] text-sm">
                 <thead className="text-left text-xs text-muted-foreground">
                   <tr className="border-b">
-                    <th className="px-4 py-2 font-medium">{labels.product}</th>
+                    <th className="sticky left-0 z-10 bg-card px-4 py-2 font-medium">
+                      {labels.product}
+                    </th>
                     {locationId ? (
                       <>
                         <th className="px-3 py-2 text-right font-medium">
@@ -615,9 +617,10 @@ export function InventoryManager({
                     const avail = available(total)
                     return (
                       <tr key={item.id} className="border-b last:border-0">
-                        <td className="px-4 py-2">
+                        {/* Sticky, so the product stays in view while the numbers scroll. */}
+                        <td className="sticky left-0 z-10 max-w-44 bg-card px-4 py-2 shadow-[inset_-1px_0_0_var(--color-border)] @2xl:max-w-none @2xl:shadow-none">
                           <div className="flex items-center gap-3">
-                            <div className="size-9 shrink-0 overflow-hidden rounded-md border bg-muted">
+                            <div className="hidden size-9 shrink-0 overflow-hidden rounded-md border bg-muted @md:block">
                               {item.imageUrl && (
                                 // eslint-disable-next-line @next/next/no-img-element
                                 <img
@@ -637,7 +640,7 @@ export function InventoryManager({
                                   </span>
                                 )}
                               </p>
-                              <p className="flex items-center gap-2 font-mono text-xs text-muted-foreground">
+                              <p className="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-xs text-muted-foreground">
                                 {item.sku}
                                 {avail <= 0 ? (
                                   <Badge variant="destructive">

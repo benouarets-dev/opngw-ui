@@ -21,6 +21,8 @@ export interface HeatmapLabels {
   noData: string
   /** Accessible summary: `{label}`, `{total}`, `{max}`, `{when}` (the busiest cell). */
   summary: string
+  /** Under a calendar that is wider than its box (it starts scrolled to the latest weeks). */
+  scrollHint: string
 }
 
 export const HEATMAP_LABELS: HeatmapLabels = {
@@ -29,6 +31,7 @@ export const HEATMAP_LABELS: HeatmapLabels = {
   cell: "{value} · {when}",
   noData: "No data",
   summary: "{label}: {total} in total, busiest {when} with {max}",
+  scrollHint: "Scroll sideways for earlier weeks",
 }
 
 /** Lightness steps of the scale: an empty cell, then four shares of `color`. */
@@ -97,8 +100,8 @@ function useCellTip() {
     const rect = cell.getBoundingClientRect()
     setHover({
       text: cell.dataset.tip ?? "",
-      x: rect.left - box.left + rect.width / 2,
-      y: rect.top - box.top,
+      x: rect.left - box.left + event.currentTarget.scrollLeft + rect.width / 2,
+      y: rect.top - box.top + event.currentTarget.scrollTop,
     })
   }
   const tip = hover && (
@@ -112,8 +115,31 @@ function useCellTip() {
   )
   return {
     tip,
-    handlers: { onPointerMove, onPointerLeave: () => setHover(null) },
+    handlers: {
+      onPointerMove,
+      // A tap on a touch screen shows the cell too (there is no hover).
+      onPointerDown: onPointerMove,
+      onPointerLeave: () => setHover(null),
+    },
   }
+}
+
+/**
+ * Starts a wide calendar scrolled to its latest weeks and tracks whether it scrolls at all (for
+ * the hint): a ref callback with a ResizeObserver, no effect.
+ */
+function useLatestScroll() {
+  const [overflow, setOverflow] = React.useState(false)
+  const ref = React.useCallback((el: HTMLDivElement | null) => {
+    if (!el) return
+    el.scrollLeft = el.scrollWidth
+    const measure = () => setOverflow(el.scrollWidth > el.clientWidth + 1)
+    measure()
+    const observer = new ResizeObserver(measure)
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [])
+  return [ref, overflow] as const
 }
 
 const fill = (text: string, values: Record<string, string>) =>
@@ -170,6 +196,7 @@ export function CalendarHeatmap({
 }) {
   const labels = { ...HEATMAP_LABELS, ...custom }
   const { tip, handlers } = useCellTip()
+  const [scrollTo, overflow] = useLatestScroll()
   const cell = `${CELL[cellSize]}rem`
   const month = new Intl.DateTimeFormat(locale, {
     month: "short",
@@ -214,14 +241,20 @@ export function CalendarHeatmap({
       data-slot="calendar-heatmap"
       className={cn("flex flex-col gap-2", className)}
     >
-      <div className="relative overflow-x-auto" {...handlers}>
+      <div
+        ref={scrollTo}
+        className="relative overflow-x-auto overscroll-x-contain"
+        {...handlers}
+      >
         <div
           className="grid w-max gap-[3px] text-[10px] text-muted-foreground"
           style={{
             gridTemplateColumns: `${showWeekdays ? "auto " : ""}repeat(${columns}, ${cell})`,
           }}
         >
-          {showWeekdays && <span />}
+          {showWeekdays && (
+            <span className="sticky left-0 z-[1] bg-background" />
+          )}
           {Array.from({ length: columns }, (_, c) => (
             <span key={c} className="h-3 overflow-visible whitespace-nowrap">
               {months.find((m) => m.column === c)?.text}
@@ -230,7 +263,10 @@ export function CalendarHeatmap({
           {Array.from({ length: 7 }, (_, row) => (
             <React.Fragment key={row}>
               {showWeekdays && (
-                <span className="pr-1" style={{ lineHeight: cell }}>
+                <span
+                  className="sticky left-0 z-[1] bg-background pr-1"
+                  style={{ lineHeight: cell }}
+                >
                   {row % 2 === 0
                     ? weekday.format(Date.UTC(2024, 0, 7 + weekStart + row))
                     : ""}
@@ -284,6 +320,9 @@ export function CalendarHeatmap({
         <span role="img" aria-label={summary} className="sr-only" />
         {tip}
       </div>
+      {overflow && (
+        <p className="text-xs text-muted-foreground">{labels.scrollHint}</p>
+      )}
       {showLegend && <HeatLegend color={color} labels={labels} />}
     </div>
   )

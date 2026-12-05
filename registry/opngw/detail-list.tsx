@@ -31,8 +31,8 @@ export const DETAIL_LIST_LABELS: DetailListLabels = {
 
 const GRID = {
   1: "grid gap-4",
-  2: "grid gap-4 sm:grid-cols-2",
-  3: "grid gap-4 sm:grid-cols-2 lg:grid-cols-3",
+  2: "grid gap-4 @md/details:grid-cols-2",
+  3: "grid gap-4 @md/details:grid-cols-2 @2xl/details:grid-cols-3",
 } as const
 
 /**
@@ -65,7 +65,7 @@ export function DetailList({
   actions?: React.ReactNode
   /** The facts, in reading order. */
   items: DetailListItem[]
-  /** Columns of the grid from `sm` up; ignored with `rows`. */
+  /** Columns of the grid when the list is wide enough (its own width, not the screen's); ignored with `rows`. */
   columns?: 1 | 2 | 3
   /** Label left, value right, one fact per line. */
   rows?: boolean
@@ -133,7 +133,7 @@ export function DetailList({
         id={id}
         data-slot="detail-list"
         aria-busy={loading || undefined}
-        className={cn("scroll-mt-20", className)}
+        className={cn("@container/details scroll-mt-20", className)}
       >
         {body}
       </div>
@@ -145,7 +145,7 @@ export function DetailList({
       id={id}
       data-slot="detail-list"
       aria-busy={loading || undefined}
-      className={cn("scroll-mt-20", className)}
+      className={cn("@container/details scroll-mt-20", className)}
     >
       {title && (
         <CardHeader>

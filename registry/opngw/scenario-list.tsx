@@ -67,6 +67,8 @@ export interface ScenarioListLabels {
   localHint: string
   upToDate: string
   empty: string
+  /** The accessible name of the card list that replaces the table on narrow widths. */
+  label: string
 }
 
 export const SCENARIO_LIST_LABELS: ScenarioListLabels = {
@@ -92,12 +94,14 @@ export const SCENARIO_LIST_LABELS: ScenarioListLabels = {
   localHint: "A local file, not managed by the hub",
   upToDate: "Up to date",
   empty: "Nothing installed",
+  label: "Installed items",
 }
 
 /**
  * The installed hub items, like `cscli hub list`: scenarios, parsers, collections and
  * postoverflows in tabs with version, an update-available badge, tainted and local status and an
  * enable switch. `onToggle`, `onUpdate` and `onUpdateAll` are callbacks.
+ * Below 36rem of its own width (a container query) the rows turn into cards.
  */
 export function ScenarioList({
   items,
@@ -136,10 +140,50 @@ export function ScenarioList({
   )
   const updatable = items.filter((i) => i.latestVersion && !i.local)
 
+  const renderStatus = (i: (typeof shown)[number]) => (
+    <div className="flex flex-wrap items-center gap-1.5">
+      {i.latestVersion && !i.local && (
+        <Badge variant="outline" className="gap-1">
+          <ArrowUpCircleIcon className="size-3.5 text-info" aria-hidden />
+          {fillLabel(labels.updateAvailable, {
+            version: i.latestVersion,
+          })}
+        </Badge>
+      )}
+      {i.tainted && (
+        <Badge variant="outline" className="gap-1" title={labels.taintedHint}>
+          <TriangleAlertIcon className="size-3.5 text-warning" aria-hidden />
+          {labels.tainted}
+        </Badge>
+      )}
+      {i.local && (
+        <Badge variant="outline" className="gap-1" title={labels.localHint}>
+          <FileCode2Icon className="size-3.5" aria-hidden />
+          {labels.local}
+        </Badge>
+      )}
+      {!i.latestVersion && !i.tainted && !i.local && (
+        <span className="text-xs text-muted-foreground">{labels.upToDate}</span>
+      )}
+      {onUpdate && i.latestVersion && !i.local && (
+        <Button
+          size="xs"
+          variant="ghost"
+          aria-label={fillLabel(labels.updateOne, {
+            name: i.name,
+            version: i.latestVersion,
+          })}
+          onClick={() => onUpdate(i.name)}
+        >
+          {labels.update}
+        </Button>
+      )}
+    </div>
+  )
   return (
     <div
       data-slot="scenario-list"
-      className={cn("flex flex-col gap-3", className)}
+      className={cn("@container/scenarios flex flex-col gap-3", className)}
     >
       <div className="flex flex-wrap items-center gap-2">
         <UnderlineTabs
@@ -187,7 +231,50 @@ export function ScenarioList({
           </Button>
         )}
       </div>
-      <div className="overflow-x-auto rounded-lg border">
+      <ul
+        aria-label={labels.label}
+        className="flex flex-col divide-y rounded-lg border @xl/scenarios:hidden"
+      >
+        {shown.length === 0 && (
+          <li className="flex h-20 items-center justify-center text-sm text-muted-foreground">
+            {labels.empty}
+          </li>
+        )}
+        {shown.map((i) => (
+          <li
+            key={i.name}
+            className={cn(
+              "flex min-w-0 items-start gap-3 p-3",
+              !i.enabled && "text-muted-foreground"
+            )}
+          >
+            <div className="flex min-w-0 flex-1 flex-col gap-1.5">
+              <div className="min-w-0">
+                <div className="truncate font-mono text-xs" title={i.name}>
+                  {i.name}
+                </div>
+                {i.description && (
+                  <div className="line-clamp-2 text-xs text-muted-foreground">
+                    {i.description}
+                  </div>
+                )}
+              </div>
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="font-mono text-xs">{i.version}</span>
+                {renderStatus(i)}
+              </div>
+            </div>
+            <Switch
+              className="mt-0.5"
+              checked={i.enabled}
+              disabled={!onToggle}
+              aria-label={fillLabel(labels.toggle, { name: i.name })}
+              onCheckedChange={(on) => onToggle?.(i.name, on)}
+            />
+          </li>
+        ))}
+      </ul>
+      <div className="hidden overflow-x-auto rounded-lg border @xl/scenarios:block">
         <Table>
           <TableHeader>
             <TableRow>
@@ -224,62 +311,7 @@ export function ScenarioList({
                   )}
                 </TableCell>
                 <TableCell className="font-mono text-xs">{i.version}</TableCell>
-                <TableCell>
-                  <div className="flex flex-wrap items-center gap-1.5">
-                    {i.latestVersion && !i.local && (
-                      <Badge variant="outline" className="gap-1">
-                        <ArrowUpCircleIcon
-                          className="size-3.5 text-info"
-                          aria-hidden
-                        />
-                        {fillLabel(labels.updateAvailable, {
-                          version: i.latestVersion,
-                        })}
-                      </Badge>
-                    )}
-                    {i.tainted && (
-                      <Badge
-                        variant="outline"
-                        className="gap-1"
-                        title={labels.taintedHint}
-                      >
-                        <TriangleAlertIcon
-                          className="size-3.5 text-warning"
-                          aria-hidden
-                        />
-                        {labels.tainted}
-                      </Badge>
-                    )}
-                    {i.local && (
-                      <Badge
-                        variant="outline"
-                        className="gap-1"
-                        title={labels.localHint}
-                      >
-                        <FileCode2Icon className="size-3.5" aria-hidden />
-                        {labels.local}
-                      </Badge>
-                    )}
-                    {!i.latestVersion && !i.tainted && !i.local && (
-                      <span className="text-xs text-muted-foreground">
-                        {labels.upToDate}
-                      </span>
-                    )}
-                    {onUpdate && i.latestVersion && !i.local && (
-                      <Button
-                        size="xs"
-                        variant="ghost"
-                        aria-label={fillLabel(labels.updateOne, {
-                          name: i.name,
-                          version: i.latestVersion,
-                        })}
-                        onClick={() => onUpdate(i.name)}
-                      >
-                        {labels.update}
-                      </Button>
-                    )}
-                  </div>
-                </TableCell>
+                <TableCell>{renderStatus(i)}</TableCell>
                 <TableCell className="text-right">
                   <Switch
                     checked={i.enabled}

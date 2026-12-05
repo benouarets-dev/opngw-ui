@@ -6,6 +6,7 @@ import {
   MonitorIcon,
   PlusIcon,
   RedoIcon,
+  SlidersHorizontalIcon,
   SmartphoneIcon,
   TabletIcon,
   Trash2Icon,
@@ -38,6 +39,12 @@ import {
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select"
+import {
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+} from "@/components/ui/sheet"
 import { Switch } from "@/components/ui/switch"
 import { Textarea } from "@/components/ui/textarea"
 import { cn } from "@/lib/utils"
@@ -285,6 +292,7 @@ export default function CmsPageBuilderBlock() {
   )
   const [viewport, setViewport] = React.useState<keyof typeof WIDTHS>("desktop")
   const [picking, setPicking] = React.useState(false)
+  const [inspecting, setInspecting] = React.useState(false)
   const [tab, setTab] = React.useState("props")
   const setSections = (next: PageSection[]) => {
     setHistory((h) => ({ past: [...h.past.slice(-49), sections], future: [] }))
@@ -324,6 +332,120 @@ export default function CmsPageBuilderBlock() {
         s.id === current.id ? { ...s, props: { ...s.props, [name]: value } } : s
       )
     )
+
+  // Beside the preview from xl; below that the inspector opens as a sheet, also when a section
+  // is tapped in the preview.
+  const inspector = (
+    <>
+      <UnderlineTabs
+        value={tab}
+        onValueChange={(v) => setTab(String(v))}
+        className="gap-3"
+      >
+        <UnderlineTabsList>
+          <UnderlineTabsTrigger value="props">Section</UnderlineTabsTrigger>
+          <UnderlineTabsTrigger value="layers">Layers</UnderlineTabsTrigger>
+          <UnderlineTabsTrigger value="json">JSON</UnderlineTabsTrigger>
+        </UnderlineTabsList>
+        <UnderlineTabsContent
+          value="props"
+          className="flex flex-col gap-3 rounded-xl border p-3"
+        >
+          {current && entry ? (
+            <>
+              <div>
+                <p className="font-medium">{entry.title}</p>
+                <p className="text-xs text-muted-foreground">
+                  {entry.description}
+                </p>
+              </div>
+              {entry.fields.map((f) => (
+                <FieldInput
+                  key={`${current.id}-${f.name}`}
+                  field={f}
+                  value={current.props?.[f.name]}
+                  onChange={(v) => patch(f.name, v)}
+                />
+              ))}
+            </>
+          ) : (
+            <p className="text-sm text-muted-foreground">
+              Select a section on the canvas to edit it.
+            </p>
+          )}
+        </UnderlineTabsContent>
+        <UnderlineTabsContent value="layers">
+          <ol aria-label="Sections" className="flex flex-col gap-1">
+            {sections.map((s, i) => (
+              <li
+                key={s.id}
+                data-reorder-row
+                {...reorder.item(i)}
+                className={cn(
+                  "flex items-center gap-1 rounded-md border bg-background p-1 data-dragging:opacity-50 data-over:border-primary",
+                  selected === s.id && "border-primary ring-2 ring-primary/30"
+                )}
+              >
+                <button
+                  type="button"
+                  {...reorder.handle(i)}
+                  aria-label={`Move ${title(s)}: drag, or use the arrow keys`}
+                  className="cursor-grab rounded p-1 text-muted-foreground outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  <GripVerticalIcon className="size-4" />
+                </button>
+                <button
+                  type="button"
+                  aria-pressed={selected === s.id}
+                  onClick={() => {
+                    setSelected(s.id)
+                    document
+                      .querySelector(`[data-section-id="${s.id}"]`)
+                      ?.scrollIntoView({ block: "nearest" })
+                  }}
+                  className="min-w-0 flex-1 truncate rounded px-1 text-left text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  {title(s)}
+                </button>
+                <Button
+                  variant="ghost"
+                  size="icon-xs"
+                  aria-label={`Duplicate ${title(s)}`}
+                  onClick={() => {
+                    const copy = { ...structuredClone(s), id: cmsId("s") }
+                    const next = sections.slice()
+                    next.splice(i + 1, 0, copy)
+                    setSections(next)
+                    setSelected(copy.id)
+                  }}
+                >
+                  <CopyIcon />
+                </Button>
+                <Button
+                  variant="ghost"
+                  size="icon-xs"
+                  aria-label={`Remove ${title(s)}`}
+                  onClick={() =>
+                    setSections(sections.filter((x) => x.id !== s.id))
+                  }
+                >
+                  <Trash2Icon />
+                </Button>
+              </li>
+            ))}
+          </ol>
+        </UnderlineTabsContent>
+        <UnderlineTabsContent value="json">
+          <JsonViewer value={sections} label="Page JSON" defaultOpen={2} />
+        </UnderlineTabsContent>
+      </UnderlineTabs>
+    </>
+  )
+  const select = (id: string) => {
+    setSelected(id)
+    setTab("props")
+    if (!window.matchMedia("(min-width: 80rem)").matches) setInspecting(true)
+  }
 
   return (
     <CmsShell active="pages">
@@ -378,10 +500,28 @@ export default function CmsPageBuilderBlock() {
             </button>
           ))}
         </div>
+        <Button
+          variant="outline"
+          className="xl:hidden"
+          onClick={() => setInspecting(true)}
+        >
+          <SlidersHorizontalIcon /> Inspector
+        </Button>
         <Button onClick={() => setPicking(true)}>
-          <PlusIcon /> Add section
+          <PlusIcon />{" "}
+          <span className="sr-only sm:not-sr-only">Add section</span>
         </Button>
       </div>
+      <Sheet open={inspecting} onOpenChange={setInspecting}>
+        <SheetContent className="w-full gap-0 sm:max-w-md xl:hidden">
+          <SheetHeader className="border-b">
+            <SheetTitle>Inspector</SheetTitle>
+          </SheetHeader>
+          <div className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto p-4">
+            {inspector}
+          </div>
+        </SheetContent>
+      </Sheet>
       <div className="grid min-w-0 gap-4 xl:grid-cols-[minmax(0,1fr)_20rem]">
         <div className="min-w-0 overflow-x-auto rounded-xl border bg-muted/40 p-3">
           {viewport === "desktop" ? (
@@ -389,10 +529,7 @@ export default function CmsPageBuilderBlock() {
               <PageRenderer
                 sections={sections}
                 selectedId={selected}
-                onSelect={(id) => {
-                  setSelected(id)
-                  setTab("props")
-                }}
+                onSelect={select}
               />
             </div>
           ) : (
@@ -400,118 +537,13 @@ export default function CmsPageBuilderBlock() {
               <PageRenderer
                 sections={sections}
                 selectedId={selected}
-                onSelect={(id) => {
-                  setSelected(id)
-                  setTab("props")
-                }}
+                onSelect={select}
               />
             </PreviewFrame>
           )}
         </div>
-        <aside className="flex min-w-0 flex-col gap-3 xl:sticky xl:top-4 xl:max-h-[calc(100svh-2rem)] xl:overflow-y-auto">
-          <UnderlineTabs
-            value={tab}
-            onValueChange={(v) => setTab(String(v))}
-            className="gap-3"
-          >
-            <UnderlineTabsList>
-              <UnderlineTabsTrigger value="props">Section</UnderlineTabsTrigger>
-              <UnderlineTabsTrigger value="layers">Layers</UnderlineTabsTrigger>
-              <UnderlineTabsTrigger value="json">JSON</UnderlineTabsTrigger>
-            </UnderlineTabsList>
-            <UnderlineTabsContent
-              value="props"
-              className="flex flex-col gap-3 rounded-xl border p-3"
-            >
-              {current && entry ? (
-                <>
-                  <div>
-                    <p className="font-medium">{entry.title}</p>
-                    <p className="text-xs text-muted-foreground">
-                      {entry.description}
-                    </p>
-                  </div>
-                  {entry.fields.map((f) => (
-                    <FieldInput
-                      key={`${current.id}-${f.name}`}
-                      field={f}
-                      value={current.props?.[f.name]}
-                      onChange={(v) => patch(f.name, v)}
-                    />
-                  ))}
-                </>
-              ) : (
-                <p className="text-sm text-muted-foreground">
-                  Select a section on the canvas to edit it.
-                </p>
-              )}
-            </UnderlineTabsContent>
-            <UnderlineTabsContent value="layers">
-              <ol aria-label="Sections" className="flex flex-col gap-1">
-                {sections.map((s, i) => (
-                  <li
-                    key={s.id}
-                    data-reorder-row
-                    {...reorder.item(i)}
-                    className={cn(
-                      "flex items-center gap-1 rounded-md border bg-background p-1 data-dragging:opacity-50 data-over:border-primary",
-                      selected === s.id &&
-                        "border-primary ring-2 ring-primary/30"
-                    )}
-                  >
-                    <button
-                      type="button"
-                      {...reorder.handle(i)}
-                      aria-label={`Move ${title(s)}: drag, or use the arrow keys`}
-                      className="cursor-grab rounded p-1 text-muted-foreground outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring"
-                    >
-                      <GripVerticalIcon className="size-4" />
-                    </button>
-                    <button
-                      type="button"
-                      aria-pressed={selected === s.id}
-                      onClick={() => {
-                        setSelected(s.id)
-                        document
-                          .querySelector(`[data-section-id="${s.id}"]`)
-                          ?.scrollIntoView({ block: "nearest" })
-                      }}
-                      className="min-w-0 flex-1 truncate rounded px-1 text-left text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                    >
-                      {title(s)}
-                    </button>
-                    <Button
-                      variant="ghost"
-                      size="icon-xs"
-                      aria-label={`Duplicate ${title(s)}`}
-                      onClick={() => {
-                        const copy = { ...structuredClone(s), id: cmsId("s") }
-                        const next = sections.slice()
-                        next.splice(i + 1, 0, copy)
-                        setSections(next)
-                        setSelected(copy.id)
-                      }}
-                    >
-                      <CopyIcon />
-                    </Button>
-                    <Button
-                      variant="ghost"
-                      size="icon-xs"
-                      aria-label={`Remove ${title(s)}`}
-                      onClick={() =>
-                        setSections(sections.filter((x) => x.id !== s.id))
-                      }
-                    >
-                      <Trash2Icon />
-                    </Button>
-                  </li>
-                ))}
-              </ol>
-            </UnderlineTabsContent>
-            <UnderlineTabsContent value="json">
-              <JsonViewer value={sections} label="Page JSON" defaultOpen={2} />
-            </UnderlineTabsContent>
-          </UnderlineTabs>
+        <aside className="hidden min-w-0 flex-col gap-3 xl:sticky xl:top-4 xl:flex xl:max-h-[calc(100svh-2rem)] xl:overflow-y-auto">
+          {inspector}
         </aside>
       </div>
       <Dialog open={picking} onOpenChange={setPicking}>

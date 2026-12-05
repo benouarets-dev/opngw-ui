@@ -1084,6 +1084,7 @@
       "registryDependencies": [
         "button",
         "input",
+        "sheet",
         "tooltip",
         "@opngw/log-facets",
         "@opngw/log-table",
@@ -1466,6 +1467,9 @@
       "description": "The sticky header of an application's public pages: brand, navigation that scrolls sideways on phones, and actions on the right (cart, live state, a menu).",
       "categories": [
         "page"
+      ],
+      "dependencies": [
+        "lucide-react"
       ],
       "registryDependencies": [],
       "files": [
@@ -4249,7 +4253,11 @@
       ],
       "registryDependencies": [
         "button",
-        "dropdown-menu"
+        "checkbox",
+        "dropdown-menu",
+        "label",
+        "radio-group",
+        "sheet"
       ],
       "dependencies": [
         "lucide-react"
@@ -4273,6 +4281,7 @@
       "registryDependencies": [
         "button",
         "native-select",
+        "@opngw/chart-card",
         "@opngw/chart-kit"
       ],
       "dependencies": [
@@ -5626,6 +5635,7 @@
         "dropdown-menu",
         "input",
         "native-select",
+        "popover",
         "toggle-group",
         "@opngw/job-card"
       ],
@@ -6210,7 +6220,9 @@
       ],
       "registryDependencies": [
         "button",
-        "checkbox"
+        "checkbox",
+        "native-select",
+        "sheet"
       ],
       "files": [
         {
@@ -6685,6 +6697,7 @@
         "dropdown-menu",
         "input",
         "native-select",
+        "sheet",
         "switch",
         "textarea",
         "@opngw/avatar-group",
@@ -8634,6 +8647,7 @@
         "button",
         "dialog",
         "dropdown-menu",
+        "native-select",
         "textarea",
         "@opngw/crm-badges",
         "@opngw/user-avatar",
@@ -9130,6 +9144,7 @@
         "card",
         "checkbox",
         "input-group",
+        "native-select",
         "@opngw/commerce-format",
         "@opngw/status-badge",
         "@opngw/underline-tabs"
@@ -9370,6 +9385,7 @@
       "registryDependencies": [
         "badge",
         "button",
+        "sheet",
         "@opngw/live-chat-widget",
         "@opngw/user-avatar"
       ],
@@ -9703,6 +9719,7 @@
         "card",
         "checkbox",
         "input-group",
+        "native-select",
         "@opngw/commerce-format",
         "@opngw/order-list",
         "@opngw/status-badge",

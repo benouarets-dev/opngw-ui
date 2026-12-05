@@ -135,13 +135,13 @@ export function RoadmapTimeline({
       aria-label={labels.label}
       data-slot="roadmap-timeline"
       className={cn(
-        "[scrollbar-width:thin] overflow-x-auto rounded-xl border bg-card",
+        "@container relative [scrollbar-width:thin] overflow-x-auto rounded-xl border bg-card",
         className
       )}
     >
       <div className="relative min-w-max">
         <div className="sticky top-0 z-20 flex border-b bg-card">
-          <div className="sticky left-0 z-10 w-56 shrink-0 border-r bg-card px-3 py-2 text-xs font-medium text-muted-foreground">
+          <div className="sticky left-0 z-10 w-36 shrink-0 border-r bg-card px-3 py-2 text-xs font-medium text-muted-foreground @xl:w-56">
             {labels.items}
           </div>
           <div className="flex" style={{ width }}>
@@ -180,7 +180,7 @@ export function RoadmapTimeline({
               >
                 <div
                   className={cn(
-                    "sticky left-0 z-10 flex w-56 shrink-0 flex-col justify-center border-r bg-card px-3 py-2 group-hover/row:bg-muted",
+                    "sticky left-0 z-10 flex w-36 shrink-0 flex-col justify-center border-r bg-card px-3 py-2 group-hover/row:bg-muted @xl:w-56",
                     child && "pl-7"
                   )}
                 >

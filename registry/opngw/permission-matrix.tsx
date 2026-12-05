@@ -75,13 +75,20 @@ export function PermissionMatrix({
   return (
     <div
       data-slot="permission-matrix"
-      className={cn("overflow-x-auto rounded-xl border", className)}
+      className={cn(
+        "@container relative overflow-x-auto rounded-xl border bg-card",
+        className
+      )}
     >
       <table className="w-full min-w-max border-collapse text-sm">
         <caption className="sr-only">{label}</caption>
         <thead>
           <tr className="border-b bg-muted/40">
-            <th scope="col" className="px-4 py-2.5 text-left font-medium">
+            {/* The permission column stays in view while the roles scroll sideways. */}
+            <th
+              scope="col"
+              className="sticky left-0 z-1 bg-[color-mix(in_oklab,var(--muted)_40%,var(--card))] px-4 py-2.5 text-left font-medium"
+            >
               <span className="sr-only">{label}</span>
             </th>
             {roles.map((role) => (
@@ -111,7 +118,7 @@ export function PermissionMatrix({
               <tr className="bg-muted/20">
                 <th
                   scope="rowgroup"
-                  className="px-4 py-2 text-left font-semibold"
+                  className="sticky left-0 z-1 bg-[color-mix(in_oklab,var(--muted)_20%,var(--card))] px-4 py-2 text-left font-semibold"
                 >
                   {group.name}
                 </th>
@@ -138,11 +145,13 @@ export function PermissionMatrix({
                 <tr key={permission.id} className="hover:bg-muted/30">
                   <th
                     scope="row"
-                    className="px-4 py-2 pl-8 text-left font-normal"
+                    className="sticky left-0 z-1 bg-card px-4 py-2 pl-8 text-left font-normal in-[tr:hover]:bg-[color-mix(in_oklab,var(--muted)_30%,var(--card))]"
                   >
-                    <span className="block">{permission.name}</span>
+                    <span className="block max-w-[max(10rem,55cqw)] @3xl:max-w-none">
+                      {permission.name}
+                    </span>
                     {permission.description && (
-                      <span className="block text-xs text-muted-foreground">
+                      <span className="block max-w-[max(10rem,55cqw)] text-xs text-muted-foreground @3xl:max-w-none">
                         {permission.description}
                       </span>
                     )}

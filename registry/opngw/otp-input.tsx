@@ -118,12 +118,13 @@ export function OtpInput({
       aria-describedby={describedBy}
       aria-labelledby={labelledBy}
       aria-label={ariaLabel}
-      containerClassName={cn("gap-2", className)}
+      containerClassName={cn("max-w-full gap-2", className)}
     >
       {groups.map((slots, g) => (
         <React.Fragment key={g}>
           {g > 0 && <InputOTPSeparator className="text-muted-foreground" />}
-          <InputOTPGroup>
+          {/* Narrow places: the boxes get narrower instead of overflowing. */}
+          <InputOTPGroup className="min-w-0">
             {slots.map((index) => (
               <InputOTPSlot
                 key={index}
@@ -131,7 +132,7 @@ export function OtpInput({
                 aria-invalid={invalid || undefined}
                 className={cn(
                   SIZES[size],
-                  "font-medium uppercase tabular-nums"
+                  "min-w-0 font-medium uppercase tabular-nums"
                 )}
               />
             ))}

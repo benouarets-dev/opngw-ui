@@ -74,6 +74,7 @@ export default function LogExplorerBlock() {
     <MockConsole pathname={`${BASE}/traffic`} bare>
       <LogExplorer
         className="h-[calc(100svh-3.5rem)]"
+        activeFilters={1}
         panel={
           <>
             <TimeRangeSection range="24h" href={() => "#"} linkAs={MockLink} />

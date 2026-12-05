@@ -275,17 +275,20 @@ export function SectionPricing({
               {labels.compare}
             </h3>
             <div className="overflow-x-auto rounded-2xl border">
-              <table className="w-full min-w-[36rem] text-sm">
+              <table className="w-full min-w-[28rem] text-sm sm:min-w-[36rem]">
                 <thead>
                   <tr className="border-b bg-muted/40">
-                    <th scope="col" className="p-4 text-left font-medium">
+                    <th
+                      scope="col"
+                      className="sticky left-0 z-10 bg-[color-mix(in_oklab,var(--muted)_40%,var(--background))] p-3 text-left font-medium sm:p-4"
+                    >
                       {labels.feature}
                     </th>
                     {shown.map((tier) => (
                       <th
                         key={tier.id}
                         scope="col"
-                        className="p-4 text-center font-semibold"
+                        className="p-3 text-center font-semibold sm:p-4"
                       >
                         {tier.name}
                       </th>
@@ -307,11 +310,14 @@ export function SectionPricing({
                         </tr>
                       )}
                       <tr className="border-b last:border-0">
-                        <th scope="row" className="p-4 text-left font-normal">
+                        <th
+                          scope="row"
+                          className="sticky left-0 z-10 max-w-40 bg-background p-3 text-left font-normal sm:max-w-none sm:p-4"
+                        >
                           {row.feature}
                         </th>
                         {shown.map((tier, i) => (
-                          <td key={tier.id} className="p-4 text-center">
+                          <td key={tier.id} className="p-3 text-center sm:p-4">
                             <Value value={row.values[i]} labels={labels} />
                           </td>
                         ))}

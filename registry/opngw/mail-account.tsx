@@ -488,7 +488,7 @@ export function MailClientSetup({
   return (
     <section
       aria-label={labels.title}
-      className={cn("flex flex-col gap-3", className)}
+      className={cn("@container/setup flex flex-col gap-3", className)}
     >
       <div>
         <h3 className="flex items-center gap-2 font-medium">
@@ -505,7 +505,7 @@ export function MailClientSetup({
           <dd className="text-xs">{labels.passwordHint}</dd>
         </div>
       </dl>
-      <div className="grid gap-3 sm:grid-cols-2">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-3 @xl/setup:grid-cols-2">
         {endpoints.map((e) => (
           <dl
             key={`${e.protocol}-${e.port}`}

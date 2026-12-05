@@ -1583,7 +1583,7 @@ export function DbGrid({
                     aria-label={fill(labels.columnMenu, {
                       column: column.name,
                     })}
-                    className="opacity-0 group-hover/header:opacity-100 focus-visible:opacity-100 data-popup-open:opacity-100"
+                    className="group-hover/header:opacity-100 focus-visible:opacity-100 data-popup-open:opacity-100 pointer-fine:opacity-0"
                   />
                 }
               >
@@ -1746,7 +1746,7 @@ export function DbGrid({
               tabIndex={-1}
               aria-label={labels.openRow}
               onClick={() => openDetail(index)}
-              className="text-muted-foreground opacity-0 group-hover/row:opacity-100 hover:text-foreground"
+              className="text-muted-foreground group-hover/row:opacity-100 hover:text-foreground pointer-fine:opacity-0"
             >
               <PanelRightOpenIcon className="size-3.5" />
             </button>

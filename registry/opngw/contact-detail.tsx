@@ -598,7 +598,10 @@ export function ContactEditor({
           fullName: undefined,
         })
       }}
-      className={cn("flex flex-col gap-5 p-6 text-sm", className)}
+      className={cn(
+        "@container/contact flex flex-col gap-5 p-4 text-sm @md/contact:p-6",
+        className
+      )}
     >
       <div className="flex items-center gap-4">
         <button
@@ -656,7 +659,7 @@ export function ContactEditor({
           </label>
         ) : null}
       </div>
-      <div className="grid gap-3 sm:grid-cols-6">
+      <div className="grid gap-3 @xl/contact:grid-cols-6">
         {(
           [
             ["prefix", 1],
@@ -669,7 +672,7 @@ export function ContactEditor({
             key={k}
             className={cn(
               "flex flex-col gap-1",
-              span === 2 ? "sm:col-span-2" : "sm:col-span-1"
+              span === 2 ? "@xl/contact:col-span-2" : "@xl/contact:col-span-1"
             )}
           >
             <span className="text-xs text-muted-foreground">{labels[k]}</span>
@@ -681,7 +684,7 @@ export function ContactEditor({
           </label>
         ))}
         {(["suffix", "nickname"] as const).map((k) => (
-          <label key={k} className="flex flex-col gap-1 sm:col-span-2">
+          <label key={k} className="flex flex-col gap-1 @xl/contact:col-span-2">
             <span className="text-xs text-muted-foreground">{labels[k]}</span>
             <Input
               value={(k === "suffix" ? c.name.suffix : c.nickname) ?? ""}
@@ -695,7 +698,7 @@ export function ContactEditor({
           </label>
         ))}
         {(["org", "title"] as const).map((k) => (
-          <label key={k} className="flex flex-col gap-1 sm:col-span-3">
+          <label key={k} className="flex flex-col gap-1 @xl/contact:col-span-3">
             <span className="text-xs text-muted-foreground">{labels[k]}</span>
             <Input
               value={c[k] ?? ""}
@@ -719,10 +722,10 @@ export function ContactEditor({
           return (
             <div
               key={i}
-              className="grid gap-2 rounded-lg border p-3 sm:grid-cols-6"
+              className="grid gap-2 rounded-lg border p-3 @xl/contact:grid-cols-6"
             >
               <select
-                className={cn(select, "sm:col-span-2")}
+                className={cn(select, "@xl/contact:col-span-2")}
                 aria-label={labels.type}
                 value={a.type}
                 onChange={(e) => upd({ type: e.target.value })}
@@ -738,30 +741,30 @@ export function ContactEditor({
                 placeholder={labels.street}
                 value={a.street ?? ""}
                 onChange={(e) => upd({ street: e.target.value })}
-                className="h-8 sm:col-span-4"
+                className="h-8 @xl/contact:col-span-4"
               />
               <Input
                 aria-label={labels.postcode}
                 placeholder={labels.postcode}
                 value={a.postcode ?? ""}
                 onChange={(e) => upd({ postcode: e.target.value })}
-                className="h-8 sm:col-span-2"
+                className="h-8 @xl/contact:col-span-2"
               />
               <Input
                 aria-label={labels.locality}
                 placeholder={labels.locality}
                 value={a.locality ?? ""}
                 onChange={(e) => upd({ locality: e.target.value })}
-                className="h-8 sm:col-span-4"
+                className="h-8 @xl/contact:col-span-4"
               />
               <Input
                 aria-label={labels.region}
                 placeholder={labels.region}
                 value={a.region ?? ""}
                 onChange={(e) => upd({ region: e.target.value })}
-                className="h-8 sm:col-span-3"
+                className="h-8 @xl/contact:col-span-3"
               />
-              <div className="flex gap-2 sm:col-span-3">
+              <div className="flex gap-2 @xl/contact:col-span-3">
                 <Input
                   aria-label={labels.country}
                   placeholder={labels.country}
@@ -795,7 +798,7 @@ export function ContactEditor({
         </Button>
       </fieldset>
       {typedList("urls", labels.urls, "url")}
-      <div className="grid gap-3 sm:grid-cols-2">
+      <div className="grid gap-3 @xl/contact:grid-cols-2">
         {(["birthday", "anniversary"] as const).map((k) => (
           <label key={k} className="flex flex-col gap-1">
             <span className="text-xs text-muted-foreground">{labels[k]}</span>

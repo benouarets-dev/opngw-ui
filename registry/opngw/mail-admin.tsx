@@ -188,7 +188,7 @@ export function MailDomains({
               ) : null}
             </div>
             {expanded ? (
-              <div className="overflow-x-auto border-t">
+              <div className="relative overflow-x-auto border-t">
                 <table className="w-full text-sm">
                   <caption className="sr-only">{`${labels.records}: ${d.name}`}</caption>
                   <thead className="text-left text-xs text-muted-foreground">
@@ -778,7 +778,7 @@ export function MailReports({
               formatValue={(v) => nf.format(v)}
             />
           </div>
-          <div className="overflow-x-auto rounded-lg border">
+          <div className="relative overflow-x-auto rounded-lg border">
             <table className="w-full text-sm">
               <thead className="text-left text-xs text-muted-foreground">
                 <tr>

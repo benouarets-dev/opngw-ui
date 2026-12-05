@@ -235,7 +235,7 @@ export function KanbanBoard({
       aria-label={labels.label}
       data-slot="kanban-board"
       className={cn(
-        "flex min-h-0 [scrollbar-width:thin] gap-3 overflow-x-auto pb-2",
+        "@container relative flex min-h-0 snap-x snap-proximity [scrollbar-width:thin] gap-3 overflow-x-auto pb-2",
         className
       )}
     >
@@ -249,7 +249,8 @@ export function KanbanBoard({
             aria-labelledby={`kanban-${column.id}`}
             data-over-limit={over || undefined}
             className={cn(
-              "flex max-h-full w-72 shrink-0 flex-col rounded-xl bg-muted/50 transition-colors",
+              // On phones a column is most of the width and snaps, so the next one peeks in.
+              "flex max-h-full w-[min(18rem,85cqw)] shrink-0 snap-start flex-col rounded-xl bg-muted/50 transition-colors",
               dropping && "bg-muted",
               over && "bg-destructive/5"
             )}
@@ -409,7 +410,7 @@ function MoveMenu({
             variant="ghost"
             size="icon-xs"
             aria-label={labels.move.replace("{issue}", issue.key)}
-            className="absolute top-2 right-2 z-10 bg-card opacity-0 group-hover/kanban:opacity-100 focus-visible:opacity-100 data-popup-open:opacity-100"
+            className="absolute top-2 right-2 z-10 bg-card group-hover/kanban:opacity-100 focus-visible:opacity-100 data-popup-open:opacity-100 pointer-coarse:size-8 pointer-fine:opacity-0"
           />
         }
       >

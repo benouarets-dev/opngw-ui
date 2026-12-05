@@ -2,7 +2,12 @@
 
 import * as React from "react"
 
-import { ChartCard, type ChartCardLabels } from "@/components/opngw/chart-card"
+import {
+  CHART_CARD_LABELS,
+  ChartCard,
+  ChartScroll,
+  type ChartCardLabels,
+} from "@/components/opngw/chart-card"
 import {
   fill,
   numberFormat,
@@ -97,6 +102,18 @@ export function SankeyChart({
   const number = numberFormat(locale)
   const format = formatValue ?? ((v: number) => number.format(v))
   const [hover, setHover] = React.useState<string | null>(null)
+  // Text in SVG units that renders at about 11px however wide the drawing is shown (it scales
+  // with the viewBox), so labels stay readable on phones.
+  const [fontSize, setFontSize] = React.useState(12)
+  const measure = React.useCallback((svg: SVGSVGElement | null) => {
+    if (!svg) return
+    const observer = new ResizeObserver(([entry]) => {
+      const width = entry?.contentRect.width
+      if (width) setFontSize(Math.max(12, Math.round((11 * W) / width)))
+    })
+    observer.observe(svg)
+    return () => observer.disconnect()
+  }, [])
   const layout = layoutSankey({
     nodes,
     links,
@@ -188,10 +205,15 @@ export function SankeyChart({
         })),
       }}
     >
-      <div className="overflow-x-auto">
+      <ChartScroll
+        minWidth="35rem"
+        hint={labels.scrollHint ?? CHART_CARD_LABELS.scrollHint}
+      >
         <svg
+          ref={measure}
           viewBox={`0 0 ${W} ${height}`}
-          className="h-auto w-full min-w-[36rem] overflow-visible text-[12px]"
+          className="h-auto w-full overflow-visible"
+          style={{ fontSize }}
           onPointerLeave={() => setHover(null)}
         >
           <g>
@@ -266,7 +288,7 @@ export function SankeyChart({
             )
           })}
         </svg>
-      </div>
+      </ChartScroll>
     </ChartCard>
   )
 }

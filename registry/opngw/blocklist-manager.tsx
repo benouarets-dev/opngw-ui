@@ -304,84 +304,148 @@ function EntryTable({
   locale: string
   labels: BlocklistManagerLabels
 }) {
+  const expiry = (e: ListEntry, expired: boolean) =>
+    e.expiresAt === undefined
+      ? labels.never
+      : expired
+        ? labels.expired
+        : fillLabel(labels.expiresIn, {
+            time: formatSpan(e.expiresAt - current),
+          })
   return (
-    <div className="max-h-96 overflow-auto rounded-lg border">
-      <Table>
-        <TableHeader>
-          <TableRow>
-            <TableHead>{labels.value}</TableHead>
-            <TableHead>{labels.comment}</TableHead>
-            <TableHead className="hidden sm:table-cell">
-              {labels.added}
-            </TableHead>
-            {showExpiry && <TableHead>{labels.expires}</TableHead>}
-            {onRemove && (
-              <TableHead className="w-10">
-                <span className="sr-only">{labels.remove}</span>
-              </TableHead>
-            )}
-          </TableRow>
-        </TableHeader>
-        <TableBody>
-          {entries.length === 0 && (
-            <TableRow>
-              <TableCell
-                colSpan={5}
-                className="h-16 text-center text-muted-foreground"
-              >
-                {labels.empty}
-              </TableCell>
-            </TableRow>
-          )}
-          {entries.map((e) => {
-            const expired = e.expiresAt !== undefined && e.expiresAt <= current
-            return (
-              <TableRow
-                key={e.value}
-                className={cn(expired && "text-muted-foreground")}
-              >
-                <TableCell className="font-mono text-xs">{e.value}</TableCell>
-                <TableCell className="max-w-56 truncate text-sm">
-                  {e.comment ?? ""}
-                </TableCell>
-                <TableCell className="hidden text-muted-foreground sm:table-cell">
-                  {e.addedAt ? formatAgo(e.addedAt, current, locale) : ""}
-                </TableCell>
-                {showExpiry && (
-                  <TableCell
-                    className="font-mono text-xs whitespace-nowrap"
-                    title={
-                      e.expiresAt
-                        ? formatDateTime(e.expiresAt, locale)
-                        : undefined
-                    }
-                  >
-                    {e.expiresAt === undefined
-                      ? labels.never
-                      : expired
-                        ? labels.expired
-                        : fillLabel(labels.expiresIn, {
-                            time: formatSpan(e.expiresAt - current),
-                          })}
-                  </TableCell>
+    <div className="@container/entries">
+      <ul className="flex max-h-96 flex-col divide-y overflow-y-auto rounded-lg border @xl/entries:hidden">
+        {entries.length === 0 && (
+          <li className="flex h-16 items-center justify-center text-sm text-muted-foreground">
+            {labels.empty}
+          </li>
+        )}
+        {entries.map((e) => {
+          const expired = e.expiresAt !== undefined && e.expiresAt <= current
+          return (
+            <li
+              key={e.value}
+              className={cn(
+                "flex min-w-0 items-start gap-2 px-3 py-2",
+                expired && "text-muted-foreground"
+              )}
+            >
+              <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+                <span className="truncate font-mono text-xs" title={e.value}>
+                  {e.value}
+                </span>
+                {e.comment && (
+                  <span className="truncate text-sm" title={e.comment}>
+                    {e.comment}
+                  </span>
                 )}
-                {onRemove && (
-                  <TableCell>
-                    <Button
-                      variant="ghost"
-                      size="icon-sm"
-                      aria-label={fillLabel(labels.remove, { value: e.value })}
-                      onClick={() => onRemove(e.value)}
+                <span className="flex flex-wrap gap-x-2 text-xs text-muted-foreground">
+                  {e.addedAt && (
+                    <span>{formatAgo(e.addedAt, current, locale)}</span>
+                  )}
+                  {showExpiry && (
+                    <span
+                      className="font-mono whitespace-nowrap"
+                      title={
+                        e.expiresAt
+                          ? formatDateTime(e.expiresAt, locale)
+                          : undefined
+                      }
                     >
-                      <Trash2Icon />
-                    </Button>
-                  </TableCell>
-                )}
+                      {labels.expires}: {expiry(e, expired)}
+                    </span>
+                  )}
+                </span>
+              </div>
+              {onRemove && (
+                <Button
+                  variant="ghost"
+                  size="icon-sm"
+                  aria-label={fillLabel(labels.remove, { value: e.value })}
+                  onClick={() => onRemove(e.value)}
+                >
+                  <Trash2Icon />
+                </Button>
+              )}
+            </li>
+          )
+        })}
+      </ul>
+      <div className="hidden max-h-96 overflow-auto rounded-lg border @xl/entries:block">
+        <Table>
+          <TableHeader>
+            <TableRow>
+              <TableHead>{labels.value}</TableHead>
+              <TableHead>{labels.comment}</TableHead>
+              <TableHead className="hidden sm:table-cell">
+                {labels.added}
+              </TableHead>
+              {showExpiry && <TableHead>{labels.expires}</TableHead>}
+              {onRemove && (
+                <TableHead className="w-10">
+                  <span className="sr-only">{labels.remove}</span>
+                </TableHead>
+              )}
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {entries.length === 0 && (
+              <TableRow>
+                <TableCell
+                  colSpan={5}
+                  className="h-16 text-center text-muted-foreground"
+                >
+                  {labels.empty}
+                </TableCell>
               </TableRow>
-            )
-          })}
-        </TableBody>
-      </Table>
+            )}
+            {entries.map((e) => {
+              const expired =
+                e.expiresAt !== undefined && e.expiresAt <= current
+              return (
+                <TableRow
+                  key={e.value}
+                  className={cn(expired && "text-muted-foreground")}
+                >
+                  <TableCell className="font-mono text-xs">{e.value}</TableCell>
+                  <TableCell className="max-w-56 truncate text-sm">
+                    {e.comment ?? ""}
+                  </TableCell>
+                  <TableCell className="hidden text-muted-foreground sm:table-cell">
+                    {e.addedAt ? formatAgo(e.addedAt, current, locale) : ""}
+                  </TableCell>
+                  {showExpiry && (
+                    <TableCell
+                      className="font-mono text-xs whitespace-nowrap"
+                      title={
+                        e.expiresAt
+                          ? formatDateTime(e.expiresAt, locale)
+                          : undefined
+                      }
+                    >
+                      {expiry(e, expired)}
+                    </TableCell>
+                  )}
+                  {onRemove && (
+                    <TableCell>
+                      <Button
+                        variant="ghost"
+                        size="icon-sm"
+                        aria-label={fillLabel(labels.remove, {
+                          value: e.value,
+                        })}
+                        onClick={() => onRemove(e.value)}
+                      >
+                        <Trash2Icon />
+                      </Button>
+                    </TableCell>
+                  )}
+                </TableRow>
+              )
+            })}
+          </TableBody>
+        </Table>
+      </div>
     </div>
   )
 }

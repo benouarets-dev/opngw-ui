@@ -4,6 +4,7 @@ import {
   ChevronLeftIcon,
   ChevronRightIcon,
   KanbanIcon,
+  ListFilterIcon,
   ListIcon,
   MoreHorizontalIcon,
   PlusIcon,
@@ -45,6 +46,11 @@ import {
 } from "@/components/ui/dropdown-menu"
 import { Input } from "@/components/ui/input"
 import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select"
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { cn } from "@/lib/utils"
 
@@ -102,6 +108,10 @@ export interface JobBoardLabels {
   next: string
   /** `{from}`–`{to}` of `{total}`. */
   range: string
+  /** The button that holds the filters on narrow widths; `{n}` active filters. */
+  filters: string
+  /** The column picker that scrolls the board on narrow widths. */
+  goToColumn: string
   card?: Partial<JobCardLabels>
 }
 
@@ -134,6 +144,8 @@ export const JOB_BOARD_LABELS: JobBoardLabels = {
   previous: "Previous page",
   next: "Next page",
   range: "{from}–{to} of {total}",
+  filters: "Filters",
+  goToColumn: "Go to column",
   card: undefined,
 }
 
@@ -218,6 +230,7 @@ export function JobBoard({
   const [announcement, setAnnouncement] = React.useState("")
   const [dragging, setDragging] = React.useState<string | null>(null)
   const [over, setOver] = React.useState<JobStatus | null>(null)
+  const boardRef = React.useRef<HTMLDivElement>(null)
 
   const tradeKeys = trades ?? [...new Set(jobsProp.map((j) => j.trade))]
   const visible = jobs.filter((j) =>
@@ -248,13 +261,83 @@ export function JobBoard({
   const current = Math.min(page, pages - 1)
   const rows = visible.slice(current * pageSize, (current + 1) * pageSize)
 
+  const activeFilters = [
+    filters.trade,
+    filters.assignee,
+    filters.priority,
+    view === "list" ? filters.status : "",
+  ].filter(Boolean).length
+  const filterSelects = (
+    <>
+      <NativeSelect
+        aria-label={labels.allTrades}
+        value={filters.trade}
+        onChange={(e) => setFilters({ trade: e.target.value })}
+      >
+        <NativeSelectOption value="">{labels.allTrades}</NativeSelectOption>
+        {tradeKeys.map((t) => (
+          <NativeSelectOption key={t} value={t}>
+            {card.trades[t] ?? t}
+          </NativeSelectOption>
+        ))}
+      </NativeSelect>
+      <NativeSelect
+        aria-label={labels.allAssignees}
+        value={filters.assignee}
+        onChange={(e) => setFilters({ assignee: e.target.value })}
+      >
+        <NativeSelectOption value="">{labels.allAssignees}</NativeSelectOption>
+        <NativeSelectOption value="none">
+          {labels.unassigned}
+        </NativeSelectOption>
+        {resources
+          .filter((r) => r.kind !== "vehicle")
+          .map((r) => (
+            <NativeSelectOption key={r.id} value={r.id}>
+              {r.name}
+            </NativeSelectOption>
+          ))}
+      </NativeSelect>
+      <NativeSelect
+        aria-label={labels.allPriorities}
+        value={filters.priority}
+        onChange={(e) =>
+          setFilters({ priority: e.target.value as JobPriority | "" })
+        }
+      >
+        <NativeSelectOption value="">{labels.allPriorities}</NativeSelectOption>
+        {JOB_PRIORITIES.map((p) => (
+          <NativeSelectOption key={p} value={p}>
+            {card.priority[p]}
+          </NativeSelectOption>
+        ))}
+      </NativeSelect>
+      {view === "list" && (
+        <NativeSelect
+          aria-label={labels.allStatuses}
+          value={filters.status}
+          onChange={(e) =>
+            setFilters({ status: e.target.value as JobStatus | "" })
+          }
+        >
+          <NativeSelectOption value="">{labels.allStatuses}</NativeSelectOption>
+          {JOB_STATUSES.map((s) => (
+            <NativeSelectOption key={s} value={s}>
+              {card.status[s]}
+            </NativeSelectOption>
+          ))}
+        </NativeSelect>
+      )}
+    </>
+  )
+
   return (
     <section
       aria-label={labels.label}
-      className={cn("flex min-h-0 flex-col gap-3", className)}
+      className={cn("@container flex min-h-0 flex-col gap-3", className)}
     >
       <div className="flex flex-wrap items-center gap-2">
-        <div className="relative w-full sm:w-56">
+        <div className="relative min-w-0 flex-1 @2xl:w-56 @2xl:flex-none">
           <SearchIcon
             className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted-foreground"
             aria-hidden
@@ -268,71 +351,28 @@ export function JobBoard({
             className="pl-8"
           />
         </div>
-        <NativeSelect
-          aria-label={labels.allTrades}
-          value={filters.trade}
-          onChange={(e) => setFilters({ trade: e.target.value })}
-        >
-          <NativeSelectOption value="">{labels.allTrades}</NativeSelectOption>
-          {tradeKeys.map((t) => (
-            <NativeSelectOption key={t} value={t}>
-              {card.trades[t] ?? t}
-            </NativeSelectOption>
-          ))}
-        </NativeSelect>
-        <NativeSelect
-          aria-label={labels.allAssignees}
-          value={filters.assignee}
-          onChange={(e) => setFilters({ assignee: e.target.value })}
-        >
-          <NativeSelectOption value="">
-            {labels.allAssignees}
-          </NativeSelectOption>
-          <NativeSelectOption value="none">
-            {labels.unassigned}
-          </NativeSelectOption>
-          {resources
-            .filter((r) => r.kind !== "vehicle")
-            .map((r) => (
-              <NativeSelectOption key={r.id} value={r.id}>
-                {r.name}
-              </NativeSelectOption>
-            ))}
-        </NativeSelect>
-        <NativeSelect
-          aria-label={labels.allPriorities}
-          value={filters.priority}
-          onChange={(e) =>
-            setFilters({ priority: e.target.value as JobPriority | "" })
-          }
-        >
-          <NativeSelectOption value="">
-            {labels.allPriorities}
-          </NativeSelectOption>
-          {JOB_PRIORITIES.map((p) => (
-            <NativeSelectOption key={p} value={p}>
-              {card.priority[p]}
-            </NativeSelectOption>
-          ))}
-        </NativeSelect>
-        {view === "list" && (
-          <NativeSelect
-            aria-label={labels.allStatuses}
-            value={filters.status}
-            onChange={(e) =>
-              setFilters({ status: e.target.value as JobStatus | "" })
-            }
+        <div className="hidden flex-wrap items-center gap-2 @2xl:contents">
+          {filterSelects}
+        </div>
+        <Popover>
+          <PopoverTrigger
+            render={<Button variant="outline" className="@2xl:hidden" />}
           >
-            <NativeSelectOption value="">
-              {labels.allStatuses}
-            </NativeSelectOption>
-            {JOB_STATUSES.map((s) => (
-              <NativeSelectOption key={s} value={s}>
-                {card.status[s]}
-              </NativeSelectOption>
-            ))}
-          </NativeSelect>
-        )}
+            <ListFilterIcon />
+            {labels.filters}
+            {activeFilters > 0 && (
+              <span className="rounded-full bg-primary px-1.5 text-xs text-primary-foreground tabular-nums">
+                {activeFilters}
+              </span>
+            )}
+          </PopoverTrigger>
+          <PopoverContent
+            align="start"
+            className="flex w-64 flex-col gap-2 *:w-full"
+          >
+            {filterSelects}
+          </PopoverContent>
+        </Popover>
         <div className="ml-auto flex items-center gap-2">
           <span className="text-xs text-muted-foreground tabular-nums">
             {fill(
@@ -369,16 +409,43 @@ export function JobBoard({
         </div>
       </div>
 
+      {view === "board" && (
+        <NativeSelect
+          aria-label={labels.goToColumn}
+          defaultValue={JOB_STATUSES[0]}
+          onChange={(e) => {
+            const status = e.currentTarget.value
+            boardRef.current
+              ?.querySelector<HTMLElement>(`[data-status="${status}"]`)
+              ?.scrollIntoView({
+                behavior: "smooth",
+                block: "nearest",
+                inline: "start",
+              })
+          }}
+          className="w-full @2xl:hidden"
+        >
+          {JOB_STATUSES.map((status) => (
+            <NativeSelectOption key={status} value={status}>
+              {`${card.status[status]} (${visible.filter((j) => j.status === status).length})`}
+            </NativeSelectOption>
+          ))}
+        </NativeSelect>
+      )}
       {view === "board" ? (
-        <div className="flex min-h-0 flex-1 gap-3 overflow-x-auto pb-2">
+        <div
+          ref={boardRef}
+          className="flex min-h-0 flex-1 snap-x snap-mandatory gap-3 overflow-x-auto pb-2 @2xl:snap-none"
+        >
           {JOB_STATUSES.map((status) => {
             const column = visible.filter((j) => j.status === status)
             return (
               <section
                 key={status}
+                data-status={status}
                 aria-label={card.status[status]}
                 className={cn(
-                  "flex w-64 shrink-0 flex-col rounded-xl bg-muted/50 p-2 transition-colors",
+                  "flex w-[min(16rem,85cqw)] shrink-0 snap-start flex-col rounded-xl bg-muted/50 p-2 transition-colors",
                   over === status &&
                     dragging &&
                     "bg-primary/10 ring-2 ring-primary/40"
@@ -471,92 +538,120 @@ export function JobBoard({
           })}
         </div>
       ) : (
-        <div className="min-h-0 flex-1 overflow-auto rounded-xl border">
-          <table className="w-full min-w-[56rem] text-sm">
-            <thead className="sticky top-0 bg-muted/80 text-left text-xs text-muted-foreground backdrop-blur">
-              <tr>
-                <th className="px-3 py-2 font-medium">{labels.number}</th>
-                <th className="px-3 py-2 font-medium">{labels.title}</th>
-                <th className="px-3 py-2 font-medium">{labels.status}</th>
-                <th className="px-3 py-2 font-medium">{labels.priority}</th>
-                <th className="px-3 py-2 font-medium">{labels.team}</th>
-                <th className="px-3 py-2 font-medium">{labels.due}</th>
-                <th className="w-48 px-3 py-2 font-medium">{labels.budget}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {rows.map((job) => (
-                <tr key={job.id} className="border-t hover:bg-muted/40">
-                  <td className="px-3 py-2 font-mono text-xs text-muted-foreground">
-                    {job.number}
-                  </td>
-                  <td className="px-3 py-2">
-                    {onOpen ? (
-                      <button
-                        type="button"
-                        className="text-left font-medium hover:underline focus-visible:underline focus-visible:outline-none"
-                        onClick={() => onOpen(job)}
-                      >
-                        {job.title}
-                      </button>
-                    ) : (
-                      <span className="font-medium">{job.title}</span>
-                    )}
-                    <div className="flex items-center gap-2 text-xs text-muted-foreground">
-                      {job.customer.name}
-                      <TradeTag trade={job.trade} labels={card.trades} />
-                    </div>
-                  </td>
-                  <td className="px-3 py-2">
-                    <JobStatusBadge status={job.status} labels={card.status} />
-                  </td>
-                  <td className="px-3 py-2">
-                    <JobPriorityIcon
-                      priority={job.priority}
-                      labels={card.priority}
-                      showLabel
-                    />
-                  </td>
-                  <td className="px-3 py-2">
-                    <AssigneeStack
-                      ids={job.assignees}
-                      resources={resources}
-                      emptyLabel={labels.unassigned}
-                    />
-                  </td>
-                  <td className="px-3 py-2 whitespace-nowrap text-muted-foreground tabular-nums">
-                    {job.due ? formatDay(job.due, locale) : "—"}
-                  </td>
-                  <td className="px-3 py-2">
-                    {job.budget ? (
-                      <BudgetBar
-                        budget={job.budget}
-                        actual={job.actual ?? 0}
-                        locale={locale}
-                        currency={currency}
-                        labels={card}
-                      />
-                    ) : (
-                      <span className="text-muted-foreground">
-                        {money(0, locale, currency)}
-                      </span>
-                    )}
-                  </td>
-                </tr>
-              ))}
-              {!rows.length && (
+        <>
+          {/* Below @2xl the list shows job cards instead of the wide table. */}
+          <ul className="flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto @2xl:hidden">
+            {rows.map((job) => (
+              <li key={job.id}>
+                <JobCard
+                  job={job}
+                  resources={resources}
+                  onOpen={onOpen}
+                  compact
+                  locale={locale}
+                  currency={currency}
+                  labels={card}
+                />
+              </li>
+            ))}
+            {!rows.length && (
+              <li className="rounded-xl border px-3 py-10 text-center text-sm text-muted-foreground">
+                {labels.empty}
+              </li>
+            )}
+          </ul>
+          <div className="hidden min-h-0 flex-1 overflow-auto rounded-xl border @2xl:block">
+            <table className="w-full min-w-[56rem] text-sm">
+              <thead className="sticky top-0 bg-muted/80 text-left text-xs text-muted-foreground backdrop-blur">
                 <tr>
-                  <td
-                    colSpan={7}
-                    className="px-3 py-10 text-center text-muted-foreground"
-                  >
-                    {labels.empty}
-                  </td>
+                  <th className="px-3 py-2 font-medium">{labels.number}</th>
+                  <th className="px-3 py-2 font-medium">{labels.title}</th>
+                  <th className="px-3 py-2 font-medium">{labels.status}</th>
+                  <th className="px-3 py-2 font-medium">{labels.priority}</th>
+                  <th className="px-3 py-2 font-medium">{labels.team}</th>
+                  <th className="px-3 py-2 font-medium">{labels.due}</th>
+                  <th className="w-48 px-3 py-2 font-medium">
+                    {labels.budget}
+                  </th>
                 </tr>
-              )}
-            </tbody>
-          </table>
-        </div>
+              </thead>
+              <tbody>
+                {rows.map((job) => (
+                  <tr key={job.id} className="border-t hover:bg-muted/40">
+                    <td className="px-3 py-2 font-mono text-xs text-muted-foreground">
+                      {job.number}
+                    </td>
+                    <td className="px-3 py-2">
+                      {onOpen ? (
+                        <button
+                          type="button"
+                          className="text-left font-medium hover:underline focus-visible:underline focus-visible:outline-none"
+                          onClick={() => onOpen(job)}
+                        >
+                          {job.title}
+                        </button>
+                      ) : (
+                        <span className="font-medium">{job.title}</span>
+                      )}
+                      <div className="flex items-center gap-2 text-xs text-muted-foreground">
+                        {job.customer.name}
+                        <TradeTag trade={job.trade} labels={card.trades} />
+                      </div>
+                    </td>
+                    <td className="px-3 py-2">
+                      <JobStatusBadge
+                        status={job.status}
+                        labels={card.status}
+                      />
+                    </td>
+                    <td className="px-3 py-2">
+                      <JobPriorityIcon
+                        priority={job.priority}
+                        labels={card.priority}
+                        showLabel
+                      />
+                    </td>
+                    <td className="px-3 py-2">
+                      <AssigneeStack
+                        ids={job.assignees}
+                        resources={resources}
+                        emptyLabel={labels.unassigned}
+                      />
+                    </td>
+                    <td className="px-3 py-2 whitespace-nowrap text-muted-foreground tabular-nums">
+                      {job.due ? formatDay(job.due, locale) : "—"}
+                    </td>
+                    <td className="px-3 py-2">
+                      {job.budget ? (
+                        <BudgetBar
+                          budget={job.budget}
+                          actual={job.actual ?? 0}
+                          locale={locale}
+                          currency={currency}
+                          labels={card}
+                        />
+                      ) : (
+                        <span className="text-muted-foreground">
+                          {money(0, locale, currency)}
+                        </span>
+                      )}
+                    </td>
+                  </tr>
+                ))}
+                {!rows.length && (
+                  <tr>
+                    <td
+                      colSpan={7}
+                      className="px-3 py-10 text-center text-muted-foreground"
+                    >
+                      {labels.empty}
+                    </td>
+                  </tr>
+                )}
+              </tbody>
+            </table>
+          </div>
+        </>
       )}
       {view === "list" && visible.length > pageSize && (
         <div className="flex items-center justify-end gap-2 text-xs text-muted-foreground">

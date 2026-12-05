@@ -149,12 +149,15 @@ function Splitter({
   min,
   max,
   label,
+  className = "md:block",
 }: {
   value: number
   onChange: (value: number) => void
   min: number
   max: number
   label: string
+  /** The breakpoint at which the handle shows. */
+  className?: string
 }) {
   const start = React.useRef<{ x: number; value: number } | null>(null)
   const clamp = (v: number) => Math.max(min, Math.min(max, v))
@@ -182,7 +185,10 @@ function Splitter({
         else return
         event.preventDefault()
       }}
-      className="relative hidden w-px shrink-0 cursor-col-resize bg-border outline-none after:absolute after:inset-y-0 after:-left-1.5 after:w-3 hover:bg-primary/50 focus-visible:bg-primary md:block"
+      className={cn(
+        "relative hidden w-px shrink-0 cursor-col-resize bg-border outline-none after:absolute after:inset-y-0 after:-left-1.5 after:w-3 hover:bg-primary/50 focus-visible:bg-primary",
+        className
+      )}
     />
   )
 }
@@ -732,14 +738,14 @@ export function MailApp({
         <Button
           variant="ghost"
           size="icon-sm"
-          className="md:hidden"
+          className="lg:hidden"
           aria-label="Open mailboxes"
           onClick={() => setNavOpen(true)}
         >
           <MenuIcon />
         </Button>
         <span
-          className="hidden items-center gap-2 font-semibold md:flex"
+          className="hidden items-center gap-2 font-semibold lg:flex"
           style={{ width: widths.nav - 16 }}
         >
           <MailIcon className="size-5" /> Mail
@@ -771,13 +777,14 @@ export function MailApp({
       </header>
       <div className="flex min-h-0 flex-1">
         <aside
-          className="hidden shrink-0 flex-col p-3 md:flex"
+          className="hidden shrink-0 flex-col p-3 lg:flex"
           style={{ width: widths.nav }}
         >
           {nav}
         </aside>
         <Splitter
           label="Resize mailboxes"
+          className="lg:block"
           value={widths.nav}
           min={200}
           max={360}
@@ -792,7 +799,8 @@ export function MailApp({
           )}
           style={{ ["--list-w" as string]: `${widths.list}px` }}
         >
-          <div className="flex min-h-0 flex-1 flex-col md:w-[var(--list-w)]">
+          {/* Tablets: the mailboxes move into the sheet and the list gives way to the reading pane. */}
+          <div className="flex min-h-0 flex-1 flex-col md:w-[min(var(--list-w),42vw)] lg:w-[min(var(--list-w),34vw)] xl:w-[var(--list-w)]">
             {query.parsed ? (
               <p className="border-b bg-muted/40 px-4 py-1.5 text-xs text-muted-foreground">
                 {visible.length} results for{" "}

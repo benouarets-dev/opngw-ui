@@ -4,6 +4,7 @@ import {
   ArrowLeftIcon,
   ClockIcon,
   GlobeIcon,
+  InfoIcon,
   MapPinIcon,
   MonitorIcon,
   TicketIcon,
@@ -21,6 +22,13 @@ import {
 import { UserAvatar } from "@/components/opngw/user-avatar"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
+import {
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet"
 import { cn } from "@/lib/utils"
 
 /** What the console knows about a visitor. */
@@ -293,195 +301,229 @@ export function LiveChatConsole({
   }))
   const [openedAt] = React.useState(() => Date.now())
   const nowMs = now ? new Date(now).getTime() : openedAt
+  // The panes follow the console's own width (container queries), not the viewport: the list
+  // and the chat stack below @2xl, the visitor panel opens as a sheet below @5xl.
   return (
     <div
       data-slot="live-chat-console"
       className={cn(
-        "grid h-[36rem] overflow-hidden rounded-xl border bg-background md:grid-cols-[16rem_1fr] xl:grid-cols-[16rem_1fr_17rem]",
+        "@container h-[36rem] overflow-hidden rounded-xl border bg-background",
         className
       )}
     >
-      <nav
-        aria-label={labels.conversations}
-        className={cn(
-          "flex min-h-0 flex-col overflow-y-auto border-r",
-          showChat && current && "hidden md:flex"
-        )}
-      >
-        {groups.map(({ status, list }) => (
-          <section key={status}>
-            <h3 className="sticky top-0 z-10 flex items-center justify-between bg-muted/80 px-3 py-1.5 text-xs font-medium text-muted-foreground backdrop-blur">
-              {labels[status]}
-              <span className="tabular-nums">{list.length}</span>
-            </h3>
-            {list.length === 0 && (
-              <p className="px-3 py-2 text-xs text-muted-foreground">
-                {labels.empty}
-              </p>
-            )}
-            <ul>
-              {list.map((c) => {
-                const last = c.messages[c.messages.length - 1]
-                const waited = Math.max(
-                  0,
-                  Math.round((nowMs - new Date(c.startedAt).getTime()) / 60000)
-                )
-                return (
-                  <li key={c.id}>
-                    <button
-                      type="button"
-                      aria-current={c.id === selectedId || undefined}
-                      onClick={() => select(c.id)}
-                      className={cn(
-                        "flex w-full gap-2 border-b px-3 py-2.5 text-left hover:bg-muted/60",
-                        c.id === selectedId && "bg-muted"
-                      )}
-                    >
-                      <span className="relative">
-                        <UserAvatar
-                          name={c.visitor.name}
-                          email={c.visitor.email}
-                          className="size-8 rounded-full"
-                        />
-                        {status !== "ended" && (
-                          <span
-                            aria-hidden
-                            className={cn(
-                              "absolute -right-0.5 -bottom-0.5 size-2.5 rounded-full ring-2 ring-background",
-                              status === "waiting" ? "bg-warning" : "bg-success"
-                            )}
+      <div className="grid h-full @2xl:grid-cols-[16rem_1fr] @5xl:grid-cols-[16rem_1fr_17rem]">
+        <nav
+          aria-label={labels.conversations}
+          className={cn(
+            "flex min-h-0 flex-col overflow-y-auto border-r",
+            showChat && current && "hidden @2xl:flex"
+          )}
+        >
+          {groups.map(({ status, list }) => (
+            <section key={status}>
+              <h3 className="sticky top-0 z-10 flex items-center justify-between bg-muted/80 px-3 py-1.5 text-xs font-medium text-muted-foreground backdrop-blur">
+                {labels[status]}
+                <span className="tabular-nums">{list.length}</span>
+              </h3>
+              {list.length === 0 && (
+                <p className="px-3 py-2 text-xs text-muted-foreground">
+                  {labels.empty}
+                </p>
+              )}
+              <ul>
+                {list.map((c) => {
+                  const last = c.messages[c.messages.length - 1]
+                  const waited = Math.max(
+                    0,
+                    Math.round(
+                      (nowMs - new Date(c.startedAt).getTime()) / 60000
+                    )
+                  )
+                  return (
+                    <li key={c.id}>
+                      <button
+                        type="button"
+                        aria-current={c.id === selectedId || undefined}
+                        onClick={() => select(c.id)}
+                        className={cn(
+                          "flex w-full gap-2 border-b px-3 py-2.5 text-left hover:bg-muted/60",
+                          c.id === selectedId && "bg-muted"
+                        )}
+                      >
+                        <span className="relative">
+                          <UserAvatar
+                            name={c.visitor.name}
+                            email={c.visitor.email}
+                            className="size-8 rounded-full"
                           />
-                        )}
-                      </span>
-                      <span className="flex min-w-0 flex-1 flex-col">
-                        <span className="flex items-center justify-between gap-2">
-                          <span
-                            className={cn(
-                              "truncate text-sm",
-                              c.unread ? "font-semibold" : "font-medium"
-                            )}
-                          >
-                            {c.visitor.name}
-                          </span>
-                          {c.unread ? (
-                            <span className="rounded-full bg-primary px-1.5 text-xs text-primary-foreground tabular-nums">
-                              {c.unread}
+                          {status !== "ended" && (
+                            <span
+                              aria-hidden
+                              className={cn(
+                                "absolute -right-0.5 -bottom-0.5 size-2.5 rounded-full ring-2 ring-background",
+                                status === "waiting"
+                                  ? "bg-warning"
+                                  : "bg-success"
+                              )}
+                            />
+                          )}
+                        </span>
+                        <span className="flex min-w-0 flex-1 flex-col">
+                          <span className="flex items-center justify-between gap-2">
+                            <span
+                              className={cn(
+                                "truncate text-sm",
+                                c.unread ? "font-semibold" : "font-medium"
+                              )}
+                            >
+                              {c.visitor.name}
                             </span>
-                          ) : null}
-                        </span>
-                        <span className="truncate text-xs text-muted-foreground">
-                          {c.typing
-                            ? (chatLabels?.typing?.(c.visitor.name) ??
-                              LIVE_CHAT_WIDGET_LABELS.typing(c.visitor.name))
-                            : last?.text}
-                        </span>
-                        {status === "waiting" && (
-                          <span className="text-xs text-warning">
-                            {labels.waitingFor(waited)}
+                            {c.unread ? (
+                              <span className="rounded-full bg-primary px-1.5 text-xs text-primary-foreground tabular-nums">
+                                {c.unread}
+                              </span>
+                            ) : null}
                           </span>
-                        )}
-                      </span>
-                    </button>
-                  </li>
-                )
-              })}
-            </ul>
-          </section>
-        ))}
-      </nav>
-      {current ? (
-        <>
-          <section
-            aria-label={current.visitor.name}
-            className={cn(
-              "flex min-h-0 min-w-0 flex-col",
-              !showChat && "hidden md:flex"
-            )}
-          >
-            <header className="flex items-center gap-2 border-b px-3 py-2">
-              <Button
-                variant="ghost"
-                size="icon-sm"
-                className="md:hidden"
-                onClick={() => setShowChat(false)}
-              >
-                <ArrowLeftIcon />
-                <span className="sr-only">{labels.back}</span>
-              </Button>
-              <div className="flex min-w-0 flex-1 flex-col">
-                <span className="truncate font-medium">
-                  {current.visitor.name}
-                </span>
-                <span className="truncate text-xs text-muted-foreground">
-                  {current.visitor.currentPage ?? current.visitor.email}
-                </span>
-              </div>
-              {current.status === "waiting" && onAccept && (
-                <Button size="sm" onClick={() => onAccept(current.id)}>
-                  {labels.accept}
-                </Button>
+                          <span className="truncate text-xs text-muted-foreground">
+                            {c.typing
+                              ? (chatLabels?.typing?.(c.visitor.name) ??
+                                LIVE_CHAT_WIDGET_LABELS.typing(c.visitor.name))
+                              : last?.text}
+                          </span>
+                          {status === "waiting" && (
+                            <span className="text-xs text-warning">
+                              {labels.waitingFor(waited)}
+                            </span>
+                          )}
+                        </span>
+                      </button>
+                    </li>
+                  )
+                })}
+              </ul>
+            </section>
+          ))}
+        </nav>
+        {current ? (
+          <>
+            <section
+              aria-label={current.visitor.name}
+              className={cn(
+                "flex min-h-0 min-w-0 flex-col",
+                !showChat && "hidden @2xl:flex"
               )}
-              {onCreateTicket && (
+            >
+              <header className="flex items-center gap-2 border-b px-3 py-2">
                 <Button
-                  size="sm"
-                  variant="outline"
-                  onClick={() => onCreateTicket(current.id)}
-                >
-                  <TicketIcon />{" "}
-                  <span className="hidden sm:inline">
-                    {labels.createTicket}
-                  </span>
-                </Button>
-              )}
-              {current.status === "active" && onEnd && (
-                <Button
-                  size="sm"
                   variant="ghost"
-                  onClick={() => onEnd(current.id)}
+                  size="icon-sm"
+                  className="@2xl:hidden"
+                  onClick={() => setShowChat(false)}
                 >
-                  {labels.end}
+                  <ArrowLeftIcon />
+                  <span className="sr-only">{labels.back}</span>
                 </Button>
-              )}
-            </header>
-            <ChatMessages
-              messages={current.messages}
-              self="agent"
-              visitor={current.visitor}
-              typing={current.typing ? current.visitor.name : undefined}
-              locale={locale}
-              labels={chatLabels}
-              className="min-h-0 flex-1"
-            />
-            {current.status !== "ended" && (
-              <div className="flex flex-col">
-                {toolbar && (
-                  <div className="flex items-center gap-1 border-t px-2 pt-1">
-                    {toolbar}
-                  </div>
+                <div className="flex min-w-0 flex-1 flex-col">
+                  <span className="truncate font-medium">
+                    {current.visitor.name}
+                  </span>
+                  <span className="truncate text-xs text-muted-foreground">
+                    {current.visitor.currentPage ?? current.visitor.email}
+                  </span>
+                </div>
+                {current.status === "waiting" && onAccept && (
+                  <Button size="sm" onClick={() => onAccept(current.id)}>
+                    {labels.accept}
+                  </Button>
                 )}
-                <ChatInput
-                  onSend={(text, files) => onSend(current.id, text, files)}
-                  onTyping={onTyping ? () => onTyping(current.id) : undefined}
-                  disabled={current.status === "waiting"}
-                  labels={chatLabels}
-                  className={toolbar ? "border-t-0" : undefined}
-                />
-              </div>
-            )}
-          </section>
-          <VisitorInfo
-            visitor={current.visitor}
-            locale={locale}
-            labels={custom}
-            className="hidden border-l xl:flex"
-          />
-        </>
-      ) : (
-        <div className="hidden items-center justify-center text-sm text-muted-foreground md:flex">
-          <UserRoundIcon aria-hidden className="mr-2 size-4" />
-          {labels.pick}
-        </div>
-      )}
+                {onCreateTicket && (
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    onClick={() => onCreateTicket(current.id)}
+                  >
+                    <TicketIcon />{" "}
+                    <span className="sr-only @lg:not-sr-only">
+                      {labels.createTicket}
+                    </span>
+                  </Button>
+                )}
+                {current.status === "active" && onEnd && (
+                  <Button
+                    size="sm"
+                    variant="ghost"
+                    onClick={() => onEnd(current.id)}
+                  >
+                    {labels.end}
+                  </Button>
+                )}
+                <Sheet>
+                  <SheetTrigger
+                    render={
+                      <Button
+                        variant="ghost"
+                        size="icon-sm"
+                        aria-label={labels.visitor}
+                        title={labels.visitor}
+                        className="@5xl:hidden"
+                      />
+                    }
+                  >
+                    <InfoIcon />
+                  </SheetTrigger>
+                  <SheetContent className="w-full gap-0 sm:max-w-sm">
+                    <SheetHeader className="border-b">
+                      <SheetTitle>{current.visitor.name}</SheetTitle>
+                    </SheetHeader>
+                    <VisitorInfo
+                      visitor={current.visitor}
+                      locale={locale}
+                      labels={custom}
+                      className="min-h-0 flex-1"
+                    />
+                  </SheetContent>
+                </Sheet>
+              </header>
+              <ChatMessages
+                messages={current.messages}
+                self="agent"
+                visitor={current.visitor}
+                typing={current.typing ? current.visitor.name : undefined}
+                locale={locale}
+                labels={chatLabels}
+                className="min-h-0 flex-1"
+              />
+              {current.status !== "ended" && (
+                <div className="flex flex-col">
+                  {toolbar && (
+                    <div className="flex items-center gap-1 border-t px-2 pt-1">
+                      {toolbar}
+                    </div>
+                  )}
+                  <ChatInput
+                    onSend={(text, files) => onSend(current.id, text, files)}
+                    onTyping={onTyping ? () => onTyping(current.id) : undefined}
+                    disabled={current.status === "waiting"}
+                    labels={chatLabels}
+                    className={toolbar ? "border-t-0" : undefined}
+                  />
+                </div>
+              )}
+            </section>
+            <VisitorInfo
+              visitor={current.visitor}
+              locale={locale}
+              labels={custom}
+              className="hidden border-l @5xl:flex"
+            />
+          </>
+        ) : (
+          <div className="hidden items-center justify-center text-sm text-muted-foreground @2xl:flex">
+            <UserRoundIcon aria-hidden className="mr-2 size-4" />
+            {labels.pick}
+          </div>
+        )}
+      </div>
     </div>
   )
 }

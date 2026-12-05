@@ -200,7 +200,7 @@ export function InlineEdit({
         {!disabled && state === "idle" && (
           <PencilIcon
             aria-hidden
-            className="size-3.5 shrink-0 text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100"
+            className="size-3.5 shrink-0 text-muted-foreground transition-opacity group-hover:opacity-100 pointer-fine:opacity-0"
           />
         )}
         <span role="status" className="text-xs text-success empty:hidden">

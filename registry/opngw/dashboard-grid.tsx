@@ -16,11 +16,14 @@ export type WidgetSize = "s" | "m" | "l" | "xl"
 
 export const WIDGET_SIZES: WidgetSize[] = ["s", "m", "l", "xl"]
 
-/** Column span of each size in the 12-column grid: phones 12, tablets 6 or 12, desktops 3–12. */
+/**
+ * Column span of each size in the 12-column grid, by the grid's own width (a container query, so
+ * a dashboard beside a sidebar gets fewer columns): narrow 12, from 42rem 6 or 12, from 56rem 3–12.
+ */
 const SPAN: Record<WidgetSize, string> = {
-  s: "col-span-12 md:col-span-6 lg:col-span-3",
-  m: "col-span-12 md:col-span-6 lg:col-span-4",
-  l: "col-span-12 md:col-span-6 lg:col-span-6",
+  s: "col-span-12 @2xl/grid:col-span-6 @4xl/grid:col-span-3",
+  m: "col-span-12 @2xl/grid:col-span-6 @4xl/grid:col-span-4",
+  l: "col-span-12 @2xl/grid:col-span-6 @4xl/grid:col-span-6",
   xl: "col-span-12",
 }
 
@@ -173,7 +176,7 @@ export function DashboardGrid({
       data-editing={editing || undefined}
       role="list"
       aria-label={labels.label}
-      className={cn("grid grid-cols-12 gap-4", className)}
+      className={cn("@container/grid grid grid-cols-12 gap-4", className)}
       onDragOver={(event) => {
         if (dragged) event.preventDefault()
       }}
@@ -317,7 +320,7 @@ export function DashboardGrid({
       {editing && addSlot && (
         <div
           role="listitem"
-          className="col-span-12 flex min-h-32 items-center justify-center rounded-xl border border-dashed p-4 md:col-span-6 lg:col-span-4"
+          className="col-span-12 flex min-h-32 items-center justify-center rounded-xl border border-dashed p-4 @2xl/grid:col-span-6 @4xl/grid:col-span-4"
         >
           {addSlot}
         </div>

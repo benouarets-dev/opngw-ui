@@ -207,6 +207,8 @@ export interface LeadScoringLabels {
   points: string
   /** `{name}`. */
   actions: string
+  /** The header of the actions column. */
+  actionsColumn: string
   markMql: string
   markSql: string
   disqualify: string
@@ -276,6 +278,7 @@ export const LEAD_SCORING_LABELS: LeadScoringLabels = {
   noRules: "No rule matched.",
   points: "{points} pts",
   actions: "Actions for {name}",
+  actionsColumn: "Actions",
   markMql: "Mark as MQL",
   markSql: "Mark as SQL",
   disqualify: "Disqualify",
@@ -503,7 +506,7 @@ export function LeadList({
           )}
         </div>
       )}
-      <div className="overflow-x-auto rounded-xl border bg-card">
+      <div className="relative overflow-x-auto rounded-xl border bg-card">
         <table className="w-full text-sm">
           <thead className="border-b text-xs text-muted-foreground">
             <tr>
@@ -541,7 +544,7 @@ export function LeadList({
                 {labels.lastActivity}
               </th>
               <th scope="col" className="w-10 px-2 py-2">
-                <span className="sr-only">{labels.actions}</span>
+                <span className="sr-only">{labels.actionsColumn}</span>
               </th>
             </tr>
           </thead>

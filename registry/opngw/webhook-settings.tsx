@@ -356,7 +356,7 @@ export function WebhookSettings({
                         type="button"
                         aria-expanded={isOpen}
                         onClick={() => setOpen(isOpen ? null : d.id)}
-                        className="flex min-w-0 flex-1 items-center gap-3 rounded text-left outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                        className="flex min-w-0 flex-1 flex-wrap items-center gap-x-3 gap-y-1 rounded text-left outline-none focus-visible:ring-2 focus-visible:ring-ring"
                       >
                         <ChevronRightIcon
                           className={cn(

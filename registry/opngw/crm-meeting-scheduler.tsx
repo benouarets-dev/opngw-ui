@@ -851,7 +851,7 @@ export function AvailabilitySettings({
         </div>
       )}
       {sections.includes("weekly") && (
-        <fieldset className="flex flex-col gap-1 rounded-xl border bg-card p-3">
+        <fieldset className="flex min-w-0 flex-col gap-1 rounded-xl border bg-card p-3">
           <legend className="px-1 text-sm font-semibold">
             {labels.weekly}
           </legend>
@@ -872,14 +872,14 @@ export function AvailabilitySettings({
                   />
                   {labels.weekdays[day]}
                 </label>
-                <div className="flex flex-1 flex-col gap-1.5">
+                <div className="flex min-w-0 flex-1 flex-col gap-1.5">
                   {!on && (
                     <span className="pt-1 text-sm text-muted-foreground">
                       {labels.unavailable}
                     </span>
                   )}
                   {ranges.map((r, i) => (
-                    <div key={i} className="flex items-center gap-1.5">
+                    <div key={i} className="flex min-w-0 items-center gap-1.5">
                       <Input
                         type="time"
                         aria-label={`${labels.weekdays[day]} ${labels.from}`}
@@ -893,7 +893,7 @@ export function AvailabilitySettings({
                             )
                           )
                         }
-                        className="h-8 w-28"
+                        className="h-8 w-28 min-w-0 shrink"
                       />
                       <span className="text-muted-foreground">–</span>
                       <Input
@@ -909,7 +909,7 @@ export function AvailabilitySettings({
                             )
                           )
                         }
-                        className="h-8 w-28"
+                        className="h-8 w-28 min-w-0 shrink"
                       />
                       <Button
                         variant="ghost"
@@ -958,7 +958,7 @@ export function AvailabilitySettings({
         </fieldset>
       )}
       {sections.includes("durations") && (
-        <fieldset className="flex flex-col gap-2">
+        <fieldset className="flex min-w-0 flex-col gap-2">
           <legend className="mb-2 text-sm font-semibold">
             {labels.durations}
           </legend>
@@ -991,7 +991,7 @@ export function AvailabilitySettings({
         </fieldset>
       )}
       {sections.includes("rules") && (
-        <fieldset className="grid gap-3 rounded-xl border bg-card p-3 sm:grid-cols-2">
+        <fieldset className="grid min-w-0 gap-3 rounded-xl border bg-card p-3 sm:grid-cols-2">
           <legend className="px-1 text-sm font-semibold">{labels.rules}</legend>
           <label className="flex flex-col gap-1.5 text-sm">
             {labels.buffer}

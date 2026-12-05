@@ -726,7 +726,7 @@ export function WafRules({
       data-slot="waf-rules"
       value={tab}
       onValueChange={(v) => setTab(String(v))}
-      className={className}
+      className={cn("@container/waf", className)}
     >
       <UnderlineTabsList>
         <UnderlineTabsTrigger value="sets">
@@ -777,10 +777,12 @@ export function WafRules({
                     <TableHeader>
                       <TableRow>
                         <TableHead>{labels.rule}</TableHead>
-                        <TableHead className="hidden sm:table-cell">
+                        <TableHead className="hidden @xl/waf:table-cell">
                           {labels.severity}
                         </TableHead>
-                        <TableHead className="w-48">{labels.hits}</TableHead>
+                        <TableHead className="w-28 @xl/waf:w-48">
+                          {labels.hits}
+                        </TableHead>
                         {onAddExclusion && (
                           <TableHead className="w-24">
                             <span className="sr-only">{labels.exclude}</span>
@@ -801,8 +803,14 @@ export function WafRules({
                             <div className="font-mono text-xs text-muted-foreground">
                               {r.id}
                             </div>
+                            <div className="mt-1 @xl/waf:hidden">
+                              <SeverityBadge
+                                severity={r.severity}
+                                labels={labels.severities}
+                              />
+                            </div>
                           </TableCell>
-                          <TableCell className="hidden sm:table-cell">
+                          <TableCell className="hidden @xl/waf:table-cell">
                             <SeverityBadge
                               severity={r.severity}
                               labels={labels.severities}
@@ -857,9 +865,13 @@ export function WafRules({
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>{labels.cve}</TableHead>
+                <TableHead className="hidden @xl/waf:table-cell">
+                  {labels.cve}
+                </TableHead>
                 <TableHead>{labels.name}</TableHead>
-                <TableHead>{labels.severity}</TableHead>
+                <TableHead className="hidden @xl/waf:table-cell">
+                  {labels.severity}
+                </TableHead>
                 <TableHead className="text-right">{labels.hits}</TableHead>
                 <TableHead className="w-20 text-right">
                   {labels.enabled}
@@ -872,9 +884,22 @@ export function WafRules({
                   key={p.id}
                   className={cn(!p.enabled && "text-muted-foreground")}
                 >
-                  <TableCell className="font-mono text-xs">{p.cve}</TableCell>
-                  <TableCell>{p.name}</TableCell>
-                  <TableCell>
+                  <TableCell className="hidden font-mono text-xs @xl/waf:table-cell">
+                    {p.cve}
+                  </TableCell>
+                  <TableCell className="whitespace-normal">
+                    <div>{p.name}</div>
+                    <div className="mt-1 flex flex-wrap items-center gap-2 @xl/waf:hidden">
+                      <span className="font-mono text-xs text-muted-foreground">
+                        {p.cve}
+                      </span>
+                      <SeverityBadge
+                        severity={p.severity}
+                        labels={labels.severities}
+                      />
+                    </div>
+                  </TableCell>
+                  <TableCell className="hidden @xl/waf:table-cell">
                     <SeverityBadge
                       severity={p.severity}
                       labels={labels.severities}
@@ -914,7 +939,9 @@ export function WafRules({
               <TableRow>
                 <TableHead>{labels.rule}</TableHead>
                 <TableHead>{labels.path}</TableHead>
-                <TableHead>{labels.location}</TableHead>
+                <TableHead className="hidden @xl/waf:table-cell">
+                  {labels.location}
+                </TableHead>
                 <TableHead className="hidden md:table-cell">
                   {labels.comment}
                 </TableHead>
@@ -944,8 +971,18 @@ export function WafRules({
                       {ruleName(x.ruleId)}
                     </div>
                   </TableCell>
-                  <TableCell className="font-mono text-xs">{x.path}</TableCell>
-                  <TableCell>
+                  <TableCell className="font-mono text-xs">
+                    {x.path}
+                    {x.location && (
+                      <Badge
+                        variant="outline"
+                        className="mt-1 flex w-fit font-mono @xl/waf:hidden"
+                      >
+                        {x.location}
+                      </Badge>
+                    )}
+                  </TableCell>
+                  <TableCell className="hidden @xl/waf:table-cell">
                     {x.location ? (
                       <Badge variant="outline" className="font-mono">
                         {x.location}

@@ -64,8 +64,8 @@ export function SecretValue({
   return (
     <Alert data-slot="secret-value" className={className}>
       <KeyRoundIcon />
-      <AlertTitle>{title ?? labels.title}</AlertTitle>
-      <AlertDescription className="flex flex-col gap-2">
+      <AlertTitle className="min-w-0">{title ?? labels.title}</AlertTitle>
+      <AlertDescription className="flex min-w-0 flex-col gap-2">
         <span>{description ?? labels.description}</span>
         <div className="flex items-start gap-1">
           <Code

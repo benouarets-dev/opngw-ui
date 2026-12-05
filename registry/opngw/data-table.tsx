@@ -32,7 +32,11 @@ export function DataTable({
   ...view
 }: Pick<
   React.ComponentProps<typeof DataTableView>,
-  "columnsLabel" | "showColumnsLabel" | "storageKey" | "linkAs"
+  | "columnsLabel"
+  | "showColumnsLabel"
+  | "storageKey"
+  | "linkAs"
+  | "stickyFirstColumn"
 > & {
   /** Names the table for its stored column visibility (defaults to the column ids). */
   id?: string
