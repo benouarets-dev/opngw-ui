@@ -10,6 +10,7 @@ import {
   listRowBackground,
   listRowInsets,
   padding,
+  scrollClipDisabled,
   scrollTargetBehavior,
   scrollTargetLayout,
 } from "@expo/ui/swift-ui/modifiers"
@@ -25,7 +26,7 @@ function Card({ item, width }: { item: CarouselItem; width: number }) {
       alignment="leading"
       spacing={6}
       modifiers={[
-        frame({ width, height: 128, alignment: "topLeading" }),
+        frame({ width, height: 104, alignment: "topLeading" }),
         padding({ all: 14 }),
         glassEffect({ glass: { variant: "regular", interactive: !!item.onPress }, shape: "roundedRectangle", cornerRadius: 22 }),
       ]}
@@ -69,11 +70,13 @@ export function Carousel({ items, itemWidth = 240, accessibilityLabel }: Carouse
         showsIndicators={false}
         modifiers={[
           scrollTargetBehavior("viewAligned"),
+          // Glass and its shadow reach past the cards: don't clip them at the scroll view's edge.
+          scrollClipDisabled(),
           ...row,
           ...(accessibilityLabel ? [a11yLabel(accessibilityLabel)] : []),
         ]}
       >
-        <HStack spacing={12} modifiers={[scrollTargetLayout(), padding({ vertical: 4 })]}>
+        <HStack spacing={12} modifiers={[scrollTargetLayout(), padding({ vertical: 6 })]}>
           {items.map((item) => (
             <Card key={item.key} item={item} width={itemWidth} />
           ))}
