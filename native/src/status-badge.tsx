@@ -9,6 +9,7 @@ export function StatusBadge({
   tone = "neutral",
   label = TONE_LABELS[tone],
   dot = true,
+  size = "regular",
   accessibilityLabel,
   testID,
 }: StatusBadgeProps) {
@@ -25,8 +26,8 @@ export function StatusBadge({
         flexDirection: "row",
         alignItems: "center",
         gap: 6,
-        paddingHorizontal: 8,
-        paddingVertical: 2,
+        paddingHorizontal: size === "small" ? 6 : 8,
+        paddingVertical: size === "small" ? 1 : 2,
         borderRadius: radius.full,
         backgroundColor: toneContainer(colors, tone),
       }}
@@ -34,7 +35,7 @@ export function StatusBadge({
       {dot ? (
         <View style={{ width: 6, height: 6, borderRadius: 3, backgroundColor: color }} />
       ) : null}
-      <Text style={{ color, fontSize: 12, fontWeight: "500" }}>{label}</Text>
+      <Text style={{ color, fontSize: size === "small" ? 10 : 12, fontWeight: "500" }}>{label}</Text>
     </View>
   )
 }

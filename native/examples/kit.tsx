@@ -4,6 +4,10 @@
 import { createContext, useContext, type ReactNode } from "react"
 
 import {
+  RadioGroup,
+  type RadioGroupProps,
+  Toast,
+  type ToastProps,
   DetailList,
   type DetailListProps,
   MenuButton,
@@ -78,6 +82,8 @@ type Component<P> = (props: P) => ReactNode
 
 /** Every component of the kit, in one platform's variant. */
 export type Kit = {
+  RadioGroup: <T extends string>(props: RadioGroupProps<T>) => ReactNode
+  Toast: Component<ToastProps>
   DetailList: Component<DetailListProps>
   MenuButton: Component<MenuButtonProps>
   Skeleton: Component<SkeletonProps>
@@ -116,6 +122,8 @@ export type Kit = {
 
 /** The components as "../src" resolves them (the platform's file in an app). */
 export const defaultKit: Kit = {
+  RadioGroup,
+  Toast,
   DetailList,
   MenuButton,
   Skeleton,
