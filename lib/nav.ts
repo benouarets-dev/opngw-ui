@@ -211,6 +211,7 @@ const NATIVE_GROUPS: { title: string; names: string[] }[] = [
       "legend",
       "timeline",
       "code-block",
+      "log-view",
       "avatar",
     ],
   },

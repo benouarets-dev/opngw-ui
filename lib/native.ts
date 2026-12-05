@@ -333,6 +333,15 @@ export const NATIVE_COMPONENTS: NativeComponent[] = [
     ios: "Circle dots with labels in a VStack or HStack",
     android: "Dots in a FlowRow",
   },
+  {
+    name: "log-view",
+    title: "Log view",
+    exports: ["LogView", "parseLog"],
+    description:
+      "Log lines with level label, time and selectable monospaced messages, a header with summary and share, search, a level filter and follow mode; parseLog splits raw text into lines.",
+    ios: "LazyVStack of log lines anchored to the newest line",
+    android: "LazyColumn of the same rows (newest first when following)",
+  },
 ]
 
 export function getNativeComponent(name: string) {
