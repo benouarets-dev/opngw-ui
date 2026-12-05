@@ -12,6 +12,8 @@ export type EmptyStateProps = {
   onAction?: () => void
   /** Fill the parent (e.g. a whole screen) and centre the content in it. */
   fill?: boolean
+  /** A small inline version (inside a section) instead of the screen-sized one. */
+  compact?: boolean
 }
 
 export const EMPTY_ICON: Icon = { sf: "tray", md: "inbox" }

@@ -52,11 +52,13 @@ This package is private and separate from the shadcn registry in this repository
 | `Toast`                      | Liquid Glass capsule near the bottom, fades in and out | `SnackbarHost` with a `Snackbar`                       |
 | `Sparkline`                  | Swift Charts line, area or bars without axes (`@expo/ui` `Chart`) | thin bottom-aligned bars                    |
 | `ShareButton`                | `ShareLink` on a glass capsule or circle               | tonal button opening the share sheet                   |
+| `Carousel`                   | glass cards in a horizontal `ScrollView` snapping with `viewAligned` | `HorizontalMultiBrowseCarousel` with cards  |
+| `StepIndicator`              | "Step n of m" over accent `Capsule` segments           | pill segments in the primary colour                    |
 
 Variants: `Button` takes `size` (`small`, `regular`, `large`: `controlSize` on iOS, M3 heights
 32/40/56 on Android) and `fullWidth`; `ListRow` takes `badge` (the list's `badge` on iOS, a
 Material `Badge` on Android); `StatusBadge` takes `size` (`small` for dense rows); `MetricTile` takes `trend` (a
-`Sparkline` under the figure); `ListRow` takes `avatar` (initials instead of the icon).
+`Sparkline` under the figure); `ListRow` takes `avatar` (initials instead of the icon); `EmptyState` takes `compact` (inline in a section).
 
 `examples/Gallery.tsx` renders all of them.
 

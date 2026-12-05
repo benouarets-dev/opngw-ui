@@ -24,6 +24,7 @@ export function EmptyState({
   actionLabel = "Create",
   onAction,
   fill,
+  compact,
 }: EmptyStateProps) {
   const { colors } = useTheme()
   return (
@@ -35,15 +36,15 @@ export function EmptyState({
         <Column
           horizontalAlignment="center"
           verticalArrangement={{ spacedBy: 12 }}
-          modifiers={[fillMaxWidth(), paddingAll(24)]}
+          modifiers={[fillMaxWidth(), paddingAll(compact ? 12 : 24)]}
         >
           <Box
             contentAlignment="center"
-            modifiers={[size(96, 96), clip(Shapes.Material.Cookie9Sided), background(colors.secondary)]}
+            modifiers={[size(compact ? 56 : 96, compact ? 56 : 96), clip(Shapes.Material.Cookie9Sided), background(colors.secondary)]}
           >
-            <ComposeSymbol icon={icon} size={40} color={colors.foreground} />
+            <ComposeSymbol icon={icon} size={compact ? 26 : 40} color={colors.foreground} />
           </Box>
-          <Text style={{ typography: "titleLarge", textAlign: "center" }} color={colors.foreground}>
+          <Text style={{ typography: compact ? "titleSmall" : "titleLarge", textAlign: "center" }} color={colors.foreground}>
             {title}
           </Text>
           {description ? (
