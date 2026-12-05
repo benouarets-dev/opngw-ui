@@ -97,6 +97,7 @@ export function ListRow({
   title,
   subtitle,
   value,
+  badge,
   valueColor,
   icon,
   iconColor,
@@ -173,6 +174,11 @@ export function ListRow({
           </Text>
         ) : null}
       </View>
+      {badge !== undefined && badge !== "" ? (
+        <View style={{ minWidth: 22, paddingHorizontal: 7, paddingVertical: 2, borderRadius: 11, backgroundColor: colors.muted, alignItems: "center" }}>
+          <Text style={{ fontSize: 13, fontWeight: "600", color: colors.mutedForeground }}>{String(badge)}</Text>
+        </View>
+      ) : null}
       {value ? (
         <Text style={{ fontSize: 15, color: valueColor ?? colors.mutedForeground }}>{value}</Text>
       ) : null}

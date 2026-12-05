@@ -53,6 +53,12 @@ import type * as DisclosureAndroid from "./disclosure.android"
 import type * as DisclosureIos from "./disclosure.ios"
 import type * as CodeBlockAndroid from "./code-block.android"
 import type * as CodeBlockIos from "./code-block.ios"
+import type * as MenuButtonAndroid from "./menu-button.android"
+import type * as MenuButtonIos from "./menu-button.ios"
+import type * as DetailListAndroid from "./detail-list.android"
+import type * as DetailListIos from "./detail-list.ios"
+import type * as SkeletonAndroid from "./skeleton.android"
+import type * as SkeletonIos from "./skeleton.ios"
 import type * as Fallback from "./index"
 
 type Same<A extends (...args: never[]) => unknown, B extends (...args: never[]) => unknown> =
@@ -124,4 +130,10 @@ export type Parity = [
   Check<Same<typeof DisclosureAndroid.Disclosure, typeof Fallback.Disclosure>>,
   Check<Same<typeof CodeBlockIos.CodeBlock, typeof Fallback.CodeBlock>>,
   Check<Same<typeof CodeBlockAndroid.CodeBlock, typeof Fallback.CodeBlock>>,
+  Check<Same<typeof MenuButtonIos.MenuButton, typeof Fallback.MenuButton>>,
+  Check<Same<typeof MenuButtonAndroid.MenuButton, typeof Fallback.MenuButton>>,
+  Check<Same<typeof DetailListIos.DetailList, typeof Fallback.DetailList>>,
+  Check<Same<typeof DetailListAndroid.DetailList, typeof Fallback.DetailList>>,
+  Check<Same<typeof SkeletonIos.Skeleton, typeof Fallback.Skeleton>>,
+  Check<Same<typeof SkeletonAndroid.Skeleton, typeof Fallback.Skeleton>>,
 ]

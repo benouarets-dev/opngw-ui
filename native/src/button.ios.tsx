@@ -5,6 +5,7 @@ import {
   controlSize,
   disabled as disabledModifier,
   foregroundStyle,
+  frame,
   tint,
 } from "@expo/ui/swift-ui/modifiers"
 
@@ -29,6 +30,8 @@ export function Button({
   icon,
   onPress,
   disabled,
+  size = "large",
+  fullWidth,
   accessibilityLabel,
   testID,
 }: ButtonProps) {
@@ -41,7 +44,7 @@ export function Button({
         ? [tint(system.blue)]
         : [foregroundStyle(system.label)]
   return (
-    <SwiftUIRoot hug>
+    <SwiftUIRoot hug={!fullWidth}>
       <SwiftButton
         label={label}
         systemImage={icon?.sf}
@@ -50,7 +53,8 @@ export function Button({
         testID={testID}
         modifiers={[
           buttonStyle(STYLE[variant]),
-          controlSize("large"),
+          controlSize(size),
+          ...(fullWidth ? [frame({ maxWidth: Infinity })] : []),
           ...color,
           disabledModifier(!!disabled),
           a11yLabel(accessibilityLabel ?? label),

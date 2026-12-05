@@ -12,6 +12,9 @@ type Range = "24h" | "7d" | "30d"
  */
 export default function Gallery({ backgroundColor }: { backgroundColor?: string } = {}) {
   const {
+    DetailList,
+    MenuButton,
+    Skeleton,
     CodeBlock,
     ConfirmDialog,
     Disclosure,
@@ -267,6 +270,29 @@ export default function Gallery({ backgroundColor }: { backgroundColor?: string 
         <Disclosure title="Advanced">
           <ListRow title="Keep-alive" value="60 s" />
         </Disclosure>
+      </ListSection>
+
+      <ListSection title="Details">
+        <DetailList
+          items={[
+            { label: "Commit", value: "4e1b9d2", mono: true },
+            { label: "Replicas", value: "3" },
+          ]}
+        />
+        <ListRow title="Inbox" badge={12} chevron />
+      </ListSection>
+
+      <MenuButton
+        label="Deploy"
+        onPrimaryAction={() => {}}
+        items={[
+          { label: "Deploy to staging", onPress: () => {} },
+          { label: "Roll back", destructive: true, onPress: () => {} },
+        ]}
+      />
+
+      <ListSection title="Loading">
+        <Skeleton rows={2} />
       </ListSection>
 
       <CodeBlock title="curl" code="curl -H 'authorization: Bearer …' https://api.example.com/v1/apps" />

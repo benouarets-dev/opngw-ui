@@ -45,6 +45,13 @@ This package is private and separate from the shadcn registry in this repository
 | `ConfirmDialog`              | `confirmationDialog` (action sheet; popover on iPad)   | `AlertDialog` with text buttons                        |
 | `Disclosure`                 | `DisclosureGroup`                                      | `ListItem` that expands with `AnimatedVisibility`      |
 | `CodeBlock`                  | selectable monospaced `Text`, horizontal scroll, `ShareLink` | tonal `Card`, monospaced `Text`, share `IconButton` |
+| `MenuButton`                 | SwiftUI `Menu` in the glass style (`onPrimaryAction`: split behaviour) | `OutlinedButton` with a `DropdownMenu` |
+| `DetailList`                 | `LabeledContent` rows (one list row each in a `ListScreen`) | label/value `Row`s                        |
+| `Skeleton`                   | sample rows with `redacted(.placeholder)`              | muted rounded bars                                     |
+
+Variants: `Button` takes `size` (`small`, `regular`, `large`: `controlSize` on iOS, M3 heights
+32/40/56 on Android) and `fullWidth`; `ListRow` takes `badge` (the list's `badge` on iOS, a
+Material `Badge` on Android).
 
 `examples/Gallery.tsx` renders all of them.
 

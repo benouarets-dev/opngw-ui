@@ -1,4 +1,5 @@
 import {
+  Badge,
   Box,
   Column,
   DropdownMenu,
@@ -147,6 +148,7 @@ export function ListRow({
   subtitle,
   value,
   valueColor,
+  badge,
   icon,
   iconColor,
   iconTile,
@@ -221,9 +223,14 @@ export function ListRow({
           )}
         </ListItem.LeadingContent>
       ) : null}
-      {value || chevron || hasSwitch ? (
+      {value || chevron || hasSwitch || badge !== undefined ? (
         <ListItem.TrailingContent>
           <Row horizontalArrangement={{ spacedBy: 8 }} verticalAlignment="center">
+            {badge !== undefined && badge !== "" ? (
+              <Badge containerColor={colors.primary} contentColor={colors.primaryForeground}>
+                <Text>{String(badge)}</Text>
+              </Badge>
+            ) : null}
             {value ? (
               <Text
                 style={{ typography: "labelLarge" }}

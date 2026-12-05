@@ -11,6 +11,8 @@ export function Button({
   icon,
   onPress,
   disabled,
+  size = "large",
+  fullWidth,
   accessibilityLabel,
   testID,
 }: ButtonProps) {
@@ -33,10 +35,11 @@ export function Button({
       style={({ pressed }) => ({
         flexDirection: "row",
         alignItems: "center",
-        alignSelf: "flex-start",
+        alignSelf: fullWidth ? "stretch" : "flex-start",
+        justifyContent: "center",
         gap: 8,
-        height: 44,
-        paddingHorizontal: 20,
+        height: { small: 32, regular: 38, large: 44 }[size],
+        paddingHorizontal: { small: 12, regular: 16, large: 20 }[size],
         borderRadius: radius.full,
         borderWidth: 1,
         borderColor: palette.border,
@@ -45,7 +48,7 @@ export function Button({
       })}
     >
       {icon ? <SymbolIcon icon={icon} size={18} color={palette.fg} /> : null}
-      <Text style={{ color: palette.fg, fontSize: 15, fontWeight: "600" }}>
+      <Text style={{ color: palette.fg, fontSize: size === "small" ? 13 : 15, fontWeight: "600" }}>
         {label}
       </Text>
     </Pressable>
