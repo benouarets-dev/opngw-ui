@@ -15,7 +15,7 @@ export default function SankeyChartSelect() {
       description={
         selected ? `Filtered by ${selected}` : "Click a node to filter"
       }
-      formatValue={(v) => `$${v}k`}
+      formatValue={(v) => `€${v}k`}
       selected={selected}
       onSelect={(k) => setSelected((s) => (s === k ? null : k))}
       nodes={[

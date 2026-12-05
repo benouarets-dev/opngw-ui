@@ -145,7 +145,7 @@ export function ProfilePage({
   ],
   now,
   readOnly = false,
-  locale = "en",
+  locale = "en-US",
   labels: custom,
   className,
 }: {

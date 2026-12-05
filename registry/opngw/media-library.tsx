@@ -236,7 +236,7 @@ export function MediaLibrary({
   defaultLayout = "grid",
   accept,
   presets = CROP_PRESETS,
-  locale = "en",
+  locale = "en-US",
   labels: custom,
   className,
 }: {
@@ -1182,7 +1182,7 @@ function CropEditor({
       <div className="flex items-center gap-3">
         <Label className="shrink-0">{labels.cropZoom}</Label>
         <Slider
-          locale={locale ?? "en-US"}
+          locale="en-US"
           aria-label={labels.cropZoom}
           min={20}
           max={100}

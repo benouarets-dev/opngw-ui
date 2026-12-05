@@ -249,7 +249,7 @@ export function formatPropertyValue(
   value: unknown,
   {
     locale = "en-US",
-    currency = "USD",
+    currency = "EUR",
     users = [],
     relations = [],
     yes = "Yes",
@@ -319,7 +319,7 @@ export function CrmPropertiesPanel({
   defaultHideEmpty = false,
   title,
   locale = "en-US",
-  currency = "USD",
+  currency = "EUR",
   defaultCountry = "DE",
   labels: custom,
   className,

@@ -33,7 +33,7 @@ export function MoneyInput({
   defaultValue = null,
   onValueChange,
   locale = "en-US",
-  currency = "USD",
+  currency = "EUR",
   min,
   max,
   name,

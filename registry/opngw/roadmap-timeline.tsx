@@ -74,7 +74,7 @@ export function RoadmapTimeline({
   today,
   unit = "month",
   columnWidth = unit === "month" ? 120 : 200,
-  locale = "en",
+  locale = "en-US",
   labels: custom,
   linkAs: LinkAs = "a",
   className,

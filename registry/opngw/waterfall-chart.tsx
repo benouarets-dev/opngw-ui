@@ -111,7 +111,7 @@ export function WaterfallChart({
   action,
   footer,
   steps,
-  locale = "en",
+  locale = "en-US",
   formatValue,
   height = 288,
   showValues = true,

@@ -238,7 +238,7 @@ export function EventCalendar({
   onDateChange,
   now: nowProp,
   weekStartsOn,
-  locale = "en",
+  locale = "en-US",
   dayStartHour = 7,
   onEventClick,
   onSlotClick,

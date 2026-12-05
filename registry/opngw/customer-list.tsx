@@ -173,7 +173,7 @@ export function CustomerList({
   pageSize = 10,
   linkAs: LinkAs = "a",
   locale = "en-US",
-  currency = "USD",
+  currency = "EUR",
   labels: custom,
   className,
 }: MoneyFormat & {

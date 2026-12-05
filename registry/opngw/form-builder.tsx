@@ -279,7 +279,7 @@ export function FormBuilder({
   submissions: submissionsProp,
   defaultSubmissions = [],
   onSubmissionsChange,
-  locale = "en",
+  locale = "en-US",
   labels: custom,
   className,
 }: {

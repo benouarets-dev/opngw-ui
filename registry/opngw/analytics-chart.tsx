@@ -173,7 +173,7 @@ export function AnalyticsChart({
   view: viewProp,
   defaultView = "chart",
   onViewChange,
-  locale = "en",
+  locale = "en-US",
   timeZone,
   labels: custom,
   className,

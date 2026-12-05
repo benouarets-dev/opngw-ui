@@ -30,7 +30,7 @@ export default function UserMenuDemo() {
               { value: "en", label: "English", flag: "🇬🇧" },
               { value: "de", label: "Deutsch", flag: "🇩🇪" },
             ]}
-            locale="en"
+            locale="en-US"
             onLocaleChange={() => {}}
             actions={[
               {

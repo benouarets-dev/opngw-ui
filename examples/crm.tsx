@@ -64,7 +64,7 @@ import type {
 export const TODAY = "2026-11-20"
 export const NOW = "2026-11-20T09:30:00Z"
 export const LOCALE = "en-US"
-export const CURRENCY = "USD"
+export const CURRENCY = "EUR"
 
 // A small seeded PRNG (mulberry32), so every run builds the same world.
 function prng(seed: number) {

@@ -106,7 +106,7 @@ export function BoxPlot({
   showMean = false,
   showOutliers = true,
   colorBy = "single",
-  locale = "en",
+  locale = "en-US",
   formatValue,
   bare,
   labels: custom,

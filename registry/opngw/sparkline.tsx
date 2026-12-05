@@ -40,7 +40,7 @@ export function Sparkline({
   max: fixedMax,
   showLast = true,
   format: formatProp,
-  locale = "en",
+  locale = "en-US",
   labels: custom,
   className,
 }: {

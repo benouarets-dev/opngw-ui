@@ -319,7 +319,7 @@ export function AnnotatedTimeChart({
   formatValue: formatValueProp,
   height = 260,
   showList = true,
-  locale = "en",
+  locale = "en-US",
   labels: custom,
   className,
 }: {

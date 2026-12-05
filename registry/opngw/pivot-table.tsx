@@ -169,7 +169,7 @@ export function PivotTable({
   heatColor = "var(--chart-1)",
   onExportCsv,
   onCellClick,
-  locale = "en",
+  locale = "en-US",
   labels: custom,
   className,
 }: {

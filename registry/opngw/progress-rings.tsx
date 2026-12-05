@@ -112,7 +112,7 @@ export function ProgressRings({
   goals,
   variant = "grid",
   size = 96,
-  locale = "en",
+  locale = "en-US",
   formatValue,
   bare,
   labels: custom,

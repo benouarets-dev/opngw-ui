@@ -100,7 +100,7 @@ export function UsageBilling({
   invoices = [],
   onChoosePlan,
   onUpdatePayment,
-  locale = "en",
+  locale = "en-US",
   linkAs: LinkAs = "a",
   labels: custom,
   className,
@@ -117,7 +117,7 @@ export function UsageBilling({
   usage: UsageItem[]
   /** e.g. "Dec 1 – Dec 31". */
   period?: React.ReactNode
-  /** Formatted, e.g. "$212.40". */
+  /** Formatted, e.g. "€212.40". */
   estimate?: string
   /** The payment card; the block is hidden without it. */
   card?: { brand: string; last4: string; exp: string }

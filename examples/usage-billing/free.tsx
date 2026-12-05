@@ -12,7 +12,7 @@ export default function UsageBillingFree() {
       plans={plans}
       currentPlan="hobby"
       usage={usage.slice(0, 2)}
-      estimate="$0.00"
+      estimate="€0.00"
       onChoosePlan={() => {}}
     />
   )

@@ -93,7 +93,7 @@ function SaasWidgets() {
           data={rows}
           categoryKey="month"
           series={shown}
-          formatValue={(v) => `$${v}k`}
+          formatValue={(v) => `€${v}k`}
           selected={selectedMonth}
           onSelect={(m) => toggle("month", m)}
           action={

@@ -13,7 +13,7 @@ export default function SmallMultiplesBars() {
       kind="bar"
       columns={4}
       x={MONTHS}
-      formatValue={(v) => `$${v}k`}
+      formatValue={(v) => `€${v}k`}
       panels={(["starter", "pro", "business", "enterprise"] as const).map(
         (k) => ({
           key: k,

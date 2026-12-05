@@ -191,7 +191,7 @@ export function WhatsNewDialog({
   variant = "carousel",
   title,
   allHref,
-  locale = "en",
+  locale = "en-US",
   linkAs: LinkAs = "a",
   labels: custom,
   className,

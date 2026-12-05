@@ -129,7 +129,7 @@ export function CustomerDetail({
   orderHref,
   now = () => new Date().toISOString(),
   locale = "en-US",
-  currency = "USD",
+  currency = "EUR",
   labels: custom,
   className,
 }: MoneyFormat & {

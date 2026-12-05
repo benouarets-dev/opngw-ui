@@ -273,7 +273,7 @@ export function StatusIncidents({
   incidents,
   components = [],
   title,
-  locale = "en",
+  locale = "en-US",
   labels: custom,
   className,
 }: {
@@ -372,7 +372,7 @@ export function StatusPage({
   updatedAt,
   showUptime = true,
   loading = false,
-  locale = "en",
+  locale = "en-US",
   labels: custom,
   className,
 }: {

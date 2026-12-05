@@ -218,7 +218,7 @@ export function ReturnsManager({
   onPrintLabel,
   restockingFeePercent = 0,
   locale = "en-US",
-  currency = "USD",
+  currency = "EUR",
   labels: custom,
   className,
 }: MoneyFormat & {

@@ -68,7 +68,7 @@ function makeDate(year: number, month: number, day: number) {
  */
 export function parseDateInput(
   text: string,
-  locale = "en",
+  locale = "en-US",
   today: string = toIsoDate(new Date())
 ): string | undefined {
   const value = text.trim().toLowerCase()
@@ -134,7 +134,7 @@ export function DatePicker({
   max,
   disabledDays,
   weekStartsOn,
-  locale = "en",
+  locale = "en-US",
   today: todayProp,
   required,
   disabled,

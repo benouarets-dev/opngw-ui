@@ -88,7 +88,7 @@ export function KpiForecast({
   value: valueProp,
   variant = "chart",
   lowerIsBetter = false,
-  locale = "en",
+  locale = "en-US",
   formatValue,
   height = 200,
   bare,

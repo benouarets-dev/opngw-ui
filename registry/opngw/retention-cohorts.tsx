@@ -73,7 +73,7 @@ export function RetentionCohorts({
   onPeriodChange,
   periods = 8,
   defaultMode = "percent",
-  locale = "en",
+  locale = "en-US",
   timeZone,
   labels: custom,
   className,

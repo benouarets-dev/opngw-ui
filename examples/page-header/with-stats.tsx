@@ -20,7 +20,7 @@ export default function PageHeaderWithStats() {
             value: "0.21 %",
             hint: "Below the 1 % budget",
           },
-          { label: "Spend (MTD)", value: "$184", hint: "of $250 limit" },
+          { label: "Spend (MTD)", value: "€184", hint: "of €250 limit" },
         ]}
       >
         <Button>New application</Button>

@@ -50,7 +50,7 @@ function FilteredChart({
           rows,
           fields: [
             { key: dimension, label: title, role: "dimension" },
-            { key: "revenue", label: "Revenue", role: "measure", unit: "USD" },
+            { key: "revenue", label: "Revenue", role: "measure", unit: "EUR" },
           ],
         },
       ]}

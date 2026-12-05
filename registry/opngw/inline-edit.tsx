@@ -55,7 +55,7 @@ export function InlineEdit({
   disabled: disabledProp = false,
   readOnly = false,
   variant = "default",
-  locale = "en",
+  locale = "en-US",
   labels: custom,
   className,
 }: {

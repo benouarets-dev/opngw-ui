@@ -89,7 +89,7 @@ export function Changelog({
   searchable = true,
   subscribeHref,
   variant = "timeline",
-  locale = "en",
+  locale = "en-US",
   loading = false,
   linkAs: LinkAs = "a",
   labels: custom,

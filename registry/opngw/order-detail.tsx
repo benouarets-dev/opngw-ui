@@ -278,7 +278,7 @@ export function OrderDetail({
   user = "You",
   now = () => new Date().toISOString(),
   locale = "en-US",
-  currency = "USD",
+  currency = "EUR",
   labels: custom,
   className,
 }: MoneyFormat & {

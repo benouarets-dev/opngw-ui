@@ -187,7 +187,7 @@ export function SalesKpis({
   days = 90,
   metrics = ["wonRevenue", "winRate", "averageDeal", "cycle", "pipelineValue"],
   locale = "en-US",
-  currency = "USD",
+  currency = "EUR",
   labels: custom,
   className,
 }: Common & {
@@ -280,7 +280,7 @@ export function PipelineByStageWidget({
   defaultMode = "amount",
   toggle = true,
   locale = "en-US",
-  currency = "USD",
+  currency = "EUR",
   labels: custom,
   className,
 }: Common & {
@@ -472,7 +472,7 @@ export function LeaderboardWidget({
   defaultMetric = "won",
   limit = 8,
   locale = "en-US",
-  currency = "USD",
+  currency = "EUR",
   labels: custom,
   className,
 }: Common & {

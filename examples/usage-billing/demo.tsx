@@ -18,7 +18,7 @@ export default function UsageBillingDemo() {
       seats={{ used: 7, total: 10 }}
       usage={usage}
       period="Dec 1 – Dec 31"
-      estimate="$212.40"
+      estimate="€212.40"
       card={{ brand: "Visa", last4: "4242", exp: "08/28" }}
       invoices={invoices.map((i) => ({ ...i, href: "#" }))}
       onChoosePlan={(p) => setPlan(p)}

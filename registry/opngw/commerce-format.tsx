@@ -22,7 +22,7 @@ function numberFormat(key: string, make: () => Intl.NumberFormat) {
 }
 
 /** The number of minor units of a currency (2 for USD and EUR, 0 for JPY). */
-export function currencyDigits(currency = "USD") {
+export function currencyDigits(currency = "EUR") {
   return (
     numberFormat(
       `digits:${currency}`,
@@ -37,7 +37,7 @@ export function currencyDigits(currency = "USD") {
  */
 export function formatMoney(
   cents: number,
-  { locale = "en-US", currency = "USD" }: MoneyFormat = {},
+  { locale = "en-US", currency = "EUR" }: MoneyFormat = {},
   {
     compact = false,
     signed = false,
@@ -60,7 +60,7 @@ export function formatMoney(
 }
 
 /** Parses a typed amount ("12.50", "12,50", "1.299,00") into minor units, or `null`. */
-export function parseMoney(text: string, currency = "USD"): number | null {
+export function parseMoney(text: string, currency = "EUR"): number | null {
   const cleaned = text.replace(/[^\d.,-]/g, "")
   if (!cleaned) return null
   const lastSep = Math.max(cleaned.lastIndexOf("."), cleaned.lastIndexOf(","))

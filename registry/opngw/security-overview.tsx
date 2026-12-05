@@ -256,7 +256,7 @@ export function SecurityOverview({
   threat,
   formatX,
   action,
-  locale = "en",
+  locale = "en-US",
   loading = false,
   labels: custom,
   className,

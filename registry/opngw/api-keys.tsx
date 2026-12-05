@@ -151,7 +151,7 @@ export function ApiKeys({
   onRevoke,
   now,
   loading = false,
-  locale = "en",
+  locale = "en-US",
   labels: custom,
   className,
 }: {

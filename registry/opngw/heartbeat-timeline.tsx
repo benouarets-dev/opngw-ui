@@ -183,7 +183,7 @@ export function HeartbeatTimeline({
   from,
   to,
   now,
-  currency = "USD",
+  currency = "EUR",
   defaultView = "timeline",
   onRunSelect,
   locale,

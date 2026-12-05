@@ -15,7 +15,7 @@ export default function MultiBarChartPercent() {
       data={revenueByPlan}
       categoryKey="month"
       series={PLAN_SERIES}
-      formatValue={(v) => `$${v}k`}
+      formatValue={(v) => `€${v}k`}
     />
   )
 }

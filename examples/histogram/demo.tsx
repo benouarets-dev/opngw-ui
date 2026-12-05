@@ -13,7 +13,7 @@ export default function HistogramDemo() {
       description="400 orders, USD"
       values={orderValues}
       binChoices={[8, 12, 20]}
-      formatValue={(v) => `$${Math.round(v)}`}
+      formatValue={(v) => `€${Math.round(v)}`}
     />
   )
 }

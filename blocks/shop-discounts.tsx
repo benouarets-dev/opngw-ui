@@ -44,7 +44,7 @@ const INITIAL: (Discount & { used: number })[] = [
   {
     ...DEFAULT_DISCOUNT,
     method: "automatic",
-    code: "Free shipping over $75",
+    code: "Free shipping over €75",
     type: "free_shipping",
     minimum: "amount",
     minimumValue: 7500,

@@ -85,7 +85,7 @@ export function DecisionCountdown({
   createdAt,
   expiresAt,
   now,
-  locale = "en",
+  locale = "en-US",
   labels: custom,
 }: {
   createdAt?: number
@@ -477,7 +477,7 @@ export function DecisionTable({
   onSelectedChange,
   onDelete,
   empty,
-  locale = "en",
+  locale = "en-US",
   labels: custom,
 }: {
   decisions: SecurityDecision[]
@@ -720,7 +720,7 @@ export function DecisionList({
   pageSize = 25,
   now,
   initialNow,
-  locale = "en",
+  locale = "en-US",
   labels: custom,
   className,
 }: {

@@ -62,7 +62,7 @@ export function WorldMap({
   onSelect,
   selected = [],
   formatValue,
-  locale = "en",
+  locale = "en-US",
   labels: custom,
   className,
 }: {

@@ -218,7 +218,7 @@ export function ProductVariantsEditor({
   defaultPrice = 0,
   maxOptions = 3,
   locale = "en-US",
-  currency = "USD",
+  currency = "EUR",
   labels: custom,
   className,
 }: MoneyFormat & {

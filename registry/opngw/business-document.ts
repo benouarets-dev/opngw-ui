@@ -500,7 +500,7 @@ export interface BusinessDocument {
   language?: DocumentLanguage
   /** ISO 4217 code; amounts are its cents. */
   currency?: string
-  /** Formatting of numbers, money and dates (default: de-DE for German, en-GB for English). */
+  /** Formatting of numbers, money and dates (default: de-DE for German, en-US for English). */
   locale?: string
 }
 
@@ -537,7 +537,7 @@ export function formatDate(date: string | undefined, locale = "en-US"): string {
 export function documentLocale(
   doc: Pick<BusinessDocument, "locale" | "language">
 ) {
-  return doc.locale ?? (doc.language === "en" ? "en-GB" : "de-DE")
+  return doc.locale ?? (doc.language === "en" ? "en-US" : "de-DE")
 }
 
 /** Street, postal code, city and country of a recipient, parsed from its lines when needed. */

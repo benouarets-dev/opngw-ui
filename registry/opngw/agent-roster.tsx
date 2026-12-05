@@ -397,7 +397,7 @@ function ListRow({
   selection: React.ReactNode
   linkAs?: React.ElementType
 }) {
-  const currency = a.currency ?? "USD"
+  const currency = a.currency ?? "EUR"
   const tone = budgetTone(a.spend ?? 0, a.budget)
   return (
     <li className="grid grid-cols-[1.5rem_minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1.5 px-3 py-2.5 text-sm @4xl:grid-cols-[1.5rem_minmax(0,2fr)_minmax(0,1.4fr)_minmax(0,1fr)_minmax(0,2fr)_7rem_6rem]">

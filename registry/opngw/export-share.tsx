@@ -407,7 +407,7 @@ export function ScheduledReports({
   schedules,
   onChange,
   timeZone = "UTC",
-  locale = "en",
+  locale = "en-US",
   labels: custom,
   className,
 }: {
@@ -710,7 +710,7 @@ export function ExportShareMenu({
   embedTitle,
   schedules,
   onSchedulesChange,
-  locale = "en",
+  locale = "en-US",
   variant = "button",
   labels: custom,
   className,

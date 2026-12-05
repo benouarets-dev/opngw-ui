@@ -251,7 +251,7 @@ export function formatSpan(ms: number) {
 }
 
 /** "5 min ago" style relative time in `locale`. */
-export function formatAgo(at: number, now: number, locale = "en") {
+export function formatAgo(at: number, now: number, locale = "en-US") {
   const rtf = new Intl.RelativeTimeFormat(locale ?? "en-US", {
     numeric: "auto",
     style: "short",
@@ -265,7 +265,7 @@ export function formatAgo(at: number, now: number, locale = "en") {
 }
 
 /** Date and time in `locale`, 24 hours, UTC unless a time zone is given. */
-export function formatDateTime(at: number, locale = "en", timeZone = "UTC") {
+export function formatDateTime(at: number, locale = "en-US", timeZone = "UTC") {
   return new Intl.DateTimeFormat(locale ?? "en-US", {
     dateStyle: "medium",
     timeStyle: "short",

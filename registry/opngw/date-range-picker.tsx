@@ -109,7 +109,7 @@ export function DateRangePicker({
   max,
   disabledDays,
   weekStartsOn,
-  locale = "en",
+  locale = "en-US",
   today: todayProp,
   disabled,
   required,

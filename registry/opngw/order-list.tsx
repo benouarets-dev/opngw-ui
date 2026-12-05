@@ -326,7 +326,7 @@ export function OrderList({
   linkAs: LinkAs = "a",
   compact = false,
   locale = "en-US",
-  currency = "USD",
+  currency = "EUR",
   labels: custom,
   className,
 }: MoneyFormat & {

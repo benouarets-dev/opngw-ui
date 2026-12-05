@@ -77,7 +77,7 @@ export function DrilldownPie({
   defaultPath = [],
   onPathChange,
   variant = "donut",
-  locale = "en",
+  locale = "en-US",
   formatValue,
   height = 240,
   bare,

@@ -11,7 +11,7 @@ export default function LogHistogramDemo() {
         buckets={buckets}
         okLabel="Requests"
         errorLabel="Errors"
-        locale="en"
+        locale="en-US"
         label="Requests over the last hour"
       />
     </div>

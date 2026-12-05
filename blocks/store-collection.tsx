@@ -54,7 +54,7 @@ export default function StoreCollectionBlock() {
       </nav>
       <CollectionPage
         title="All products"
-        description="Everyday clothing and goods, made to last. Free shipping over $150."
+        description="Everyday clothing and goods, made to last. Free shipping over €150."
         products={items}
         total={total}
         counts={counts}

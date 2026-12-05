@@ -171,7 +171,7 @@ export function AgentConfigEditor({
   tools,
   people = [],
   onSave,
-  currency = "USD",
+  currency = "EUR",
   now,
   locale,
   labels: custom,

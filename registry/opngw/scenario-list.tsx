@@ -110,7 +110,7 @@ export function ScenarioList({
   onUpdateAll,
   kind: kindProp,
   onKindChange,
-  locale = "en",
+  locale = "en-US",
   labels: custom,
   className,
 }: {

@@ -221,7 +221,7 @@ export function ShippingZones({
   onCarrierChange,
   checker = true,
   locale = "en-US",
-  currency = "USD",
+  currency = "EUR",
   labels: custom,
   className,
 }: MoneyFormat & {

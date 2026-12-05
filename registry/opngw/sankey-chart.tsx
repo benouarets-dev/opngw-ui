@@ -73,7 +73,7 @@ export function SankeyChart({
   links,
   colorBy = "source",
   height = 360,
-  locale = "en",
+  locale = "en-US",
   formatValue,
   onSelect,
   selected,

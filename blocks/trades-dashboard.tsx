@@ -69,7 +69,7 @@ export default function TradesDashboardBlock() {
       <main className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 py-8">
         <PageHeader
           title="Good morning, Jonas"
-          description={formatDay(TODAY, "en-GB", {
+          description={formatDay(TODAY, "en-US", {
             weekday: "long",
             day: "numeric",
             month: "long",

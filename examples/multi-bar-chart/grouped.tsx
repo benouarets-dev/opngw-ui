@@ -15,7 +15,7 @@ export default function MultiBarChartGrouped() {
       data={revenueByPlan.slice(9)}
       categoryKey="month"
       series={PLAN_SERIES}
-      formatValue={(v) => `$${v}k`}
+      formatValue={(v) => `€${v}k`}
     />
   )
 }

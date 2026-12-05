@@ -65,7 +65,7 @@ export function LogHistogram({
   buckets,
   okLabel = "Requests",
   errorLabel,
-  locale = "en",
+  locale = "en-US",
   label = "Histogram",
 }: {
   /** Equal buckets, oldest first. */

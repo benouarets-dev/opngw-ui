@@ -204,7 +204,7 @@ export function IpReputationCard({
   data,
   onBan,
   onAllowlist,
-  locale = "en",
+  locale = "en-US",
   labels: custom,
   className,
 }: {

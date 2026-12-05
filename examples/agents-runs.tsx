@@ -44,7 +44,7 @@ export const TOOL_FAILED: ToolCall = {
     dryRun: false,
   },
   error:
-    "Stopped before the call: the agent's budget of $200.00 is used up ($201.50 spent). Ask for a raise to continue.",
+    "Stopped before the call: the agent's budget of €200.00 is used up (€201.50 spent). Ask for a raise to continue.",
   durationMs: 35,
 }
 
@@ -348,7 +348,7 @@ export const RUN_RIVET: AgentRun = {
       id: "r4",
       type: "handoff",
       to: who("ledger"),
-      reason: "Asked for a budget raise from $200 to $260.",
+      reason: "Asked for a budget raise from €200 to €260.",
     },
   ],
   spans: [
@@ -378,7 +378,7 @@ export const RUN_RIVET: AgentRun = {
       startMs: 7_100,
       durationMs: 35,
       status: "error",
-      detail: "$201.50 of $200.00",
+      detail: "€201.50 of €200.00",
     },
     {
       id: "h1",
@@ -409,7 +409,7 @@ export const CHAT: AgentChatMessage[] = [
       { id: "c2", tool: "budget.summary", status: "success" },
     ],
     content:
-      "We are **on track** for two of three goals:\n\n- Weekly active households: 41,200 of 60,000 (69 %)\n- Shopping-list sync: in development, Rivet is blocked by his budget\n- Recipe library: 1,180 of 1,500 recipes\n\nSpend this month is **$1,068** of $1,555.",
+      "We are **on track** for two of three goals:\n\n- Weekly active households: 41,200 of 60,000 (69 %)\n- Shopping-list sync: in development, Rivet is blocked by his budget\n- Recipe library: 1,180 of 1,500 recipes\n\nSpend this month is **€1,068** of €1,555.",
   },
   {
     id: "m3",
@@ -430,20 +430,20 @@ export const CHAT: AgentChatMessage[] = [
 
 /** The words of a streamed answer, sent one by one in the chat example. */
 export const STREAM_REPLY =
-  "Rivet stopped at **$201.50** of a $200 budget while applying the sync migration. Ledger has a request to raise it to $260; approve it in the inbox and Rivet picks the task up on its next heartbeat."
+  "Rivet stopped at **€201.50** of a €200 budget while applying the sync migration. Ledger has a request to raise it to €260; approve it in the inbox and Rivet picks the task up on its next heartbeat."
 
 /** Requests waiting for, or decided by, the humans. */
 export const APPROVALS: ApprovalRequest[] = [
   {
     id: "ap-6",
     kind: "budget",
-    title: "Raise Rivet's budget to $260",
+    title: "Raise Rivet's budget to €260",
     status: "pending",
     requester: who("rivet"),
     requestedAt: "2026-12-05T09:38:20Z",
     risk: "medium",
     reason:
-      "The budget guard stopped me before the staging migration of the shopping-list sync. About $45 of work remains: the migration, the API tests and one review round.",
+      "The budget guard stopped me before the staging migration of the shopping-list sync. About €45 of work remains: the migration, the API tests and one review round.",
     budget: { scope: "Rivet · December", from: 200, to: 260, spent: 201.5 },
     task: {
       key: "FRN-46",
@@ -533,13 +533,13 @@ export const APPROVALS: ApprovalRequest[] = [
   {
     id: "ap-3",
     kind: "budget",
-    title: "Raise the marketing budget to $400",
+    title: "Raise the marketing budget to €400",
     status: "pending",
     requester: who("ledger"),
     requestedAt: "2026-12-05T09:12:00Z",
     risk: "low",
     reason:
-      "Beacon's team (Quill and Echo) will spend its $275 before the holiday campaign starts. The campaign is forecast to bring 3,000 sign-ups.",
+      "Beacon's team (Quill and Echo) will spend its €275 before the holiday campaign starts. The campaign is forecast to bring 3,000 sign-ups.",
     budget: { scope: "Marketing · December", from: 275, to: 400, spent: 170.6 },
     trail: [
       {

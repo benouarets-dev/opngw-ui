@@ -206,7 +206,7 @@ export function SubscriptionList({
   swapOptions = [],
   onAction,
   locale = "en-US",
-  currency = "USD",
+  currency = "EUR",
   labels: custom,
   className,
 }: MoneyFormat & {

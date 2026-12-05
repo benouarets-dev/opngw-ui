@@ -158,7 +158,7 @@ export function CalendarHeatmap({
   label = "Activity",
   color = "var(--chart-1)",
   weekStart = 1,
-  locale = "en",
+  locale = "en-US",
   formatValue = (v) => v.toLocaleString(locale ?? "en-US"),
   showWeekdays = true,
   showLegend = true,
@@ -340,7 +340,7 @@ export function HourHeatmap({
   dayLabels = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
   formatHour = (hour) => `${String(hour).padStart(2, "0")}:00`,
   formatValue: formatValueProp,
-  locale = "en",
+  locale = "en-US",
   labels: custom,
   className,
 }: {

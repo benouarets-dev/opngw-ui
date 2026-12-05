@@ -154,7 +154,7 @@ export function MockConsole({
         { value: "en", label: "English", flag: "🇬🇧" },
         { value: "de", label: "Deutsch", flag: "🇩🇪" },
       ]}
-      locale="en"
+      locale="en-US"
       onLocaleChange={() => {}}
       onSignOut={() => {}}
       create={[

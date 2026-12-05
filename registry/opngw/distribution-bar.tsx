@@ -49,7 +49,7 @@ export function DistributionBar({
   segments,
   label = "Distribution",
   formatValue: formatValueProp,
-  locale = "en",
+  locale = "en-US",
   legend = true,
   size = "md",
   labels: custom,

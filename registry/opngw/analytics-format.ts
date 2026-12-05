@@ -13,7 +13,7 @@ export function flagEmoji(code: string | undefined | null) {
 const regionNames = new Map<string, Intl.DisplayNames | null>()
 
 /** The name of a country code in `locale` ("DE" → "Germany"), or the code if unknown. */
-export function countryName(code: string, locale = "en") {
+export function countryName(code: string, locale = "en-US") {
   if (!regionNames.has(locale)) {
     try {
       regionNames.set(

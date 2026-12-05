@@ -44,7 +44,7 @@ export default function TaxSettingsUs() {
       }}
       previewPrice={6800}
       locale="en-US"
-      currency="USD"
+      currency="EUR"
     />
   )
 }

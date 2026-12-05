@@ -69,7 +69,7 @@ export function DonutChartCard({
   total: fixedTotal,
   variant = "donut",
   formatValue: formatProp,
-  locale = "en",
+  locale = "en-US",
   loading = false,
   error,
   labels: custom,

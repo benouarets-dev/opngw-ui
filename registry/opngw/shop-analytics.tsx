@@ -120,7 +120,7 @@ export function ShopKpis({
   days,
   previous = [],
   locale = "en-US",
-  currency = "USD",
+  currency = "EUR",
   labels: custom,
   className,
 }: MoneyFormat & {
@@ -264,7 +264,7 @@ export function TopProducts({
   products,
   limit = 5,
   locale = "en-US",
-  currency = "USD",
+  currency = "EUR",
   labels: custom,
   className,
 }: MoneyFormat & {
@@ -332,7 +332,7 @@ export function TopProducts({
 export function SalesByChannel({
   days,
   locale = "en-US",
-  currency = "USD",
+  currency = "EUR",
   labels: custom,
   className,
 }: MoneyFormat & {
@@ -402,7 +402,7 @@ export function ShopAnalytics({
   periods = [7, 30, 90],
   defaultPeriod = 30,
   locale = "en-US",
-  currency = "USD",
+  currency = "EUR",
   labels: custom,
   className,
 }: MoneyFormat & {

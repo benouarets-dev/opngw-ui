@@ -72,7 +72,7 @@ function MarketingWidgets() {
         description="USD, last vs. this month"
         variant="dumbbell"
         rows={keep(cac)}
-        formatValue={(v) => `$${v}`}
+        formatValue={(v) => `€${v}`}
         labels={{ before: "Last month", after: "This month" }}
       />
       <ComboChart

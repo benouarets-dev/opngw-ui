@@ -100,7 +100,7 @@ export function FunnelAnalysis({
   results,
   suggestions,
   maxSteps = 8,
-  locale = "en",
+  locale = "en-US",
   labels: custom,
   className,
 }: {

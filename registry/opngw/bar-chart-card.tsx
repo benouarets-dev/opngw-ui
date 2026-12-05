@@ -50,7 +50,7 @@ export function BarChartCard({
   orientation = "horizontal",
   color = "var(--chart-1)",
   formatValue: formatProp,
-  locale = "en",
+  locale = "en-US",
   labelWidth = 112,
   showValues = true,
   loading = false,

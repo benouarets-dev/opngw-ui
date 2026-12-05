@@ -55,7 +55,7 @@ export function SmallMultiples({
   sharedScale = true,
   columns = 3,
   colorBy = "single",
-  locale = "en",
+  locale = "en-US",
   formatValue,
   highlight,
   bare,

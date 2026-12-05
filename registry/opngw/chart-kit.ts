@@ -74,7 +74,7 @@ export const fill = (
 
 /** A number formatter for a locale; `compact` for axis ticks. */
 export const numberFormat = (
-  locale = "en",
+  locale = "en-US",
   options: Intl.NumberFormatOptions = {}
 ) =>
   new Intl.NumberFormat(locale ?? "en-US", {
@@ -83,7 +83,7 @@ export const numberFormat = (
   })
 
 /** Formats a value with a locale, compact by default (axis ticks, labels). */
-export const compactNumber = (locale = "en") => {
+export const compactNumber = (locale = "en-US") => {
   const f = new Intl.NumberFormat(locale ?? "en-US", {
     notation: "compact",
     maximumFractionDigits: 1,
@@ -92,7 +92,7 @@ export const compactNumber = (locale = "en") => {
 }
 
 /** Percent formatter for a locale; values are shares (0.25 = 25 %). */
-export const percentFormat = (locale = "en", digits = 0) => {
+export const percentFormat = (locale = "en-US", digits = 0) => {
   const f = new Intl.NumberFormat(locale ?? "en-US", {
     style: "percent",
     maximumFractionDigits: digits,

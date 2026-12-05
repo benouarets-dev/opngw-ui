@@ -113,7 +113,7 @@ export function TimeSeriesCard({
   legend = rawSeries.length > 1,
   formatX,
   formatValue: formatProp,
-  locale = "en",
+  locale = "en-US",
   loading = false,
   error,
   defaultView = "chart",

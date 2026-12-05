@@ -102,7 +102,7 @@ export function LatencyChart({
   data,
   slo,
   formatValue: formatProp,
-  locale = "en",
+  locale = "en-US",
   loading = false,
   error,
   defaultView = "chart",

@@ -76,7 +76,7 @@ export function HubCollections({
   onInstall,
   onSearch,
   pageSize = 12,
-  locale = "en",
+  locale = "en-US",
   labels: custom,
   className,
 }: {

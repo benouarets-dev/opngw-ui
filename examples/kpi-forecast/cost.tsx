@@ -23,7 +23,7 @@ export default function KpiForecastCost() {
       data={data}
       target={3_800}
       lowerIsBetter
-      formatValue={(v) => `$${(v / 1000).toFixed(1)}k`}
+      formatValue={(v) => `€${(v / 1000).toFixed(1)}k`}
       labels={{ target: "Budget", ofTarget: "{value} of {target} budget" }}
     />
   )

@@ -185,7 +185,7 @@ export function AlertDetail({
   onInspectIp,
   now,
   initialNow,
-  locale = "en",
+  locale = "en-US",
   labels: custom,
   className,
 }: {

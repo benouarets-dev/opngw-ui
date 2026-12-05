@@ -212,7 +212,7 @@ export function DecisionOriginLabel({
 export function SourceAddress({
   value,
   country,
-  locale = "en",
+  locale = "en-US",
   className,
 }: {
   value: string
