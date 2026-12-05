@@ -12,6 +12,14 @@ type Range = "24h" | "7d" | "30d"
  */
 export default function Gallery({ backgroundColor }: { backgroundColor?: string } = {}) {
   const {
+    Avatar,
+    Banner,
+    ChipGroup,
+    Gauge,
+    SelectRow,
+    SliderRow,
+    StepperRow,
+    TextFieldRow,
     BottomSheet,
     Button,
     EmptyState,
@@ -28,6 +36,10 @@ export default function Gallery({ backgroundColor }: { backgroundColor?: string 
     Toolbar,
   } = useKit()
   const { colors } = useTheme()
+  const [region, setRegion] = useState("eu-central")
+  const [share, setShare] = useState(0.25)
+  const [replicas, setReplicas] = useState(3)
+  const [chips, setChips] = useState<string[]>(["5xx"])
   const [range, setRange] = useState<Range>("24h")
   const [notifications, setNotifications] = useState(true)
   const [sheetOpen, setSheetOpen] = useState(false)
@@ -211,6 +223,50 @@ export default function Gallery({ backgroundColor }: { backgroundColor?: string 
           onPress: () => setSheetOpen(true),
         }}
       />
+
+      <Banner
+        tone="warning"
+        title="Certificate expires in 6 days"
+        message="api.example.com renews automatically once its DNS points here."
+        actionLabel="Check DNS"
+        onAction={() => {}}
+      />
+
+      <ListSection title="Deployment" footer="Rows for forms: text, choice, range and count.">
+        <TextFieldRow label="Name" defaultValue="shop-web" />
+        <SelectRow
+          label="Region"
+          value={region}
+          options={[
+            { value: "eu-central", label: "Frankfurt" },
+            { value: "us-east", label: "Virginia" },
+            { value: "ap-south", label: "Mumbai" },
+          ]}
+          onChange={setRegion}
+        />
+        <SliderRow label="Traffic share" value={share} onChange={setShare} step={0.05} format={(v) => `${Math.round(v * 100)} %`} />
+        <StepperRow label="Replicas" value={replicas} onChange={setReplicas} min={1} max={10} />
+      </ListSection>
+
+      <ChipGroup
+        multiple
+        chips={[
+          { key: "2xx", label: "2xx" },
+          { key: "4xx", label: "4xx" },
+          { key: "5xx", label: "5xx" },
+          { key: "slow", label: "Slow", icon: { sf: "tortoise", md: "speed" } },
+        ]}
+        selected={chips}
+        onChange={setChips}
+      />
+
+      <View style={{ flexDirection: "row", gap: 20, alignItems: "center" }}>
+        <Gauge value={0.42} label="CPU" />
+        <Gauge value={0.81} label="Memory" tone="warning" />
+        <Gauge value={0.97} label="Disk" tone="danger" />
+        <Avatar name="Ada Lovelace" />
+        <Avatar name="shop-web" size={32} />
+      </View>
 
       <BottomSheet
         open={sheetOpen}

@@ -29,6 +29,14 @@ This package is private and separate from the shadcn registry in this repository
 | `Toolbar`                    | `GlassEffectContainer` with a glass capsule            | `HorizontalFloatingToolbar` with its FAB slot          |
 | `EmptyState`                 | `ContentUnavailableView`                               | Column with a cookie-shaped icon container             |
 | `ProgressBar`                | linear `ProgressView`                                  | `LinearWavyProgressIndicator`                          |
+| `TextFieldRow`               | `TextField` / `SecureField`, label as placeholder      | filled `TextField` with a floating label               |
+| `SelectRow`                  | `Picker` (menu style) in the row                       | `ListItem` that opens a `DropdownMenu`                 |
+| `SliderRow`                  | `Slider` under the label, value trailing               | `Slider` (discrete with `step`)                        |
+| `StepperRow`                 | `Stepper`                                              | `ListItem` with − / + `IconButton`s                    |
+| `Gauge`                      | `Gauge` in the `circularCapacity` style, tinted        | `CircularProgressIndicator` with the value inside      |
+| `ChipGroup`                  | capsule `Button`s (bordered / borderedProminent) in a horizontal `ScrollView` | `FilterChip`s in a `FlowRow`         |
+| `Banner`                     | tone symbol and fill, rounded 16 pt, bordered action   | `Card` in the tone's container colour, `TextButton`    |
+| `Avatar`                     | initials on a system-colour circle (rounded design)    | initials on a tone circle                              |
 
 `examples/Gallery.tsx` renders all of them.
 
@@ -75,6 +83,9 @@ when `description` is undefined or empty, and `fill` centres it in its parent
 - [ ] Navigation rows have the chevron; action rows do not; destructive actions use
       `destructive` (system red).
 - [ ] Switch rows use `switchValue`, never a chevron, and do not navigate.
+- [ ] Forms are `ListSection`s of `TextFieldRow`, `SelectRow`, `SliderRow` and `StepperRow` in a
+      sheet with cancel and confirm in the toolbar; the label of a text field is its placeholder.
+- [ ] Notices inside content are a `Banner` in the matching tone, not an alert.
 - [ ] Secondary actions of a row (rename, copy, delete) go in `menu` (long press) or
       `swipeActions` (swipe from the trailing edge), destructive ones last; the row's tap stays
       its primary action.

@@ -4,6 +4,22 @@
 import { createContext, useContext, type ReactNode } from "react"
 
 import {
+  Avatar,
+  Banner,
+  ChipGroup,
+  Gauge,
+  SelectRow,
+  SliderRow,
+  StepperRow,
+  TextFieldRow,
+  type AvatarProps,
+  type BannerProps,
+  type ChipGroupProps,
+  type GaugeProps,
+  type SelectRowProps,
+  type SliderRowProps,
+  type StepperRowProps,
+  type TextFieldRowProps,
   BottomSheet,
   Button,
   EmptyState,
@@ -40,6 +56,14 @@ type Component<P> = (props: P) => ReactNode
 
 /** Every component of the kit, in one platform's variant. */
 export type Kit = {
+  Avatar: Component<AvatarProps>
+  Banner: Component<BannerProps>
+  ChipGroup: Component<ChipGroupProps>
+  Gauge: Component<GaugeProps>
+  SliderRow: Component<SliderRowProps>
+  StepperRow: Component<StepperRowProps>
+  TextFieldRow: Component<TextFieldRowProps>
+  SelectRow: <T extends string>(props: SelectRowProps<T>) => ReactNode
   BottomSheet: Component<BottomSheetProps>
   Button: Component<ButtonProps>
   EmptyState: Component<EmptyStateProps>
@@ -59,6 +83,14 @@ export type Kit = {
 
 /** The components as "../src" resolves them (the platform's file in an app). */
 export const defaultKit: Kit = {
+  Avatar,
+  Banner,
+  ChipGroup,
+  Gauge,
+  SelectRow,
+  SliderRow,
+  StepperRow,
+  TextFieldRow,
   BottomSheet,
   Button,
   EmptyState,
