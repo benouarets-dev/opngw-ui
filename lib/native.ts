@@ -53,7 +53,7 @@ export const NATIVE_COMPONENTS: NativeComponent[] = [
     title: "List",
     exports: ["ListSection", "ListRow"],
     description:
-      "Settings-style sections of rows with icon, value, chevron or switch; rows can carry a long-press menu and trailing swipe actions (RowAction).",
+      "Settings-style sections of rows with icon, value, chevron or switch; rows can carry an avatar, a badge, a long-press menu and trailing swipe actions (RowAction).",
     ios: "SwiftUI List section rows with Toggle, ContextMenu (long press) and swipeActions",
     android:
       "Expressive segmented list: ListItem in rounded boxes with a Switch; DropdownMenu on long press (combinedClickable)",
@@ -72,7 +72,7 @@ export const NATIVE_COMPONENTS: NativeComponent[] = [
     title: "Metric tile",
     exports: ["MetricTile"],
     description:
-      "A key figure with label, change against the last period and an icon.",
+      "A key figure with label, change against the last period, an icon and an optional trend sparkline.",
     ios: "Glass tile",
     android: "Card with the large-increased corner",
   },
@@ -279,6 +279,23 @@ export const NATIVE_COMPONENTS: NativeComponent[] = [
     description: "A short confirmation near the bottom that hides itself.",
     ios: "Liquid Glass capsule that fades in and hides itself",
     android: "Material 3 Snackbar",
+  },
+  {
+    name: "sparkline",
+    title: "Sparkline",
+    exports: ["Sparkline"],
+    description:
+      "A small trend line, area or bars without axes, e.g. inside a metric tile.",
+    ios: "Swift Charts line, area or bars without axes",
+    android: "Thin bottom-aligned bars",
+  },
+  {
+    name: "share-button",
+    title: "Share button",
+    exports: ["ShareButton"],
+    description: "Opens the system share sheet for a link or text.",
+    ios: "ShareLink on a glass capsule or circle",
+    android: "Tonal button that opens the share sheet",
   },
 ]
 

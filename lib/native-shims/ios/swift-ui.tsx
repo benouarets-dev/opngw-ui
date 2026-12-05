@@ -1245,7 +1245,7 @@ export function ShareLink({
   item,
   modifiers,
   children,
-}: Mods & { item?: string; children?: ReactNode }) {
+}: Mods & { item?: string; subject?: string; children?: ReactNode }) {
   const mods = readModifiers(modifiers)
   return (
     <button
@@ -1354,5 +1354,90 @@ export function LabeledContent({
       <span className="sui-text">{label}</span>
       <span className="sui-labeled-value">{children}</span>
     </div>
+  )
+}
+
+// Swift Charts --------------------------------------------------------------------------------------
+
+type ChartPoint = { x: number | string; y: number; color?: string }
+
+/** Swift Charts without axes: a line, an area or bars drawn as SVG, sized by style.height. */
+export function Chart({
+  type = "line",
+  data = [],
+  lineStyle,
+  areaStyle,
+  barStyle,
+  style,
+  modifiers,
+}: Mods & {
+  type?: "line" | "area" | "bar" | "point"
+  showGrid?: boolean
+  animate?: boolean
+  data?: ChartPoint[]
+  lineStyle?: { color?: string; width?: number }
+  areaStyle?: { color?: string }
+  barStyle?: { cornerRadius?: number }
+  style?: { height?: number }
+}) {
+  const mods = readModifiers(modifiers)
+  const height = style?.height ?? 120
+  const width = 300
+  const ys = data.map((d) => d.y)
+  const max = Math.max(...ys, 0)
+  const min = Math.min(...ys, 0)
+  const span = max - min || 1
+  const y = (v: number) => height - ((v - min) / span) * (height - 4) - 2
+  const step = data.length > 1 ? width / (data.length - 1) : width
+  const color = lineStyle?.color ?? data[0]?.color ?? "var(--ios-blue)"
+  const line = data
+    .map(
+      (d, i) => `${i ? "L" : "M"}${(i * step).toFixed(1)},${y(d.y).toFixed(1)}`
+    )
+    .join("")
+  return (
+    <svg
+      role="img"
+      className="sui-chart"
+      aria-label={arg<string>(mods, "accessibilityLabel")}
+      viewBox={`0 0 ${width} ${height}`}
+      preserveAspectRatio="none"
+      style={{ width: "100%", height }}
+    >
+      {type === "bar"
+        ? data.map((d, i) => {
+            const bw = (width / data.length) * 0.7
+            const top = y(Math.max(d.y, 0))
+            return (
+              <rect
+                key={i}
+                x={(i * width) / data.length + (width / data.length - bw) / 2}
+                y={top}
+                width={bw}
+                height={Math.max(y(Math.min(d.y, 0)) - top, 1)}
+                rx={barStyle?.cornerRadius ?? 0}
+                style={{ fill: d.color ?? color }}
+              />
+            )
+          })
+        : null}
+      {type === "area" ? (
+        <path
+          d={`${line}L${width},${height}L0,${height}Z`}
+          style={{ fill: areaStyle?.color ?? color, opacity: 0.25 }}
+        />
+      ) : null}
+      {type === "line" || type === "area" ? (
+        <path
+          d={line}
+          fill="none"
+          vectorEffect="non-scaling-stroke"
+          strokeWidth={lineStyle?.width ?? 2}
+          strokeLinejoin="round"
+          strokeLinecap="round"
+          style={{ stroke: color }}
+        />
+      ) : null}
+    </svg>
   )
 }
