@@ -1368,6 +1368,7 @@ export function Chart({
   lineStyle,
   areaStyle,
   barStyle,
+  pointStyle,
   style,
   modifiers,
 }: Mods & {
@@ -1378,6 +1379,7 @@ export function Chart({
   lineStyle?: { color?: string; width?: number }
   areaStyle?: { color?: string }
   barStyle?: { cornerRadius?: number }
+  pointStyle?: { pointStyle?: string; pointSize?: number }
   style?: { height?: number }
 }) {
   const mods = readModifiers(modifiers)
@@ -1390,6 +1392,25 @@ export function Chart({
   const y = (v: number) => height - ((v - min) / span) * (height - 4) - 2
   const step = data.length > 1 ? width / (data.length - 1) : width
   const color = lineStyle?.color ?? data[0]?.color ?? "var(--ios-blue)"
+  if (type === "point")
+    return (
+      <svg
+        role="img"
+        className="sui-chart"
+        aria-label={arg<string>(mods, "accessibilityLabel")}
+        style={{ width: "100%", height, overflow: "visible" }}
+      >
+        {data.map((d, i) => (
+          <circle
+            key={i}
+            cx={`${data.length > 1 ? (i / (data.length - 1)) * 100 : 50}%`}
+            cy={`${(y(d.y) / height) * 100}%`}
+            r={(pointStyle?.pointSize ?? 6) / 2}
+            style={{ fill: d.color ?? color }}
+          />
+        ))}
+      </svg>
+    )
   const line = data
     .map(
       (d, i) => `${i ? "L" : "M"}${(i * step).toFixed(1)},${y(d.y).toFixed(1)}`
@@ -1424,7 +1445,11 @@ export function Chart({
       {type === "area" ? (
         <path
           d={`${line}L${width},${height}L0,${height}Z`}
-          style={{ fill: areaStyle?.color ?? color, opacity: 0.25 }}
+          style={
+            areaStyle?.color
+              ? { fill: areaStyle.color }
+              : { fill: color, opacity: 0.25 }
+          }
         />
       ) : null}
       {type === "line" || type === "area" ? (
@@ -1439,5 +1464,18 @@ export function Chart({
         />
       ) : null}
     </svg>
+  )
+}
+
+/** SwiftUI's ZStack: the children laid over each other, centred. */
+export function ZStack({
+  modifiers,
+  children,
+}: Mods & { children?: ReactNode }) {
+  const l = layout(modifiers)
+  return (
+    <div className="sui-zstack" aria-label={l.label} style={l.style}>
+      {children}
+    </div>
   )
 }
