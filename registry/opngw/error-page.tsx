@@ -28,6 +28,7 @@ export interface ErrorPageText {
 
 /** The texts of the error pages. */
 export interface ErrorPageLabels {
+  /** Title and description per status; a partial override keeps the other statuses. */
   codes: Record<ErrorPageCode, ErrorPageText>
   back: string
   home: string
@@ -106,15 +107,21 @@ export function ErrorPage({
   labels: custom,
   className,
 }: {
+  /** The HTTP status the page stands for. */
   code: ErrorPageCode
+  /** `inline` inside the console's content area, `page` a full page. */
   layout?: "inline" | "page"
+  /** Overrides the status's title. */
   title?: string
+  /** Overrides the status's description. */
   description?: string
   /** Shown with a copy button, so support can find the request (500). */
   requestId?: string
   /** E.g. "Back at 14:00 UTC" (503). */
   note?: string
+  /** Target of "Go to the dashboard". */
   homeHref?: string
+  /** Shows "Contact support". */
   supportHref?: string
   /** Shows "Try again" (500, 503). */
   onRetry?: () => void
@@ -122,11 +129,18 @@ export function ErrorPage({
   onBack?: () => void
   /** Popular pages of the full-page 404. */
   links?: { label: string; href: string; description?: string }[]
+  /** The link component, e.g. Next.js `Link`. */
   linkAs?: React.ElementType
+  /** Texts; see `ERROR_PAGE_LABELS`. */
   labels?: Partial<ErrorPageLabels>
   className?: string
 }) {
-  const labels = { ...ERROR_PAGE_LABELS, ...custom }
+  const labels = {
+    ...ERROR_PAGE_LABELS,
+    ...custom,
+    codes: { ...ERROR_PAGE_LABELS.codes, ...custom?.codes },
+  }
+  const titleId = React.useId()
   const text = labels.codes[code]
   const heading = title ?? text.title
   const body = description ?? text.description
@@ -155,7 +169,10 @@ export function ErrorPage({
           <p className="-mt-12 flex items-center justify-center gap-2 pb-12 text-xs text-muted-foreground">
             {labels.requestId}{" "}
             <code className="font-mono text-foreground">{requestId}</code>
-            <CopyButton value={requestId} label={labels.copyRequestId} />
+            <CopyButton
+              value={requestId}
+              labels={{ copy: labels.copyRequestId }}
+            />
           </p>
         )}
       </div>
@@ -168,7 +185,7 @@ export function ErrorPage({
       data-slot="error-page"
       data-code={code}
       role={code === "500" ? "alert" : undefined}
-      aria-labelledby={`error-${code}-title`}
+      aria-labelledby={titleId}
       className={cn(
         "flex min-h-80 flex-col items-center justify-center gap-5 rounded-xl border border-dashed px-6 py-12 text-center",
         className
@@ -185,7 +202,7 @@ export function ErrorPage({
       <div className="flex max-w-md flex-col gap-1.5">
         <p className="font-mono text-xs text-muted-foreground">{code}</p>
         <h2
-          id={`error-${code}-title`}
+          id={titleId}
           className="text-xl font-semibold tracking-tight text-balance"
         >
           {heading}
@@ -236,7 +253,10 @@ export function ErrorPage({
           <code className="rounded bg-muted px-1.5 py-0.5 font-mono text-foreground">
             {requestId}
           </code>
-          <CopyButton value={requestId} label={labels.copyRequestId} />
+          <CopyButton
+            value={requestId}
+            labels={{ copy: labels.copyRequestId }}
+          />
         </p>
       )}
     </section>

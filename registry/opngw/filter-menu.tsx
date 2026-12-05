@@ -37,6 +37,7 @@ export function FilterMenu({
   groups,
   active,
   linkAs: LinkAs = "a",
+  className,
 }: {
   /** Accessible name of the button. */
   label?: string
@@ -46,6 +47,8 @@ export function FilterMenu({
   active?: boolean
   /** A framework link (e.g. Next.js `Link`); defaults to `<a>`. */
   linkAs?: React.ElementType
+  /** Classes of the button. */
+  className?: string
 }) {
   return (
     <DropdownMenu>
@@ -58,7 +61,8 @@ export function FilterMenu({
             title={label}
             className={cn(
               "relative size-9 shrink-0",
-              active && "text-foreground"
+              active && "text-foreground",
+              className
             )}
           />
         }
@@ -71,7 +75,10 @@ export function FilterMenu({
           />
         )}
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="min-w-56">
+      <DropdownMenuContent
+        align="end"
+        className="max-h-(--available-height) min-w-56"
+      >
         {groups.map((group, index) => (
           <DropdownMenuGroup key={group.label}>
             {index > 0 && <DropdownMenuSeparator />}

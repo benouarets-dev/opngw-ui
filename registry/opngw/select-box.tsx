@@ -50,6 +50,8 @@ export interface SelectBoxLabels {
   create: string
   /** Read by screen readers after a chosen option. */
   selected: string
+  /** Announced when async results arrive; `{count}` is how many. */
+  results?: string
 }
 
 export const SELECT_BOX_LABELS: SelectBoxLabels = {
@@ -61,6 +63,7 @@ export const SELECT_BOX_LABELS: SelectBoxLabels = {
   clear: "Clear",
   create: "Create “{query}”",
   selected: "selected",
+  results: "{count} results",
 }
 
 /** Heights and paddings shared by the input-like triggers of the forms items. */
@@ -72,14 +75,47 @@ export const FIELD_SIZES = {
 
 /** The look of an input, for triggers that are buttons. */
 export const FIELD_TRIGGER_CLASS =
-  "flex w-full min-w-0 items-center gap-2 rounded-lg border border-input bg-transparent text-left transition-colors outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 data-popup-open:border-ring aria-disabled:cursor-not-allowed aria-disabled:opacity-50 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 dark:bg-input/30 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40"
+  "flex w-full min-w-0 items-center gap-2 rounded-lg border border-input bg-transparent text-left transition-colors outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 data-popup-open:border-ring aria-disabled:cursor-not-allowed aria-disabled:bg-input/50 aria-disabled:opacity-50 disabled:cursor-not-allowed disabled:bg-input/50 disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 dark:bg-input/30 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 dark:aria-disabled:bg-input/80 dark:disabled:bg-input/80"
+
+/**
+ * A hit area of at least 32px around a small button (× in a chip or a trigger) without changing
+ * its look: an invisible, larger `::after`.
+ */
+export const HIT_AREA_CLASS =
+  "relative after:absolute after:-inset-1.5 after:content-['']"
+
+/**
+ * An invisible, always-invalid required input for a custom control whose value is empty, so
+ * native form validation stops the submit. Its focus moves on to `focus` (the visible control).
+ * Render it inside a `relative` element.
+ */
+export function RequiredMarker({
+  focus,
+}: {
+  /** The visible control that takes the focus instead. */
+  focus: () => void
+}) {
+  return (
+    <input
+      aria-hidden
+      tabIndex={-1}
+      required
+      value=""
+      onChange={() => {}}
+      onFocus={focus}
+      className="pointer-events-none absolute bottom-0 left-4 size-px opacity-0"
+    />
+  )
+}
 
 /** Renders an option icon: a component gets the icon size, a node is used as it is. */
 export function OptionIcon({
   icon,
   className,
 }: {
+  /** A component (sized `size-4`) or a ready node. */
   icon?: OptionIconType
+  /** Classes of a component icon. */
   className?: string
 }) {
   if (!icon) return null
@@ -229,17 +265,26 @@ export function OptionList({
   listRef,
   children,
 }: {
+  /** The options, query and loading state from `useOptionSource`. */
   source: OptionSource
+  /** A search field above the options. */
   searchable: boolean
+  /** A “Create …” row for a query without a match. */
   creatable: boolean
+  /** Whether a value is chosen (check mark, “selected” for screen readers). */
   isSelected: (value: string) => boolean
+  /** Disables options besides their own `disabled` (e.g. at a maximum). */
   isDisabled?: (option: SelectOption) => boolean
+  /** Called with the option picked by click or Enter. */
   onPick: (option: SelectOption) => void
+  /** Called with the typed label of the create row. */
   onCreate: (label: string) => void
+  /** Renders one option instead of its icon, label and description. */
   renderOption?: (
     option: SelectOption,
     state: { selected: boolean }
   ) => React.ReactNode
+  /** Texts; see `SELECT_BOX_LABELS`. */
   labels: SelectBoxLabels
   /** The value highlighted first. */
   defaultHighlighted?: string
@@ -287,10 +332,7 @@ export function OptionList({
         )}
         <CommandList>
           {source.loading && (
-            <div
-              role="status"
-              className="flex items-center gap-2 px-3 py-2 text-xs text-muted-foreground"
-            >
+            <div className="flex items-center gap-2 px-3 py-2 text-xs text-muted-foreground">
               <Spinner className="size-3.5" />
               {labels.loading}
             </div>
@@ -356,6 +398,19 @@ export function OptionList({
           )}
         </CommandList>
       </Command>
+      {source.async && (
+        // One polite region for async searches: “Loading…”, then the count or the error.
+        <span role="status" className="sr-only">
+          {source.loading
+            ? labels.loading
+            : source.failed
+              ? labels.error
+              : (labels.results ?? SELECT_BOX_LABELS.results ?? "").replace(
+                  "{count}",
+                  String(source.list.length)
+                )}
+        </span>
+      )}
       {children}
     </>
   )
@@ -379,20 +434,31 @@ function useControlled<T>(
 }
 
 export interface SelectBoxProps {
+  /** The choices; ignored while `onSearch` loads them instead. */
   options?: SelectOption[]
   /** The chosen value; `null` for none. Leave undefined for an uncontrolled select. */
   value?: string | null
+  /** The value of an uncontrolled select. */
   defaultValue?: string | null
+  /** Called with the new value (`null` when cleared) and its option. */
   onValueChange?: (value: string | null, option?: SelectOption) => void
   /** Posts the value under this name inside a form. */
   name?: string
+  /** The trigger's id, so `<Label htmlFor>` names it. */
   id?: string
+  /** Dims the trigger and keeps the popup closed. */
   disabled?: boolean
+  /** Stops a form submit while nothing is chosen (native validation) and sets `aria-required`. */
   required?: boolean
+  /** Shows the destructive border and ring, like the shadcn Input. */
   "aria-invalid"?: boolean
+  /** Ids of the description and error under the field. */
   "aria-describedby"?: string
+  /** Ids of the elements that name the field (set by `FormField`). */
   "aria-labelledby"?: string
+  /** The accessible name when no label is tied to the field. */
   "aria-label"?: string
+  /** `sm` (h-7), `default` (h-8) as the shadcn Input, or `lg` (h-9). */
   size?: keyof typeof FIELD_SIZES
   /** A search field above the options (cmdk filtering). */
   searchable?: boolean
@@ -408,13 +474,16 @@ export interface SelectBoxProps {
   onCreate?: (
     label: string
   ) => SelectOption | void | Promise<SelectOption | void>
+  /** Renders one option of the list instead of its icon, label and description. */
   renderOption?: (
     option: SelectOption,
     state: { selected: boolean }
   ) => React.ReactNode
   /** The chosen option inside the trigger (default: icon and label). */
   renderValue?: (option: SelectOption) => React.ReactNode
+  /** Texts; see `SELECT_BOX_LABELS`. */
   labels?: Partial<SelectBoxLabels>
+  /** Classes of the wrapper, e.g. a width. */
   className?: string
   /** Classes of the popup, e.g. a width other than the trigger's. */
   contentClassName?: string
@@ -464,6 +533,7 @@ export function SelectBox({
     debounce: searchDebounce,
   })
   const listRef = React.useRef<HTMLDivElement>(null)
+  const triggerRef = React.useRef<HTMLButtonElement>(null)
   const current = value === null ? undefined : source.find(value)
   const withInput = searchable || !!onSearch || creatable
 
@@ -497,6 +567,7 @@ export function SelectBox({
         }}
       >
         <PopoverTrigger
+          ref={triggerRef}
           id={id}
           role="combobox"
           aria-haspopup="listbox"
@@ -558,8 +629,12 @@ export function SelectBox({
         <button
           type="button"
           aria-label={labels.clear}
-          onClick={() => choose(null)}
-          className="absolute top-1/2 right-7 flex size-5 -translate-y-1/2 items-center justify-center rounded-sm text-muted-foreground outline-none hover:bg-muted hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50"
+          onClick={() => {
+            choose(null)
+            // The × disappears with the value; the focus stays in the field.
+            triggerRef.current?.focus()
+          }}
+          className="absolute top-1/2 right-7 flex size-5 -translate-y-1/2 items-center justify-center rounded-sm text-muted-foreground outline-none after:absolute after:-inset-1.5 after:content-[''] hover:bg-muted hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50"
         >
           <XIcon className="size-3.5" />
         </button>
@@ -571,6 +646,9 @@ export function SelectBox({
           value={value ?? ""}
           disabled={disabled}
         />
+      )}
+      {required && !disabled && value === null && (
+        <RequiredMarker focus={() => triggerRef.current?.focus()} />
       )}
     </div>
   )

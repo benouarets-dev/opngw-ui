@@ -35,17 +35,26 @@ export function SplitView({
   labels: custom,
   className,
 }: {
+  /** The first pane (left or top). */
   first: React.ReactNode
+  /** The second pane; takes the rest of the space. */
   second: React.ReactNode
+  /** `horizontal` side by side, `vertical` stacked. */
   orientation?: "horizontal" | "vertical"
-  /** Size of the first pane in percent. */
+  /** Size of the first pane in percent (controlled). */
   size?: number
+  /** Initial size in percent, and the size a double click resets to. */
   defaultSize?: number
   onSizeChange?: (size: number) => void
+  /** Smallest size of the first pane in percent. */
   min?: number
+  /** Largest size of the first pane in percent. */
   max?: number
+  /** Hide the first pane and the divider. */
   collapsed?: boolean
+  /** Stack the panes below `md` (horizontal only); the divider hides there. */
   responsive?: boolean
+  /** Texts; see `SPLIT_VIEW_LABELS`. */
   labels?: Partial<SplitViewLabels>
   className?: string
 }) {
@@ -88,6 +97,7 @@ export function SplitView({
         <div
           className={cn(
             "min-h-0 min-w-0 overflow-auto",
+            horizontal && responsive && "max-md:border-b",
             horizontal
               ? responsive
                 ? "md:shrink-0 md:basis-(--split)"
@@ -131,7 +141,7 @@ export function SplitView({
             horizontal
               ? cn(
                   "cursor-col-resize",
-                  responsive ? "h-px md:h-auto md:w-px" : "w-px"
+                  responsive ? "h-px max-md:hidden md:h-auto md:w-px" : "w-px"
                 )
               : "h-px cursor-row-resize",
             "after:absolute after:-inset-1.5 after:content-['']"

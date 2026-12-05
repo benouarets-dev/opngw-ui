@@ -18,12 +18,15 @@ import { cn } from "@/lib/utils"
 
 /** An invoice in the history. */
 export interface BillingInvoice {
+  /** Invoice number. */
   id: string
   /** `YYYY-MM-DD`. */
   date: string
   /** Formatted, e.g. "$184.20". */
   amount: string
+  /** Payment state, shown as a status badge. */
   status: "paid" | "open" | "overdue" | "refunded"
+  /** The PDF (rendered with `linkAs`). */
   href?: string
 }
 
@@ -82,7 +85,8 @@ const TONE: Record<BillingInvoice["status"], Tone> = {
  * A usage and billing page: the current plan with price, renewal date and seats and a "Change plan"
  * dialog (the `PlanPicker`), usage against the quotas (the `UsageMeter`) with the estimated bill,
  * the payment method, and the invoice history with downloads. Data comes formatted from the
- * application; `onChoosePlan` and `onUpdatePayment` start the flows.
+ * application; `onChoosePlan` and `onUpdatePayment` start the flows (without them the page is
+ * read-only).
  */
 export function UsageBilling({
   plans,
@@ -101,23 +105,35 @@ export function UsageBilling({
   labels: custom,
   className,
 }: {
+  /** The plans, for the name and price and the change dialog. */
   plans: Plan[]
+  /** Id of the current plan. */
   currentPlan: string
   /** `YYYY-MM-DD`. */
   renewsAt?: string
+  /** Seats used of the plan's total. */
   seats?: { used: number; total: number }
+  /** Usage against the quotas (the `UsageMeter` items). */
   usage: UsageItem[]
   /** e.g. "Dec 1 – Dec 31". */
   period?: React.ReactNode
   /** Formatted, e.g. "$212.40". */
   estimate?: string
+  /** The payment card; the block is hidden without it. */
   card?: { brand: string; last4: string; exp: string }
+  /** Invoice history, newest first. */
   invoices?: BillingInvoice[]
+  /** Adds "Change plan" and the plan dialog. */
   onChoosePlan?: (plan: string, interval: "monthly" | "yearly") => void
+  /** Adds "Update" to the payment method. */
   onUpdatePayment?: () => void
+  /** BCP 47 locale for the dates. */
   locale?: string
+  /** The link component for invoice downloads, e.g. Next's `Link`. */
   linkAs?: React.ElementType
+  /** Texts; defaults to `USAGE_BILLING_LABELS`. */
   labels?: Partial<UsageBillingLabels>
+  /** Classes for the root. */
   className?: string
 }) {
   const labels = {
@@ -140,7 +156,7 @@ export function UsageBilling({
     >
       <div className="grid gap-4 lg:grid-cols-3">
         <section className={cn(box, "lg:col-span-2")}>
-          <div className="flex items-start justify-between gap-3">
+          <div className="flex flex-wrap items-start justify-between gap-3">
             <div className="flex flex-col gap-1">
               <h2 className="text-sm text-muted-foreground">{labels.plan}</h2>
               <p className="text-2xl font-semibold tracking-tight">
@@ -177,17 +193,30 @@ export function UsageBilling({
                 aria-valuemin={0}
                 aria-valuemax={seats.total}
                 aria-valuenow={seats.used}
-                className="flex h-2 gap-0.5"
+                aria-valuetext={`${seats.used} / ${seats.total}`}
+                className="flex h-2 gap-0.5 overflow-hidden rounded-sm"
               >
-                {Array.from({ length: seats.total }, (_, i) => (
-                  <span
-                    key={i}
-                    className={cn(
-                      "flex-1 rounded-sm",
-                      i < seats.used ? "bg-primary" : "bg-muted"
-                    )}
-                  />
-                ))}
+                {seats.total <= 40 ? (
+                  Array.from({ length: seats.total }, (_, i) => (
+                    <span
+                      key={i}
+                      className={cn(
+                        "flex-1 rounded-sm",
+                        i < seats.used ? "bg-primary" : "bg-muted"
+                      )}
+                    />
+                  ))
+                ) : (
+                  // Past 40 seats the segments get too thin; one bar instead.
+                  <span className="flex-1 rounded-sm bg-muted">
+                    <span
+                      className="block h-full rounded-sm bg-primary"
+                      style={{
+                        width: `${Math.min(100, (seats.used / seats.total) * 100)}%`,
+                      }}
+                    />
+                  </span>
+                )}
               </div>
             </div>
           )}

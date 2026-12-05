@@ -2,14 +2,17 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "status-badge",
   "title": "Status badge",
-  "description": "A status with a coloured dot (success, warning, danger, neutral, info), optionally pulsing for states in progress; StatusDot is the dot alone.",
+  "description": "A status with a coloured dot or the tone's icon plus its label (success, warning, danger, info, neutral), optionally pulsing for states in progress; StatusDot is the dot alone, with an optional accessible label.",
+  "dependencies": [
+    "lucide-react"
+  ],
   "registryDependencies": [
     "badge"
   ],
   "files": [
     {
       "path": "registry/opngw/status-badge.tsx",
-      "content": "import { Badge } from \"@/components/ui/badge\"\nimport { cn } from \"@/lib/utils\"\n\nexport type Tone = \"success\" | \"warning\" | \"danger\" | \"neutral\" | \"info\"\n\nconst DOT: Record<Tone, string> = {\n  success: \"bg-success\",\n  warning: \"bg-warning\",\n  danger: \"bg-destructive\",\n  neutral: \"bg-muted-foreground/60\",\n  info: \"bg-info\",\n}\n\n/** A status with a coloured dot: green good, amber waiting, red failed, grey off. */\nexport function StatusBadge({\n  tone,\n  pulse,\n  children,\n  className,\n}: {\n  tone: Tone\n  /** For states in progress (building, rolling out). */\n  pulse?: boolean\n  children: React.ReactNode\n  className?: string\n}) {\n  return (\n    <Badge variant=\"outline\" className={cn(\"gap-1.5 font-normal\", className)}>\n      <span\n        aria-hidden\n        className={cn(\n          \"size-1.5 rounded-full\",\n          DOT[tone],\n          pulse && \"animate-pulse motion-reduce:animate-none\"\n        )}\n      />\n      {children}\n    </Badge>\n  )\n}\n\n/** Only the dot (in dense lists and cards). */\nexport function StatusDot({ tone, pulse }: { tone: Tone; pulse?: boolean }) {\n  return (\n    <span\n      aria-hidden\n      className={cn(\n        \"inline-block size-2 shrink-0 rounded-full\",\n        DOT[tone],\n        pulse && \"animate-pulse motion-reduce:animate-none\"\n      )}\n    />\n  )\n}\n",
+      "content": "import {\n  CircleAlertIcon,\n  CircleCheckIcon,\n  CircleDashedIcon,\n  InfoIcon,\n  type LucideIcon,\n  TriangleAlertIcon,\n} from \"lucide-react\"\n\nimport { Badge } from \"@/components/ui/badge\"\nimport { cn } from \"@/lib/utils\"\n\n/** The status tones shared by every opngw component. */\nexport type Tone = \"success\" | \"warning\" | \"danger\" | \"neutral\" | \"info\"\n\nconst DOT: Record<Tone, string> = {\n  success: \"bg-success\",\n  warning: \"bg-warning\",\n  danger: \"bg-destructive\",\n  neutral: \"bg-muted-foreground/60\",\n  info: \"bg-info\",\n}\n\n/** The text colour of each tone, for icons and labels. */\nexport const TONE_TEXT: Record<Tone, string> = {\n  success: \"text-success\",\n  warning: \"text-warning\",\n  danger: \"text-destructive\",\n  neutral: \"text-muted-foreground\",\n  info: \"text-info\",\n}\n\n/** The default icon of each tone. */\nexport const TONE_ICONS: Record<Tone, LucideIcon> = {\n  success: CircleCheckIcon,\n  warning: TriangleAlertIcon,\n  danger: CircleAlertIcon,\n  neutral: CircleDashedIcon,\n  info: InfoIcon,\n}\n\n/**\n * A status as an outline badge: a coloured dot (or, with `icon`, the tone's icon) plus the label,\n * so the state never rests on colour alone. `pulse` marks states in progress (building, rolling\n * out) and stops under `prefers-reduced-motion`.\n */\nexport function StatusBadge({\n  tone,\n  pulse,\n  icon,\n  children,\n  className,\n}: {\n  /** Green good, amber waiting, red failed, blue informational, grey off. */\n  tone: Tone\n  /** For states in progress (building, rolling out). */\n  pulse?: boolean\n  /** `true` for the tone's icon instead of the dot, or any Lucide icon. */\n  icon?: boolean | LucideIcon\n  /** The label, e.g. \"Running\". */\n  children: React.ReactNode\n  className?: string\n}) {\n  const Icon = icon === true ? TONE_ICONS[tone] : icon || undefined\n  return (\n    <Badge\n      variant=\"outline\"\n      data-slot=\"status-badge\"\n      data-tone={tone}\n      className={cn(\"gap-1.5 font-normal\", className)}\n    >\n      {Icon ? (\n        <Icon\n          aria-hidden\n          className={cn(\n            TONE_TEXT[tone],\n            pulse && \"animate-pulse motion-reduce:animate-none\"\n          )}\n        />\n      ) : (\n        <span\n          aria-hidden\n          className={cn(\n            \"size-1.5 shrink-0 rounded-full\",\n            DOT[tone],\n            pulse && \"animate-pulse motion-reduce:animate-none\"\n          )}\n        />\n      )}\n      {children}\n    </Badge>\n  )\n}\n\n/**\n * Only the dot, for dense lists and cards. Pass `label` whenever no visible text next to it\n * names the state: it becomes the dot's accessible name and tooltip.\n */\nexport function StatusDot({\n  tone,\n  pulse,\n  label,\n  className,\n}: {\n  tone: Tone\n  /** For states in progress. */\n  pulse?: boolean\n  /** The state in words, for screen readers and as a tooltip. */\n  label?: string\n  className?: string\n}) {\n  return (\n    <span\n      data-slot=\"status-dot\"\n      data-tone={tone}\n      role={label ? \"img\" : undefined}\n      aria-label={label}\n      aria-hidden={label ? undefined : true}\n      title={label}\n      className={cn(\n        \"inline-block size-2 shrink-0 rounded-full\",\n        DOT[tone],\n        pulse && \"animate-pulse motion-reduce:animate-none\",\n        className\n      )}\n    />\n  )\n}\n",
       "type": "registry:ui",
       "target": "@components/opngw/status-badge.tsx"
     }
@@ -21,8 +24,8 @@
       "color-info": "var(--info)"
     },
     "light": {
-      "success": "oklch(0.596 0.145 163.225)",
-      "warning": "oklch(0.666 0.179 58.318)",
+      "success": "oklch(0.53 0.13 163.2)",
+      "warning": "oklch(0.555 0.163 49)",
       "info": "oklch(0.546 0.245 262.881)"
     },
     "dark": {

@@ -51,10 +51,11 @@ const SUBTLE: Record<AlertTone, string> = {
 }
 
 const SOLID: Record<AlertTone, string> = {
-  info: "border-transparent bg-info text-white",
-  success: "border-transparent bg-success text-white",
+  // The dark-mode tones are light, so they take dark text (danger is dimmed like shadcn's button).
+  info: "border-transparent bg-info text-white dark:text-black",
+  success: "border-transparent bg-success text-white dark:text-black",
   warning: "border-transparent bg-warning text-black",
-  danger: "border-transparent bg-destructive text-white",
+  danger: "border-transparent bg-destructive text-white dark:bg-destructive/60",
   neutral: "border-transparent bg-foreground text-background",
 }
 
@@ -82,19 +83,31 @@ export function InlineAlert({
   actions,
   icon,
   onDismiss,
+  role,
   labels: custom,
   className,
 }: {
+  /** The meaning; picks the icon and colour. */
   tone?: AlertTone
+  /** `subtle` tinted, `outline` border only, `solid` filled, `accent` icon on a tinted tile. */
   variant?: "subtle" | "outline" | "solid" | "accent"
+  /** `sm` is a single line for forms and tables. */
   size?: "sm" | "default"
   title?: React.ReactNode
+  /** The message. */
   children?: React.ReactNode
   /** Buttons at the end (or under the text on small screens). */
   actions?: React.ReactNode
   /** Replaces the tone's icon; `false` for none. */
   icon?: LucideIcon | false
+  /** Shows a dismiss button that calls it. */
   onDismiss?: () => void
+  /**
+   * Overrides the live role: by default danger and warning are `alert`, the others `status`.
+   * Pass `"none"` for a static hint that should not be announced when the page loads.
+   */
+  role?: "alert" | "status" | "none"
+  /** Texts; see `INLINE_ALERT_LABELS`. */
   labels?: Partial<InlineAlertLabels>
   className?: string
 }) {
@@ -105,7 +118,9 @@ export function InlineAlert({
     <div
       data-slot="inline-alert"
       data-tone={tone}
-      role={urgent ? "alert" : "status"}
+      role={
+        role === "none" ? undefined : (role ?? (urgent ? "alert" : "status"))
+      }
       className={cn(
         "relative flex gap-3 rounded-lg border text-sm",
         size === "sm" ? "items-center px-3 py-2" : "items-start p-4",

@@ -22,28 +22,41 @@ import { cn } from "@/lib/utils"
 
 /** One news item of the what's-new dialog. */
 export interface WhatsNewItem {
+  /** Stable id; the newest one goes to `onSeen`. */
   id: string
+  /** Heading of the item. */
   title: string
+  /** What changed. */
   description: React.ReactNode
   /** `YYYY-MM-DD`. */
   date?: string
+  /** A short badge, e.g. "Deployments". */
   tag?: string
   /** A screenshot or illustration. */
   media?: React.ReactNode
+  /** Link to the full post (rendered with `linkAs`). */
   href?: string
 }
 
 /** The texts of the announcement pieces. */
 export interface AnnouncementLabels {
+  /** Accessible name of the banner's close button. */
   dismiss: string
+  /** Default text of links. */
   learnMore: string
+  /** Dialog title and the banner's landmark name. */
   whatsNew: string
+  /** Carousel: next item. */
   next: string
+  /** Carousel: previous item. */
   back: string
+  /** Closes the dialog. */
   close: string
+  /** Link to the full changelog (`allHref`). */
   allUpdates: string
   /** `{n}`, `{total}`. */
   progress: string
+  /** Badge on the newest item in the list. */
   isNew: string
 }
 
@@ -61,17 +74,25 @@ export const ANNOUNCEMENT_LABELS: AnnouncementLabels = {
 
 const TONES = {
   default: "bg-muted text-foreground",
+  /** Same as `default`; the shared tone name. */
+  neutral: "bg-muted text-foreground",
   primary: "bg-primary text-primary-foreground",
-  info: "bg-info/10 text-foreground border-info/30",
-  warning: "bg-warning/15 text-foreground border-warning/30",
+  info: "bg-info/10 text-foreground border-info/30 [&>[data-icon]]:text-info",
+  success:
+    "bg-success/10 text-foreground border-success/30 [&>[data-icon]]:text-success",
+  warning:
+    "bg-warning/15 text-foreground border-warning/30 [&>[data-icon]]:text-warning",
+  danger:
+    "bg-destructive/10 text-foreground border-destructive/30 [&>[data-icon]]:text-destructive",
   gradient:
     "bg-[linear-gradient(90deg,color-mix(in_oklab,var(--chart-1)_22%,transparent),color-mix(in_oklab,var(--chart-3)_22%,transparent))] text-foreground",
 } as const
 
 /**
  * A one-line announcement across the top of the page or a card: an icon, the message, an optional
- * link and a dismiss button. Tones: default, primary, info, warning, gradient. `onDismiss` hides
- * it (the application remembers the choice); `sticky` pins it to the top.
+ * link, optional `actions` and a dismiss button. Tones: neutral (= default), primary, info, success,
+ * warning, danger, gradient. `onDismiss` hides it (the application remembers the choice); `sticky`
+ * pins it to the top. The message wraps on narrow screens.
  */
 export function AnnouncementBanner({
   children,
@@ -81,19 +102,32 @@ export function AnnouncementBanner({
   icon: Icon = MegaphoneIcon,
   onDismiss,
   sticky = false,
+  actions,
   linkAs: LinkAs = "a",
   labels: custom,
   className,
 }: {
+  /** The message. */
   children: React.ReactNode
+  /** Adds a link after the message. */
   href?: string
+  /** Text of the link; defaults to `labels.learnMore`. */
   linkLabel?: string
+  /** Colour of the banner. */
   tone?: keyof typeof TONES
+  /** Icon at the start. */
   icon?: React.ComponentType<{ className?: string; "aria-hidden"?: boolean }>
+  /** Adds a close button. */
   onDismiss?: () => void
+  /** Stick to the top of the scroll container. */
   sticky?: boolean
+  /** Buttons before the close button, e.g. "Upgrade". */
+  actions?: React.ReactNode
+  /** The link component, e.g. Next's `Link`. */
   linkAs?: React.ElementType
+  /** Texts; defaults to `ANNOUNCEMENT_LABELS`. */
   labels?: Partial<AnnouncementLabels>
+  /** Classes for the root. */
   className?: string
 }) {
   const labels = { ...ANNOUNCEMENT_LABELS, ...custom }
@@ -109,7 +143,7 @@ export function AnnouncementBanner({
         className
       )}
     >
-      <Icon className="size-4 shrink-0" aria-hidden />
+      <Icon data-icon className="size-4 shrink-0" aria-hidden />
       <p className="min-w-0 flex-1 text-pretty">
         {children}
         {href && (
@@ -125,6 +159,9 @@ export function AnnouncementBanner({
           </>
         )}
       </p>
+      {actions && (
+        <div className="flex shrink-0 items-center gap-2">{actions}</div>
+      )}
       {onDismiss && (
         <Button
           variant="ghost"
@@ -157,19 +194,30 @@ export function WhatsNewDialog({
   locale = "en",
   linkAs: LinkAs = "a",
   labels: custom,
+  className,
 }: {
   /** Newest first. */
   items: WhatsNewItem[]
+  /** Whether the dialog is shown. */
   open: boolean
+  /** Called on close and Esc. */
   onOpenChange: (open: boolean) => void
+  /** Runs on close with the newest item's id. */
   onSeen?: (latestId: string) => void
+  /** One item at a time with dots, or all as a scrollable list. */
   variant?: "carousel" | "list"
+  /** Dialog title; defaults to `labels.whatsNew`. */
   title?: React.ReactNode
   /** The full changelog. */
   allHref?: string
+  /** BCP 47 locale for the dates. */
   locale?: string
+  /** The link component, e.g. Next's `Link`. */
   linkAs?: React.ElementType
+  /** Texts; defaults to `ANNOUNCEMENT_LABELS`. */
   labels?: Partial<AnnouncementLabels>
+  /** Classes for the dialog content. */
+  className?: string
 }) {
   const labels = { ...ANNOUNCEMENT_LABELS, ...custom }
   const [index, setIndex] = React.useState(0)
@@ -185,7 +233,7 @@ export function WhatsNewDialog({
   const item = items[index]
   return (
     <Dialog open={open} onOpenChange={close}>
-      <DialogContent className="gap-4 sm:max-w-lg">
+      <DialogContent className={cn("gap-4 sm:max-w-lg", className)}>
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             <SparklesIcon className="size-4 text-primary" aria-hidden />

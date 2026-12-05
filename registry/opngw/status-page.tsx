@@ -14,6 +14,7 @@ import { StatusBadge, type Tone } from "@/components/opngw/status-badge"
 import { type UptimeDay, UptimeBars } from "@/components/opngw/uptime-bars"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
+import { Skeleton } from "@/components/ui/skeleton"
 import { cn } from "@/lib/utils"
 
 /** The current state of a component. */
@@ -22,9 +23,13 @@ export type ComponentStatus =
 
 /** A component of the status page (API, console, builds). */
 export interface StatusComponent {
+  /** Stable id, referenced by incidents and maintenance. */
   id: string
+  /** Name shown in the list. */
   name: string
+  /** A line under the name. */
   description?: string
+  /** The current state. */
   status: ComponentStatus
   /** Daily history for the uptime bars, oldest first. */
   days?: UptimeDay[]
@@ -35,23 +40,33 @@ export type IncidentStatus =
 
 /** An incident with its updates, newest first. */
 export interface StatusIncident {
+  /** Stable id. */
   id: string
+  /** Short summary of the incident. */
   title: string
+  /** How severe it is. */
   impact: "minor" | "major" | "critical"
+  /** The latest state; `resolved` ones go to past incidents. */
   status: IncidentStatus
   /** Ids of the affected components. */
   components?: string[]
+  /** Updates, newest first; `at` is an ISO timestamp. */
   updates: { at: string; status: IncidentStatus; text: string }[]
 }
 
 /** Scheduled maintenance. */
 export interface StatusMaintenance {
+  /** Stable id. */
   id: string
+  /** What is maintained. */
   title: string
   /** ISO timestamps. */
   start: string
+  /** ISO timestamp. */
   end: string
+  /** Ids of the affected components. */
   components?: string[]
+  /** More detail. */
   description?: string
 }
 
@@ -75,6 +90,12 @@ export interface StatusPageLabels {
   subscribed: string
   /** `{time}`. */
   updated: string
+  /** Time zone suffix after times (they are shown in UTC). */
+  utc?: string
+  /** Shown when `onSubscribe` throws. */
+  subscribeError?: string
+  /** Accessible name of the loading placeholder. */
+  loading?: string
 }
 
 export const STATUS_PAGE_LABELS: StatusPageLabels = {
@@ -111,6 +132,9 @@ export const STATUS_PAGE_LABELS: StatusPageLabels = {
   emailPlaceholder: "you@company.com",
   subscribed: "Subscribed. Check your inbox to confirm.",
   updated: "Last updated {time}",
+  utc: "UTC",
+  subscribeError: "That did not work. Please try again.",
+  loading: "Loading the system status",
 }
 
 const COMPONENT_TONE: Record<ComponentStatus, Tone> = {
@@ -164,12 +188,18 @@ export function StatusSubscribe({
   labels: custom,
   className,
 }: {
+  /** Receives the email address; may be async. Throwing shows `labels.subscribeError`. */
   onSubscribe: (email: string) => void | Promise<void>
+  /** Texts; defaults to `STATUS_PAGE_LABELS`. */
   labels?: Partial<StatusPageLabels>
+  /** Classes for the root. */
   className?: string
 }) {
   const labels = { ...STATUS_PAGE_LABELS, ...custom }
   const [done, setDone] = React.useState(false)
+  const [pending, setPending] = React.useState(false)
+  const [failed, setFailed] = React.useState(false)
+  const errorId = React.useId()
   return (
     <section
       data-slot="status-subscribe"
@@ -181,28 +211,57 @@ export function StatusSubscribe({
       </div>
       <p className="text-sm text-muted-foreground">{labels.subscribeHint}</p>
       {done ? (
-        <p role="status" className="text-sm font-medium text-success">
+        <p
+          role="status"
+          className="flex items-center gap-2 text-sm font-medium text-success"
+        >
+          <CircleCheckIcon className="size-4 shrink-0" aria-hidden />
           {labels.subscribed}
         </p>
       ) : (
         <form
-          className="flex flex-col gap-2 sm:flex-row"
+          className="flex flex-col gap-2"
           onSubmit={async (event) => {
             event.preventDefault()
             const email = new FormData(event.currentTarget).get("email")
-            await onSubscribe(String(email))
-            setDone(true)
+            setPending(true)
+            setFailed(false)
+            try {
+              await onSubscribe(String(email))
+              setDone(true)
+            } catch {
+              setFailed(true)
+            } finally {
+              setPending(false)
+            }
           }}
         >
-          <Input
-            name="email"
-            type="email"
-            required
-            autoComplete="email"
-            aria-label={labels.email}
-            placeholder={labels.emailPlaceholder}
-          />
-          <Button type="submit">{labels.subscribe}</Button>
+          <div className="flex flex-col gap-2 sm:flex-row">
+            <Input
+              name="email"
+              type="email"
+              required
+              autoComplete="email"
+              disabled={pending}
+              aria-label={labels.email}
+              aria-invalid={failed || undefined}
+              aria-describedby={failed ? errorId : undefined}
+              placeholder={labels.emailPlaceholder}
+            />
+            <Button type="submit" disabled={pending}>
+              {labels.subscribe}
+            </Button>
+          </div>
+          {failed && (
+            <p
+              id={errorId}
+              role="alert"
+              className="flex items-center gap-1.5 text-sm text-destructive"
+            >
+              <CircleAlertIcon className="size-4 shrink-0" aria-hidden />
+              {labels.subscribeError}
+            </p>
+          )}
         </form>
       )}
     </section>
@@ -218,11 +277,17 @@ export function StatusIncidents({
   labels: custom,
   className,
 }: {
+  /** The incidents, newest first. */
   incidents: StatusIncident[]
+  /** The components, to name the affected ones. */
   components?: StatusComponent[]
+  /** Heading above the list. */
   title?: React.ReactNode
+  /** BCP 47 locale for the times. */
   locale?: string
+  /** Texts; defaults to `STATUS_PAGE_LABELS`. */
   labels?: Partial<StatusPageLabels>
+  /** Classes for the root. */
   className?: string
 }) {
   const labels = { ...STATUS_PAGE_LABELS, ...custom }
@@ -276,7 +341,7 @@ export function StatusIncidents({
                     dateTime={u.at}
                     className="text-xs text-muted-foreground tabular-nums"
                   >
-                    {time.format(Date.parse(u.at))} UTC
+                    {time.format(Date.parse(u.at))} {labels.utc}
                   </time>
                 </li>
               ))}
@@ -306,23 +371,59 @@ export function StatusPage({
   onSubscribe,
   updatedAt,
   showUptime = true,
+  loading = false,
   locale = "en",
   labels: custom,
   className,
 }: {
+  /** The components; the overall state is derived from them. */
   components: StatusComponent[]
+  /** Active and resolved incidents, newest first. */
   incidents?: StatusIncident[]
+  /** Scheduled maintenance windows. */
   maintenances?: StatusMaintenance[]
   /** Shows the subscribe form. */
   onSubscribe?: (email: string) => void | Promise<void>
   /** ISO timestamp of the data. */
   updatedAt?: string
+  /** Shows 90 days of uptime bars per component (when it has `days`). */
   showUptime?: boolean
+  /** Shows placeholders instead of the data. */
+  loading?: boolean
+  /** BCP 47 locale for the times. */
   locale?: string
+  /** Texts; defaults to `STATUS_PAGE_LABELS`. */
   labels?: Partial<StatusPageLabels>
+  /** Classes for the root. */
   className?: string
 }) {
   const labels = { ...STATUS_PAGE_LABELS, ...custom }
+  if (loading)
+    return (
+      <div
+        data-slot="status-page"
+        role="status"
+        aria-busy
+        aria-label={labels.loading}
+        className={cn("flex flex-col gap-8", className)}
+      >
+        <Skeleton className="h-14 w-full rounded-xl" />
+        <div className="flex flex-col gap-3">
+          <Skeleton className="h-4 w-28" />
+          <div className="divide-y rounded-xl border">
+            {[0, 1, 2].map((i) => (
+              <div key={i} className="flex flex-col gap-3 p-4">
+                <div className="flex items-center justify-between gap-2">
+                  <Skeleton className="h-4 w-40" />
+                  <Skeleton className="h-5 w-24 rounded-full" />
+                </div>
+                {showUptime && <Skeleton className="h-8 w-full" />}
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    )
   const state = overallStatus(components)
   const banner = BANNER[state]
   const BannerIcon = banner.icon
@@ -345,15 +446,15 @@ export function StatusPage({
           banner.className
         )}
       >
-        <BannerIcon className="size-5" aria-hidden />
-        <p className="flex-1 text-base font-semibold">
+        <BannerIcon className="size-5 shrink-0" aria-hidden />
+        <p className="min-w-0 flex-1 text-base font-semibold">
           {labels.overall[state]}
         </p>
         {updatedAt && (
-          <span className="text-xs opacity-80">
+          <span className="text-xs text-muted-foreground">
             {labels.updated.replace(
               "{time}",
-              `${time.format(Date.parse(updatedAt))} UTC`
+              `${time.format(Date.parse(updatedAt))} ${labels.utc}`
             )}
           </span>
         )}
@@ -381,7 +482,7 @@ export function StatusPage({
                   <time dateTime={m.end}>
                     {time.format(Date.parse(m.end))}
                   </time>{" "}
-                  UTC
+                  {labels.utc}
                 </p>
                 {m.description && (
                   <p className="text-muted-foreground">{m.description}</p>

@@ -204,24 +204,33 @@ export function Calendar({
   labels: custom,
   className,
 }: {
+  /** One day, a range or several days. */
   mode?: "single" | "range" | "multiple"
   /** The selected day in `single` mode; `null` for none. */
   value?: string | null
+  /** The value of an uncontrolled field. */
   defaultValue?: string | null
+  /** Called with the new value on every change. */
   onValueChange?: (value: string | null) => void
   /** The selected span in `range` mode. */
   range?: DateRange
+  /** The range of an uncontrolled range calendar. */
   defaultRange?: DateRange
+  /** Called with the range (`mode="range"`). */
   onRangeChange?: (range: DateRange) => void
   /** The selected days in `multiple` mode. */
   values?: string[]
+  /** The picked days of an uncontrolled multiple calendar. */
   defaultValues?: string[]
+  /** Called with the picked days (`mode="multiple"`). */
   onValuesChange?: (values: string[]) => void
   /** At most this many days in `multiple` mode. */
   maxSelected?: number
   /** Any day of the (first) month shown; controlled. */
   month?: string
+  /** The first month shown by an uncontrolled calendar (ISO date). */
   defaultMonth?: string
+  /** Called with the first day of the month shown after paging. */
   onMonthChange?: (month: string) => void
   /** Months side by side, e.g. 2 for a range picker. */
   numberOfMonths?: number
@@ -241,7 +250,9 @@ export function Calendar({
   name?: string
   /** Moves the focus into the grid when it mounts. */
   autoFocus?: boolean
+  /** Texts; see `CALENDAR_LABELS`. */
   labels?: Partial<CalendarLabels>
+  /** Classes of the outer element. */
   className?: string
 }) {
   const labels = { ...CALENDAR_LABELS, ...custom }

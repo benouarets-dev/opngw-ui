@@ -105,6 +105,7 @@ export function EnvEditor({
   name?: string
   /** Texts; see `ENV_EDITOR_LABELS`. */
   labels?: Partial<EnvEditorLabels>
+  /** Classes of the outer element. */
   className?: string
 }) {
   const labels = { ...ENV_EDITOR_LABELS, ...custom }

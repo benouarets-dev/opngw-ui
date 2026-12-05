@@ -18,6 +18,8 @@ export interface SettingsNavItem {
   badge?: React.ReactNode
   /** Painted red (danger zone). */
   destructive?: boolean
+  /** Shown but not selectable (e.g. a plan without the feature). */
+  disabled?: boolean
 }
 
 /** The texts of the settings layout. */
@@ -34,7 +36,7 @@ export const SETTINGS_LAYOUT_LABELS: SettingsLayoutLabels = {
 
 /**
  * The frame of a settings area: a section navigation on the left (grouped, with icons and badges;
- * a select on phones) and the content on the right, in the style of the Vercel and GitHub settings.
+ * a select on phones with `onSelect`, a scrolling tab row with links) and the content on the right, in the style of the Vercel and GitHub settings.
  * `variant="sidebar"` is the classic list; `variant="tabs"` puts the sections in a row above the
  * content. The active section is controlled (`active` with `onSelect`), or links (`href` +
  * `linkAs`) keep it in the URL. `sticky` keeps the navigation in view while the content scrolls.
@@ -53,17 +55,27 @@ export function SettingsLayout({
   className,
   children,
 }: {
+  /** The sections, in order; consecutive items with the same `group` share a heading. */
   items: SettingsNavItem[]
+  /** Id of the current section. */
   active: string
+  /** Called with a section id (button navigation and the mobile select). */
   onSelect?: (id: string) => void
+  /** The page title (an `h1`). */
   title?: React.ReactNode
   description?: React.ReactNode
+  /** `sidebar` a list on the left, `tabs` a row above the content. */
   variant?: "sidebar" | "tabs"
+  /** Keep the sidebar in view while the content scrolls. */
   sticky?: boolean
+  /** Width of the sidebar column. */
   navWidth?: string
+  /** The link component for items with `href`, e.g. Next.js `Link`. */
   linkAs?: React.ElementType
+  /** Texts; see `SETTINGS_LAYOUT_LABELS`. */
   labels?: Partial<SettingsLayoutLabels>
   className?: string
+  /** The settings sections of the active entry. */
   children: React.ReactNode
 }) {
   const labels = { ...SETTINGS_LAYOUT_LABELS, ...custom }
@@ -78,7 +90,8 @@ export function SettingsLayout({
     const Icon = item.icon
     const cls = cn(
       "flex items-center gap-2 rounded-md text-sm whitespace-nowrap transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring",
-      tabs ? "px-3 py-1.5" : "w-full px-2.5 py-1.5",
+      tabs ? "px-3 py-1.5" : "px-2.5 py-1.5 md:w-full",
+      item.disabled && "pointer-events-none opacity-50",
       current
         ? "bg-muted font-medium text-foreground"
         : "text-muted-foreground hover:bg-muted/60 hover:text-foreground",
@@ -95,7 +108,7 @@ export function SettingsLayout({
         )}
       </>
     )
-    return item.href ? (
+    return item.href && !item.disabled ? (
       <LinkAs
         href={item.href}
         aria-current={current ? "page" : undefined}
@@ -107,6 +120,7 @@ export function SettingsLayout({
       <button
         type="button"
         aria-current={current ? "page" : undefined}
+        disabled={item.disabled}
         onClick={() => onSelect?.(item.id)}
         className={cls}
       >
@@ -125,7 +139,7 @@ export function SettingsLayout({
       )}
     >
       {items.map((i) => (
-        <NativeSelectOption key={i.id} value={i.id}>
+        <NativeSelectOption key={i.id} value={i.id} disabled={i.disabled}>
           {i.group ? `${i.group} · ${i.label}` : i.label}
         </NativeSelectOption>
       ))}
@@ -173,18 +187,20 @@ export function SettingsLayout({
             aria-label={labels.nav}
             className={cn(
               "flex flex-col gap-4",
-              onSelect && "max-md:hidden",
+              onSelect
+                ? "max-md:hidden"
+                : "min-w-0 max-md:-mt-2 max-md:flex-row max-md:gap-1 max-md:overflow-x-auto max-md:border-b max-md:pb-2",
               sticky && "md:sticky md:top-4 md:self-start"
             )}
           >
             {groups.map((g, i) => (
-              <div key={i} className="flex flex-col gap-0.5">
+              <div key={i} className="flex flex-col gap-0.5 max-md:contents">
                 {g.name && (
-                  <p className="px-2.5 pb-1 text-xs font-medium text-muted-foreground">
+                  <p className="px-2.5 pb-1 text-xs font-medium text-muted-foreground max-md:hidden">
                     {g.name}
                   </p>
                 )}
-                <ul className="flex flex-col gap-0.5">
+                <ul className="flex flex-col gap-0.5 max-md:contents">
                   {g.items.map((item) => (
                     <li key={item.id}>{link(item, false)}</li>
                   ))}
@@ -210,25 +226,34 @@ export function SettingsSection({
   description,
   footer,
   action,
+  actions,
   tone = "default",
   className,
   children,
 }: {
+  /** Anchor for a table of contents. */
   id?: string
   title: React.ReactNode
   description?: React.ReactNode
   /** A hint at the bottom left. */
   footer?: React.ReactNode
-  /** At the bottom right, e.g. a Save button. */
+  /** @deprecated Use `actions`. */
   action?: React.ReactNode
+  /** At the bottom right, e.g. a Save button. */
+  actions?: React.ReactNode
+  /** `danger` gives the red edge of destructive settings. */
   tone?: "default" | "danger"
   className?: string
+  /** The form fields. */
   children?: React.ReactNode
 }) {
   const headingId = React.useId()
+  const footerActions = actions ?? action
   return (
     <section
       id={id}
+      data-slot="settings-section"
+      data-tone={tone}
       aria-labelledby={headingId}
       className={cn(
         "scroll-mt-20 overflow-hidden rounded-xl border bg-card",
@@ -247,7 +272,7 @@ export function SettingsSection({
         </div>
         {children}
       </div>
-      {(footer || action) && (
+      {(footer || footerActions) && (
         <div
           className={cn(
             "flex flex-wrap items-center justify-between gap-3 border-t bg-muted/40 px-5 py-3 text-sm text-muted-foreground",
@@ -255,7 +280,7 @@ export function SettingsSection({
           )}
         >
           <div>{footer}</div>
-          {action}
+          {footerActions}
         </div>
       )}
     </section>

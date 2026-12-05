@@ -14,21 +14,29 @@ import { cn } from "@/lib/utils"
 
 /** An emoji with the words it is found by. */
 export interface EmojiEntry {
+  /** The emoji character. */
   emoji: string
+  /** Words it is found by; the first is its accessible name. */
   name: string
 }
 
 /** A named group of emoji. */
 export interface EmojiCategory {
+  /** Stable id. */
   id: string
+  /** Heading of the group. */
   label: string
+  /** The emoji of the group. */
   emoji: EmojiEntry[]
 }
 
 /** A reaction on an item: the emoji, how many and whether the viewer gave it. */
 export interface Reaction {
+  /** The emoji character. */
   emoji: string
+  /** How many people reacted. */
   count: number
+  /** Whether the viewer reacted. */
   mine: boolean
   /** Names of the people, for the tooltip. */
   users?: string[]
@@ -36,9 +44,13 @@ export interface Reaction {
 
 /** The texts of the reaction picker. */
 export interface ReactionPickerLabels {
+  /** Accessible name of the picker's trigger. */
   add: string
+  /** Placeholder and name of the search box. */
   search: string
+  /** Heading of the frequent row. */
   frequent: string
+  /** Shown when the search finds nothing. */
   noResults: string
   /** `{emoji}`, `{count}`. */
   reaction: string
@@ -111,8 +123,9 @@ export const DEFAULT_EMOJI: EmojiCategory[] = [
 
 /**
  * An emoji picker in a popover: a search box, a "frequently used" row (`frequent`) and the emoji by
- * category in a grid; arrow keys are native tab order, Enter picks. The trigger is a small "add
- * reaction" button unless `trigger` is passed. `onPick` gets the emoji; the popover closes.
+ * category in a grid; the arrow keys move between the emoji (↓ from the search box enters the
+ * grid), Enter picks. The trigger is a small "add reaction" button unless `trigger` is passed.
+ * `onPick` gets the emoji; the popover closes.
  */
 export function ReactionPicker({
   onPick,
@@ -120,15 +133,26 @@ export function ReactionPicker({
   frequent = ["👍", "❤️", "🎉", "🚀", "👀", "😂"],
   trigger,
   align = "start",
+  disabled = false,
   labels: custom,
+  className,
 }: {
+  /** Receives the picked emoji. */
   onPick: (emoji: string) => void
+  /** The emoji by group; defaults to a small set (`DEFAULT_EMOJI`). */
   categories?: EmojiCategory[]
+  /** The row shown above the groups when not searching. */
   frequent?: string[]
   /** A custom trigger element (rendered as the popover trigger). */
   trigger?: React.ReactElement
+  /** Alignment of the popover to the trigger. */
   align?: "start" | "center" | "end"
+  /** Disables the trigger. */
+  disabled?: boolean
+  /** Texts; defaults to `REACTION_PICKER_LABELS`. */
   labels?: Partial<ReactionPickerLabels>
+  /** Classes for the popover content. */
+  className?: string
 }) {
   const labels = { ...REACTION_PICKER_LABELS, ...custom }
   const [open, setOpen] = React.useState(false)
@@ -149,6 +173,46 @@ export function ReactionPicker({
     .filter((c) => c.emoji.length > 0)
   const cell =
     "flex size-8 items-center justify-center rounded-md text-lg outline-none hover:bg-muted focus-visible:bg-muted focus-visible:ring-2 focus-visible:ring-ring"
+  // Arrow keys move through the emoji grid across the groups; ↑ ↓ keep the column by position,
+  // since the groups end in partial rows.
+  const onGridKey = (event: React.KeyboardEvent<HTMLElement>) => {
+    const key = event.key
+    if (!["ArrowRight", "ArrowLeft", "ArrowDown", "ArrowUp"].includes(key))
+      return
+    const root = event.currentTarget.closest("[data-reaction-picker]")
+    const cells = [
+      ...(root?.querySelectorAll<HTMLElement>("[data-emoji-cell]") ?? []),
+    ]
+    const current = document.activeElement as HTMLElement
+    const at = cells.indexOf(current)
+    event.preventDefault()
+    if (at === -1) return cells[0]?.focus()
+    if (key === "ArrowRight") return cells[at + 1]?.focus()
+    if (key === "ArrowLeft") return cells[at - 1]?.focus()
+    const here = current.getBoundingClientRect()
+    const down = key === "ArrowDown"
+    const rows = cells.filter((c) => {
+      const top = c.getBoundingClientRect().top
+      return down ? top > here.top + 1 : top < here.top - 1
+    })
+    if (rows.length === 0) {
+      if (!down) root?.querySelector<HTMLElement>("input")?.focus()
+      return
+    }
+    const rowTop = down
+      ? Math.min(...rows.map((c) => c.getBoundingClientRect().top))
+      : Math.max(...rows.map((c) => c.getBoundingClientRect().top))
+    const row = rows.filter(
+      (c) => Math.abs(c.getBoundingClientRect().top - rowTop) < 1
+    )
+    const closest = row.reduce((best, c) =>
+      Math.abs(c.getBoundingClientRect().left - here.left) <
+      Math.abs(best.getBoundingClientRect().left - here.left)
+        ? c
+        : best
+    )
+    closest.focus()
+  }
   return (
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger
@@ -158,6 +222,7 @@ export function ReactionPicker({
               variant="ghost"
               size="icon-xs"
               aria-label={labels.add}
+              disabled={disabled}
               className="rounded-full text-muted-foreground"
             />
           )
@@ -165,7 +230,11 @@ export function ReactionPicker({
       >
         {trigger ? undefined : <SmilePlusIcon />}
       </PopoverTrigger>
-      <PopoverContent align={align} className="w-72 gap-2 p-2">
+      <PopoverContent
+        align={align}
+        data-reaction-picker
+        className={cn("w-72 gap-2 p-2", className)}
+      >
         <div className="relative">
           <SearchIcon
             aria-hidden
@@ -177,10 +246,16 @@ export function ReactionPicker({
             onChange={(ev) => setQuery(ev.target.value)}
             placeholder={labels.search}
             aria-label={labels.search}
+            onKeyDown={(ev) => {
+              if (ev.key === "ArrowDown") onGridKey(ev)
+            }}
             className="h-8 pl-7"
           />
         </div>
-        <div className="flex max-h-64 flex-col gap-2 overflow-y-auto">
+        <div
+          className="flex max-h-64 flex-col gap-2 overflow-y-auto"
+          onKeyDown={onGridKey}
+        >
           {!q && frequent.length > 0 && (
             <div role="group" aria-label={labels.frequent}>
               <p className="px-1 pb-1 text-xs text-muted-foreground">
@@ -191,6 +266,7 @@ export function ReactionPicker({
                   <button
                     key={em}
                     type="button"
+                    data-emoji-cell
                     className={cell}
                     onClick={() => pick(em)}
                   >
@@ -215,6 +291,7 @@ export function ReactionPicker({
                     <button
                       key={x.emoji}
                       type="button"
+                      data-emoji-cell
                       title={x.name.split(" ")[0]}
                       aria-label={x.name.split(" ")[0]}
                       className={cell}
@@ -242,13 +319,21 @@ export function ReactionBar({
   reactions,
   onToggle,
   picker = true,
+  disabled = false,
   labels: custom,
   className,
 }: {
+  /** The reactions; those with a count of 0 are hidden. */
   reactions: Reaction[]
+  /** Receives the emoji of a pill or of the picker. */
   onToggle: (emoji: string) => void
+  /** Shows the picker after the pills. */
   picker?: boolean
+  /** Read-only: the pills cannot be toggled and the picker is hidden. */
+  disabled?: boolean
+  /** Texts; defaults to `REACTION_PICKER_LABELS`. */
   labels?: Partial<ReactionPickerLabels>
+  /** Classes for the root. */
   className?: string
 }) {
   const labels = { ...REACTION_PICKER_LABELS, ...custom }
@@ -268,9 +353,10 @@ export function ReactionBar({
               .replace("{emoji}", r.emoji)
               .replace("{count}", String(r.count))}
             title={r.users?.join(", ")}
+            disabled={disabled}
             onClick={() => onToggle(r.emoji)}
             className={cn(
-              "inline-flex h-6 items-center gap-1 rounded-full border px-2 text-xs tabular-nums outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring",
+              "inline-flex h-6 items-center gap-1 rounded-full border px-2 text-xs tabular-nums outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none",
               r.mine && "border-primary/50 bg-primary/10 text-primary"
             )}
           >
@@ -278,7 +364,9 @@ export function ReactionBar({
             {r.count}
           </button>
         ))}
-      {picker && <ReactionPicker onPick={onToggle} labels={labels} />}
+      {picker && !disabled && (
+        <ReactionPicker onPick={onToggle} labels={labels} />
+      )}
     </div>
   )
 }

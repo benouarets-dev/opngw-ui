@@ -83,7 +83,9 @@ export function FormField({
   disabled?: boolean
   /** Texts; see `FORM_FIELD_LABELS`. */
   labels?: Partial<FormFieldLabels>
+  /** Classes of the outer element. */
   className?: string
+  /** The control, or a function that gets its wiring (`{...field}`). */
   children: React.ReactNode | ((field: FormFieldControl) => React.ReactNode)
 }) {
   const labels = { ...FORM_FIELD_LABELS, ...custom }

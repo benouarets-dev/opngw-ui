@@ -54,8 +54,8 @@
           "color-warning": "var(--warning)"
         },
         "light": {
-          "success": "oklch(0.596 0.145 163.225)",
-          "warning": "oklch(0.666 0.179 58.318)"
+          "success": "oklch(0.53 0.13 163.2)",
+          "warning": "oklch(0.555 0.163 49)"
         },
         "dark": {
           "success": "oklch(0.696 0.17 162.48)",
@@ -138,8 +138,8 @@
           "color-warning": "var(--warning)"
         },
         "light": {
-          "success": "oklch(0.596 0.145 163.225)",
-          "warning": "oklch(0.666 0.179 58.318)"
+          "success": "oklch(0.53 0.13 163.2)",
+          "warning": "oklch(0.555 0.163 49)"
         },
         "dark": {
           "success": "oklch(0.696 0.17 162.48)",
@@ -179,7 +179,8 @@
       ],
       "registryDependencies": [
         "button",
-        "card"
+        "card",
+        "skeleton"
       ],
       "dependencies": [
         "lucide-react"
@@ -201,7 +202,8 @@
         "page"
       ],
       "registryDependencies": [
-        "card"
+        "card",
+        "skeleton"
       ],
       "files": [
         {
@@ -237,7 +239,7 @@
       "name": "status-badge",
       "type": "registry:ui",
       "title": "Status badge",
-      "description": "A status with a coloured dot (success, warning, danger, neutral, info), optionally pulsing for states in progress; StatusDot is the dot alone.",
+      "description": "A status with a coloured dot or the tone's icon plus its label (success, warning, danger, info, neutral), optionally pulsing for states in progress; StatusDot is the dot alone, with an optional accessible label.",
       "categories": [
         "page"
       ],
@@ -258,8 +260,8 @@
           "color-info": "var(--info)"
         },
         "light": {
-          "success": "oklch(0.596 0.145 163.225)",
-          "warning": "oklch(0.666 0.179 58.318)",
+          "success": "oklch(0.53 0.13 163.2)",
+          "warning": "oklch(0.555 0.163 49)",
           "info": "oklch(0.546 0.245 262.881)"
         },
         "dark": {
@@ -267,13 +269,16 @@
           "warning": "oklch(0.769 0.188 70.08)",
           "info": "oklch(0.707 0.165 254.624)"
         }
-      }
+      },
+      "dependencies": [
+        "lucide-react"
+      ]
     },
     {
       "name": "copy-button",
       "type": "registry:ui",
       "title": "Copy button",
-      "description": "Copies a value and confirms with a check and a toast; CopyValue is a monospaced value with the button.",
+      "description": "Copies a value, swaps to a check, announces \"Copied\" through a live region and optionally shows a toast; CopyValue is a monospaced value with the button.",
       "categories": [
         "page"
       ],
@@ -297,12 +302,13 @@
       "name": "code",
       "type": "registry:ui",
       "title": "Code",
-      "description": "Code, commands, configuration or key material in a highlighted shadcn code block with a copy button.",
+      "description": "Code, commands, configuration or key material in a highlighted shadcn code block with a copy button that announces \"Copied\"; `display` shows a masked or shortened value while the button copies the real one.",
       "categories": [
         "page"
       ],
       "registryDependencies": [
-        "code-block"
+        "code-block",
+        "@opngw/copy-button"
       ],
       "files": [
         {
@@ -322,7 +328,8 @@
       ],
       "registryDependencies": [
         "alert",
-        "@opngw/code"
+        "@opngw/code",
+        "button"
       ],
       "dependencies": [
         "lucide-react"
@@ -718,6 +725,9 @@
           "type": "registry:ui",
           "target": "@components/opngw/danger-zone.tsx"
         }
+      ],
+      "dependencies": [
+        "lucide-react"
       ]
     },
     {
@@ -766,7 +776,7 @@
           "color-success": "var(--success)"
         },
         "light": {
-          "success": "oklch(0.596 0.145 163.225)"
+          "success": "oklch(0.53 0.13 163.2)"
         },
         "dark": {
           "success": "oklch(0.696 0.17 162.48)"
@@ -796,7 +806,7 @@
           "color-success": "var(--success)"
         },
         "light": {
-          "success": "oklch(0.596 0.145 163.225)"
+          "success": "oklch(0.53 0.13 163.2)"
         },
         "dark": {
           "success": "oklch(0.696 0.17 162.48)"
@@ -854,7 +864,9 @@
         "shell"
       ],
       "registryDependencies": [
-        "command"
+        "command",
+        "button",
+        "@opngw/shortcut-hint"
       ],
       "files": [
         {
@@ -3291,7 +3303,8 @@
       "registryDependencies": [
         "alert-dialog",
         "button",
-        "input"
+        "input",
+        "checkbox"
       ],
       "dependencies": [
         "lucide-react"
@@ -3314,7 +3327,7 @@
       ],
       "registryDependencies": [
         "button",
-        "kbd"
+        "@opngw/shortcut-hint"
       ],
       "dependencies": [
         "lucide-react"
@@ -3355,7 +3368,8 @@
       ],
       "registryDependencies": [
         "button",
-        "input"
+        "input",
+        "skeleton"
       ],
       "dependencies": [
         "lucide-react"
@@ -3800,8 +3814,8 @@
           "color-warning": "var(--warning)"
         },
         "light": {
-          "success": "oklch(0.596 0.145 163.225)",
-          "warning": "oklch(0.666 0.179 58.318)"
+          "success": "oklch(0.53 0.13 163.2)",
+          "warning": "oklch(0.555 0.163 49)"
         },
         "dark": {
           "success": "oklch(0.696 0.17 162.48)",
@@ -3831,8 +3845,8 @@
           "color-warning": "var(--warning)"
         },
         "light": {
-          "success": "oklch(0.596 0.145 163.225)",
-          "warning": "oklch(0.666 0.179 58.318)"
+          "success": "oklch(0.53 0.13 163.2)",
+          "warning": "oklch(0.555 0.163 49)"
         },
         "dark": {
           "success": "oklch(0.696 0.17 162.48)",
@@ -3865,8 +3879,8 @@
           "color-warning": "var(--warning)"
         },
         "light": {
-          "success": "oklch(0.596 0.145 163.225)",
-          "warning": "oklch(0.666 0.179 58.318)"
+          "success": "oklch(0.53 0.13 163.2)",
+          "warning": "oklch(0.555 0.163 49)"
         },
         "dark": {
           "success": "oklch(0.696 0.17 162.48)",
@@ -3967,8 +3981,8 @@
           "color-warning": "var(--warning)"
         },
         "light": {
-          "success": "oklch(0.596 0.145 163.225)",
-          "warning": "oklch(0.666 0.179 58.318)"
+          "success": "oklch(0.53 0.13 163.2)",
+          "warning": "oklch(0.555 0.163 49)"
         },
         "dark": {
           "success": "oklch(0.696 0.17 162.48)",
@@ -4017,8 +4031,8 @@
           "color-warning": "var(--warning)"
         },
         "light": {
-          "success": "oklch(0.596 0.145 163.225)",
-          "warning": "oklch(0.666 0.179 58.318)"
+          "success": "oklch(0.53 0.13 163.2)",
+          "warning": "oklch(0.555 0.163 49)"
         },
         "dark": {
           "success": "oklch(0.696 0.17 162.48)",
@@ -4169,8 +4183,8 @@
           "color-warning": "var(--warning)"
         },
         "light": {
-          "success": "oklch(0.596 0.145 163.225)",
-          "warning": "oklch(0.666 0.179 58.318)"
+          "success": "oklch(0.53 0.13 163.2)",
+          "warning": "oklch(0.555 0.163 49)"
         },
         "dark": {
           "success": "oklch(0.696 0.17 162.48)",
@@ -4866,8 +4880,8 @@
           "color-info": "var(--info)"
         },
         "light": {
-          "success": "oklch(0.596 0.145 163.225)",
-          "warning": "oklch(0.666 0.179 58.318)",
+          "success": "oklch(0.53 0.13 163.2)",
+          "warning": "oklch(0.555 0.163 49)",
           "info": "oklch(0.546 0.245 262.881)"
         },
         "dark": {
@@ -4909,7 +4923,7 @@
           "color-success": "var(--success)"
         },
         "light": {
-          "success": "oklch(0.596 0.145 163.225)"
+          "success": "oklch(0.53 0.13 163.2)"
         },
         "dark": {
           "success": "oklch(0.696 0.17 162.48)"
@@ -7394,8 +7408,8 @@
           "color-info": "var(--info)"
         },
         "light": {
-          "success": "oklch(0.596 0.145 163.225)",
-          "warning": "oklch(0.666 0.179 58.318)",
+          "success": "oklch(0.53 0.13 163.2)",
+          "warning": "oklch(0.555 0.163 49)",
           "info": "oklch(0.546 0.245 262.881)"
         },
         "dark": {
@@ -7453,8 +7467,8 @@
           "color-info": "var(--info)"
         },
         "light": {
-          "success": "oklch(0.596 0.145 163.225)",
-          "warning": "oklch(0.666 0.179 58.318)",
+          "success": "oklch(0.53 0.13 163.2)",
+          "warning": "oklch(0.555 0.163 49)",
           "info": "oklch(0.546 0.245 262.881)"
         },
         "dark": {
@@ -7517,8 +7531,8 @@
           "color-info": "var(--info)"
         },
         "light": {
-          "success": "oklch(0.596 0.145 163.225)",
-          "warning": "oklch(0.666 0.179 58.318)",
+          "success": "oklch(0.53 0.13 163.2)",
+          "warning": "oklch(0.555 0.163 49)",
           "info": "oklch(0.546 0.245 262.881)"
         },
         "dark": {
@@ -7579,8 +7593,8 @@
           "color-info": "var(--info)"
         },
         "light": {
-          "success": "oklch(0.596 0.145 163.225)",
-          "warning": "oklch(0.666 0.179 58.318)",
+          "success": "oklch(0.53 0.13 163.2)",
+          "warning": "oklch(0.555 0.163 49)",
           "info": "oklch(0.546 0.245 262.881)"
         },
         "dark": {
@@ -7638,8 +7652,8 @@
           "color-info": "var(--info)"
         },
         "light": {
-          "success": "oklch(0.596 0.145 163.225)",
-          "warning": "oklch(0.666 0.179 58.318)",
+          "success": "oklch(0.53 0.13 163.2)",
+          "warning": "oklch(0.555 0.163 49)",
           "info": "oklch(0.546 0.245 262.881)"
         },
         "dark": {
@@ -7688,8 +7702,8 @@
           "color-info": "var(--info)"
         },
         "light": {
-          "success": "oklch(0.596 0.145 163.225)",
-          "warning": "oklch(0.666 0.179 58.318)",
+          "success": "oklch(0.53 0.13 163.2)",
+          "warning": "oklch(0.555 0.163 49)",
           "info": "oklch(0.546 0.245 262.881)"
         },
         "dark": {
@@ -7738,8 +7752,8 @@
           "color-info": "var(--info)"
         },
         "light": {
-          "success": "oklch(0.596 0.145 163.225)",
-          "warning": "oklch(0.666 0.179 58.318)",
+          "success": "oklch(0.53 0.13 163.2)",
+          "warning": "oklch(0.555 0.163 49)",
           "info": "oklch(0.546 0.245 262.881)"
         },
         "dark": {
@@ -7801,8 +7815,8 @@
           "color-info": "var(--info)"
         },
         "light": {
-          "success": "oklch(0.596 0.145 163.225)",
-          "warning": "oklch(0.666 0.179 58.318)",
+          "success": "oklch(0.53 0.13 163.2)",
+          "warning": "oklch(0.555 0.163 49)",
           "info": "oklch(0.546 0.245 262.881)"
         },
         "dark": {
@@ -7865,8 +7879,8 @@
           "color-info": "var(--info)"
         },
         "light": {
-          "success": "oklch(0.596 0.145 163.225)",
-          "warning": "oklch(0.666 0.179 58.318)",
+          "success": "oklch(0.53 0.13 163.2)",
+          "warning": "oklch(0.555 0.163 49)",
           "info": "oklch(0.546 0.245 262.881)"
         },
         "dark": {
@@ -7928,8 +7942,8 @@
           "color-info": "var(--info)"
         },
         "light": {
-          "success": "oklch(0.596 0.145 163.225)",
-          "warning": "oklch(0.666 0.179 58.318)",
+          "success": "oklch(0.53 0.13 163.2)",
+          "warning": "oklch(0.555 0.163 49)",
           "info": "oklch(0.546 0.245 262.881)"
         },
         "dark": {
@@ -7990,8 +8004,8 @@
           "color-info": "var(--info)"
         },
         "light": {
-          "success": "oklch(0.596 0.145 163.225)",
-          "warning": "oklch(0.666 0.179 58.318)",
+          "success": "oklch(0.53 0.13 163.2)",
+          "warning": "oklch(0.555 0.163 49)",
           "info": "oklch(0.546 0.245 262.881)"
         },
         "dark": {
@@ -8050,8 +8064,8 @@
           "color-info": "var(--info)"
         },
         "light": {
-          "success": "oklch(0.596 0.145 163.225)",
-          "warning": "oklch(0.666 0.179 58.318)",
+          "success": "oklch(0.53 0.13 163.2)",
+          "warning": "oklch(0.555 0.163 49)",
           "info": "oklch(0.546 0.245 262.881)"
         },
         "dark": {
@@ -8102,8 +8116,8 @@
           "color-info": "var(--info)"
         },
         "light": {
-          "success": "oklch(0.596 0.145 163.225)",
-          "warning": "oklch(0.666 0.179 58.318)",
+          "success": "oklch(0.53 0.13 163.2)",
+          "warning": "oklch(0.555 0.163 49)",
           "info": "oklch(0.546 0.245 262.881)"
         },
         "dark": {
@@ -8164,8 +8178,8 @@
           "color-info": "var(--info)"
         },
         "light": {
-          "success": "oklch(0.596 0.145 163.225)",
-          "warning": "oklch(0.666 0.179 58.318)",
+          "success": "oklch(0.53 0.13 163.2)",
+          "warning": "oklch(0.555 0.163 49)",
           "info": "oklch(0.546 0.245 262.881)"
         },
         "dark": {

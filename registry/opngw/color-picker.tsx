@@ -162,22 +162,37 @@ export function ColorPicker({
 }: {
   /** `#rrggbb`, or `null` for none. Leave undefined for an uncontrolled picker. */
   value?: string | null
+  /** The value of an uncontrolled field. */
   defaultValue?: string | null
+  /** Called with the new value on every change. */
   onValueChange?: (value: string) => void
+  /** The colours of the palette; see `COLOR_SWATCHES`. */
   swatches?: string[]
   /** The localStorage key of the recent colours; `null` turns them off. */
   recentKey?: string | null
+  /** How many recent colours are kept. */
   maxRecent?: number
+  /** Posts the value under this name inside a form. */
   name?: string
+  /** The control's id, so `<Label htmlFor>` names it. */
   id?: string
+  /** Dims the control and blocks changes. */
   disabled?: boolean
+  /** Marks the field required; an empty value stops a form submit (native validation). */
   required?: boolean
+  /** Shows the destructive border and ring, like the shadcn Input. */
   "aria-invalid"?: boolean
+  /** Ids of the description and error under the field. */
   "aria-describedby"?: string
+  /** Ids of the elements that name the field (set by `FormField`). */
   "aria-labelledby"?: string
+  /** The accessible name when no label is tied to the field. */
   "aria-label"?: string
+  /** `sm` (h-7), `default` (h-8) as the shadcn Input, or `lg` (h-9). */
   size?: keyof typeof SIZES
+  /** Texts; see `COLOR_PICKER_LABELS`. */
   labels?: Partial<ColorPickerLabels>
+  /** Classes of the outer element. */
   className?: string
 }) {
   const labels = { ...COLOR_PICKER_LABELS, ...custom }
@@ -187,6 +202,7 @@ export function ColorPicker({
   const [opened, setOpened] = React.useState<string | null>(null)
   const [open, setOpen] = React.useState(false)
   const recent = useRecent(recentKey ?? "")
+  const triggerRef = React.useRef<HTMLButtonElement>(null)
   const hexId = React.useId()
   const errorId = React.useId()
   const draftInvalid = draft !== undefined && !normalizeHex(draft)
@@ -212,7 +228,7 @@ export function ColorPicker({
   )
 
   return (
-    <div data-slot="color-picker" className={cn("w-full", className)}>
+    <div data-slot="color-picker" className={cn("relative w-full", className)}>
       <Popover
         open={open}
         onOpenChange={(next) => {
@@ -226,6 +242,7 @@ export function ColorPicker({
         }}
       >
         <PopoverTrigger
+          ref={triggerRef}
           id={id}
           disabled={disabled}
           aria-required={required || undefined}
@@ -234,7 +251,7 @@ export function ColorPicker({
           aria-labelledby={labelledBy}
           aria-label={ariaLabel}
           className={cn(
-            "relative flex w-full min-w-0 items-center gap-2 rounded-lg border border-input bg-transparent pr-8 text-left transition-colors outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 data-popup-open:border-ring dark:bg-input/30",
+            "relative flex w-full min-w-0 items-center gap-2 rounded-lg border border-input bg-transparent pr-8 text-left transition-colors outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:bg-input/50 disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 data-popup-open:border-ring dark:bg-input/30 dark:disabled:bg-input/80 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40",
             SIZES[size]
           )}
         >
@@ -332,7 +349,7 @@ export function ColorPicker({
                   }
                 }
               }}
-              className="h-8 w-full min-w-0 rounded-lg border border-input bg-transparent px-2.5 font-mono text-sm uppercase outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 aria-invalid:border-destructive dark:bg-input/30"
+              className="h-8 w-full min-w-0 rounded-lg border border-input bg-transparent px-2.5 font-mono text-sm uppercase outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 dark:bg-input/30 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40"
             />
           </div>
           {draftInvalid && (
@@ -348,6 +365,18 @@ export function ColorPicker({
           name={name}
           value={value ?? ""}
           disabled={disabled}
+        />
+      )}
+      {required && !disabled && !value && (
+        // Invalid while empty, so native validation stops the submit; its focus goes to the trigger.
+        <input
+          aria-hidden
+          tabIndex={-1}
+          required
+          value=""
+          onChange={() => {}}
+          onFocus={() => triggerRef.current?.focus()}
+          className="pointer-events-none absolute bottom-0 left-4 size-px opacity-0"
         />
       )}
     </div>

@@ -7,7 +7,8 @@ import {
 } from "@/components/opngw/action-form"
 import { DetailList } from "@/components/opngw/detail-list"
 
-const LABELS = {
+/** The default texts of the device approval. */
+export const DEVICE_APPROVAL_LABELS = {
   code: "Code",
   client: "Client",
   access: "Will be able to",
@@ -40,15 +41,20 @@ export function DeviceApproval({
   client: React.ReactNode
   /** What the client may do once approved. */
   access: React.ReactNode
+  /** When the device asked, formatted by the caller. */
   requested?: React.ReactNode
+  /** When the request expires, formatted by the caller. */
   expires?: React.ReactNode
+  /** The action that approves the device. */
   approve: Action
+  /** The action that denies the device. */
   deny: Action
-  labels?: Partial<typeof LABELS>
+  /** Texts; see `DEVICE_APPROVAL_LABELS`. */
+  labels?: Partial<typeof DEVICE_APPROVAL_LABELS>
   /** Texts of the action forms (confirmation, errors). */
   formLabels?: Partial<ActionFormLabels>
 }) {
-  const labels = { ...LABELS, ...custom }
+  const labels = { ...DEVICE_APPROVAL_LABELS, ...custom }
   return (
     <div data-slot="device-approval" className="flex max-w-lg flex-col gap-4">
       <p className="rounded-xl border bg-card py-6 text-center font-mono text-3xl font-semibold tracking-widest">

@@ -17,8 +17,8 @@ export const NUMBER_INPUT_LABELS: NumberInputLabels = {
 
 const SIZES = {
   sm: "h-7 text-xs",
-  default: "h-8 text-sm",
-  lg: "h-9 text-sm",
+  default: "h-8 text-base md:text-sm",
+  lg: "h-9 text-base md:text-sm",
 } as const
 
 /** Reads a number typed in `locale` (group separators, its decimal sign); `null` when empty or invalid. */
@@ -93,10 +93,15 @@ export function NumberInput({
 }: {
   /** The number; `null` when empty. Leave undefined for an uncontrolled field. */
   value?: number | null
+  /** The value of an uncontrolled field. */
   defaultValue?: number | null
+  /** Called with the new value on every change. */
   onValueChange?: (value: number | null) => void
+  /** The smallest value; typed values are clamped on blur or Enter. */
   min?: number
+  /** The largest value; typed values are clamped on blur or Enter. */
   max?: number
+  /** The step of the buttons and arrow keys; its decimals set the precision. */
   step?: number
   /** The step of Shift+Arrow and Page Up/Down. */
   largeStep?: number
@@ -106,20 +111,33 @@ export function NumberInput({
   format?: Intl.NumberFormatOptions
   /** A suffix such as “MB” or “req/s”, also read by screen readers. */
   unit?: string
+  /** Posts the value under this name inside a form. */
   name?: string
+  /** The control's id, so `<Label htmlFor>` names it. */
   id?: string
+  /** Shown while the field is empty. */
   placeholder?: string
+  /** Dims the control and blocks changes. */
   disabled?: boolean
+  /** Shows the value without letting it change. */
   readOnly?: boolean
+  /** Marks the field required; an empty value stops a form submit (native validation). */
   required?: boolean
+  /** Shows the destructive border and ring, like the shadcn Input. */
   "aria-invalid"?: boolean
+  /** Ids of the description and error under the field. */
   "aria-describedby"?: string
+  /** Ids of the elements that name the field (set by `FormField`). */
   "aria-labelledby"?: string
+  /** The accessible name when no label is tied to the field. */
   "aria-label"?: string
+  /** `sm` (h-7), `default` (h-8) as the shadcn Input, or `lg` (h-9). */
   size?: keyof typeof SIZES
   /** The − and + buttons. */
   stepper?: boolean
+  /** Texts; see `NUMBER_INPUT_LABELS`. */
   labels?: Partial<NumberInputLabels>
+  /** Classes of the outer element. */
   className?: string
 }) {
   const labels = { ...NUMBER_INPUT_LABELS, ...custom }
@@ -234,7 +252,7 @@ export function NumberInput({
       data-slot="number-input"
       aria-disabled={disabled || undefined}
       className={cn(
-        "flex w-full min-w-0 items-center overflow-hidden rounded-lg border border-input bg-transparent transition-colors focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/50 aria-disabled:opacity-50 dark:bg-input/30",
+        "flex w-full min-w-0 items-center overflow-hidden rounded-lg border border-input bg-transparent transition-colors focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/50 aria-disabled:bg-input/50 aria-disabled:opacity-50 dark:bg-input/30 dark:aria-disabled:bg-input/80",
         invalid &&
           "border-destructive ring-3 ring-destructive/20 dark:border-destructive/50 dark:ring-destructive/40",
         SIZES[size],

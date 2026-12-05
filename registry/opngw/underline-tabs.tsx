@@ -62,7 +62,7 @@ export function UnderlineTabsTrigger({
       data-slot="underline-tabs-trigger"
       className={cn(
         "h-9 flex-none shrink-0 justify-center gap-1.5 rounded-none border-0 border-b-2 border-transparent px-3 py-0 text-sm font-medium text-muted-foreground transition-colors outline-none after:hidden hover:text-foreground",
-        "focus-visible:border-transparent focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none",
+        "focus-visible:border-transparent focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none focus-visible:ring-inset",
         "data-active:border-primary data-active:bg-transparent data-active:text-foreground focus-visible:data-active:border-primary",
         "dark:data-active:border-primary dark:data-active:bg-transparent",
         className

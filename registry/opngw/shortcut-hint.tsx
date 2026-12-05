@@ -85,10 +85,15 @@ export function ShortcutHint({
   labels: custom,
   className,
 }: {
+  /** `+` joins a chord, spaces separate a sequence: `"mod+k"`, `"g d"`. */
   keys: string
+  /** Force the Mac or the other key caps; detected by default. */
   platform?: "mac" | "other"
+  /** `sm` for menus and tooltips. */
   size?: "sm" | "default"
+  /** `outline` on coloured surfaces. */
   variant?: "default" | "outline"
+  /** Texts; see `SHORTCUT_HINT_LABELS`. */
   labels?: Partial<ShortcutHintLabels>
   className?: string
 }) {
@@ -147,19 +152,31 @@ export function ShortcutTooltip({
   label,
   keys,
   side = "bottom",
+  labels,
+  className,
   children,
 }: {
+  /** The action's name, e.g. "Search". */
   label: React.ReactNode
+  /** The shortcut, as for `ShortcutHint`. */
   keys: string
   side?: "top" | "bottom" | "left" | "right"
+  /** Texts of the hint; see `SHORTCUT_HINT_LABELS`. */
+  labels?: Partial<ShortcutHintLabels>
+  /** Classes of the tooltip content. */
+  className?: string
+  /** The trigger, a single element (usually an icon button with an `aria-label`). */
   children: React.ReactElement
 }) {
   return (
     <Tooltip>
       <TooltipTrigger render={children} />
-      <TooltipContent side={side} className="flex items-center gap-2">
+      <TooltipContent
+        side={side}
+        className={cn("flex items-center gap-2", className)}
+      >
         {label}
-        <ShortcutHint keys={keys} size="sm" variant="outline" />
+        <ShortcutHint keys={keys} size="sm" variant="outline" labels={labels} />
       </TooltipContent>
     </Tooltip>
   )
@@ -172,10 +189,15 @@ export function ShortcutTooltip({
 export function ShortcutLegend({
   items,
   layout = "inline",
+  labels,
   className,
 }: {
+  /** The shortcuts and what they do. */
   items: { keys: string; label: string }[]
+  /** `inline` a wrapping row, `bar` a footer bar, `list` a two-column list. */
   layout?: "inline" | "bar" | "list"
+  /** Texts of the hints; see `SHORTCUT_HINT_LABELS`. */
+  labels?: Partial<ShortcutHintLabels>
   className?: string
 }) {
   if (layout === "list")
@@ -191,7 +213,7 @@ export function ShortcutLegend({
           <React.Fragment key={item.keys}>
             <dt className="text-muted-foreground">{item.label}</dt>
             <dd className="justify-self-end">
-              <ShortcutHint keys={item.keys} />
+              <ShortcutHint keys={item.keys} labels={labels} />
             </dd>
           </React.Fragment>
         ))}
@@ -208,7 +230,7 @@ export function ShortcutLegend({
     >
       {items.map((item) => (
         <li key={item.keys} className="inline-flex items-center gap-1.5">
-          <ShortcutHint keys={item.keys} size="sm" />
+          <ShortcutHint keys={item.keys} size="sm" labels={labels} />
           {item.label}
         </li>
       ))}

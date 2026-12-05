@@ -140,24 +140,38 @@ export function PhoneInput({
 }: {
   /** The number in E.164; empty for none. Leave undefined for an uncontrolled field. */
   value?: string
+  /** The value of an uncontrolled field. */
   defaultValue?: string
+  /** Called with the new value on every change. */
   onValueChange?: (
     value: string,
     details: { country: PhoneCountry; valid: boolean }
   ) => void
   /** The ISO code used when the value does not name a country. */
   defaultCountry?: string
+  /** The countries of the select; see `PHONE_COUNTRIES`. */
   countries?: PhoneCountry[]
+  /** Posts the value under this name inside a form. */
   name?: string
+  /** The control's id, so `<Label htmlFor>` names it. */
   id?: string
+  /** Dims the control and blocks changes. */
   disabled?: boolean
+  /** Marks the field required; an empty value stops a form submit (native validation). */
   required?: boolean
+  /** Shows the destructive border and ring, like the shadcn Input. */
   "aria-invalid"?: boolean
+  /** Ids of the description and error under the field. */
   "aria-describedby"?: string
+  /** Ids of the elements that name the field (set by `FormField`). */
   "aria-labelledby"?: string
+  /** The accessible name when no label is tied to the field. */
   "aria-label"?: string
+  /** `sm` (h-7), `default` (h-8) as the shadcn Input, or `lg` (h-9). */
   size?: keyof typeof FIELD_SIZES
+  /** Texts; see `PHONE_INPUT_LABELS`. */
   labels?: Partial<PhoneInputLabels>
+  /** Classes of the outer element. */
   className?: string
 }) {
   const labels = { ...PHONE_INPUT_LABELS, ...custom }
@@ -274,8 +288,10 @@ export function PhoneInput({
           }}
           onBlur={() => setTouched(true)}
           className={cn(
-            "w-full min-w-0 rounded-lg border border-input bg-transparent tabular-nums transition-colors outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 dark:bg-input/30 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40",
-            FIELD_SIZES[size]
+            "w-full min-w-0 rounded-lg border border-input bg-transparent tabular-nums transition-colors outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:bg-input/50 disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 dark:bg-input/30 dark:disabled:bg-input/80 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40",
+            FIELD_SIZES[size],
+            // 16px on phones, so iOS does not zoom in on focus.
+            size !== "sm" && "max-md:text-base"
           )}
         />
       </div>

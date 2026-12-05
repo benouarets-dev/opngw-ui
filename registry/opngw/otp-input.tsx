@@ -48,24 +48,39 @@ export function OtpInput({
 }: {
   /** The number of boxes. */
   length?: number
+  /** Digits only, or letters and digits (upper-cased). */
   mode?: "numeric" | "alphanumeric"
   /** Boxes per group, with a dash between groups (e.g. 3 for “123–456”). */
   groupSize?: number
   /** Leave undefined for an uncontrolled field. */
   value?: string
+  /** The value of an uncontrolled field. */
   defaultValue?: string
+  /** Called with the new value on every change. */
   onValueChange?: (value: string) => void
+  /** Called with the code once every box is filled. */
   onComplete?: (code: string) => void
+  /** Posts the value under this name inside a form. */
   name?: string
+  /** The control's id, so `<Label htmlFor>` names it. */
   id?: string
+  /** Dims the control and blocks changes. */
   disabled?: boolean
+  /** Marks the field required; an empty value stops a form submit (native validation). */
   required?: boolean
+  /** Focuses the field on mount. */
   autoFocus?: boolean
+  /** Shows the destructive border and ring, like the shadcn Input. */
   "aria-invalid"?: boolean
+  /** Ids of the description and error under the field. */
   "aria-describedby"?: string
+  /** Ids of the elements that name the field (set by `FormField`). */
   "aria-labelledby"?: string
+  /** The accessible name when no label is tied to the field. */
   "aria-label"?: string
+  /** Box size: `sm` (28px), `default` (36px) or `lg` (44px). */
   size?: keyof typeof SIZES
+  /** Classes of the outer element. */
   className?: string
 }) {
   const [inner, setInner] = React.useState(defaultValue)

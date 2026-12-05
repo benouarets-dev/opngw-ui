@@ -20,32 +20,48 @@ import { cn } from "@/lib/utils"
 
 /** One row of the comparison: a value per plan id (`true`/`false` draw a check or a dash). */
 export interface PricingMatrixRow {
+  /** Name of the feature. */
   label: string
   /** An explanation behind an info icon. */
   hint?: string
+  /** The value per plan id. */
   values: Record<string, string | boolean>
 }
 
 /** A titled group of rows. */
 export interface PricingMatrixGroup {
+  /** Heading of the group. */
   group: string
+  /** The rows of the group. */
   rows: PricingMatrixRow[]
 }
 
 /** The texts of the pricing matrix. */
 export interface PricingMatrixLabels {
+  /** Interval switch: monthly prices. */
   monthly: string
+  /** Interval switch: yearly prices. */
   yearly: string
+  /** Next to "Yearly", e.g. the discount. */
   yearlyHint: string
+  /** Choose button, `{plan}`. */
   choose: string
+  /** The disabled button of the current plan. */
   current: string
+  /** Button of plans with a `contactHref`. */
   contact: string
+  /** Screen-reader text of a check. */
   included: string
+  /** Screen-reader text of a dash. */
   notIncluded: string
+  /** Header of the feature column (screen readers). */
   feature: string
   /** Mobile plan switcher. */
   showPlan: string
+  /** The "only differences" checkbox. */
   differencesOnly: string
+  /** Accessible name of the interval switch. */
+  interval?: string
 }
 
 export const PRICING_MATRIX_LABELS: PricingMatrixLabels = {
@@ -60,6 +76,7 @@ export const PRICING_MATRIX_LABELS: PricingMatrixLabels = {
   feature: "Feature",
   showPlan: "Show plan",
   differencesOnly: "Only differences",
+  interval: "Billing interval",
 }
 
 /**
@@ -83,25 +100,42 @@ export function PricingMatrix({
   showDifferencesToggle = false,
   stickyHeader = true,
   variant = "default",
+  disabled = false,
   linkAs: LinkAs = "a",
   labels: custom,
   className,
 }: {
+  /** The plans as columns (the `Plan` type of `PlanPicker`). */
   plans: Plan[]
+  /** The feature rows in titled groups. */
   groups: PricingMatrixGroup[]
+  /** Id of the plan the team is on; its button is disabled. */
   current?: string
   /** The recommended plan; defaults to the first with a badge. */
   highlight?: string
+  /** Called with the plan id and interval of a choose button. */
   onChoose?: (plan: string, interval: "monthly" | "yearly") => void
+  /** The billing interval (controlled). */
   interval?: "monthly" | "yearly"
+  /** The billing interval when uncontrolled. */
   defaultInterval?: "monthly" | "yearly"
+  /** Called with the new interval. */
   onIntervalChange?: (interval: "monthly" | "yearly") => void
+  /** Shows the monthly / yearly switch when a plan has a yearly price. */
   showInterval?: boolean
+  /** Shows the "only differences" checkbox. */
   showDifferencesToggle?: boolean
+  /** Keeps the plan row at the top while scrolling. */
   stickyHeader?: boolean
+  /** `compact` drops prices, for a settings page. */
   variant?: "default" | "compact"
+  /** Disables the choose buttons, e.g. for members who cannot change the plan. */
+  disabled?: boolean
+  /** The link component for contact links, e.g. Next's `Link`. */
   linkAs?: React.ElementType
+  /** Texts; defaults to `PRICING_MATRIX_LABELS`. */
   labels?: Partial<PricingMatrixLabels>
+  /** Classes for the root. */
   className?: string
 }) {
   const labels = { ...PRICING_MATRIX_LABELS, ...custom }
@@ -160,14 +194,32 @@ export function PricingMatrix({
           {showInterval && hasYearly && !compact ? (
             <div
               role="radiogroup"
+              aria-label={labels.interval}
               className="inline-flex rounded-lg border p-0.5 text-sm"
+              onKeyDown={(event) => {
+                // Arrow keys move between the two options, like native radios.
+                if (
+                  !["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(
+                    event.key
+                  )
+                )
+                  return
+                event.preventDefault()
+                const next = interval === "monthly" ? "yearly" : "monthly"
+                setInterval(next)
+                event.currentTarget
+                  .querySelector<HTMLElement>(`[data-value="${next}"]`)
+                  ?.focus()
+              }}
             >
               {(["monthly", "yearly"] as const).map((i) => (
                 <button
                   key={i}
                   type="button"
                   role="radio"
+                  data-value={i}
                   aria-checked={interval === i}
+                  tabIndex={interval === i ? 0 : -1}
                   onClick={() => setInterval(i)}
                   className={cn(
                     "rounded-md px-3 py-1 outline-none focus-visible:ring-2 focus-visible:ring-ring",
@@ -194,7 +246,7 @@ export function PricingMatrix({
                 type="checkbox"
                 checked={diffOnly}
                 onChange={(e) => setDiffOnly(e.target.checked)}
-                className="size-4 accent-[var(--primary)]"
+                className="size-4 rounded accent-[var(--primary)]"
               />
               {labels.differencesOnly}
             </label>
@@ -264,6 +316,7 @@ export function PricingMatrix({
                             disabled
                             className="w-full"
                           >
+                            <CheckIcon data-icon="inline-start" />
                             {labels.current}
                           </Button>
                         ) : p.contactHref ? (
@@ -281,6 +334,7 @@ export function PricingMatrix({
                             size="sm"
                             variant={p.id === hi ? "default" : "outline"}
                             className="w-full"
+                            disabled={disabled}
                             onClick={() => onChoose?.(p.id, interval)}
                           >
                             {labels.choose.replace("{plan}", p.name)}
@@ -316,7 +370,7 @@ export function PricingMatrix({
                               <button
                                 type="button"
                                 aria-label={r.hint}
-                                className="text-muted-foreground"
+                                className="rounded-sm text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
                               />
                             }
                           >

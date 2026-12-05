@@ -1,5 +1,7 @@
 import type { LucideIcon } from "lucide-react"
 
+import { cn } from "@/lib/utils"
+
 /**
  * The first cell of a table row: the resource's icon and its name (sans, medium), a link to the
  * detail page where there is one, with optional badges after it. `linkAs` takes a framework link
@@ -12,6 +14,7 @@ export function NameCell({
   extra,
   description,
   linkAs: LinkAs = "a",
+  className,
 }: {
   /** The resource's icon (`size-4`, muted). */
   icon: LucideIcon
@@ -25,6 +28,8 @@ export function NameCell({
   description?: React.ReactNode
   /** A framework link (e.g. Next.js `Link`); defaults to `<a>`. */
   linkAs?: React.ElementType
+  /** Classes of the cell content. */
+  className?: string
 }) {
   const name = href ? (
     <LinkAs
@@ -34,10 +39,15 @@ export function NameCell({
       {children}
     </LinkAs>
   ) : (
-    <span className="truncate font-medium">{children}</span>
+    <span
+      className="truncate font-medium"
+      title={typeof children === "string" ? children : undefined}
+    >
+      {children}
+    </span>
   )
   return (
-    <span className="flex min-w-0 items-center gap-2">
+    <span className={cn("flex min-w-0 items-center gap-2", className)}>
       <Icon aria-hidden className="size-4 shrink-0 text-muted-foreground" />
       {description ? (
         <span className="flex min-w-0 flex-col">

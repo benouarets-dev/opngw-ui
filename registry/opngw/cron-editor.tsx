@@ -133,8 +133,15 @@ export const CRON_EDITOR_LABELS: CronEditorLabels = {
  * defaults to the time of the first render. Posted under `name` inside a form.
  */
 export function CronEditor({
+  value: valueProp,
   defaultValue = "0 7 * * *",
+  onValueChange,
   onChange,
+  id: idProp,
+  disabled,
+  required,
+  "aria-invalid": invalidProp,
+  "aria-describedby": describedBy,
   name = "schedule",
   presets = CRON_PRESETS,
   now,
@@ -142,19 +149,43 @@ export function CronEditor({
   labels: custom,
   className,
 }: {
+  /** The expression. Leave undefined for an uncontrolled field. */
+  value?: string
+  /** The value of an uncontrolled field. */
   defaultValue?: string
+  /** Called with the expression and whether it parses, on every change. */
+  onValueChange?: (expression: string, valid: boolean) => void
+  /** @deprecated Use `onValueChange`; called with the same arguments. */
   onChange?: (expression: string, valid: boolean) => void
+  /** The expression field's id, so an outer `<Label htmlFor>` names it. */
+  id?: string
+  /** Dims the presets and the field and blocks changes. */
+  disabled?: boolean
+  /** Marks the field required; an empty value stops a form submit (native validation). */
+  required?: boolean
+  /** Marks the field invalid from outside (e.g. a server error); a bad expression always does. */
+  "aria-invalid"?: boolean
+  /** Ids of a description or error outside the editor. */
+  "aria-describedby"?: string
+  /** Posts the value under this name inside a form. */
   name?: string
+  /** Quick choices above the field. */
   presets?: CronPreset[]
+  /** The reference time of the next runs; fix it so server and client render the same. */
   now?: Date
+  /** The locale of formatting and parsing (BCP 47, e.g. `de-DE`). */
   locale?: string
+  /** Texts; see `CRON_EDITOR_LABELS`. */
   labels?: Partial<CronEditorLabels>
+  /** Classes of the outer element. */
   className?: string
 }) {
   const labels = { ...CRON_EDITOR_LABELS, ...custom }
-  const [value, setValue] = React.useState(defaultValue)
+  const [inner, setInner] = React.useState(defaultValue)
+  const value = valueProp ?? inner
   const [reference] = React.useState(() => now ?? new Date())
-  const id = React.useId()
+  const ownId = React.useId()
+  const id = idProp ?? ownId
   const valid = parseCron(value) !== undefined
   const runs = valid ? nextRuns(value, reference) : []
   const format = new Intl.DateTimeFormat(locale, {
@@ -167,8 +198,10 @@ export function CronEditor({
   })
 
   function change(next: string) {
-    setValue(next)
-    onChange?.(next, parseCron(next) !== undefined)
+    const ok = parseCron(next) !== undefined
+    if (valueProp === undefined) setInner(next)
+    onValueChange?.(next, ok)
+    onChange?.(next, ok)
   }
 
   return (
@@ -182,9 +215,10 @@ export function CronEditor({
             key={preset.value}
             type="button"
             aria-pressed={value === preset.value}
+            disabled={disabled}
             onClick={() => change(preset.value)}
             className={cn(
-              "rounded-full border px-2.5 py-1 text-xs text-muted-foreground hover:bg-muted hover:text-foreground",
+              "rounded-full border px-2.5 py-1 text-xs text-muted-foreground transition-colors outline-none hover:bg-muted hover:text-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 max-sm:min-h-8",
               value === preset.value &&
                 "border-primary bg-primary text-primary-foreground hover:bg-primary hover:text-primary-foreground"
             )}
@@ -203,8 +237,12 @@ export function CronEditor({
           value={value}
           spellCheck={false}
           autoComplete="off"
-          aria-invalid={!valid || undefined}
-          aria-describedby={`${id}-help`}
+          disabled={disabled}
+          required={required}
+          aria-invalid={!valid || invalidProp || undefined}
+          aria-describedby={[`${id}-help`, describedBy]
+            .filter(Boolean)
+            .join(" ")}
           className="font-mono"
           onChange={(event) => change(event.target.value)}
         />

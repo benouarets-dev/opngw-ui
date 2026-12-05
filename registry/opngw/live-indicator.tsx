@@ -10,16 +10,23 @@ export const LIVE_INDICATOR_LABELS: Record<LiveState, string> = {
 }
 
 /**
- * Whether a page receives live updates: a pulsing green dot while connected, amber while
- * connecting, grey when offline. The connection itself is the application's (pass its state).
+ * Whether a page receives live updates: a pulsing green dot while connected, a pulsing amber dot
+ * while connecting, a hollow grey ring when offline, always with the state in words. The pulse
+ * stops under `prefers-reduced-motion`. The connection itself is the application's (pass its
+ * state); changes are announced politely.
  */
 export function LiveIndicator({
   state,
   labels: custom,
+  size = "default",
   className,
 }: {
+  /** The connection state. */
   state: LiveState
+  /** Texts per state; see `LIVE_INDICATOR_LABELS`. */
   labels?: Partial<Record<LiveState, string>>
+  /** `sm` drops the frame for toolbars and table headers. */
+  size?: "default" | "sm"
   className?: string
 }) {
   const labels = { ...LIVE_INDICATOR_LABELS, ...custom }
@@ -29,25 +36,22 @@ export function LiveIndicator({
       data-slot="live-indicator"
       data-state={state}
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-full border px-2 py-0.5 text-xs text-muted-foreground",
+        "inline-flex items-center gap-1.5 text-xs whitespace-nowrap text-muted-foreground",
+        size === "default" && "rounded-full border px-2 py-0.5",
         className
       )}
     >
-      <span className="relative flex size-2">
+      <span aria-hidden className="relative flex size-2">
         {state === "connected" && (
-          <span
-            aria-hidden
-            className="absolute inline-flex size-full animate-ping rounded-full bg-success opacity-60 motion-reduce:animate-none"
-          />
+          <span className="absolute inline-flex size-full animate-ping rounded-full bg-success opacity-60 motion-reduce:hidden" />
         )}
         <span
-          aria-hidden
           className={cn(
             "relative inline-flex size-2 rounded-full",
             state === "connected" && "bg-success",
             state === "connecting" &&
               "animate-pulse bg-warning motion-reduce:animate-none",
-            state === "offline" && "bg-muted-foreground/50"
+            state === "offline" && "border border-muted-foreground/70"
           )}
         />
       </span>

@@ -114,9 +114,13 @@ export function PageSkeleton({
   labels: custom,
   className,
 }: {
+  /** The page layout to imitate. */
   type: PageSkeletonType
+  /** How many rows, cards or fields repeat. */
   rows?: number
+  /** Include the page header (title, description, actions). */
   header?: boolean
+  /** Texts; see `PAGE_SKELETON_LABELS`. */
   labels?: Partial<PageSkeletonLabels>
   className?: string
 }) {

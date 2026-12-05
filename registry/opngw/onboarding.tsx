@@ -22,11 +22,15 @@ import { cn } from "@/lib/utils"
 
 /** One task of the onboarding checklist. */
 export interface OnboardingTask {
+  /** Stable id, passed to `onToggle`. */
   id: string
+  /** One line naming the task. */
   title: string
+  /** Shown when the task is expanded (not in `compact`). */
   description?: React.ReactNode
+  /** Whether the task is finished. */
   done: boolean
-  /** The button that does the task. */
+  /** The button that does the task: a link with `href` (rendered with `linkAs`) or `onSelect`. */
   action?: { label: string; href?: string; onSelect?: () => void }
 }
 
@@ -34,17 +38,30 @@ export interface OnboardingTask {
 export interface OnboardingLabels {
   /** `{done}`, `{total}`. */
   progress: string
+  /** Accessible name of the checklist's close button. */
   dismiss: string
+  /** Note when every task is done. */
   complete: string
+  /** Wizard: next step. */
   next: string
+  /** Wizard: previous step. */
   back: string
+  /** Wizard: primary button on the last step. */
   finish: string
+  /** Wizard: skips an optional step. */
   skip: string
   /** `{n}`, `{total}`. */
   step: string
+  /** Welcome dialog: primary button. */
   getStarted: string
+  /** Welcome dialog: closes it. */
   later: string
+  /** Accessible name prefix of a task's tick button. */
   markDone: string
+  /** Screen-reader suffix of a finished wizard step. */
+  completed?: string
+  /** Accessible name of the wizard's step list. */
+  steps?: string
 }
 
 export const ONBOARDING_LABELS: OnboardingLabels = {
@@ -59,6 +76,8 @@ export const ONBOARDING_LABELS: OnboardingLabels = {
   getStarted: "Get started",
   later: "Maybe later",
   markDone: "Mark as done",
+  completed: "completed",
+  steps: "Setup steps",
 }
 
 const fill = (text: string, values: Record<string, string | number>) =>
@@ -72,11 +91,15 @@ export function OnboardingProgress({
   labels: custom,
   className,
 }: {
+  /** Finished tasks. */
   done: number
+  /** All tasks. */
   total: number
   /** A bar, segmented steps or a ring. */
   variant?: "bar" | "segments" | "ring"
+  /** Texts; defaults to `ONBOARDING_LABELS`. */
   labels?: Partial<OnboardingLabels>
+  /** Classes for the root. */
   className?: string
 }) {
   const labels = { ...ONBOARDING_LABELS, ...custom }
@@ -111,7 +134,7 @@ export function OnboardingProgress({
             strokeWidth="4"
             strokeLinecap="round"
             strokeDasharray={`${c * share} ${c}`}
-            className="stroke-primary transition-[stroke-dasharray]"
+            className="stroke-primary transition-[stroke-dasharray] motion-reduce:transition-none"
           />
         </svg>
         <span className="text-muted-foreground tabular-nums">{text}</span>
@@ -156,7 +179,7 @@ export function OnboardingProgress({
         className="h-1.5 overflow-hidden rounded-full bg-muted"
       >
         <div
-          className="h-full rounded-full bg-primary transition-[width]"
+          className="h-full rounded-full bg-primary transition-[width] motion-reduce:transition-none"
           style={{ width: `${Math.round(share * 100)}%` }}
         />
       </div>
@@ -183,15 +206,25 @@ export function OnboardingChecklist({
   labels: custom,
   className,
 }: {
+  /** Heading of the widget. */
   title: React.ReactNode
+  /** A line under the heading (hidden in `compact`). */
   description?: React.ReactNode
+  /** The tasks in order; the first open one starts expanded. */
   tasks: OnboardingTask[]
+  /** Lets the user tick tasks by hand; without it the ticks are read-only. */
   onToggle?: (id: string, done: boolean) => void
+  /** Adds a close button. */
   onDismiss?: () => void
+  /** Style of the progress indicator. */
   progress?: "bar" | "segments" | "ring"
+  /** Drops descriptions, for a sidebar. */
   compact?: boolean
+  /** The link component for task actions with `href`, e.g. Next's `Link`. */
   linkAs?: React.ElementType
+  /** Texts; defaults to `ONBOARDING_LABELS`. */
   labels?: Partial<OnboardingLabels>
+  /** Classes for the root. */
   className?: string
 }) {
   const labels = { ...ONBOARDING_LABELS, ...custom }
@@ -210,8 +243,8 @@ export function OnboardingChecklist({
       )}
     >
       <div className="flex items-start justify-between gap-2">
-        <div className="flex flex-col gap-0.5">
-          <h2 className="font-semibold">{title}</h2>
+        <div className="flex flex-col gap-1.5">
+          <h2 className="leading-none font-semibold">{title}</h2>
           {description && !compact && (
             <p className="text-sm text-muted-foreground">{description}</p>
           )}
@@ -255,7 +288,7 @@ export function OnboardingChecklist({
                     disabled={!onToggle}
                     onClick={() => onToggle?.(task.id, !task.done)}
                     className={cn(
-                      "flex size-5 shrink-0 items-center justify-center rounded-full border outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                      "flex size-5 shrink-0 items-center justify-center rounded-full border outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-default",
                       task.done &&
                         "border-primary bg-primary text-primary-foreground"
                     )}
@@ -332,21 +365,33 @@ export function WelcomeDialog({
   media,
   onStart,
   labels: custom,
+  className,
 }: {
+  /** Whether the dialog is shown. */
   open: boolean
+  /** Called on "Maybe later", Esc, outside click and after "Get started". */
   onOpenChange: (open: boolean) => void
+  /** The greeting. */
   title: React.ReactNode
+  /** A line under the greeting. */
   description?: React.ReactNode
+  /** Up to four highlights in a grid. */
   features?: WelcomeFeature[]
   /** A picture or illustration on top. */
   media?: React.ReactNode
+  /** Runs on "Get started", before the dialog closes. */
   onStart?: () => void
+  /** Texts; defaults to `ONBOARDING_LABELS`. */
   labels?: Partial<OnboardingLabels>
+  /** Classes for the dialog content. */
+  className?: string
 }) {
   const labels = { ...ONBOARDING_LABELS, ...custom }
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="gap-5 overflow-hidden sm:max-w-lg">
+      <DialogContent
+        className={cn("gap-5 overflow-hidden sm:max-w-lg", className)}
+      >
         {media && (
           <div className="-mx-4 -mt-4 flex aspect-[2/1] items-center justify-center overflow-hidden border-b bg-muted">
             {media}
@@ -396,9 +441,13 @@ export function WelcomeDialog({
 
 /** One step of the setup wizard. */
 export interface WizardStep {
+  /** Stable id of the step. */
   id: string
+  /** Name in the step list and heading of the content. */
   title: string
+  /** A line under the heading. */
   description?: string
+  /** The step's form or text. */
   content: React.ReactNode
   /** The step can be skipped. */
   optional?: boolean
@@ -422,19 +471,29 @@ export function SetupWizard({
   labels: custom,
   className,
 }: {
+  /** The steps in order. */
   steps: WizardStep[]
+  /** The current step (controlled), 0-based. */
   step?: number
+  /** The first step when uncontrolled. */
   defaultStep?: number
+  /** Called with the new step index. */
   onStepChange?: (step: number) => void
+  /** Runs on "Finish" in the last step. */
   onFinish?: () => void
+  /** Step list on the side (`vertical`, on top on phones) or always on top. */
   orientation?: "vertical" | "horizontal"
+  /** Texts; defaults to `ONBOARDING_LABELS`. */
   labels?: Partial<OnboardingLabels>
+  /** Classes for the root. */
   className?: string
 }) {
   const labels = { ...ONBOARDING_LABELS, ...custom }
   const [stepState, setStepState] = React.useState(defaultStep)
-  const [reached, setReached] = React.useState(defaultStep)
-  const current = stepProp ?? stepState
+  const [reachedState, setReached] = React.useState(defaultStep)
+  const current = Math.min(stepProp ?? stepState, steps.length - 1)
+  // A controlled step counts as reached too.
+  const reached = Math.max(reachedState, current)
   const go = (n: number) => {
     setStepState(n)
     setReached((r) => Math.max(r, n))
@@ -453,6 +512,7 @@ export function SetupWizard({
       )}
     >
       <ol
+        aria-label={labels.steps}
         className={cn(
           "flex gap-1",
           vertical ? "flex-row overflow-x-auto md:flex-col" : "flex-row"
@@ -495,6 +555,12 @@ export function SetupWizard({
                 <span className={cn(!vertical && "hidden sm:inline")}>
                   {s.title}
                 </span>
+                {!vertical && (
+                  <span className="sr-only sm:hidden">{s.title}</span>
+                )}
+                {state === "done" && labels.completed && (
+                  <span className="sr-only">, {labels.completed}</span>
+                )}
               </button>
             </li>
           )

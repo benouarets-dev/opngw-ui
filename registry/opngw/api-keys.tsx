@@ -1,6 +1,11 @@
 "use client"
 
-import { KeyRoundIcon, PlusIcon } from "lucide-react"
+import {
+  CircleAlertIcon,
+  ClockAlertIcon,
+  KeyRoundIcon,
+  PlusIcon,
+} from "lucide-react"
 import * as React from "react"
 
 import { ConfirmDialog } from "@/components/opngw/confirm-dialog"
@@ -18,26 +23,36 @@ import {
 } from "@/components/ui/dialog"
 import { Input } from "@/components/ui/input"
 import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select"
+import { Skeleton } from "@/components/ui/skeleton"
 import { cn } from "@/lib/utils"
 
 /** An API key as listed (the secret itself is never listed). */
 export interface ApiKey {
+  /** Stable id, passed to `onRevoke`. */
   id: string
+  /** What the key is for. */
   name: string
   /** The visible start of the key, e.g. `opngw_live_7Hq2`. */
   prefix: string
+  /** `ApiScope` values. */
   scopes: string[]
-  /** ISO timestamps; `null` = never / no expiry. */
+  /** ISO timestamp. */
   createdAt: string
+  /** Name of the creator. */
   createdBy?: string
+  /** ISO timestamp; `null` = never used. */
   lastUsedAt: string | null
+  /** ISO timestamp; `null` = no expiry. */
   expiresAt: string | null
 }
 
 /** A permission a key can have. */
 export interface ApiScope {
+  /** Stable value, sent to `onCreate`. */
   value: string
+  /** Display name. */
   label: string
+  /** What the scope allows. */
   description?: string
 }
 
@@ -69,6 +84,18 @@ export interface ApiKeysLabels {
   emptyDescription: string
   /** `{name}`, `{time}`. */
   createdBy: string
+  /** Without a creator, `{time}`. */
+  createdAt?: string
+  /** Default expiry choice of 30 days. */
+  days30?: string
+  /** Default expiry choice of 90 days. */
+  days90?: string
+  /** Default expiry choice of a year. */
+  year1?: string
+  /** Shown when `onCreate` throws. */
+  createError?: string
+  /** Accessible name of the loading placeholder. */
+  loading?: string
 }
 
 export const API_KEYS_LABELS: ApiKeysLabels = {
@@ -99,6 +126,12 @@ export const API_KEYS_LABELS: ApiKeysLabels = {
   emptyTitle: "No API keys yet",
   emptyDescription: "Create a key to use the API and the CLI in CI.",
   createdBy: "Created by {name} {time}",
+  createdAt: "Created {time}",
+  days30: "30 days",
+  days90: "90 days",
+  year1: "1 year",
+  createError: "The key was not created. Please try again.",
+  loading: "Loading API keys",
 }
 
 const fill = (text: string, values: Record<string, string>) =>
@@ -113,35 +146,49 @@ const fill = (text: string, values: Record<string, string>) =>
 export function ApiKeys({
   keys,
   scopes,
-  expiries = [
-    { value: "30", label: "30 days" },
-    { value: "90", label: "90 days" },
-    { value: "365", label: "1 year" },
-    { value: "", label: "No expiry" },
-  ],
+  expiries: expiriesProp,
   onCreate,
   onRevoke,
   now,
+  loading = false,
   locale = "en",
   labels: custom,
   className,
 }: {
+  /** The keys of the team. */
   keys: ApiKey[]
+  /** The scopes a new key can get; the first is preselected. */
   scopes: ApiScope[]
-  /** Expiry choices in days; `""` for none. The first is the default. */
+  /** Expiry choices in days; `""` for none. The first is the default. Defaults to 30, 90, 365 days and none, named by the labels. */
   expiries?: { value: string; label: string }[]
+  /** Adds "Create API key"; returns the full secret, shown once. Throwing shows `labels.createError`. */
   onCreate?: (key: {
     name: string
     scopes: string[]
     expiresInDays: number | null
   }) => Promise<string> | string
+  /** Adds "Revoke" behind a type-to-confirm dialog. */
   onRevoke?: (id: string) => void | Promise<void>
+  /** "Now" in ms for relative times (pass it for stable server renders). */
   now: number
+  /** Shows placeholder rows instead of the keys. */
+  loading?: boolean
+  /** BCP 47 locale for the dates. */
   locale?: string
+  /** Texts; defaults to `API_KEYS_LABELS`. */
   labels?: Partial<ApiKeysLabels>
+  /** Classes for the root. */
   className?: string
 }) {
   const labels = { ...API_KEYS_LABELS, ...custom }
+  const expiries = expiriesProp ?? [
+    { value: "30", label: labels.days30 ?? "30" },
+    { value: "90", label: labels.days90 ?? "90" },
+    { value: "365", label: labels.year1 ?? "365" },
+    { value: "", label: labels.noExpiry },
+  ]
+  const [pending, setPending] = React.useState(false)
+  const [failed, setFailed] = React.useState(false)
   const [open, setOpen] = React.useState(false)
   const [secret, setSecret] = React.useState<string | null>(null)
   const [name, setName] = React.useState("")
@@ -164,6 +211,7 @@ export function ApiKeys({
   const close = (next: boolean) => {
     setOpen(next)
     if (!next) {
+      setFailed(false)
       setSecret(null)
       setName("")
       setChosen(scopes[0] ? [scopes[0].value] : [])
@@ -182,7 +230,25 @@ export function ApiKeys({
       data-slot="api-keys"
       className={cn("flex min-w-0 flex-col gap-4", className)}
     >
-      {keys.length === 0 ? (
+      {loading ? (
+        <div
+          role="status"
+          aria-busy
+          aria-label={labels.loading}
+          className="divide-y rounded-xl border"
+        >
+          {[0, 1, 2].map((i) => (
+            <div key={i} className="flex items-center gap-4 px-4 py-3">
+              <div className="flex flex-1 flex-col gap-1.5">
+                <Skeleton className="h-4 w-32" />
+                <Skeleton className="h-3 w-44" />
+              </div>
+              <Skeleton className="h-5 w-28" />
+              <Skeleton className="hidden h-4 w-20 sm:block" />
+            </div>
+          ))}
+        </div>
+      ) : keys.length === 0 ? (
         <EmptyState
           variant="first-use"
           icon={KeyRoundIcon}
@@ -238,10 +304,15 @@ export function ApiKeys({
                           {k.name}
                         </div>
                         <div className="text-xs text-muted-foreground">
-                          {fill(labels.createdBy, {
-                            name: k.createdBy ?? "",
-                            time: ago(k.createdAt),
-                          })}
+                          {fill(
+                            k.createdBy || !labels.createdAt
+                              ? labels.createdBy
+                              : labels.createdAt,
+                            {
+                              name: k.createdBy ?? "",
+                              time: ago(k.createdAt),
+                            }
+                          )}
                         </div>
                       </td>
                       <td className="px-4 py-3">
@@ -275,7 +346,10 @@ export function ApiKeys({
                       </td>
                       <td className="hidden px-4 py-3 whitespace-nowrap sm:table-cell">
                         {expired ? (
-                          <Badge variant="destructive">{labels.expired}</Badge>
+                          <Badge variant="destructive">
+                            <ClockAlertIcon data-icon="inline-start" />
+                            {labels.expired}
+                          </Badge>
                         ) : k.expiresAt ? (
                           <time dateTime={k.expiresAt}>
                             {date.format(Date.parse(k.expiresAt))}
@@ -335,13 +409,21 @@ export function ApiKeys({
               onSubmit={async (event) => {
                 event.preventDefault()
                 if (!name.trim() || chosen.length === 0 || !onCreate) return
-                setSecret(
-                  await onCreate({
-                    name: name.trim(),
-                    scopes: chosen,
-                    expiresInDays: expiry ? Number(expiry) : null,
-                  })
-                )
+                setPending(true)
+                setFailed(false)
+                try {
+                  setSecret(
+                    await onCreate({
+                      name: name.trim(),
+                      scopes: chosen,
+                      expiresInDays: expiry ? Number(expiry) : null,
+                    })
+                  )
+                } catch {
+                  setFailed(true)
+                } finally {
+                  setPending(false)
+                }
               }}
             >
               <DialogHeader>
@@ -407,6 +489,15 @@ export function ApiKeys({
                   ))}
                 </NativeSelect>
               </label>
+              {failed && (
+                <p
+                  role="alert"
+                  className="flex items-center gap-1.5 text-sm text-destructive"
+                >
+                  <CircleAlertIcon className="size-4 shrink-0" aria-hidden />
+                  {labels.createError}
+                </p>
+              )}
               <DialogFooter>
                 <Button
                   type="button"
@@ -417,7 +508,7 @@ export function ApiKeys({
                 </Button>
                 <Button
                   type="submit"
-                  disabled={!name.trim() || chosen.length === 0}
+                  disabled={pending || !name.trim() || chosen.length === 0}
                 >
                   {labels.createButton}
                 </Button>

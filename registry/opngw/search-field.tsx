@@ -9,6 +9,7 @@ import {
   InputGroupInput,
 } from "@/components/ui/input-group"
 import { Kbd } from "@/components/ui/kbd"
+import { cn } from "@/lib/utils"
 
 /**
  * The search of a list toolbar (Vercel style): full width, a magnifier on the left and the `/`
@@ -22,7 +23,10 @@ export function SearchField({
   name = "q",
   label,
   shortcut = true,
+  id,
+  className,
 }: {
+  /** Shown while the field is empty; also the accessible name without `label`. */
   placeholder?: string
   /** The current query (e.g. from `searchParams.q`). */
   value?: string
@@ -34,6 +38,10 @@ export function SearchField({
   label?: string
   /** Focus the field with `/` and show the key hint. */
   shortcut?: boolean
+  /** The field's id, so `<Label htmlFor>` names it. */
+  id?: string
+  /** Classes of the form. */
+  className?: string
 }) {
   // `/` outside other inputs focuses the field (listener attached by a ref callback).
   const focusOnSlash = React.useCallback(
@@ -56,7 +64,7 @@ export function SearchField({
     [shortcut]
   )
   return (
-    <form action="" className="min-w-0 flex-1" role="search">
+    <form action="" className={cn("min-w-0 flex-1", className)} role="search">
       {Object.entries(keep).map(([k, v]) =>
         v ? <input key={k} type="hidden" name={k} value={v} /> : null
       )}
@@ -66,6 +74,7 @@ export function SearchField({
         </InputGroupAddon>
         <InputGroupInput
           ref={focusOnSlash}
+          id={id}
           type="search"
           name={name}
           defaultValue={value}

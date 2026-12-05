@@ -37,7 +37,9 @@ export function ChoiceCardBody({
   descriptionId,
   list,
 }: {
+  /** The card's icon, title, badge and description. */
   choice: CardChoice
+  /** The id of the description, for the control's `aria-describedby`. */
   descriptionId: string
   /** List cards put the icon and text in one row. */
   list?: boolean
@@ -90,6 +92,7 @@ export function RadioCards({
   defaultValue = null,
   onValueChange,
   name,
+  id,
   disabled,
   required,
   "aria-invalid": invalid,
@@ -101,22 +104,37 @@ export function RadioCards({
   indicator = true,
   className,
 }: {
+  /** The cards in order. */
   choices: CardChoice[]
   /** The chosen value; `null` for none. Leave undefined for uncontrolled cards. */
   value?: string | null
+  /** The value of an uncontrolled field. */
   defaultValue?: string | null
+  /** Called with the new value on every change. */
   onValueChange?: (value: string) => void
+  /** Posts the value under this name inside a form (native radios, so `required` validates). */
   name?: string
+  /** The group's id, the target of `<Label htmlFor>` (pair it with `aria-labelledby`). */
+  id?: string
+  /** Dims the control and blocks changes. */
   disabled?: boolean
+  /** Marks the field required; an empty value stops a form submit (native validation). */
   required?: boolean
+  /** Shows the destructive border and ring, like the shadcn Input. */
   "aria-invalid"?: boolean
+  /** Ids of the description and error under the field. */
   "aria-describedby"?: string
+  /** Ids of the elements that name the field (set by `FormField`). */
   "aria-labelledby"?: string
+  /** The accessible name when no label is tied to the field. */
   "aria-label"?: string
+  /** `grid` cards or a `list` of rows. */
   layout?: "grid" | "list"
+  /** Grid columns from `sm` up (`CARD_COLUMNS`); cards stack on phones. */
   columns?: keyof typeof CARD_COLUMNS
   /** The radio circle; without it only the border marks the choice. */
   indicator?: boolean
+  /** Classes of the outer element. */
   className?: string
 }) {
   const [inner, setInner] = React.useState(defaultValue)
@@ -125,6 +143,8 @@ export function RadioCards({
   return (
     <RadioGroup
       data-slot="radio-cards"
+      id={id}
+      name={name}
       value={value ?? ""}
       onValueChange={(next) => {
         if (valueProp === undefined) setInner(next as string)
@@ -171,14 +191,6 @@ export function RadioCards({
           </label>
         )
       })}
-      {name && (
-        <input
-          type="hidden"
-          name={name}
-          value={value ?? ""}
-          disabled={disabled}
-        />
-      )}
     </RadioGroup>
   )
 }

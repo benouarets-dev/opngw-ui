@@ -15,39 +15,59 @@ import { cn } from "@/lib/utils"
 
 /** The author of a comment and a mentionable person. */
 export interface CommentUser {
+  /** Full name, also the mention text. */
   name: string
+  /** Identifies the person (and the viewer's own comments). */
   email: string
 }
 
 /** A comment with its replies (one level deep). */
 export interface ThreadComment {
+  /** Stable id, passed to the callbacks. */
   id: string
+  /** Who wrote it. */
   author: CommentUser
   /** ISO timestamp. */
   at: string
   /** Plain text; `@Full Name` of a known person renders as a mention. */
   body: string
+  /** Emoji reactions. */
   reactions: Reaction[]
+  /** Replies, oldest first (one level deep). */
   replies: ThreadComment[]
+  /** Shows "(edited)". */
   edited?: boolean
 }
 
 /** The texts of the comment thread. */
 export interface CommentThreadLabels {
+  /** Placeholder and name of the main composer. */
   placeholder: string
+  /** Placeholder and name of a reply composer. */
   replyPlaceholder: string
+  /** Send button. */
   send: string
+  /** Reply button. */
   reply: string
+  /** Closes a reply composer. */
   cancel: string
+  /** Delete button on own comments. */
   delete: string
+  /** Resolve button of the thread. */
   resolve: string
+  /** Note on a resolved thread. */
   resolved: string
+  /** Reopens a resolved thread. */
   reopen: string
+  /** After edited comments. */
   edited: string
+  /** Accessible name of the mention list. */
   mentions: string
+  /** Shown without comments. */
   empty: string
   /** Hint under the composer. */
   hint: string
+  /** After the viewer's own name. */
   you: string
 }
 
@@ -103,17 +123,31 @@ export function MentionTextarea({
   mentionsLabel = COMMENT_THREAD_LABELS.mentions,
   autoFocus,
   rows = 2,
+  disabled,
+  className,
 }: {
+  /** People who can be mentioned. */
   people: CommentUser[]
+  /** The text (controlled). */
   value: string
+  /** Called with the new text. */
   onChange: (value: string) => void
+  /** Runs on ⌘/Ctrl Enter. */
   onSubmit?: () => void
+  /** Placeholder of the box. */
   placeholder?: string
   /** Accessible name. */
   label: string
+  /** Accessible name of the mention list. */
   mentionsLabel?: string
+  /** Focus the box on mount. */
   autoFocus?: boolean
+  /** Visible lines. */
   rows?: number
+  /** Disables the box. */
+  disabled?: boolean
+  /** Classes for the root. */
+  className?: string
 }) {
   const [query, setQuery] = React.useState<string | null>(null)
   const [active, setActive] = React.useState(0)
@@ -144,11 +178,12 @@ export function MentionTextarea({
     })
   }
   return (
-    <div className="relative">
+    <div className={cn("relative", className)}>
       <Textarea
         ref={ref}
         rows={rows}
         value={value}
+        disabled={disabled}
         autoFocus={autoFocus}
         aria-label={label}
         placeholder={placeholder}
@@ -190,7 +225,10 @@ export function MentionTextarea({
             onSubmit?.()
           }
         }}
-        onBlur={() => setTimeout(() => setQuery(null), 120)}
+        onBlur={(event) => {
+          // Pointer picks run on pointer down, before the blur, so the list can close at once.
+          if (!event.currentTarget.contains(event.relatedTarget)) setQuery(null)
+        }}
       />
       {matches.length > 0 && (
         <ul
@@ -294,11 +332,13 @@ export function CommentThread({
   onAdd,
   onDelete,
   onReact,
+  readOnly = false,
   locale = "en",
   labels: custom,
   reactionLabels,
   className,
 }: {
+  /** Top-level comments, oldest first. */
   comments: ThreadComment[]
   /** The viewer; their comments can be deleted. */
   me: CommentUser
@@ -306,15 +346,25 @@ export function CommentThread({
   people?: CommentUser[]
   /** "Now" in ms for relative times (pass it for stable server renders). */
   now: number
+  /** Whether the thread is resolved (dimmed, no composer). */
   resolved?: boolean
+  /** Adds the resolve / reopen button. */
   onResolvedChange?: (resolved: boolean) => void
   /** `parentId` is set for replies. */
   onAdd: (body: string, parentId?: string) => void
+  /** Adds delete to the viewer's own comments. */
   onDelete?: (id: string) => void
+  /** Adds the reaction bar to each comment. */
   onReact?: (id: string, emoji: string) => void
+  /** Shows the thread without composer, reply, delete, resolve and reaction picker. */
+  readOnly?: boolean
+  /** BCP 47 locale for the times. */
   locale?: string
+  /** Texts; defaults to `COMMENT_THREAD_LABELS`. */
   labels?: Partial<CommentThreadLabels>
+  /** Texts of the reaction bar. */
   reactionLabels?: Partial<ReactionPickerLabels>
+  /** Classes for the root. */
   className?: string
 }) {
   const labels = { ...COMMENT_THREAD_LABELS, ...custom }
@@ -373,10 +423,11 @@ export function CommentThread({
             <ReactionBar
               reactions={c.reactions}
               onToggle={(emoji) => onReact(c.id, emoji)}
+              disabled={readOnly}
               labels={reactionLabels}
             />
           )}
-          {!parent && !resolved && (
+          {!parent && !resolved && !readOnly && (
             <Button
               variant="ghost"
               size="xs"
@@ -387,7 +438,7 @@ export function CommentThread({
               {labels.reply}
             </Button>
           )}
-          {onDelete && c.author.email === me.email && (
+          {onDelete && !readOnly && c.author.email === me.email && (
             <Button
               variant="ghost"
               size="xs"
@@ -428,21 +479,26 @@ export function CommentThread({
       data-resolved={resolved || undefined}
       className={cn("flex flex-col gap-5", className)}
     >
-      {onResolvedChange && (
+      {(onResolvedChange || resolved) && (
         <div className="flex items-center justify-end gap-2">
           {resolved && (
-            <span className="inline-flex items-center gap-1 text-xs text-success">
+            <span
+              role="status"
+              className="inline-flex items-center gap-1 text-xs text-success"
+            >
               <CheckCircle2Icon className="size-3.5" aria-hidden />
               {labels.resolved}
             </span>
           )}
-          <Button
-            size="xs"
-            variant="outline"
-            onClick={() => onResolvedChange(!resolved)}
-          >
-            {resolved ? labels.reopen : labels.resolve}
-          </Button>
+          {onResolvedChange && !readOnly && (
+            <Button
+              size="xs"
+              variant="outline"
+              onClick={() => onResolvedChange(!resolved)}
+            >
+              {resolved ? labels.reopen : labels.resolve}
+            </Button>
+          )}
         </div>
       )}
       {comments.length === 0 ? (
@@ -452,7 +508,7 @@ export function CommentThread({
           {comments.map((c) => item(c))}
         </ul>
       )}
-      {!resolved && (
+      {!resolved && !readOnly && (
         <div className="flex gap-3 border-t pt-4">
           <UserAvatar name={me.name} email={me.email} />
           <div className="flex-1">
