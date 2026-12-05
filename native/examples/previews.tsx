@@ -373,6 +373,71 @@ function CodeBlockPreview() {
   )
 }
 
+function MenuButtonPreview() {
+  const { MenuButton } = useKit()
+  return (
+    <Row>
+      <MenuButton
+        label="Deploy"
+        icon={{ sf: "paperplane", md: "send" }}
+        onPrimaryAction={() => {}}
+        items={[
+          { label: "Deploy to staging", onPress: () => {} },
+          { label: "Deploy to production", onPress: () => {} },
+          { label: "Roll back", icon: { sf: "arrow.uturn.backward", md: "undo" }, destructive: true, onPress: () => {} },
+        ]}
+      />
+      <MenuButton
+        label="Sort"
+        icon={{ sf: "arrow.up.arrow.down", md: "sort" }}
+        items={[
+          { label: "Name", onPress: () => {} },
+          { label: "Last deploy", onPress: () => {} },
+        ]}
+      />
+    </Row>
+  )
+}
+
+function DetailListPreview() {
+  const { DetailList, ListSection } = useKit()
+  return (
+    <ListSection title="Deployment">
+      <DetailList
+        items={[
+          { label: "Environment", value: "production" },
+          { label: "Commit", value: "4e1b9d2", mono: true },
+          { label: "Image", value: "registry.example.com/shop/web@sha256:9f2c…", mono: true },
+          { label: "Replicas", value: "3" },
+        ]}
+      />
+    </ListSection>
+  )
+}
+
+function SkeletonPreview() {
+  const { ListSection, Skeleton } = useKit()
+  return (
+    <ListSection title="Loading">
+      <Skeleton rows={3} icon />
+    </ListSection>
+  )
+}
+
+function ButtonSizesPreview() {
+  const { Button } = useKit()
+  return (
+    <View style={{ gap: 10 }}>
+      <Row>
+        <Button label="Small" size="small" />
+        <Button label="Regular" size="regular" />
+        <Button label="Large" size="large" />
+      </Row>
+      <Button label="Full width" fullWidth />
+    </View>
+  )
+}
+
 export const PREVIEWS: Record<string, () => React.ReactNode> = {
   "glass-card": GlassCardPreview,
   button: ButtonPreview,
@@ -400,4 +465,8 @@ export const PREVIEWS: Record<string, () => React.ReactNode> = {
   "confirm-dialog": ConfirmDialogPreview,
   disclosure: DisclosurePreview,
   "code-block": CodeBlockPreview,
+  "menu-button": MenuButtonPreview,
+  "detail-list": DetailListPreview,
+  skeleton: SkeletonPreview,
+  "button-sizes": ButtonSizesPreview,
 }

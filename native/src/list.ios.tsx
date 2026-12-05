@@ -37,6 +37,7 @@ import {
   truncationMode,
   tint,
 } from "@expo/ui/swift-ui/modifiers"
+import { badge as badgeModifier } from "@expo/ui/swift-ui/modifiers"
 import { Children, Fragment, isValidElement, type ReactElement } from "react"
 
 import { SwiftUIRoot, system } from "./internal/apple"
@@ -214,6 +215,7 @@ export function ListRow({
   subtitle,
   value,
   valueColor,
+  badge,
   icon,
   iconColor,
   iconTile,
@@ -255,6 +257,8 @@ export function ListRow({
       spacing={12}
       modifiers={[
         contentShape(shapes.rectangle()),
+        // The list's own badge: a gray capsule on the trailing edge, like Mail's counts.
+        ...(badge !== undefined && badge !== "" ? [badgeModifier(String(badge))] : []),
         ...(disabled ? [opacity(0.4)] : []),
         ...(onPress || hasSwitch ? [] : [accessibilityElement("combine"), ...a11y]),
       ]}

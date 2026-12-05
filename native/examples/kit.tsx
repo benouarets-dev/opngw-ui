@@ -4,6 +4,12 @@
 import { createContext, useContext, type ReactNode } from "react"
 
 import {
+  DetailList,
+  type DetailListProps,
+  MenuButton,
+  type MenuButtonProps,
+  Skeleton,
+  type SkeletonProps,
   CodeBlock,
   type CodeBlockProps,
   ConfirmDialog,
@@ -72,6 +78,9 @@ type Component<P> = (props: P) => ReactNode
 
 /** Every component of the kit, in one platform's variant. */
 export type Kit = {
+  DetailList: Component<DetailListProps>
+  MenuButton: Component<MenuButtonProps>
+  Skeleton: Component<SkeletonProps>
   CodeBlock: Component<CodeBlockProps>
   ConfirmDialog: Component<ConfirmDialogProps>
   Disclosure: Component<DisclosureProps>
@@ -107,6 +116,9 @@ export type Kit = {
 
 /** The components as "../src" resolves them (the platform's file in an app). */
 export const defaultKit: Kit = {
+  DetailList,
+  MenuButton,
+  Skeleton,
   CodeBlock,
   ConfirmDialog,
   Disclosure,

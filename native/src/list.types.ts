@@ -43,6 +43,8 @@ export type ListRowProps = {
   subtitle?: string
   /** Text on the trailing edge. */
   value?: string
+  /** A count or short label in a badge on the trailing edge (unread, pending). */
+  badge?: string | number
   valueColor?: ColorValue
   icon?: Icon
   /** The icon colour; on a tile, the tile's fill (the glyph is white). Defaults to the accent colour. */

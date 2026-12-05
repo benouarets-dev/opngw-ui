@@ -16,6 +16,10 @@ export type ButtonProps = {
   icon?: Icon
   onPress?: () => void
   disabled?: boolean
+  /** `small` for dense rows, `regular`, `large` (default) for the main action of a screen. */
+  size?: "small" | "regular" | "large"
+  /** Takes the whole width (the main action at the bottom of a sheet). */
+  fullWidth?: boolean
   /** Overrides the label for screen readers. */
   accessibilityLabel?: string
   testID?: string
