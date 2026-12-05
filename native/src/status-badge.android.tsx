@@ -18,6 +18,7 @@ export function StatusBadge({
   tone = "neutral",
   label = TONE_LABELS[tone],
   dot = true,
+  size: badgeSize = "regular",
   accessibilityLabel,
   testID,
 }: StatusBadgeProps) {
@@ -37,12 +38,12 @@ export function StatusBadge({
         <Row
           horizontalArrangement={{ spacedBy: 6 }}
           verticalAlignment="center"
-          modifiers={[padding(10, 4, 12, 4)]}
+          modifiers={[badgeSize === "small" ? padding(6, 2, 8, 2) : padding(10, 4, 12, 4)]}
         >
           {dot ? (
             <Box modifiers={[size(6, 6), clip(Shapes.Circle), background(color)]} />
           ) : null}
-          <Text style={{ typography: "labelMedium" }} color={color}>
+          <Text style={{ typography: badgeSize === "small" ? "labelSmall" : "labelMedium" }} color={color}>
             {label}
           </Text>
         </Row>

@@ -12,6 +12,7 @@ type Range = "24h" | "7d" | "30d"
  */
 export default function Gallery({ backgroundColor }: { backgroundColor?: string } = {}) {
   const {
+    RadioGroup,
     DetailList,
     MenuButton,
     Skeleton,
@@ -49,6 +50,7 @@ export default function Gallery({ backgroundColor }: { backgroundColor?: string 
   const { colors } = useTheme()
   const [region, setRegion] = useState("eu-central")
   const [confirming, setConfirming] = useState(false)
+  const [plan, setPlan] = useState("pro")
   const [when, setWhen] = useState(() => new Date(2026, 11, 5, 14, 30))
   const [share, setShare] = useState(0.25)
   const [replicas, setReplicas] = useState(3)
@@ -290,6 +292,17 @@ export default function Gallery({ backgroundColor }: { backgroundColor?: string 
           { label: "Roll back", destructive: true, onPress: () => {} },
         ]}
       />
+
+      <ListSection title="Plan">
+        <RadioGroup
+          value={plan}
+          onChange={setPlan}
+          options={[
+            { value: "free", label: "Free" },
+            { value: "pro", label: "Pro", description: "10 tenants" },
+          ]}
+        />
+      </ListSection>
 
       <ListSection title="Loading">
         <Skeleton rows={2} />

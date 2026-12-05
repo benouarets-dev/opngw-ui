@@ -59,6 +59,8 @@ import type * as DetailListAndroid from "./detail-list.android"
 import type * as DetailListIos from "./detail-list.ios"
 import type * as SkeletonAndroid from "./skeleton.android"
 import type * as SkeletonIos from "./skeleton.ios"
+import type * as ToastAndroid from "./toast.android"
+import type * as ToastIos from "./toast.ios"
 import type * as Fallback from "./index"
 
 type Same<A extends (...args: never[]) => unknown, B extends (...args: never[]) => unknown> =
@@ -136,4 +138,6 @@ export type Parity = [
   Check<Same<typeof DetailListAndroid.DetailList, typeof Fallback.DetailList>>,
   Check<Same<typeof SkeletonIos.Skeleton, typeof Fallback.Skeleton>>,
   Check<Same<typeof SkeletonAndroid.Skeleton, typeof Fallback.Skeleton>>,
+  Check<Same<typeof ToastIos.Toast, typeof Fallback.Toast>>,
+  Check<Same<typeof ToastAndroid.Toast, typeof Fallback.Toast>>,
 ]

@@ -22,6 +22,7 @@ export function StatusBadge({
   tone = "neutral",
   label = TONE_LABELS[tone],
   dot = true,
+  size = "regular",
   accessibilityLabel,
   testID,
 }: StatusBadgeProps) {
@@ -32,7 +33,7 @@ export function StatusBadge({
         spacing={5}
         testID={testID}
         modifiers={[
-          padding({ horizontal: 9, vertical: 3 }),
+          padding(size === "small" ? { horizontal: 6, vertical: 1 } : { horizontal: 9, vertical: 3 }),
           background(toneFill(tone), shapes.capsule()),
           accessibilityElement("combine"),
           a11yLabel(accessibilityLabel ?? `Status: ${label}`),
@@ -41,12 +42,12 @@ export function StatusBadge({
         {dot ? (
           <Image
             systemName="circle.fill"
-            modifiers={[font({ size: 7 }), foregroundStyle(color)]}
+            modifiers={[font({ size: size === "small" ? 5 : 7 }), foregroundStyle(color)]}
           />
         ) : null}
         <Text
           modifiers={[
-            font({ textStyle: "caption", weight: "semibold" }),
+            font({ textStyle: size === "small" ? "caption2" : "caption", weight: "semibold" }),
             foregroundStyle(color),
             lineLimit(1),
           ]}

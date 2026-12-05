@@ -438,6 +438,53 @@ function ButtonSizesPreview() {
   )
 }
 
+function RadioGroupPreview() {
+  const { ListSection, RadioGroup } = useKit()
+  const [plan, setPlan] = useState("pro")
+  return (
+    <ListSection title="Plan">
+      <RadioGroup
+        accessibilityLabel="Plan"
+        value={plan}
+        onChange={setPlan}
+        options={[
+          { value: "free", label: "Free", description: "1 tenant, community support" },
+          { value: "pro", label: "Pro", description: "10 tenants, email support" },
+          { value: "enterprise", label: "Enterprise", description: "SSO, audit export, SLA" },
+        ]}
+      />
+    </ListSection>
+  )
+}
+
+function ToastPreview() {
+  const { Button, Toast } = useKit()
+  const [shown, setShown] = useState(false)
+  return (
+    <View style={{ minHeight: 140 }}>
+      <Button label="Copy key" icon={{ sf: "doc.on.doc", md: "content_copy" }} onPress={() => setShown(true)} />
+      <Toast
+        visible={shown}
+        message="Copied"
+        icon={{ sf: "checkmark.circle.fill", md: "check_circle" }}
+        tone="success"
+        onHide={() => setShown(false)}
+      />
+    </View>
+  )
+}
+
+function BadgeSizesPreview() {
+  const { StatusBadge } = useKit()
+  return (
+    <Row>
+      <StatusBadge tone="success" label="Live" />
+      <StatusBadge tone="success" label="Live" size="small" />
+      <StatusBadge tone="warning" label="Degraded" size="small" />
+    </Row>
+  )
+}
+
 export const PREVIEWS: Record<string, () => React.ReactNode> = {
   "glass-card": GlassCardPreview,
   button: ButtonPreview,
@@ -469,4 +516,7 @@ export const PREVIEWS: Record<string, () => React.ReactNode> = {
   "detail-list": DetailListPreview,
   skeleton: SkeletonPreview,
   "button-sizes": ButtonSizesPreview,
+  "radio-group": RadioGroupPreview,
+  toast: ToastPreview,
+  "badge-sizes": BadgeSizesPreview,
 }
