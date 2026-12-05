@@ -36,6 +36,14 @@ export const tag = modifier("tag")
 export const tint = modifier("tint")
 export const truncationMode = modifier("truncationMode")
 
+export const autocorrectionDisabled = modifier("autocorrectionDisabled")
+export const gaugeStyle = modifier("gaugeStyle")
+export const keyboardType = modifier("keyboardType")
+export const onSubmit = modifier("onSubmit")
+export const scaleEffect = modifier("scaleEffect")
+export const textInputAutocapitalization = modifier(
+  "textInputAutocapitalization"
+)
 /** SwiftUI shapes for `background`, `contentShape` and the like, as plain descriptions. */
 export const shapes = {
   rectangle: () => ({ shape: "rectangle" }),

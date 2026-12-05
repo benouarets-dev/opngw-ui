@@ -7,6 +7,7 @@ import {
   type CSSProperties,
   type ReactElement,
   type ReactNode,
+  useMemo,
   useRef,
   useState,
 } from "react"
@@ -753,3 +754,236 @@ export function SwipeActions({ children }: { children?: ReactNode }) {
   )
 }
 SwipeActions.Actions = SwipeActionsActions
+
+// Form controls -----------------------------------------------------------------------------------
+
+type NativeState<T> = { value: T; set: (value: T) => void }
+
+/** SwiftUI-side state: React state on the web. */
+export function useNativeState<T>(initial: T): NativeState<T> {
+  const [value, set] = useState(initial)
+  return useMemo(() => ({ value, set }), [value])
+}
+
+const KEYBOARD_MODE: Record<
+  string,
+  "email" | "numeric" | "decimal" | "tel" | "url"
+> = {
+  emailAddress: "email",
+  numberPad: "numeric",
+  decimalPad: "decimal",
+  phonePad: "tel",
+  URL: "url",
+}
+
+function field(secure: boolean) {
+  return function Field({
+    text,
+    placeholder,
+    autoFocus,
+    onTextChange,
+    axis,
+    modifiers,
+  }: Mods & {
+    text?: NativeState<string>
+    placeholder?: string
+    autoFocus?: boolean
+    onTextChange?: (value: string) => void
+    axis?: "horizontal" | "vertical"
+  }) {
+    const mods = readModifiers(modifiers)
+    const submit = arg<() => void>(mods, "onSubmit")
+    const props = {
+      className: "sui-text-field",
+      placeholder,
+      autoFocus,
+      value: text?.value ?? "",
+      "aria-label": arg<string>(mods, "accessibilityLabel") ?? placeholder,
+      disabled: arg<boolean>(mods, "disabled") === true,
+      autoCapitalize:
+        arg<string>(mods, "textInputAutocapitalization") === "never"
+          ? "off"
+          : undefined,
+      autoCorrect: mods.has("autocorrectionDisabled") ? "off" : undefined,
+      style: fontStyle(arg<Font>(mods, "font")),
+    }
+    if (axis === "vertical" && !secure)
+      return (
+        <textarea
+          {...props}
+          rows={3}
+          onChange={(event) => {
+            text?.set(event.target.value)
+            onTextChange?.(event.target.value)
+          }}
+        />
+      )
+    return (
+      <input
+        {...props}
+        type={secure ? "password" : "text"}
+        inputMode={KEYBOARD_MODE[arg<string>(mods, "keyboardType") ?? ""]}
+        onChange={(event) => {
+          text?.set(event.target.value)
+          onTextChange?.(event.target.value)
+        }}
+        onKeyDown={(event) => {
+          if (event.key === "Enter") submit?.()
+        }}
+      />
+    )
+  }
+}
+
+export const TextField = field(false)
+export const SecureField = field(true)
+
+export function Slider({
+  value = 0,
+  min = 0,
+  max = 1,
+  step,
+  onValueChange,
+  modifiers,
+}: Mods & {
+  value?: number
+  min?: number
+  max?: number
+  step?: number
+  onValueChange?: (value: number) => void
+}) {
+  const mods = readModifiers(modifiers)
+  return (
+    <input
+      type="range"
+      className="sui-slider"
+      min={min}
+      max={max}
+      step={step ?? "any"}
+      value={value}
+      aria-label={arg<string>(mods, "accessibilityLabel")}
+      disabled={arg<boolean>(mods, "disabled") === true}
+      style={
+        {
+          "--sui-tint": arg<string>(mods, "tint"),
+          "--fill": `${((value - min) / (max - min || 1)) * 100}%`,
+        } as CSSProperties
+      }
+      onChange={(event) => onValueChange?.(Number(event.target.value))}
+    />
+  )
+}
+
+export function Stepper({
+  label,
+  value = 0,
+  min = -Infinity,
+  max = Infinity,
+  step = 1,
+  onValueChange,
+  modifiers,
+}: Mods & {
+  label?: string
+  value?: number
+  min?: number
+  max?: number
+  step?: number
+  onValueChange?: (value: number) => void
+}) {
+  const mods = readModifiers(modifiers)
+  const disabled = arg<boolean>(mods, "disabled") === true
+  return (
+    <span className="sui-stepper-row">
+      {label ? <span className="sui-text">{label}</span> : null}
+      <span className="sui-stepper" role="group" aria-label={label}>
+        <button
+          type="button"
+          aria-label="Decrement"
+          disabled={disabled || value - step < min}
+          onClick={() => onValueChange?.(value - step)}
+        >
+          −
+        </button>
+        <button
+          type="button"
+          aria-label="Increment"
+          disabled={disabled || value + step > max}
+          onClick={() => onValueChange?.(value + step)}
+        >
+          +
+        </button>
+      </span>
+    </span>
+  )
+}
+
+/** SwiftUI's Gauge; drawn as the circular capacity ring of Control Center. */
+export function Gauge({
+  value = 0,
+  min = 0,
+  max = 1,
+  currentValueLabel,
+  modifiers,
+}: Mods & {
+  value?: number
+  min?: number
+  max?: number
+  currentValueLabel?: ReactNode
+}) {
+  const mods = readModifiers(modifiers)
+  const fraction = Math.min(1, Math.max(0, (value - min) / (max - min || 1)))
+  const scale = arg<number>(mods, "scaleEffect") ?? 1
+  const size = 52 * scale
+  const stroke = 6 * scale
+  const r = (size - stroke) / 2
+  const c = 2 * Math.PI * r
+  return (
+    <span
+      role="meter"
+      className="sui-gauge"
+      aria-label={arg<string>(mods, "accessibilityLabel")}
+      aria-valuemin={min}
+      aria-valuemax={max}
+      aria-valuenow={value}
+      style={{ width: size, height: size }}
+    >
+      <svg width={size} height={size} aria-hidden>
+        <circle
+          cx={size / 2}
+          cy={size / 2}
+          r={r}
+          fill="none"
+          strokeWidth={stroke}
+          className="sui-gauge-track"
+        />
+        <circle
+          cx={size / 2}
+          cy={size / 2}
+          r={r}
+          fill="none"
+          strokeWidth={stroke}
+          strokeLinecap="round"
+          strokeDasharray={`${fraction * c} ${c}`}
+          transform={`rotate(-90 ${size / 2} ${size / 2})`}
+          style={{ stroke: arg<string>(mods, "tint") ?? "var(--ios-blue)" }}
+        />
+      </svg>
+      <span className="sui-gauge-label">{currentValueLabel}</span>
+    </span>
+  )
+}
+
+export function ScrollView({
+  axes = "vertical",
+  children,
+}: Mods & {
+  axes?: "horizontal" | "vertical"
+  showsIndicators?: boolean
+  children?: ReactNode
+}) {
+  return (
+    <div className="sui-scroll" data-axes={axes}>
+      {children}
+    </div>
+  )
+}

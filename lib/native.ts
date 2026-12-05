@@ -125,6 +125,49 @@ export const NATIVE_COMPONENTS: NativeComponent[] = [
     ios: "Linear ProgressView",
     android: "LinearWavyProgressIndicator (Expressive)",
   },
+  {
+    name: "form",
+    title: "Form rows",
+    exports: ["TextFieldRow", "SelectRow", "SliderRow", "StepperRow"],
+    description:
+      "Form rows for settings screens: text and secure fields, a select, a slider and a stepper.",
+    ios: "SwiftUI TextField and SecureField, Picker (menu), Slider, Stepper",
+    android:
+      "Filled TextField with a floating label, ListItem with a DropdownMenu, Slider with steps, ListItem with −/+ icon buttons",
+  },
+  {
+    name: "gauge",
+    title: "Gauge",
+    exports: ["Gauge"],
+    description: "A ring with the value in the middle, tinted by tone.",
+    ios: "SwiftUI Gauge with the circularCapacity style",
+    android: "CircularProgressIndicator with the value inside",
+  },
+  {
+    name: "chip-group",
+    title: "Chip group",
+    exports: ["ChipGroup"],
+    description: "Filter chips to toggle, with an optional icon.",
+    ios: "Capsule bordered buttons in a horizontal ScrollView",
+    android: "FilterChip with a check in a FlowRow",
+  },
+  {
+    name: "banner",
+    title: "Banner",
+    exports: ["Banner"],
+    description: "A tinted message with an icon, an action and dismiss.",
+    ios: "HStack on a tone-filled rounded rectangle with a small bordered button",
+    android:
+      "Card in the tone container with a TextButton and an IconButton to dismiss",
+  },
+  {
+    name: "avatar",
+    title: "Avatar",
+    exports: ["Avatar"],
+    description: "Initials in a circle, coloured from the name.",
+    ios: "Text in a circular background",
+    android: "Box clipped to a circle",
+  },
 ]
 
 export function getNativeComponent(name: string) {

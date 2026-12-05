@@ -1561,3 +1561,160 @@
   align-self: stretch;
   min-width: 0;
 }
+
+/* SwiftUI form controls, gauge and scroll view ---------------------------------------------- */
+.sui-text-field {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ios-label);
+  font: inherit;
+  font-size: 17px;
+  outline: none;
+  resize: none;
+}
+.sui-text-field::placeholder {
+  color: var(--ios-tertiary-label);
+}
+.sui-slider {
+  width: 100%;
+  height: 28px;
+  appearance: none;
+  background: transparent;
+}
+.sui-slider::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 3px;
+  background: linear-gradient(
+    to right,
+    var(--sui-tint, var(--ios-blue)) var(--fill),
+    var(--ios-fill) var(--fill)
+  );
+}
+.sui-slider::-webkit-slider-thumb {
+  appearance: none;
+  width: 28px;
+  height: 28px;
+  margin-top: -11px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow:
+    0 0.5px 4px rgb(0 0 0 / 0.12),
+    0 6px 13px rgb(0 0 0 / 0.12);
+}
+.sui-stepper-row {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.sui-stepper {
+  display: inline-flex;
+  overflow: hidden;
+  border-radius: 9px;
+  background: var(--ios-fill);
+}
+.sui-stepper > button {
+  width: 47px;
+  height: 32px;
+  border: 0;
+  background: transparent;
+  color: var(--ios-label);
+  font-size: 20px;
+}
+.sui-stepper > button + button {
+  border-left: 1px solid var(--ios-separator);
+}
+.sui-stepper > button:disabled {
+  color: var(--ios-tertiary-label);
+}
+.sui-gauge {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+}
+.sui-gauge > svg {
+  position: absolute;
+  inset: 0;
+}
+.sui-gauge-track {
+  stroke: var(--ios-fill);
+}
+.sui-gauge-label {
+  position: relative;
+}
+.sui-scroll[data-axes="horizontal"] {
+  display: flex;
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.sui-scroll[data-axes="vertical"] {
+  overflow-y: auto;
+}
+
+/* Compose circular progress, filter chips and slider ---------------------------------------- */
+.cmp-circular {
+  display: inline-block;
+}
+.cmp-circular[data-indeterminate] > svg {
+  animation: cmp-spin 1s linear infinite;
+}
+@keyframes cmp-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.cmp-filter-chip {
+  display: inline-flex;
+  height: 32px;
+  align-items: center;
+  gap: 8px;
+  padding: 0 16px;
+  border: 1px solid var(--md-outline-variant);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--md-on-surface-variant);
+  font:
+    500 14px/20px Roboto,
+    system-ui,
+    sans-serif;
+  letter-spacing: 0.1px;
+}
+.cmp-filter-chip:has(> svg, > span:first-child:not(:only-child)) {
+  padding-left: 8px;
+}
+.cmp-filter-chip[data-selected] {
+  border-color: transparent;
+  background: var(--md-secondary-container);
+  color: var(--md-on-secondary-container);
+}
+.cmp-filter-chip:disabled {
+  opacity: 0.38;
+}
+.cmp-slider {
+  width: 100%;
+  height: 44px;
+  appearance: none;
+  background: transparent;
+}
+.cmp-slider::-webkit-slider-runnable-track {
+  height: 16px;
+  border-radius: 8px;
+  background: linear-gradient(
+    to right,
+    var(--md-primary) var(--fill),
+    var(--md-secondary-container) var(--fill)
+  );
+}
+.cmp-slider::-webkit-slider-thumb {
+  appearance: none;
+  width: 4px;
+  height: 44px;
+  margin-top: -14px;
+  border-radius: 2px;
+  background: var(--md-primary);
+  box-shadow: 0 0 0 6px var(--md-surface);
+}
