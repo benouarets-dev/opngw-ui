@@ -40,6 +40,8 @@ export const redacted = modifier("redacted")
 export const refreshable = modifier("refreshable")
 export const scrollTargetBehavior = modifier("scrollTargetBehavior")
 export const scrollTargetLayout = modifier("scrollTargetLayout")
+// scrollClipDisabled: recorded only; a CSS scroll container always clips its overflow.
+export const scrollClipDisabled = modifier("scrollClipDisabled")
 export const scrollEdgeEffectStyle = modifier("scrollEdgeEffectStyle")
 export const tag = modifier("tag")
 export const textSelection = modifier("textSelection")
