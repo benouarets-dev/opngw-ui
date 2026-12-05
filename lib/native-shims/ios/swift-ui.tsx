@@ -1026,12 +1026,18 @@ export function ScrollView({
   modifiers,
   children,
 }: Mods & {
-  axes?: "horizontal" | "vertical"
+  axes?: "horizontal" | "vertical" | "both"
   showsIndicators?: boolean
   children?: ReactNode
 }) {
+  const anchor = arg<string>(readModifiers(modifiers), "defaultScrollAnchor")
   return (
     <div
+      ref={(element) => {
+        // defaultScrollAnchor("bottom") starts at the newest content.
+        if (element && anchor === "bottom")
+          element.scrollTop = element.scrollHeight
+      }}
       className="sui-scroll"
       data-axes={axes}
       data-snap={
@@ -1562,6 +1568,30 @@ export function Circle({ modifiers }: Mods) {
   return (
     <span
       className="sui-circle"
+      style={{
+        ...l.style,
+        background:
+          foreground(arg(mods, "foregroundStyle")) ?? "var(--ios-label)",
+      }}
+    />
+  )
+}
+
+/** SwiftUI's LazyVStack: a VStack that only builds visible rows on iOS; all rows on the web. */
+export function LazyVStack(
+  props: Mods & { spacing?: number; alignment?: string; children?: ReactNode }
+) {
+  return <VStack {...props} />
+}
+
+/** SwiftUI's Rectangle shape, filled with its foregroundStyle and sized by frame. */
+export function Rectangle({ modifiers }: Mods) {
+  const mods = readModifiers(modifiers)
+  const l = layout(modifiers)
+  return (
+    <span
+      className="sui-rectangle"
+      data-fill-width={l.fillWidth || undefined}
       style={{
         ...l.style,
         background:
