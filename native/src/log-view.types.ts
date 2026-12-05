@@ -27,4 +27,8 @@ export type LogViewProps = {
   filter?: boolean
   /** Only the newest lines are kept (default 500). */
   maxLines?: number
+  /** A search field that narrows the lines by text (default true). */
+  search?: boolean
+  /** A header with the line count and a share button for the whole log (default true). */
+  header?: boolean
 }
