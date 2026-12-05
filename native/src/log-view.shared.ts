@@ -38,9 +38,10 @@ export function parseLog(text: string): LogEntry[] {
     })
 }
 
-/** The lines shown: the newest `max`, of the chosen levels. */
-export function visibleLines(lines: LogEntry[], levels: LogLevel[], max: number): LogEntry[] {
-  return lines.slice(-max).filter((l) => levels.includes(l.level ?? "info"))
+/** The lines shown: the newest `max`, of the chosen levels (none chosen: every level). */
+export function visibleLines(lines: LogEntry[], only: LogLevel[], max: number): LogEntry[] {
+  const recent = lines.slice(-max)
+  return only.length === 0 ? recent : recent.filter((l) => only.includes(l.level ?? "info"))
 }
 
 /** The level chips for the levels present (only when there is more than one). */
