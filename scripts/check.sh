@@ -13,6 +13,8 @@ pnpm exec prettier --check "**/*.{ts,tsx}"
 step "lint"
 pnpm lint
 step "typecheck"
+# The route types (PageProps) live in .next/types; a fresh checkout has none yet.
+pnpm exec next typegen >/dev/null
 pnpm typecheck
 step "registry:build"
 pnpm registry:build

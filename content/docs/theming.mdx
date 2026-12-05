@@ -47,8 +47,14 @@ theme: `metric-cell` and `top-list` add them to your stylesheet when you install
 
 ## Chart colours
 
-Series without their own colour take `--chart-1` to `--chart-5` in order. The opngw theme keeps
-them neutral, so status colours stand out; set them to a palette if your series need hues.
+Series without their own colour take `--chart-1` to `--chart-5` in order. The opngw theme uses a
+categorical palette (blue, orange, aqua, yellow, magenta) with separate steps for light and dark,
+checked for colour-vision deficiency. Keep the order: a series keeps its colour when filters hide
+others. Three light steps sit below 3:1 against the card, so charts with them show labels, a
+legend or a tooltip. Status (success, warning, destructive) stays reserved for states.
+
+People can switch the palette with the [chart palette](/docs/components/chart-palette) menu (the
+palette icon in this site's header): the choice is kept in localStorage and set on every chart.
 
 <ColorTokens
   tokens={[
