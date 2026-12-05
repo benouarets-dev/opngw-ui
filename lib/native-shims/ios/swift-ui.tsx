@@ -195,7 +195,9 @@ function Stack({
       ? "flex-start"
       : alignment === "trailing" || alignment === "bottom"
         ? "flex-end"
-        : "center"
+        : alignment === "firstTextBaseline" || alignment === "lastTextBaseline"
+          ? "baseline"
+          : "center"
   return (
     <div
       className="sui-stack"
@@ -307,7 +309,10 @@ export function Button({
   const tint =
     arg<string>(mods, "tint") ??
     (role === "destructive" ? "var(--ios-red)" : undefined)
-  const frame = arg<{ width?: number; height?: number }>(mods, "frame")
+  const frame = arg<{ width?: number; height?: number; maxWidth?: number }>(
+    mods,
+    "frame"
+  )
   const fg = foreground(arg(mods, "foregroundStyle"))
   if (style === "plain" && children) {
     // A plain button around a custom label: a list row, a tile. No chrome, the label as it is.
