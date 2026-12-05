@@ -21,6 +21,33 @@ const nextConfig: NextConfig = {
   images: { unoptimized: true },
   // Read at build time for the props tables; not bundled.
   serverExternalPackages: ["typescript"],
+  // The React Native kit in native/ is previewed in the browser (see lib/native-kit.js):
+  // react-native becomes react-native-web (behind a small shim), and the native-only modules get
+  // web stand-ins: SwiftUI and Liquid Glass for the .ios.tsx files, Jetpack Compose for the
+  // .android.tsx files. The two sets never overlap, so one alias map serves both graphs.
+  turbopack: {
+    resolveAlias: {
+      "react-native": "./lib/native-shims/react-native.tsx",
+      "expo-symbols": "./lib/native-shims/expo-symbols.tsx",
+      "react-native-reanimated": "./lib/native-shims/reanimated.tsx",
+      "expo-glass-effect": "./lib/native-shims/ios/glass-effect.tsx",
+      "@expo/ui/swift-ui": "./lib/native-shims/ios/swift-ui.tsx",
+      "@expo/ui/swift-ui/modifiers": "./lib/native-shims/ios/modifiers.ts",
+      "@expo/ui/jetpack-compose": "./lib/native-shims/android/compose.tsx",
+      "@expo/ui/jetpack-compose/modifiers":
+        "./lib/native-shims/android/modifiers.ts",
+    },
+    resolveExtensions: [
+      ".web.tsx",
+      ".web.ts",
+      ".tsx",
+      ".ts",
+      ".jsx",
+      ".js",
+      ".mjs",
+      ".json",
+    ],
+  },
 }
 
 const withMDX = createMDX({
