@@ -1,0 +1,40 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "refresh-picker",
+  "title": "Refresh picker",
+  "description": "Auto-refresh control: a live indicator, a refresh-now button and an interval menu (off, 10s, 30s, 1m, 5m) that calls back on that cadence.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "button",
+    "dropdown-menu",
+    "@opngw/live-indicator"
+  ],
+  "files": [
+    {
+      "path": "registry/opngw/refresh-picker.tsx",
+      "content": "\"use client\"\n\nimport { ChevronDownIcon, RefreshCwIcon } from \"lucide-react\"\nimport * as React from \"react\"\n\nimport { LiveIndicator } from \"@/components/opngw/live-indicator\"\nimport { Button } from \"@/components/ui/button\"\nimport {\n  DropdownMenu,\n  DropdownMenuContent,\n  DropdownMenuGroup,\n  DropdownMenuLabel,\n  DropdownMenuRadioGroup,\n  DropdownMenuRadioItem,\n  DropdownMenuTrigger,\n} from \"@/components/ui/dropdown-menu\"\nimport { cn } from \"@/lib/utils\"\n\n/** An interval choice: seconds (0 = off) and its text. */\nexport interface RefreshInterval {\n  seconds: number\n  label: string\n}\n\nexport const REFRESH_INTERVALS: RefreshInterval[] = [\n  { seconds: 0, label: \"Off\" },\n  { seconds: 10, label: \"10s\" },\n  { seconds: 30, label: \"30s\" },\n  { seconds: 60, label: \"1m\" },\n  { seconds: 300, label: \"5m\" },\n]\n\n/** The texts of the refresh picker. */\nexport interface RefreshPickerLabels {\n  refresh: string\n  interval: string\n  live: string\n  paused: string\n  refreshing: string\n}\n\nexport const REFRESH_PICKER_LABELS: RefreshPickerLabels = {\n  refresh: \"Refresh now\",\n  interval: \"Auto-refresh\",\n  live: \"Live\",\n  paused: \"Paused\",\n  refreshing: \"Refreshing…\",\n}\n\n/**\n * The auto-refresh control of a dashboard: a live indicator (pulsing while auto-refresh runs), a\n * \"refresh now\" button and a menu of intervals (off, 10s, 30s, 1m, 5m by default). While an\n * interval is set it calls `onRefresh` on that cadence (pass a stable callback, e.g.\n * `router.refresh`); the interval is the application's state (`value`, `onValueChange`), so it can\n * live in the URL.\n */\nexport function RefreshPicker({\n  value,\n  onValueChange,\n  onRefresh,\n  refreshing = false,\n  intervals = REFRESH_INTERVALS,\n  labels: custom,\n  className,\n}: {\n  /** Seconds between refreshes; 0 = off. */\n  value: number\n  onValueChange?: (seconds: number) => void\n  onRefresh?: () => void\n  /** Spins the button and shows the connecting state while a refresh runs. */\n  refreshing?: boolean\n  intervals?: RefreshInterval[]\n  labels?: Partial<RefreshPickerLabels>\n  className?: string\n}) {\n  const labels = { ...REFRESH_PICKER_LABELS, ...custom }\n  // The timer lives as long as this node with this interval and callback: a ref callback with\n  // cleanup instead of an effect.\n  const timer = React.useCallback(\n    (node: HTMLDivElement | null) => {\n      if (!node || value <= 0 || !onRefresh) return\n      const id = window.setInterval(() => {\n        if (document.visibilityState === \"visible\") onRefresh()\n      }, value * 1000)\n      return () => window.clearInterval(id)\n    },\n    [value, onRefresh]\n  )\n  const current =\n    intervals.find((i) => i.seconds === value)?.label ?? `${value}s`\n  return (\n    <div\n      ref={timer}\n      data-slot=\"refresh-picker\"\n      className={cn(\"inline-flex items-center gap-2\", className)}\n    >\n      <LiveIndicator\n        state={refreshing ? \"connecting\" : value > 0 ? \"connected\" : \"offline\"}\n        labels={{\n          connected: labels.live,\n          connecting: labels.refreshing,\n          offline: labels.paused,\n        }}\n      />\n      <div className=\"inline-flex items-center\">\n        <Button\n          type=\"button\"\n          variant=\"outline\"\n          size=\"icon-sm\"\n          aria-label={labels.refresh}\n          disabled={!onRefresh || refreshing}\n          className=\"rounded-r-none\"\n          onClick={onRefresh}\n        >\n          <RefreshCwIcon className={cn(refreshing && \"animate-spin\")} />\n        </Button>\n        <DropdownMenu>\n          <DropdownMenuTrigger\n            render={\n              <Button\n                type=\"button\"\n                variant=\"outline\"\n                size=\"sm\"\n                aria-label={`${labels.interval}: ${current}`}\n                className=\"-ml-px rounded-l-none tabular-nums\"\n              />\n            }\n          >\n            {current}\n            <ChevronDownIcon aria-hidden />\n          </DropdownMenuTrigger>\n          <DropdownMenuContent align=\"end\" className=\"w-36\">\n            <DropdownMenuGroup>\n              <DropdownMenuLabel>{labels.interval}</DropdownMenuLabel>\n              <DropdownMenuRadioGroup\n                value={String(value)}\n                onValueChange={(v) => onValueChange?.(Number(v))}\n              >\n                {intervals.map((i) => (\n                  <DropdownMenuRadioItem\n                    key={i.seconds}\n                    value={String(i.seconds)}\n                  >\n                    {i.label}\n                  </DropdownMenuRadioItem>\n                ))}\n              </DropdownMenuRadioGroup>\n            </DropdownMenuGroup>\n          </DropdownMenuContent>\n        </DropdownMenu>\n      </div>\n    </div>\n  )\n}\n",
+      "type": "registry:ui",
+      "target": "@components/opngw/refresh-picker.tsx"
+    }
+  ],
+  "cssVars": {
+    "theme": {
+      "color-success": "var(--success)",
+      "color-warning": "var(--warning)"
+    },
+    "light": {
+      "success": "oklch(0.596 0.145 163.225)",
+      "warning": "oklch(0.666 0.179 58.318)"
+    },
+    "dark": {
+      "success": "oklch(0.696 0.17 162.48)",
+      "warning": "oklch(0.769 0.188 70.08)"
+    }
+  },
+  "categories": [
+    "dashboards"
+  ],
+  "type": "registry:ui"
+}
