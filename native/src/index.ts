@@ -42,3 +42,24 @@ export type { EmptyStateProps } from "./empty-state.types"
 
 export { ProgressBar } from "./progress-bar"
 export type { ProgressBarProps } from "./progress-bar.types"
+
+export { SelectRow, SliderRow, StepperRow, TextFieldRow } from "./form"
+export type {
+  SelectOption,
+  SelectRowProps,
+  SliderRowProps,
+  StepperRowProps,
+  TextFieldRowProps,
+} from "./form.types"
+
+export { Gauge } from "./gauge"
+export type { GaugeProps } from "./gauge.types"
+
+export { ChipGroup } from "./chip-group"
+export type { Chip, ChipGroupProps } from "./chip-group.types"
+
+export { Banner } from "./banner"
+export type { BannerProps } from "./banner.types"
+
+export { Avatar } from "./avatar"
+export type { AvatarProps } from "./avatar.types"

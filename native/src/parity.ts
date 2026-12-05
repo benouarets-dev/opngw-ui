@@ -27,6 +27,16 @@ import type * as StatusBadgeAndroid from "./status-badge.android"
 import type * as StatusBadgeIos from "./status-badge.ios"
 import type * as ToolbarAndroid from "./toolbar.android"
 import type * as ToolbarIos from "./toolbar.ios"
+import type * as FormAndroid from "./form.android"
+import type * as FormIos from "./form.ios"
+import type * as GaugeAndroid from "./gauge.android"
+import type * as GaugeIos from "./gauge.ios"
+import type * as ChipGroupAndroid from "./chip-group.android"
+import type * as ChipGroupIos from "./chip-group.ios"
+import type * as BannerAndroid from "./banner.android"
+import type * as BannerIos from "./banner.ios"
+import type * as AvatarAndroid from "./avatar.android"
+import type * as AvatarIos from "./avatar.ios"
 import type * as Fallback from "./index"
 
 type Same<A extends (...args: never[]) => unknown, B extends (...args: never[]) => unknown> =
@@ -68,4 +78,18 @@ export type Parity = [
   Check<Same<typeof EmptyStateAndroid.EmptyState, typeof Fallback.EmptyState>>,
   Check<Same<typeof ProgressBarIos.ProgressBar, typeof Fallback.ProgressBar>>,
   Check<Same<typeof ProgressBarAndroid.ProgressBar, typeof Fallback.ProgressBar>>,
+  Check<Same<typeof FormIos.TextFieldRow, typeof Fallback.TextFieldRow>>,
+  Check<Same<typeof FormAndroid.TextFieldRow, typeof Fallback.TextFieldRow>>,
+  Check<Same<typeof FormIos.SliderRow, typeof Fallback.SliderRow>>,
+  Check<Same<typeof FormAndroid.SliderRow, typeof Fallback.SliderRow>>,
+  Check<Same<typeof FormIos.StepperRow, typeof Fallback.StepperRow>>,
+  Check<Same<typeof FormAndroid.StepperRow, typeof Fallback.StepperRow>>,
+  Check<Same<typeof GaugeIos.Gauge, typeof Fallback.Gauge>>,
+  Check<Same<typeof GaugeAndroid.Gauge, typeof Fallback.Gauge>>,
+  Check<Same<typeof ChipGroupIos.ChipGroup, typeof Fallback.ChipGroup>>,
+  Check<Same<typeof ChipGroupAndroid.ChipGroup, typeof Fallback.ChipGroup>>,
+  Check<Same<typeof BannerIos.Banner, typeof Fallback.Banner>>,
+  Check<Same<typeof BannerAndroid.Banner, typeof Fallback.Banner>>,
+  Check<Same<typeof AvatarIos.Avatar, typeof Fallback.Avatar>>,
+  Check<Same<typeof AvatarAndroid.Avatar, typeof Fallback.Avatar>>,
 ]

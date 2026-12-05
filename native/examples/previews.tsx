@@ -176,6 +176,89 @@ function ProgressBarPreview() {
   )
 }
 
+function FormPreview() {
+  const { ListSection, SelectRow, SliderRow, StepperRow, TextFieldRow } = useKit()
+  const [region, setRegion] = useState("eu-central")
+  const [share, setShare] = useState(0.25)
+  const [replicas, setReplicas] = useState(3)
+  return (
+    <ListSection title="Deployment" footer="Rows for forms: text, choice, range and count.">
+      <TextFieldRow label="Name" defaultValue="shop-web" />
+      <TextFieldRow label="Token" secure />
+      <SelectRow
+        label="Region"
+        value={region}
+        options={[
+          { value: "eu-central", label: "Frankfurt" },
+          { value: "us-east", label: "Virginia" },
+        ]}
+        onChange={setRegion}
+      />
+      <SliderRow label="Traffic share" value={share} onChange={setShare} step={0.05} format={(v) => `${Math.round(v * 100)} %`} />
+      <StepperRow label="Replicas" value={replicas} onChange={setReplicas} min={1} max={10} />
+    </ListSection>
+  )
+}
+
+function GaugePreview() {
+  const { Gauge } = useKit()
+  return (
+    <Row>
+      <Gauge value={0.42} label="CPU" />
+      <Gauge value={0.81} label="Memory" tone="warning" />
+      <Gauge value={0.97} label="Disk" tone="danger" />
+      <Gauge value={0.64} label="Quota" valueLabel="64 GB" tone="success" size={80} />
+    </Row>
+  )
+}
+
+function ChipGroupPreview() {
+  const { ChipGroup } = useKit()
+  const [selected, setSelected] = useState<string[]>(["5xx"])
+  return (
+    <ChipGroup
+      multiple
+      chips={[
+        { key: "2xx", label: "2xx" },
+        { key: "4xx", label: "4xx" },
+        { key: "5xx", label: "5xx" },
+        { key: "slow", label: "Slow", icon: { sf: "tortoise", md: "speed" } },
+      ]}
+      selected={selected}
+      onChange={setSelected}
+    />
+  )
+}
+
+function BannerPreview() {
+  const { Banner } = useKit()
+  return (
+    <View style={{ gap: 12 }}>
+      <Banner title="Deployed" message="shop-web 4f2a1c is live in all regions." tone="success" onDismiss={() => {}} />
+      <Banner
+        tone="warning"
+        title="Certificate expires in 6 days"
+        message="api.example.com renews once its DNS points here."
+        actionLabel="Check DNS"
+        onAction={() => {}}
+      />
+      <Banner tone="danger" title="Build failed" message="npm ci exited with code 1." />
+    </View>
+  )
+}
+
+function AvatarPreview() {
+  const { Avatar } = useKit()
+  return (
+    <Row>
+      <Avatar name="Ada Lovelace" />
+      <Avatar name="Grace Hopper" />
+      <Avatar name="shop-web" size={32} />
+      <Avatar name="Platform team" size={56} tone="info" />
+    </Row>
+  )
+}
+
 export const PREVIEWS: Record<string, () => React.ReactNode> = {
   "glass-card": GlassCardPreview,
   button: ButtonPreview,
@@ -190,4 +273,9 @@ export const PREVIEWS: Record<string, () => React.ReactNode> = {
   toolbar: ToolbarPreview,
   "empty-state": EmptyStatePreview,
   "progress-bar": ProgressBarPreview,
+  form: FormPreview,
+  gauge: GaugePreview,
+  "chip-group": ChipGroupPreview,
+  banner: BannerPreview,
+  avatar: AvatarPreview,
 }

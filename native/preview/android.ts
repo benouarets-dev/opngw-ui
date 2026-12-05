@@ -3,6 +3,11 @@
 // still renders the Android variants (on the site, @expo/ui/jetpack-compose is aliased to web
 // stand-ins). Not used by apps.
 import type { Kit } from "../examples/kit"
+import { Avatar } from "../src/avatar.android"
+import { Banner } from "../src/banner.android"
+import { ChipGroup } from "../src/chip-group.android"
+import { Gauge } from "../src/gauge.android"
+import { SelectRow, SliderRow, StepperRow, TextFieldRow } from "../src/form.android"
 import { BottomSheet } from "../src/bottom-sheet.android"
 import { Button } from "../src/button.android"
 import { EmptyState } from "../src/empty-state.android"
@@ -18,6 +23,14 @@ import { StatusBadge } from "../src/status-badge.android"
 import { Toolbar } from "../src/toolbar.android"
 
 export const androidKit: Kit = {
+  Avatar,
+  Banner,
+  ChipGroup,
+  Gauge,
+  SelectRow,
+  SliderRow,
+  StepperRow,
+  TextFieldRow,
   BottomSheet,
   Button,
   EmptyState,

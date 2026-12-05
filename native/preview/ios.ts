@@ -3,6 +3,11 @@
 // still renders the iOS variants (on the site, @expo/ui/swift-ui and expo-glass-effect are
 // aliased to web stand-ins). Not used by apps.
 import type { Kit } from "../examples/kit"
+import { Avatar } from "../src/avatar.ios"
+import { Banner } from "../src/banner.ios"
+import { ChipGroup } from "../src/chip-group.ios"
+import { Gauge } from "../src/gauge.ios"
+import { SelectRow, SliderRow, StepperRow, TextFieldRow } from "../src/form.ios"
 import { BottomSheet } from "../src/bottom-sheet.ios"
 import { Button } from "../src/button.ios"
 import { EmptyState } from "../src/empty-state.ios"
@@ -18,6 +23,14 @@ import { StatusBadge } from "../src/status-badge.ios"
 import { Toolbar } from "../src/toolbar.ios"
 
 export const iosKit: Kit = {
+  Avatar,
+  Banner,
+  ChipGroup,
+  Gauge,
+  SelectRow,
+  SliderRow,
+  StepperRow,
+  TextFieldRow,
   BottomSheet,
   Button,
   EmptyState,
