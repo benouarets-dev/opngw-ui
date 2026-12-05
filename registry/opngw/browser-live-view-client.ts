@@ -222,7 +222,7 @@ export function modifiersOf(e: {
 /** The device presets of the toolbar's device menu (sent as `resize`). */
 export const LIVE_VIEW_DEVICES = {
   desktop: { width: 1280, height: 800, deviceScaleFactor: 1, mobile: false },
-  tablet: { width: 820, height: 1180, deviceScaleFactor: 1, mobile: false },
+  tablet: { width: 820, height: 1180, deviceScaleFactor: 1, mobile: true },
   phone: { width: 390, height: 844, deviceScaleFactor: 3, mobile: true },
 } as const satisfies Record<string, Omit<LiveViewResizeMessage, "type">>
 
@@ -579,7 +579,8 @@ export function createLiveViewStore(
   let image: (CanvasImageSource & { width: number; height: number }) | null =
     null
   const pages = new Map<string, LiveViewPage>()
-  // Frames: one decode at a time; a newer frame replaces a waiting one (which is acked).
+  // Frames: one decode at a time; a newer frame replaces a waiting one. Acks are cumulative, so
+  // the ack after drawing covers the replaced frame too.
   let decoding = false
   let waiting: LiveViewFrameMessage | null = null
   // Input budget: timestamps of the last second's sends and a queue for the rest.
@@ -784,7 +785,6 @@ export function createLiveViewStore(
         lastFrameAt = Date.now()
         if (snapshot.stale) set({ stale: false })
         if (decoding) {
-          if (waiting) raw({ type: "ack", seq: waiting.seq })
           waiting = message
         } else {
           void draw(message)
@@ -996,8 +996,7 @@ export function createLiveViewStore(
   }
 }
 
-/** The targets a tab strip shows: pages (all targets when there is none). */
+/** The targets a tab strip shows: the runner sends only pages, other types are skipped. */
 export function visibleTargets(targets: LiveViewTarget[]): LiveViewTarget[] {
-  const pages = targets.filter((t) => t.type === "page")
-  return pages.length ? pages : targets
+  return targets.filter((t) => t.type === "page")
 }
