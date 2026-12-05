@@ -37,6 +37,11 @@ This package is private and separate from the shadcn registry in this repository
 | `ChipGroup`                  | capsule `Button`s (bordered / borderedProminent) in a horizontal `ScrollView` | `FilterChip`s in a `FlowRow`         |
 | `Banner`                     | tone symbol and fill, rounded 16 pt, bordered action   | `Card` in the tone's container colour, `TextButton`    |
 | `Avatar`                     | initials on a system-colour circle (rounded design)    | initials on a tone circle                              |
+| `StatusHero`                 | large SF Symbol in the tone, `title3` headline         | symbol in a tone container, `titleLarge` headline      |
+| `MetricRow`                  | `MetricTile`s in an `HStack`                           | `MetricTile` cards with equal `weight`                 |
+| `DateRow`                    | `DatePicker` in the compact style                      | `ListItem` that opens a `DatePickerDialog`             |
+| `LoadingState`               | circular `ProgressView` with a caption                 | Expressive `LoadingIndicator` (morphing shapes)        |
+| `Timeline`                   | state symbols in system colours, steps in a `VStack`   | state symbols in tone colours, steps in a `Column`     |
 
 `examples/Gallery.tsx` renders all of them.
 

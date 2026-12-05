@@ -8,6 +8,11 @@ import { Banner } from "../src/banner.android"
 import { ChipGroup } from "../src/chip-group.android"
 import { Gauge } from "../src/gauge.android"
 import { SelectRow, SliderRow, StepperRow, TextFieldRow } from "../src/form.android"
+import { DateRow } from "../src/date-row.android"
+import { LoadingState } from "../src/loading-state.android"
+import { MetricRow } from "../src/metric-row.android"
+import { StatusHero } from "../src/status-hero.android"
+import { Timeline } from "../src/timeline.android"
 import { BottomSheet } from "../src/bottom-sheet.android"
 import { Button } from "../src/button.android"
 import { EmptyState } from "../src/empty-state.android"
@@ -23,6 +28,11 @@ import { StatusBadge } from "../src/status-badge.android"
 import { Toolbar } from "../src/toolbar.android"
 
 export const androidKit: Kit = {
+  DateRow,
+  LoadingState,
+  MetricRow,
+  StatusHero,
+  Timeline,
   Avatar,
   Banner,
   ChipGroup,

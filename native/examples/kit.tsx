@@ -4,6 +4,16 @@
 import { createContext, useContext, type ReactNode } from "react"
 
 import {
+  DateRow,
+  LoadingState,
+  MetricRow,
+  StatusHero,
+  Timeline,
+  type DateRowProps,
+  type LoadingStateProps,
+  type MetricRowProps,
+  type StatusHeroProps,
+  type TimelineProps,
   Avatar,
   Banner,
   ChipGroup,
@@ -56,6 +66,11 @@ type Component<P> = (props: P) => ReactNode
 
 /** Every component of the kit, in one platform's variant. */
 export type Kit = {
+  DateRow: Component<DateRowProps>
+  LoadingState: Component<LoadingStateProps>
+  MetricRow: Component<MetricRowProps>
+  StatusHero: Component<StatusHeroProps>
+  Timeline: Component<TimelineProps>
   Avatar: Component<AvatarProps>
   Banner: Component<BannerProps>
   ChipGroup: Component<ChipGroupProps>
@@ -83,6 +98,11 @@ export type Kit = {
 
 /** The components as "../src" resolves them (the platform's file in an app). */
 export const defaultKit: Kit = {
+  DateRow,
+  LoadingState,
+  MetricRow,
+  StatusHero,
+  Timeline,
   Avatar,
   Banner,
   ChipGroup,

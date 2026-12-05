@@ -259,6 +259,80 @@ function AvatarPreview() {
   )
 }
 
+function StatusHeroPreview() {
+  const { ListSection, StatusHero } = useKit()
+  return (
+    <View style={{ gap: 12 }}>
+      <ListSection>
+        <StatusHero
+          title="All systems operational"
+          subtitle="12 routes · 3 regions · checked 1 min ago"
+          icon={{ sf: "checkmark.seal.fill", md: "verified" }}
+          tone="success"
+        />
+      </ListSection>
+      <ListSection>
+        <StatusHero
+          title="Degraded in eu-central"
+          subtitle="p95 latency 840 ms on api.example.com"
+          icon={{ sf: "exclamationmark.triangle.fill", md: "warning" }}
+          tone="warning"
+        />
+      </ListSection>
+    </View>
+  )
+}
+
+function MetricRowPreview() {
+  const { MetricRow } = useKit()
+  return (
+    <MetricRow
+      items={[
+        { label: "Requests", value: "1.2M", delta: "+8%", deltaTone: "success" },
+        { label: "Errors", value: "0.4%", delta: "−0.1", deltaTone: "success" },
+        { label: "p95", value: "182 ms", delta: "+12 ms", deltaTone: "warning" },
+      ]}
+    />
+  )
+}
+
+function DateRowPreview() {
+  const { DateRow, ListSection } = useKit()
+  const [date, setDate] = useState(() => new Date(2026, 11, 5, 14, 30))
+  return (
+    <ListSection title="Maintenance window">
+      <DateRow label="Day" value={date} onChange={setDate} />
+      <DateRow label="Start" value={date} onChange={setDate} mode="time" />
+    </ListSection>
+  )
+}
+
+function LoadingStatePreview() {
+  const { LoadingState } = useKit()
+  return (
+    <Row>
+      <LoadingState />
+      <LoadingState label="Loading deployments…" />
+    </Row>
+  )
+}
+
+function TimelinePreview() {
+  const { ListSection, Timeline } = useKit()
+  return (
+    <ListSection title="Deployment 4f2a1c">
+      <Timeline
+        steps={[
+          { key: "build", title: "Build", detail: "1 min 12 s", state: "done" },
+          { key: "push", title: "Push image", detail: "18 s", state: "done" },
+          { key: "rollout", title: "Roll out to eu-central", detail: "2 of 3 replicas", state: "active" },
+          { key: "verify", title: "Health checks", state: "pending" },
+        ]}
+      />
+    </ListSection>
+  )
+}
+
 export const PREVIEWS: Record<string, () => React.ReactNode> = {
   "glass-card": GlassCardPreview,
   button: ButtonPreview,
@@ -278,4 +352,9 @@ export const PREVIEWS: Record<string, () => React.ReactNode> = {
   "chip-group": ChipGroupPreview,
   banner: BannerPreview,
   avatar: AvatarPreview,
+  "status-hero": StatusHeroPreview,
+  "metric-row": MetricRowPreview,
+  "date-row": DateRowPreview,
+  "loading-state": LoadingStatePreview,
+  timeline: TimelinePreview,
 }
