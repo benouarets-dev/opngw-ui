@@ -78,7 +78,10 @@ export function FolderBreadcrumb({
       {path.map((crumb, i) => {
         const last = i === path.length - 1
         return (
-          <span key={crumb.href} className="flex min-w-0 items-center gap-1">
+          <span
+            key={`${i}-${crumb.href}`}
+            className="flex min-w-0 items-center gap-1"
+          >
             {i > 0 && (
               <ChevronRightIcon
                 aria-hidden
