@@ -175,13 +175,22 @@ const NATIVE_GROUPS: { title: string; names: string[] }[] = [
       "segmented-control",
       "search-bar",
       "toolbar",
+      "form",
+      "chip-group",
     ],
   },
   {
     title: "Feedback",
-    names: ["status-badge", "progress-bar", "empty-state", "bottom-sheet"],
+    names: [
+      "status-badge",
+      "progress-bar",
+      "gauge",
+      "banner",
+      "empty-state",
+      "bottom-sheet",
+    ],
   },
-  { title: "Data", names: ["metric-tile"] },
+  { title: "Data", names: ["metric-tile", "avatar"] },
 ]
 
 function nativeSections(): NavSection[] {

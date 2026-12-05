@@ -1000,3 +1000,178 @@ export function DropdownMenuItem({
 }
 DropdownMenuItem.Text = MenuItemText
 DropdownMenuItem.LeadingIcon = MenuItemLeadingIcon
+
+// Progress, chips, slider -----------------------------------------------------------------------
+
+export function CircularProgressIndicator({
+  progress,
+  color,
+  trackColor,
+  strokeWidth = 4,
+  modifiers,
+}: Mods & {
+  progress?: number | (() => number)
+  color?: string
+  trackColor?: string
+  strokeWidth?: number
+  gapSize?: number
+}) {
+  const p = composeProps(modifiers)
+  const value = typeof progress === "function" ? progress() : progress
+  const determinate = typeof value === "number"
+  const size = 100
+  const stroke = (strokeWidth / 48) * size
+  const r = (size - stroke) / 2
+  const c = 2 * Math.PI * r
+  const arc = determinate ? value * c : c * 0.3
+  return (
+    <div
+      role="progressbar"
+      className="cmp-circular"
+      data-indeterminate={determinate ? undefined : ""}
+      aria-label={p.label}
+      aria-valuemin={0}
+      aria-valuemax={1}
+      aria-valuenow={determinate ? value : undefined}
+      style={{ width: 48, height: 48, ...p.style }}
+    >
+      <svg
+        viewBox={`0 0 ${size} ${size}`}
+        width="100%"
+        height="100%"
+        aria-hidden
+      >
+        <circle
+          cx={size / 2}
+          cy={size / 2}
+          r={r}
+          fill="none"
+          strokeWidth={stroke}
+          style={{
+            stroke: trackColor ?? "var(--md-surface-container-highest)",
+          }}
+        />
+        <circle
+          cx={size / 2}
+          cy={size / 2}
+          r={r}
+          fill="none"
+          strokeWidth={stroke}
+          strokeLinecap="round"
+          strokeDasharray={`${arc} ${c}`}
+          transform={`rotate(-90 ${size / 2} ${size / 2})`}
+          style={{ stroke: color ?? "var(--md-primary)" }}
+        />
+      </svg>
+    </div>
+  )
+}
+
+const ChipLabel = slot("FilterChip.Label")
+const ChipLeadingIcon = slot("FilterChip.LeadingIcon")
+
+export function FilterChip({
+  selected,
+  onClick,
+  enabled = true,
+  modifiers,
+  children,
+}: Mods & {
+  selected?: boolean
+  onClick?: () => void
+  enabled?: boolean
+  children?: ReactNode
+}) {
+  const p = composeProps(modifiers)
+  const { found } = slots(children, [ChipLabel, ChipLeadingIcon])
+  return (
+    <button
+      type="button"
+      className="cmp-filter-chip"
+      aria-pressed={!!selected}
+      data-selected={selected ? "" : undefined}
+      disabled={!enabled}
+      onClick={onClick}
+      style={p.style}
+    >
+      {found.get(ChipLeadingIcon)}
+      {found.get(ChipLabel)}
+    </button>
+  )
+}
+FilterChip.Label = ChipLabel
+FilterChip.LeadingIcon = ChipLeadingIcon
+
+export function FlowRow({
+  horizontalArrangement,
+  verticalArrangement,
+  modifiers,
+  children,
+}: Mods & {
+  horizontalArrangement?: Arrangement
+  verticalArrangement?: Arrangement
+  children?: ReactNode
+}) {
+  const p = composeProps(modifiers)
+  const column =
+    typeof verticalArrangement === "object"
+      ? verticalArrangement.spacedBy
+      : undefined
+  return (
+    <div
+      className="cmp-layout"
+      aria-label={p.label}
+      style={{
+        flexDirection: "row",
+        flexWrap: "wrap",
+        ...justify(horizontalArrangement),
+        rowGap:
+          column ??
+          (typeof horizontalArrangement === "object"
+            ? horizontalArrangement.spacedBy
+            : undefined),
+        ...p.style,
+      }}
+    >
+      {children}
+    </div>
+  )
+}
+
+export function Slider({
+  value = 0,
+  min = 0,
+  max = 1,
+  steps = 0,
+  enabled = true,
+  onValueChange,
+  modifiers,
+}: Mods & {
+  value?: number
+  min?: number
+  max?: number
+  steps?: number
+  enabled?: boolean
+  onValueChange?: (value: number) => void
+}) {
+  const p = composeProps(modifiers)
+  return (
+    <input
+      type="range"
+      className="cmp-slider"
+      min={min}
+      max={max}
+      step={steps > 0 ? (max - min) / (steps + 1) : "any"}
+      value={value}
+      disabled={!enabled}
+      aria-label={p.label}
+      style={
+        {
+          "--fill": `${((value - min) / (max - min || 1)) * 100}%`,
+          ...p.style,
+        } as CSSProperties
+      }
+      onChange={(event) => onValueChange?.(Number(event.target.value))}
+    />
+  )
+}
