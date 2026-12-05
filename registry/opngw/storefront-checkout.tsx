@@ -277,7 +277,10 @@ export function OrderSummary({
           aria-expanded={open}
           aria-controls={id}
           onClick={() => setOpen((o) => !o)}
-          className="flex items-center justify-between gap-2 border-b py-3 text-sm lg:hidden"
+          className={cn(
+            "flex items-center justify-between gap-2 py-3 text-sm lg:hidden",
+            open && "border-b"
+          )}
         >
           <span className="flex items-center gap-2 text-primary">
             <ShoppingBagIcon aria-hidden className="size-4" />

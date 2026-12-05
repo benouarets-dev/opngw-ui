@@ -86,7 +86,11 @@ export interface ShippingZonesLabels {
   /** Shown instead of the zones while there are none. */
   noZones?: string
   zoneName: string
+  /** The name of a new zone, `{n}` its number. */
+  newZoneName?: string
   countries: string
+  /** The country picker while a zone has no countries. */
+  countriesPlaceholder?: string
   /** `{count}` countries. */
   countriesCount: string
   /** `countriesCount` when the count is singular. */
@@ -133,7 +137,9 @@ export const SHIPPING_ZONES_LABELS: ShippingZonesLabels = {
   noZones:
     "No shipping zones yet, so customers cannot check out. Add a zone with its countries and rates.",
   zoneName: "Zone name",
+  newZoneName: "Zone {n}",
   countries: "Countries",
+  countriesPlaceholder: "Choose countries…",
   countriesCount: "{count} countries",
   countriesCountOne: "{count} country",
   rates: "Rates",
@@ -305,7 +311,10 @@ export function ShippingZones({
               ...zones,
               {
                 id: `zone-new-${seq.current++}`,
-                name: `${labels.zoneName} ${zones.length + 1}`,
+                name: (labels.newZoneName ?? "Zone {n}").replace(
+                  "{n}",
+                  String(zones.length + 1)
+                ),
                 countries: [],
                 rates: [],
               },
@@ -361,6 +370,11 @@ export function ShippingZones({
           <CardContent className="flex flex-col gap-3">
             <MultiSelect
               aria-label={`${labels.countries}: ${zone.name}`}
+              labels={
+                labels.countriesPlaceholder
+                  ? { placeholder: labels.countriesPlaceholder }
+                  : undefined
+              }
               options={countryOptions.map((o) => ({
                 ...o,
                 disabled: zones.some(

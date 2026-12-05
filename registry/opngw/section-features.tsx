@@ -140,7 +140,7 @@ export function SectionFeatures({
               variant === "cards" && "gap-4 gap-y-4"
             )}
           >
-            {items.map((item, index) => (
+            {items.map((item) => (
               <li
                 key={item.title}
                 className={cn(
@@ -149,7 +149,7 @@ export function SectionFeatures({
                     "rounded-2xl border bg-card p-6 shadow-xs transition hover:shadow-md"
                 )}
               >
-                <IconTile name={item.icon} color={(index % 5) + 1} />
+                <IconTile name={item.icon} />
                 <h3 className="font-semibold">{item.title}</h3>
                 {item.description && (
                   <p className="text-sm text-muted-foreground">
@@ -174,7 +174,7 @@ export function SectionFeatures({
                     index % 2 === 1 && "lg:order-2"
                   )}
                 >
-                  <IconTile name={item.icon} color={(index % 5) + 1} />
+                  <IconTile name={item.icon} />
                   <h3 className="text-2xl font-semibold tracking-tight">
                     {item.title}
                   </h3>
@@ -203,7 +203,7 @@ export function SectionFeatures({
                   )}
                 >
                   <div className="flex flex-col gap-2">
-                    <IconTile name={item.icon} color={(index % 5) + 1} />
+                    <IconTile name={item.icon} />
                     <h3 className="mt-2 text-lg font-semibold">{item.title}</h3>
                     {item.description && (
                       <p className="max-w-md text-sm text-muted-foreground">
@@ -240,7 +240,7 @@ export function SectionFeatures({
                 className="grid items-center gap-8 lg:grid-cols-[2fr_3fr]"
               >
                 <div className="flex flex-col gap-4">
-                  <IconTile name={item.icon} color={(index % 5) + 1} />
+                  <IconTile name={item.icon} />
                   <h3 className="text-2xl font-semibold tracking-tight">
                     {item.title}
                   </h3>

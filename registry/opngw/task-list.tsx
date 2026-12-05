@@ -23,6 +23,7 @@ import {
 } from "@/components/opngw/groupware-shared"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
+import { Skeleton } from "@/components/ui/skeleton"
 import { cn } from "@/lib/utils"
 
 export interface TaskListLabels {
@@ -49,6 +50,7 @@ export interface TaskListLabels {
   todayEmpty: string
   subtasks: string
   completed: string
+  loading: string
 }
 
 export const TASK_LIST_LABELS: TaskListLabels = {
@@ -75,6 +77,7 @@ export const TASK_LIST_LABELS: TaskListLabels = {
   todayEmpty: "Nothing due today. Enjoy.",
   subtasks: "{done}/{count}",
   completed: "{title} completed",
+  loading: "Loading tasks",
 }
 
 const fill = (s: string, v: Record<string, string | number>) =>
@@ -102,6 +105,7 @@ export function TaskList({
   showSidebar = true,
   locale,
   today: todayProp,
+  loading = false,
   labels: custom,
   className,
 }: {
@@ -116,6 +120,8 @@ export function TaskList({
   locale?: string
   /** `YYYY-MM-DD`; the local date by default. */
   today?: string
+  /** Skeleton rows in place of the tasks while they load; lists and the add form stay. */
+  loading?: boolean
   labels?: Partial<TaskListLabels>
   className?: string
 }) {
@@ -507,17 +513,40 @@ export function TaskList({
           </form>
         </div>
         <div className="min-h-0 flex-1 overflow-y-auto p-2">
-          {open.length === 0 && !done.length ? (
+          {loading ? (
+            <ul role="status">
+              <li className="sr-only">{labels.loading}</li>
+              {[0, 1, 2, 3, 4].map((i) => (
+                <li
+                  key={i}
+                  className="flex items-center gap-2 py-1.5 pr-2 pl-2"
+                >
+                  <span className="w-5" />
+                  <Skeleton className="size-5 shrink-0 rounded-full" />
+                  <span className="flex flex-1 flex-col gap-1.5 py-0.5">
+                    <Skeleton
+                      className={cn(
+                        "h-3.5",
+                        ["w-2/3", "w-1/2", "w-3/5"][i % 3]
+                      )}
+                    />
+                    <Skeleton className={cn("h-3", i % 2 ? "w-16" : "w-28")} />
+                  </span>
+                </li>
+              ))}
+            </ul>
+          ) : null}
+          {loading ? null : open.length === 0 && !done.length ? (
             <p className="p-8 text-center text-sm text-muted-foreground">
               {view === "today" ? labels.todayEmpty : labels.empty}
             </p>
           ) : null}
-          {view === "upcoming" ? (
+          {loading ? null : view === "upcoming" ? (
             groupedUpcoming()
           ) : (
             <ul>{open.map((t) => row(t))}</ul>
           )}
-          {done.length ? (
+          {!loading && done.length ? (
             <div className="mt-3 border-t pt-2">
               <Button
                 variant="ghost"

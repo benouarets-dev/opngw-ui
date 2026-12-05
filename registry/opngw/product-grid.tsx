@@ -169,6 +169,12 @@ export function ProductCard({
           className="line-clamp-2 rounded-sm font-medium outline-none hover:underline focus-visible:ring-3 focus-visible:ring-ring/50"
         >
           {product.name}
+          {(product.badge || product.soldOut) && (
+            <span className="sr-only">
+              {" "}
+              ({product.soldOut ? labels.soldOut : product.badge})
+            </span>
+          )}
         </LinkAs>
         {product.description && (
           <p className="line-clamp-2 text-sm text-muted-foreground">

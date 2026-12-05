@@ -338,10 +338,28 @@ export function MultiBarChart({
                 {showTotals && mode === "stacked" && last && (
                   <LabelList
                     dataKey="__total"
-                    position={horizontal ? "right" : "top"}
-                    offset={6}
-                    className="fill-muted-foreground text-xs tabular-nums"
-                    formatter={(v: unknown) => format(Number(v))}
+                    content={(props) => {
+                      const x = Number(props.x)
+                      const y = Number(props.y)
+                      const width = Number(props.width)
+                      const height = Number(props.height)
+                      const text = format(Number(props.value))
+                      // Columns narrower than their total (a phone) drop it rather than overlap
+                      // the neighbours; the tooltip and the table view still carry it.
+                      if (!horizontal && width + 8 < text.length * 6.5)
+                        return null
+                      return (
+                        <text
+                          x={horizontal ? x + width + 6 : x + width / 2}
+                          y={horizontal ? y + height / 2 : y - 6}
+                          textAnchor={horizontal ? "start" : "middle"}
+                          dominantBaseline={horizontal ? "central" : "auto"}
+                          className="fill-muted-foreground text-xs tabular-nums"
+                        >
+                          {text}
+                        </text>
+                      )
+                    }}
                   />
                 )}
               </Bar>

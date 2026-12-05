@@ -276,6 +276,8 @@ export function AnalyticsChart({
     (best, p) => (!best || p.visitors > best.visitors ? p : best),
     undefined
   )
+  const dense = data.length > 45
+
   const summary = fillLabel(labels.summary, {
     visitors: number.format(totals.visitors),
     pageviews: number.format(totals.pageviews),
@@ -405,8 +407,9 @@ export function AnalyticsChart({
             <ComposedChart
               data={data}
               margin={{ left: 0, right: 8, top: 16 }}
-              barGap={2}
-              barCategoryGap="18%"
+              // Many points (90 days on a phone): no gaps, so the bars stay visible.
+              barGap={dense ? 0 : 2}
+              barCategoryGap={dense ? "4%" : "18%"}
             >
               <CartesianGrid vertical={false} />
               <XAxis
@@ -505,7 +508,7 @@ export function AnalyticsChart({
                     dataKey={s}
                     fill={`var(--color-${s})`}
                     fillOpacity={s === "pageviews" ? 0.45 : 1}
-                    radius={[4, 4, 0, 0]}
+                    radius={dense ? 0 : [4, 4, 0, 0]}
                     isAnimationActive={false}
                   />
                 ) : (

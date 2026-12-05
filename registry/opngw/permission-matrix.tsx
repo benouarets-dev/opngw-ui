@@ -75,10 +75,7 @@ export function PermissionMatrix({
         <caption className="sr-only">{label}</caption>
         <thead>
           <tr className="border-b bg-muted/40">
-            <th
-              scope="col"
-              className="w-full px-4 py-2.5 text-left font-medium"
-            >
+            <th scope="col" className="px-4 py-2.5 text-left font-medium">
               <span className="sr-only">{label}</span>
             </th>
             {roles.map((role) => (
@@ -86,7 +83,7 @@ export function PermissionMatrix({
                 key={role.id}
                 scope="col"
                 title={role.description}
-                className="px-3 py-2.5 text-center font-medium whitespace-nowrap"
+                className="w-px px-3 py-2.5 text-center font-medium whitespace-nowrap"
               >
                 <span className="inline-flex items-center gap-1">
                   {role.locked && (

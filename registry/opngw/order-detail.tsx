@@ -642,17 +642,19 @@ export function OrderDetail({
             <CardContent>
               <dl className="flex flex-col gap-2">
                 {row(labels.subtotal, fmt(totals.subtotal))}
-                {(order.discounts ?? []).map((d) =>
-                  row(
-                    <>
-                      {labels.discount}{" "}
-                      <Badge variant="outline" className="font-mono">
-                        {d.code}
-                      </Badge>
-                    </>,
-                    `−${fmt(d.amount)}`
-                  )
-                )}
+                {(order.discounts ?? []).map((d, i) => (
+                  <React.Fragment key={`${d.code}-${i}`}>
+                    {row(
+                      <>
+                        {labels.discount}{" "}
+                        <Badge variant="outline" className="font-mono">
+                          {d.code}
+                        </Badge>
+                      </>,
+                      `−${fmt(d.amount)}`
+                    )}
+                  </React.Fragment>
+                ))}
                 {row(
                   `${labels.shipping} · ${order.shipping.method}`,
                   fmt(order.shipping.price)
@@ -671,21 +673,23 @@ export function OrderDetail({
                 )}
                 {totals.refunded > 0 && (
                   <>
-                    {(order.refunds ?? []).map((r) =>
-                      row(
-                        <>
-                          {labels.refunded}
-                          {r.reason && (
-                            <span className="ml-1 text-xs text-muted-foreground">
-                              ({r.reason})
-                            </span>
-                          )}
-                        </>,
-                        `−${fmt(r.amount)}`,
-                        false,
-                        true
-                      )
-                    )}
+                    {(order.refunds ?? []).map((r, i) => (
+                      <React.Fragment key={i}>
+                        {row(
+                          <>
+                            {labels.refunded}
+                            {r.reason && (
+                              <span className="ml-1 text-xs text-muted-foreground">
+                                ({r.reason})
+                              </span>
+                            )}
+                          </>,
+                          `−${fmt(r.amount)}`,
+                          false,
+                          true
+                        )}
+                      </React.Fragment>
+                    ))}
                     {row(labels.netPayment, fmt(totals.net), true)}
                   </>
                 )}

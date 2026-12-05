@@ -18,6 +18,7 @@ import {
   DropdownMenuLabel,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
+import { Skeleton } from "@/components/ui/skeleton"
 import { cn } from "@/lib/utils"
 
 /** A column of the board: one workflow status and its issues, top to bottom. */
@@ -41,6 +42,7 @@ export interface KanbanBoardLabels {
   moved: string
   /** Shown next to the count when a column is over its limit: `{n}` is the limit. */
   limit: string
+  loading: string
   card?: Partial<IssueCardLabels>
 }
 
@@ -52,6 +54,7 @@ export const KANBAN_BOARD_LABELS: KanbanBoardLabels = {
   moveTo: "Move to",
   moved: "{issue} moved to {column}",
   limit: "max {n}",
+  loading: "Loading board",
   card: undefined,
 }
 
@@ -102,10 +105,12 @@ export function KanbanBoard({
   columns: initial,
   onMove,
   onAdd,
+  loading = false,
   labels: custom,
   linkAs,
   className,
 }: {
+  /** Shown as given while `loading` (headers only), then the initial state once it ends. */
   columns: KanbanColumn[]
   onMove?: (move: {
     issueId: string
@@ -114,6 +119,11 @@ export function KanbanBoard({
     index: number
   }) => void
   onAdd?: (columnId: string) => void
+  /**
+   * Skeleton cards while the issues load: under the given columns' headers, or three blank
+   * columns. The board takes `columns` as its state when loading ends.
+   */
+  loading?: boolean
   labels?: Partial<KanbanBoardLabels>
   linkAs?: React.ElementType
   className?: string
@@ -123,6 +133,11 @@ export function KanbanBoard({
   const [dragged, setDragged] = React.useState<string | null>(null)
   const [target, setTarget] = React.useState<DropTarget | null>(null)
   const [announcement, setAnnouncement] = React.useState("")
+  const [wasLoading, setWasLoading] = React.useState(loading)
+  if (wasLoading !== loading) {
+    setWasLoading(loading)
+    if (!loading) setColumns(initial)
+  }
 
   function move(issueId: string, toColumn: string, index: number) {
     const from = columns.find((c) => c.issues.some((i) => i.id === issueId))
@@ -157,6 +172,61 @@ export function KanbanBoard({
     if (dragged && target) move(dragged, target.column, target.index)
     setDragged(null)
     setTarget(null)
+  }
+
+  if (loading) {
+    const shown: Partial<KanbanColumn>[] =
+      initial.length > 0 ? initial : [{ id: "0" }, { id: "1" }, { id: "2" }]
+    return (
+      <div
+        role="status"
+        data-slot="kanban-board"
+        className={cn("flex min-h-0 gap-3 overflow-hidden pb-2", className)}
+      >
+        <span className="sr-only">{labels.loading}</span>
+        {shown.map((column, c) => (
+          <div
+            key={column.id}
+            className="flex w-72 shrink-0 flex-col rounded-xl bg-muted/50"
+          >
+            <div className="flex h-9.5 items-center gap-2 px-3 pt-3 pb-2">
+              {column.title && column.category ? (
+                <>
+                  <span
+                    aria-hidden
+                    className={cn(
+                      "size-2 rounded-full",
+                      CATEGORY_DOT[column.category]
+                    )}
+                  />
+                  <span className="truncate text-xs font-semibold tracking-wide text-muted-foreground uppercase">
+                    {column.title}
+                  </span>
+                </>
+              ) : (
+                <Skeleton className="h-3 w-20 bg-muted-foreground/15" />
+              )}
+            </div>
+            <div className="flex flex-col gap-2 px-2 pb-2">
+              {Array.from({ length: 3 - (c % 2) }, (_, i) => (
+                <div
+                  key={i}
+                  className="flex flex-col gap-2.5 rounded-lg border bg-card p-3 shadow-xs"
+                >
+                  <Skeleton className={cn("h-4", i % 2 ? "w-2/3" : "w-5/6")} />
+                  {i % 2 === 0 && <Skeleton className="h-4 w-16" />}
+                  <span className="flex items-center gap-2">
+                    <Skeleton className="size-3.5 rounded-sm" />
+                    <Skeleton className="h-3 w-12" />
+                    <Skeleton className="ml-auto size-6 rounded-full" />
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    )
   }
 
   return (

@@ -386,10 +386,14 @@ export function DealPipeline({
             return (
               <header
                 key={stage.id}
-                className="flex w-72 shrink-0 flex-col gap-0.5 rounded-lg border-t-2 border-primary/60 bg-muted/50 px-3 py-2 data-[kind=lost]:border-destructive data-[kind=won]:border-success"
+                className="group/stage flex w-72 shrink-0 flex-col gap-0.5 rounded-lg bg-muted/50 px-3 py-2"
                 data-kind={stage.kind}
               >
                 <div className="flex items-center gap-2">
+                  <span
+                    aria-hidden
+                    className="size-2 shrink-0 rounded-full bg-primary/60 group-data-[kind=lost]/stage:bg-destructive group-data-[kind=won]/stage:bg-success"
+                  />
                   <h3 className="truncate text-sm font-semibold">
                     {stage.name}
                   </h3>

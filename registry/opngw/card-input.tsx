@@ -258,6 +258,8 @@ export function CardBrandMark({
 export interface CardInputLabels {
   number: string
   expiry: string
+  /** The placeholder of the expiry field. */
+  expiryPlaceholder: string
   cvc: string
   name: string
   invalidNumber: string
@@ -271,6 +273,7 @@ export interface CardInputLabels {
 export const CARD_INPUT_LABELS: CardInputLabels = {
   number: "Card number",
   expiry: "Expiry (MM/YY)",
+  expiryPlaceholder: "MM / YY",
   cvc: "Security code",
   name: "Name on card",
   invalidNumber: "This card number is not valid.",
@@ -434,7 +437,7 @@ export function CardInput({
             aria-invalid={!!errors.expiry || undefined}
             inputMode="numeric"
             autoComplete="cc-exp"
-            placeholder="MM / YY"
+            placeholder={labels.expiryPlaceholder}
             value={expiry}
             className={cn(field, "border-r border-input")}
             onChange={(event) => {

@@ -1,5 +1,6 @@
 import { ArchiveIcon, HashIcon } from "lucide-react"
 
+import { Skeleton } from "@/components/ui/skeleton"
 import { cn } from "@/lib/utils"
 
 /** A chat room in the list; times come formatted. */
@@ -22,6 +23,7 @@ export interface RoomListLabels {
   online: string
   archived: string
   empty: string
+  loading: string
 }
 
 export const ROOM_LIST_LABELS: RoomListLabels = {
@@ -29,6 +31,7 @@ export const ROOM_LIST_LABELS: RoomListLabels = {
   online: "{n} online",
   archived: "Archived",
   empty: "No rooms yet.",
+  loading: "Loading rooms",
 }
 
 /**
@@ -39,6 +42,7 @@ export function RoomList({
   rooms,
   current,
   footer,
+  loading = false,
   labels: custom,
   linkAs: LinkAs = "a",
   className,
@@ -47,6 +51,8 @@ export function RoomList({
   /** The open room's id. */
   current?: string
   footer?: React.ReactNode
+  /** Skeleton rows in the shape of the rooms while they load. */
+  loading?: boolean
   labels?: Partial<RoomListLabels>
   linkAs?: React.ElementType
   className?: string
@@ -58,7 +64,23 @@ export function RoomList({
       data-slot="room-list"
       className={cn("flex min-h-0 flex-col gap-2", className)}
     >
-      {rooms.length === 0 ? (
+      {loading ? (
+        <div role="status" className="flex flex-col gap-0.5">
+          <span className="sr-only">{labels.loading}</span>
+          {[0, 1, 2, 3, 4].map((i) => (
+            <div key={i} className="flex flex-col gap-1.5 px-2.5 py-2">
+              <span className="flex items-center gap-1.5">
+                <Skeleton className="size-3.5 shrink-0 rounded-sm" />
+                <Skeleton className={cn("h-3.5", i % 2 ? "w-20" : "w-28")} />
+                <Skeleton className="ml-auto h-3 w-10" />
+              </span>
+              <Skeleton
+                className={cn("ml-5 h-3", i % 3 === 1 ? "w-1/2" : "w-3/4")}
+              />
+            </div>
+          ))}
+        </div>
+      ) : rooms.length === 0 ? (
         <p className="px-2 py-4 text-sm text-muted-foreground">
           {labels.empty}
         </p>

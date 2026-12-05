@@ -366,13 +366,16 @@ export function SectionIcon({
   return <Icon aria-hidden className={cn("size-5", className)} />
 }
 
-/** A tinted square around an icon, coloured by a chart colour (1–5). */
+/**
+ * A tinted square around a decorative icon, in one neutral treatment for every tile (colour by
+ * position would suggest a meaning the items do not have).
+ */
 export function IconTile({
   name,
-  color = 1,
   className,
 }: {
   name?: string
+  /** @deprecated Ignored: icons are neutral, colour by position is not a series colour. */
   color?: number
   className?: string
 }) {
@@ -380,13 +383,9 @@ export function IconTile({
   return (
     <span
       className={cn(
-        "inline-flex size-10 shrink-0 items-center justify-center rounded-lg",
+        "inline-flex size-10 shrink-0 items-center justify-center rounded-lg bg-muted text-foreground",
         className
       )}
-      style={{
-        color: `var(--chart-${color})`,
-        backgroundColor: `color-mix(in oklab, var(--chart-${color}) 14%, transparent)`,
-      }}
     >
       <SectionIcon name={name} />
     </span>
