@@ -2,15 +2,16 @@ import { Button, HStack, Image, Text, VStack } from "@expo/ui/swift-ui"
 import {
   accessibilityElement,
   accessibilityLabel as a11yLabel,
+  background,
   buttonStyle,
   font,
   foregroundStyle,
   frame,
-  glassEffect,
   lineLimit,
   minimumScaleFactor,
   monospacedDigit,
   padding,
+  shapes,
 } from "@expo/ui/swift-ui/modifiers"
 
 import { Sparkline } from "./sparkline.ios"
@@ -18,7 +19,8 @@ import { SwiftUIRoot, system, toneSystemColor } from "./internal/apple"
 import type { MetricTileProps } from "./metric-tile.types"
 
 /**
- * A key figure as a SwiftUI `VStack` on Liquid Glass (`glassEffect`): a caption label, the value
+ * A key figure as a SwiftUI `VStack` on a quiet system fill (`tertiarySystemFill`), not glass, so
+ * rows of figures stay calm and legible: a caption label, the value
  * in `title2` with monospaced digits and the change in the tone's system colour. A row of a
  * `ListScreen` as it is (put several in an `HStack` row), anywhere else in its own `Host`.
  */
@@ -42,11 +44,7 @@ export function MetricTile({
       modifiers={[
         frame({ maxWidth: Infinity, alignment: "leading" }),
         padding({ all: 12 }),
-        glassEffect({
-          glass: { variant: "regular", interactive: !!onPress },
-          shape: "roundedRectangle",
-          cornerRadius: 16,
-        }),
+        background(system.tertiaryFill, shapes.roundedRectangle({ cornerRadius: 14 })),
         accessibilityElement("combine"),
         a11yLabel(
           accessibilityLabel ?? [`${label}: ${value}`, delta, caption].filter(Boolean).join(", ")

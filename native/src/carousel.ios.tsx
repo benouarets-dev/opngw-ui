@@ -1,18 +1,18 @@
 import { Button, HStack, Image, ScrollView, Spacer, Text, VStack } from "@expo/ui/swift-ui"
 import {
   accessibilityLabel as a11yLabel,
+  background,
   buttonStyle,
   font,
   foregroundStyle,
   frame,
-  glassEffect,
   lineLimit,
   listRowBackground,
   listRowInsets,
   padding,
-  scrollClipDisabled,
   scrollTargetBehavior,
   scrollTargetLayout,
+  shapes,
 } from "@expo/ui/swift-ui/modifiers"
 
 import type { CarouselItem, CarouselProps } from "./carousel.types"
@@ -28,7 +28,8 @@ function Card({ item, width }: { item: CarouselItem; width: number }) {
       modifiers={[
         frame({ width, height: 104, alignment: "topLeading" }),
         padding({ all: 14 }),
-        glassEffect({ glass: { variant: "regular", interactive: !!item.onPress }, shape: "roundedRectangle", cornerRadius: 22 }),
+        // The grouped row colour on the list's background: a card like the list's own sections, no glass.
+        background(system.secondaryGroupedBackground, shapes.roundedRectangle({ cornerRadius: 20 })),
       ]}
     >
       <HStack>
@@ -56,7 +57,7 @@ function Card({ item, width }: { item: CarouselItem; width: number }) {
   )
 }
 
-/** Glass cards in a horizontal `ScrollView` that snaps card by card (`viewAligned`). */
+/** Cards in the grouped row colour in a horizontal `ScrollView` that snaps card by card (`viewAligned`). */
 export function Carousel({ items, itemWidth = 240, accessibilityLabel }: CarouselProps) {
   // As a row of a ListScreen it stands on the list's background: no cell fill, the list's margins.
   const row =
@@ -70,8 +71,6 @@ export function Carousel({ items, itemWidth = 240, accessibilityLabel }: Carouse
         showsIndicators={false}
         modifiers={[
           scrollTargetBehavior("viewAligned"),
-          // Glass and its shadow reach past the cards: don't clip them at the scroll view's edge.
-          scrollClipDisabled(),
           ...row,
           ...(accessibilityLabel ? [a11yLabel(accessibilityLabel)] : []),
         ]}

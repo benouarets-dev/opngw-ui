@@ -22,6 +22,7 @@ export const system = {
   separator: PlatformColor("separator"),
   groupedBackground: PlatformColor("systemGroupedBackground"),
   secondaryGroupedBackground: PlatformColor("secondarySystemGroupedBackground"),
+  tertiaryFill: PlatformColor("tertiarySystemFill"),
   blue: PlatformColor("systemBlue"),
   red: PlatformColor("systemRed"),
   green: PlatformColor("systemGreen"),
