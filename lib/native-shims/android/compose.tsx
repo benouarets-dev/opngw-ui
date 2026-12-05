@@ -1175,3 +1175,86 @@ export function Slider({
     />
   )
 }
+
+/** The Material 3 Expressive loading indicator: a morphing shape, drawn as a pulsing polygon. */
+export function LoadingIndicator({
+  color,
+  modifiers,
+}: Mods & { color?: string }) {
+  const p = composeProps(modifiers)
+  return (
+    <span
+      role="progressbar"
+      className="cmp-loading"
+      aria-label={p.label ?? "Loading"}
+      style={{ color: color ?? "var(--md-primary)", ...p.style }}
+    />
+  )
+}
+
+function DatePickerDialogBody({
+  initialDate,
+  selectableDates,
+  onDateSelected,
+  onDismissRequest,
+}: {
+  initialDate?: string
+  selectableDates?: { start?: Date; end?: Date }
+  onDateSelected?: (date: string) => void
+  onDismissRequest?: () => void
+}) {
+  const [day, setDay] = useState(
+    (initialDate ?? new Date().toISOString()).slice(0, 10)
+  )
+  const iso = (d?: Date) => d?.toISOString().slice(0, 10)
+  return (
+    <div className="np-layer">
+      <div className="cmp-sheet-scrim" onClick={onDismissRequest} />
+      <div
+        role="dialog"
+        aria-modal
+        aria-label="Select date"
+        className="cmp-dialog"
+      >
+        <span className="cmp-dialog-title">Select date</span>
+        <input
+          type="date"
+          className="cmp-date-input"
+          value={day}
+          min={iso(selectableDates?.start)}
+          max={iso(selectableDates?.end)}
+          onChange={(event) => setDay(event.target.value)}
+        />
+        <div className="cmp-dialog-actions">
+          <button
+            type="button"
+            className="cmp-button"
+            data-variant="text"
+            onClick={onDismissRequest}
+          >
+            Cancel
+          </button>
+          <button
+            type="button"
+            className="cmp-button"
+            data-variant="text"
+            onClick={() =>
+              onDateSelected?.(new Date(`${day}T12:00:00`).toISOString())
+            }
+          >
+            OK
+          </button>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+/** Material 3's DatePickerDialog, with the browser's date input inside. */
+export function DatePickerDialog(
+  props: Parameters<typeof DatePickerDialogBody>[0]
+) {
+  const overlay = usePreview()?.overlay
+  const dialog = <DatePickerDialogBody {...props} />
+  return overlay ? createPortal(dialog, overlay) : dialog
+}

@@ -176,6 +176,7 @@ const NATIVE_GROUPS: { title: string; names: string[] }[] = [
       "search-bar",
       "toolbar",
       "form",
+      "date-row",
       "chip-group",
     ],
   },
@@ -185,12 +186,16 @@ const NATIVE_GROUPS: { title: string; names: string[] }[] = [
       "status-badge",
       "progress-bar",
       "gauge",
+      "loading-state",
       "banner",
       "empty-state",
       "bottom-sheet",
     ],
   },
-  { title: "Data", names: ["metric-tile", "avatar"] },
+  {
+    title: "Data",
+    names: ["status-hero", "metric-tile", "metric-row", "timeline", "avatar"],
+  },
 ]
 
 function nativeSections(): NavSection[] {
