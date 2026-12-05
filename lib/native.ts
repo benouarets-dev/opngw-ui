@@ -238,6 +238,31 @@ export const NATIVE_COMPONENTS: NativeComponent[] = [
     ios: "Selectable monospaced Text in a horizontal ScrollView with a ShareLink",
     android: "Tonal Card with a share IconButton",
   },
+  {
+    name: "menu-button",
+    title: "Menu button",
+    exports: ["MenuButton"],
+    description:
+      "A button that opens a menu of actions, optionally with a primary action on tap.",
+    ios: "SwiftUI Menu in the glass style",
+    android: "OutlinedButton with a DropdownMenu",
+  },
+  {
+    name: "detail-list",
+    title: "Detail list",
+    exports: ["DetailList"],
+    description: "Label and value rows, e.g. the properties of a deployment.",
+    ios: "LabeledContent rows",
+    android: "Label and value rows",
+  },
+  {
+    name: "skeleton",
+    title: "Skeleton",
+    exports: ["Skeleton"],
+    description: "Placeholder rows while content loads.",
+    ios: "Rows with the redacted placeholder modifier",
+    android: "Muted bars",
+  },
 ]
 
 export function getNativeComponent(name: string) {

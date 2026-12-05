@@ -170,6 +170,7 @@ const NATIVE_GROUPS: { title: string; names: string[] }[] = [
     title: "Controls",
     names: [
       "button",
+      "menu-button",
       "icon-button",
       "fab",
       "segmented-control",
@@ -187,6 +188,7 @@ const NATIVE_GROUPS: { title: string; names: string[] }[] = [
       "progress-bar",
       "gauge",
       "loading-state",
+      "skeleton",
       "banner",
       "confirm-dialog",
       "empty-state",
@@ -197,6 +199,7 @@ const NATIVE_GROUPS: { title: string; names: string[] }[] = [
     title: "Data",
     names: [
       "status-hero",
+      "detail-list",
       "metric-tile",
       "metric-row",
       "timeline",

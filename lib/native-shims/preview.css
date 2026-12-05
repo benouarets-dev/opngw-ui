@@ -1943,3 +1943,61 @@
     animation: none;
   }
 }
+
+/* Redacted placeholders, list row badges, labeled content, Compose badge -------------------- */
+.sui-text[data-redacted],
+[data-redacted] .sui-text {
+  border-radius: 4px;
+  background: var(--ios-fill);
+  color: transparent;
+}
+[data-redacted] .sui-image {
+  opacity: 0.25;
+}
+.sui-row-badge {
+  margin-left: auto;
+  padding: 0 6px;
+  color: var(--ios-secondary-label);
+  font-size: 17px;
+  font-variant-numeric: tabular-nums;
+}
+.sui-labeled {
+  display: flex;
+  width: 100%;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+.sui-labeled-value {
+  display: flex;
+  min-width: 0;
+  justify-content: flex-end;
+  text-align: right;
+}
+.cmp-badge {
+  display: inline-flex;
+  min-width: 16px;
+  height: 16px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 4px;
+  border-radius: 8px;
+  background: var(--md-error, #b3261e);
+  color: #fff;
+  font:
+    500 11px/16px Roboto,
+    system-ui,
+    sans-serif;
+}
+.sui-labeled > .sui-text {
+  flex-shrink: 0;
+}
+.sui-labeled-value {
+  flex: 1 1 auto;
+  overflow: hidden;
+}
+.sui-labeled-value > .sui-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
