@@ -379,6 +379,14 @@ export function ProgressView({
 }: Mods & { value?: number | null }) {
   const mods = readModifiers(modifiers)
   const determinate = typeof value === "number"
+  if (arg<string>(mods, "progressViewStyle") === "circular")
+    return (
+      <span
+        role="progressbar"
+        className="sui-spinner"
+        aria-label={arg<string>(mods, "accessibilityLabel") ?? "Loading"}
+      />
+    )
   return (
     <div
       role="progressbar"
@@ -985,5 +993,75 @@ export function ScrollView({
     <div className="sui-scroll" data-axes={axes}>
       {children}
     </div>
+  )
+}
+
+const isoDay = (date: Date) =>
+  `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`
+const isoTime = (date: Date) =>
+  `${String(date.getHours()).padStart(2, "0")}:${String(date.getMinutes()).padStart(2, "0")}`
+
+/** SwiftUI's compact DatePicker: the title, then date and time pills (native inputs on the web). */
+export function DatePicker({
+  title,
+  selection,
+  displayedComponents = ["date"],
+  range,
+  onDateChange,
+  modifiers,
+}: Mods & {
+  title?: string
+  selection?: Date
+  displayedComponents?: ("date" | "hourAndMinute")[]
+  range?: { start?: Date; end?: Date }
+  onDateChange?: (date: Date) => void
+}) {
+  const mods = readModifiers(modifiers)
+  const disabled = arg<boolean>(mods, "disabled") === true
+  const value = selection ?? new Date()
+  const change = (day: string | undefined, time: string | undefined) => {
+    const next = new Date(value)
+    if (day) {
+      const [y, m, d] = day.split("-").map(Number)
+      next.setFullYear(y, m - 1, d)
+    }
+    if (time) {
+      const [h, min] = time.split(":").map(Number)
+      next.setHours(h, min, 0, 0)
+    }
+    onDateChange?.(next)
+  }
+  return (
+    <span className="sui-date-row">
+      {title ? <span className="sui-text">{title}</span> : null}
+      <span className="sui-date-pills">
+        {displayedComponents.includes("date") ? (
+          <input
+            type="date"
+            className="sui-date-pill"
+            aria-label={title}
+            disabled={disabled}
+            value={isoDay(value)}
+            min={range?.start ? isoDay(range.start) : undefined}
+            max={range?.end ? isoDay(range.end) : undefined}
+            onChange={(event) =>
+              event.target.value && change(event.target.value, undefined)
+            }
+          />
+        ) : null}
+        {displayedComponents.includes("hourAndMinute") ? (
+          <input
+            type="time"
+            className="sui-date-pill"
+            aria-label={title}
+            disabled={disabled}
+            value={isoTime(value)}
+            onChange={(event) =>
+              event.target.value && change(undefined, event.target.value)
+            }
+          />
+        ) : null}
+      </span>
+    </span>
   )
 }

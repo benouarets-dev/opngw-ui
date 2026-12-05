@@ -168,6 +168,50 @@ export const NATIVE_COMPONENTS: NativeComponent[] = [
     ios: "Text in a circular background",
     android: "Box clipped to a circle",
   },
+  {
+    name: "status-hero",
+    title: "Status hero",
+    exports: ["StatusHero"],
+    description:
+      "A large state symbol with a headline and detail, for the top of a status screen.",
+    ios: "Large SF Symbol in the tone with a title3 headline",
+    android: "Symbol in a tone container with a titleLarge headline",
+  },
+  {
+    name: "metric-row",
+    title: "Metric row",
+    exports: ["MetricRow"],
+    description: "Two to four metric tiles side by side with equal width.",
+    ios: "MetricTiles in an HStack",
+    android: "MetricTile cards with equal weight in a Row",
+  },
+  {
+    name: "date-row",
+    title: "Date row",
+    exports: ["DateRow"],
+    description:
+      "A form row to pick a date, a time or both, with an optional range.",
+    ios: "Compact SwiftUI DatePicker",
+    android: "ListItem that opens a DatePickerDialog",
+  },
+  {
+    name: "loading-state",
+    title: "Loading state",
+    exports: ["LoadingState"],
+    description:
+      "A spinner with an optional label, inline or filling the screen.",
+    ios: "Circular ProgressView",
+    android: "Expressive LoadingIndicator",
+  },
+  {
+    name: "timeline",
+    title: "Timeline",
+    exports: ["Timeline"],
+    description:
+      "Steps with done, current, failed and pending states, e.g. a deployment.",
+    ios: "State symbols in system colours",
+    android: "State symbols in tone colours",
+  },
 ]
 
 export function getNativeComponent(name: string) {

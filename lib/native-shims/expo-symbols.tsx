@@ -2,6 +2,12 @@
 // mapped to lucide icons, so the previews need no icon font. In the iOS frame the SF name is
 // used, in the Android frame the Material name (both map to the same glyphs here).
 import {
+  BadgeCheckIcon,
+  CalendarIcon,
+  CircleAlertIcon,
+  CircleDashedIcon,
+  CircleMinusIcon,
+  LoaderCircleIcon,
   ArrowLeftRightIcon,
   BellIcon,
   CheckIcon,
@@ -37,6 +43,21 @@ import {
 import { usePreview } from "./platform"
 
 const ICONS: Record<string, typeof CircleIcon> = {
+  calendar: CalendarIcon,
+  calendar_today: CalendarIcon,
+  cancel: CircleXIcon,
+  check_circle: CircleCheckIcon,
+  "checkmark.seal.fill": BadgeCheckIcon,
+  circle: CircleIcon,
+  "circle.dotted.circle": CircleDashedIcon,
+  content_copy: CopyIcon,
+  do_not_disturb_on: CircleMinusIcon,
+  error: CircleAlertIcon,
+  info: InfoIcon,
+  "minus.circle": CircleMinusIcon,
+  progress_activity: LoaderCircleIcon,
+  radio_button_unchecked: CircleIcon,
+  verified: BadgeCheckIcon,
   // Material Symbols
   add: PlusIcon,
   arrow_drop_down: ChevronDownIcon,
