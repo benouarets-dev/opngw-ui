@@ -23,10 +23,11 @@ export const FUNNEL_CHART_LABELS: FunnelChartLabels = {
   dropped: "−{value}",
 }
 
-const percent = new Intl.NumberFormat("en", {
-  style: "percent",
-  maximumFractionDigits: 1,
-})
+const percentFormat = (locale: string) =>
+  new Intl.NumberFormat(locale, {
+    style: "percent",
+    maximumFractionDigits: 1,
+  })
 
 /**
  * A conversion funnel as stacked horizontal bars: each step's bar sized against the first step,
@@ -36,7 +37,8 @@ const percent = new Intl.NumberFormat("en", {
 export function FunnelChart({
   steps,
   color = "var(--chart-1)",
-  formatValue = (value) => value.toLocaleString("en"),
+  formatValue: formatValueProp,
+  locale = "en",
   labels: custom,
   className,
 }: {
@@ -45,10 +47,15 @@ export function FunnelChart({
   /** A CSS colour for the bars. */
   color?: string
   formatValue?: (value: number) => string
+  /** Formats numbers and shares when no formatter is given. */
+  locale?: string
   labels?: Partial<FunnelChartLabels>
   className?: string
 }) {
   const labels = { ...FUNNEL_CHART_LABELS, ...custom }
+  const formatValue =
+    formatValueProp ?? ((value: number) => value.toLocaleString(locale))
+  const percent = percentFormat(locale)
   const top = steps[0]?.value || 1
   return (
     <ol

@@ -3,6 +3,7 @@ import {
   DeploymentDot,
 } from "@/components/opngw/deployment-status"
 
+/** Every status as a badge (in progress pulses) and as a dot for dense lists. */
 export default function DeploymentStatusDemo() {
   return (
     <div className="flex flex-col items-center gap-4">

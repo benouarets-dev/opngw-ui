@@ -20,29 +20,41 @@ export function SearchField({
   value,
   keep = {},
   name = "q",
+  label,
+  shortcut = true,
 }: {
   placeholder?: string
+  /** The current query (e.g. from `searchParams.q`). */
   value?: string
+  /** Query parameters kept as hidden fields (tab, view, filters). */
   keep?: Record<string, string | undefined>
+  /** The query parameter. */
   name?: string
+  /** The accessible name; defaults to the placeholder. */
+  label?: string
+  /** Focus the field with `/` and show the key hint. */
+  shortcut?: boolean
 }) {
   // `/` outside other inputs focuses the field (listener attached by a ref callback).
-  const focusOnSlash = React.useCallback((input: HTMLInputElement | null) => {
-    if (!input) return
-    const onKey = (event: KeyboardEvent) => {
-      const target = event.target as HTMLElement | null
-      const typing =
-        !!target &&
-        (target.isContentEditable ||
-          ["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName))
-      if (event.key === "/" && !typing && !event.metaKey && !event.ctrlKey) {
-        event.preventDefault()
-        input.focus()
+  const focusOnSlash = React.useCallback(
+    (input: HTMLInputElement | null) => {
+      if (!input || !shortcut) return
+      const onKey = (event: KeyboardEvent) => {
+        const target = event.target as HTMLElement | null
+        const typing =
+          !!target &&
+          (target.isContentEditable ||
+            ["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName))
+        if (event.key === "/" && !typing && !event.metaKey && !event.ctrlKey) {
+          event.preventDefault()
+          input.focus()
+        }
       }
-    }
-    document.addEventListener("keydown", onKey)
-    return () => document.removeEventListener("keydown", onKey)
-  }, [])
+      document.addEventListener("keydown", onKey)
+      return () => document.removeEventListener("keydown", onKey)
+    },
+    [shortcut]
+  )
   return (
     <form action="" className="min-w-0 flex-1" role="search">
       {Object.entries(keep).map(([k, v]) =>
@@ -50,7 +62,7 @@ export function SearchField({
       )}
       <InputGroup className="h-9">
         <InputGroupAddon>
-          <SearchIcon />
+          <SearchIcon aria-hidden />
         </InputGroupAddon>
         <InputGroupInput
           ref={focusOnSlash}
@@ -58,11 +70,14 @@ export function SearchField({
           name={name}
           defaultValue={value}
           placeholder={placeholder}
-          aria-label={placeholder}
+          aria-label={label ?? placeholder}
+          aria-keyshortcuts={shortcut ? "/" : undefined}
         />
-        <InputGroupAddon align="inline-end">
-          <Kbd>/</Kbd>
-        </InputGroupAddon>
+        {shortcut && (
+          <InputGroupAddon align="inline-end" className="max-sm:hidden">
+            <Kbd aria-hidden>/</Kbd>
+          </InputGroupAddon>
+        )}
       </InputGroup>
     </form>
   )

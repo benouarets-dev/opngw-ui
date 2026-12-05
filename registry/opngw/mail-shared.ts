@@ -2,7 +2,7 @@
 // mail-composer, mail-search, mail-settings, mail-shortcuts). No React components here.
 import * as React from "react"
 
-/** A mailbox address: `Ada Byron <ada@example.com>`. */
+/** A mailbox address: `Ada Brandt <ada@example.com>`. */
 export interface MailAddress {
   name?: string
   email: string
@@ -153,7 +153,7 @@ export function addressName(address: MailAddress) {
   return address.name?.trim() || address.email.split("@")[0]
 }
 
-/** `Ada Byron <ada@example.com>`. */
+/** `Ada Brandt <ada@example.com>`. */
 export function formatAddress(address: MailAddress) {
   return address.name ? `${address.name} <${address.email}>` : address.email
 }

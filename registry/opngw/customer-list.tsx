@@ -111,7 +111,10 @@ export interface CustomerListLabels {
   selected: string
   addTag: string
   exportCsv: string
+  /** When the search or segment matches nobody. */
   empty: string
+  /** When the shop has no customers at all. */
+  noCustomers?: string
   previous: string
   next: string
   /** `{from}`–`{to}` of `{total}`. */
@@ -140,6 +143,7 @@ export const CUSTOMER_LIST_LABELS: CustomerListLabels = {
   addTag: "Add tag",
   exportCsv: "Export",
   empty: "No customers match.",
+  noCustomers: "No customers yet. They appear here after their first order.",
   previous: "Previous page",
   next: "Next page",
   range: "{from}–{to} of {total}",
@@ -170,12 +174,19 @@ export function CustomerList({
   className,
 }: MoneyFormat & {
   customers: ShopCustomer[]
+  /** Tabs above the table; a customer belongs to the segments in `segments`. */
   segments?: CustomerSegment[]
+  /** A link per customer row (the name becomes a link). */
   hrefFor?: (c: ShopCustomer) => string
+  /** Called when a row is opened (e.g. to show a detail sheet). */
   onOpen?: (c: ShopCustomer) => void
+  /** The highlighted row. */
   selectedId?: string
+  /** Enables row selection with "Add tag" and "Export CSV" for the selected ids. */
   onBulkAction?: (action: "tag" | "export", ids: string[]) => void
+  /** Rows per page. */
   pageSize?: number
+  /** A framework link (e.g. Next.js `Link`); defaults to `<a>`. */
   linkAs?: React.ElementType
   labels?: Partial<CustomerListLabels>
   className?: string
@@ -338,7 +349,9 @@ export function CustomerList({
                   colSpan={7}
                   className="p-10 text-center text-muted-foreground"
                 >
-                  {labels.empty}
+                  {customers.length === 0 && labels.noCustomers
+                    ? labels.noCustomers
+                    : labels.empty}
                 </td>
               </tr>
             )}

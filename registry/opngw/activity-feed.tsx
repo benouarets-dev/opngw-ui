@@ -1,6 +1,7 @@
 import { type LucideIcon } from "lucide-react"
 
 import { UserAvatar } from "@/components/opngw/user-avatar"
+import { Skeleton } from "@/components/ui/skeleton"
 import { cn } from "@/lib/utils"
 
 /** One event; times come formatted. */
@@ -43,14 +44,40 @@ const TONE: Record<NonNullable<ActivityEvent["tone"]>, string> = {
 export function ActivityFeed({
   days,
   empty = "No activity yet.",
+  loading = false,
   linkAs: LinkAs = "a",
   className,
 }: {
+  /** The events grouped by day, newest first; empty days are skipped. */
   days: ActivityDay[]
+  /** Shown when there are no events. */
   empty?: React.ReactNode
+  /** Skeleton rows while the events load. */
+  loading?: boolean
+  /** A framework link (e.g. Next.js `Link`); defaults to `<a>`. */
   linkAs?: React.ElementType
   className?: string
 }) {
+  if (loading) {
+    return (
+      <div
+        data-slot="activity-feed"
+        aria-busy
+        className={cn("flex flex-col gap-4", className)}
+      >
+        <Skeleton className="h-3 w-16" />
+        {[0, 1, 2, 3].map((i) => (
+          <div key={i} className="flex gap-3">
+            <Skeleton className="size-6 shrink-0 rounded-full" />
+            <div className="flex flex-1 flex-col gap-1.5 pt-0.5">
+              <Skeleton className="h-4 w-3/4" />
+              {i % 2 === 0 && <Skeleton className="h-3 w-1/3" />}
+            </div>
+          </div>
+        ))}
+      </div>
+    )
+  }
   if (days.every((d) => d.events.length === 0)) {
     return <p className="py-6 text-sm text-muted-foreground">{empty}</p>
   }
@@ -89,7 +116,7 @@ export function ActivityFeed({
                       </span>
                     )}
                     <div className="flex min-w-0 flex-1 flex-col gap-1.5 pt-0.5">
-                      <p className="text-sm">
+                      <p className="text-sm break-words">
                         <span className="font-medium">{event.actor.name}</span>{" "}
                         <span className="text-muted-foreground">
                           {event.action}
@@ -100,7 +127,7 @@ export function ActivityFeed({
                             {event.target.href ? (
                               <LinkAs
                                 href={event.target.href}
-                                className="font-medium hover:underline"
+                                className="rounded-sm font-medium underline-offset-4 outline-none hover:underline focus-visible:ring-3 focus-visible:ring-ring/50"
                               >
                                 {event.target.label}
                               </LinkAs>

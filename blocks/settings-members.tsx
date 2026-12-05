@@ -14,7 +14,7 @@ import { MockConsole, MockLink } from "./mock"
 
 const MEMBERS = [
   {
-    name: "Ada Lovelace",
+    name: "Ada Lorenz",
     email: "ada@acme.example",
     role: "Owner",
     passkey: true,
@@ -22,21 +22,21 @@ const MEMBERS = [
     you: true,
   },
   {
-    name: "Grace Hopper",
+    name: "Grace Holm",
     email: "grace@acme.example",
     role: "Admin",
     passkey: true,
     last: "2 hours ago",
   },
   {
-    name: "Alan Turing",
+    name: "Alan Tauber",
     email: "alan@acme.example",
     role: "Member",
     passkey: true,
     last: "yesterday",
   },
   {
-    name: "Katherine Johnson",
+    name: "Katherine Jansen",
     email: "katherine@acme.example",
     role: "Member",
     passkey: false,

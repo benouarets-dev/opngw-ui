@@ -13,15 +13,20 @@ export function LinkTabs({
   linkAs: LinkAs = "a",
   className,
 }: {
+  /** The current tab's `value`. */
   value: string
+  /** The tabs in order; the row scrolls sideways when they do not fit. */
   tabs: {
     value: string
     label: React.ReactNode
+    /** The tab's URL (keeping the other parameters). */
     href: string
+    /** A count pill after the label; hidden at 0. */
     badge?: number
   }[]
   /** Accessible name of the tab list. */
   label?: string
+  /** A framework link (e.g. Next.js `Link`); defaults to `<a>`. */
   linkAs?: React.ElementType
   className?: string
 }) {

@@ -10,6 +10,7 @@ import {
   TicketStatusBadge,
 } from "@/components/opngw/ticket-badges"
 import { UserAvatar } from "@/components/opngw/user-avatar"
+import { Skeleton } from "@/components/ui/skeleton"
 import { cn } from "@/lib/utils"
 
 /** A ticket as the inbox lists it; times come formatted. */
@@ -37,6 +38,10 @@ export interface TicketSummary {
 /** The texts of the ticket list. */
 export interface TicketListLabels {
   unassigned: string
+  /** Read by screen readers for unread tickets. */
+  unread?: string
+  /** The accessible name of the attachment count. */
+  attachments?: string
   emptyTitle: string
   emptyDescription: string
   priority?: Partial<Record<TicketPriority, string>>
@@ -45,6 +50,8 @@ export interface TicketListLabels {
 
 export const TICKET_LIST_LABELS: TicketListLabels = {
   unassigned: "Unassigned",
+  unread: "Unread",
+  attachments: "Attachments",
   emptyTitle: "No tickets",
   emptyDescription: "Nothing matches these filters.",
 }
@@ -57,6 +64,8 @@ export const TICKET_LIST_LABELS: TicketListLabels = {
 export function TicketList({
   tickets,
   selected,
+  loading = false,
+  empty,
   labels: custom,
   linkAs: LinkAs = "a",
   className,
@@ -64,12 +73,45 @@ export function TicketList({
   tickets: TicketSummary[]
   /** The open ticket's id. */
   selected?: string
+  /** Skeleton rows while the tickets load. */
+  loading?: boolean
+  /** Replaces the empty state (e.g. "Inbox zero" with a link to solved tickets). */
+  empty?: React.ReactNode
   labels?: Partial<TicketListLabels>
+  /** A framework link (e.g. Next.js `Link`); defaults to `<a>`. */
   linkAs?: React.ElementType
   className?: string
 }) {
   const labels = { ...TICKET_LIST_LABELS, ...custom }
+  if (loading) {
+    return (
+      <ul
+        data-slot="ticket-list"
+        aria-busy
+        className={cn("divide-y overflow-hidden rounded-xl border", className)}
+      >
+        {[0, 1, 2, 3].map((i) => (
+          <li key={i} className="flex gap-3 px-4 py-3">
+            <span className="w-2 shrink-0" />
+            <div className="flex flex-1 flex-col gap-2">
+              <div className="flex gap-2">
+                <Skeleton className="h-4 w-12" />
+                <Skeleton className="h-4 flex-1" />
+                <Skeleton className="h-4 w-14" />
+              </div>
+              <Skeleton className="h-4 w-4/5" />
+              <div className="flex gap-1.5">
+                <Skeleton className="h-5 w-14 rounded-full" />
+                <Skeleton className="h-5 w-16 rounded-full" />
+              </div>
+            </div>
+          </li>
+        ))}
+      </ul>
+    )
+  }
   if (tickets.length === 0) {
+    if (empty) return empty
     return (
       <EmptyState
         icon={InboxIcon}
@@ -89,13 +131,16 @@ export function TicketList({
             href={ticket.href}
             aria-current={ticket.id === selected ? "page" : undefined}
             className={cn(
-              "flex gap-3 px-4 py-3 transition-colors outline-none hover:bg-muted/50 focus-visible:bg-muted/50",
+              "flex gap-3 px-4 py-3 transition-colors outline-none hover:bg-muted/50 focus-visible:bg-muted/50 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset",
               ticket.id === selected && "bg-muted"
             )}
           >
             <span className="flex w-2 shrink-0 justify-center pt-2">
               {ticket.unread && (
-                <span className="size-2 rounded-full bg-info" aria-hidden />
+                <>
+                  <span className="size-2 rounded-full bg-info" aria-hidden />
+                  <span className="sr-only">{labels.unread}</span>
+                </>
               )}
             </span>
             <div className="flex min-w-0 flex-1 flex-col gap-1.5">
@@ -136,8 +181,12 @@ export function TicketList({
                   </SlaBadge>
                 )}
                 {(ticket.attachments ?? 0) > 0 && (
-                  <span className="inline-flex items-center gap-0.5 text-xs text-muted-foreground">
+                  <span
+                    title={labels.attachments}
+                    className="inline-flex items-center gap-0.5 text-xs text-muted-foreground"
+                  >
                     <PaperclipIcon aria-hidden className="size-3" />
+                    <span className="sr-only">{labels.attachments}:</span>
                     {ticket.attachments}
                   </span>
                 )}
@@ -149,7 +198,7 @@ export function TicketList({
                         email={ticket.assignee}
                         className="size-5 rounded-md text-[10px]"
                       />
-                      <span className="hidden sm:inline">
+                      <span className="hidden max-w-32 truncate sm:inline">
                         {ticket.assignee}
                       </span>
                     </>

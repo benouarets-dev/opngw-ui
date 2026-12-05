@@ -35,6 +35,7 @@ export function MoneyInput({
   locale = "en-US",
   currency = "USD",
   min,
+  max,
   name,
   id,
   placeholder,
@@ -49,11 +50,17 @@ export function MoneyInput({
   /** Cents; `null` when empty. Leave undefined for an uncontrolled field. */
   value?: number | null
   defaultValue?: number | null
+  /** Called with the new cents when the field is left or Enter is pressed. */
   onValueChange?: (cents: number | null) => void
+  /** A BCP 47 locale for the formatted amount (default `en-US`). */
   locale?: string
+  /** An ISO 4217 code; sets the symbol and the number of decimals (default `USD`). */
   currency?: string
   /** The smallest allowed amount in cents; smaller input is clamped. */
   min?: number
+  /** The largest allowed amount in cents; larger input is clamped. */
+  max?: number
+  /** Posts the cents as a hidden field under this name. */
   name?: string
   id?: string
   placeholder?: string
@@ -83,6 +90,7 @@ export function MoneyInput({
   function commit(text: string) {
     let cents = parseMoney(text, currency)
     if (cents !== null && min !== undefined) cents = Math.max(min, cents)
+    if (cents !== null && max !== undefined) cents = Math.min(max, cents)
     setDraft(null)
     if (cents !== value) setValue(cents)
   }

@@ -1612,19 +1612,19 @@ export const SITE_SETTINGS: SiteSettingsValue = {
   team: [
     {
       id: "ada",
-      name: "Ada Lovelace",
+      name: "Ada Lorenz",
       email: "ada@acme.example",
       role: "admin",
     },
     {
       id: "grace",
-      name: "Grace Hopper",
+      name: "Grace Holm",
       email: "grace@acme.example",
       role: "viewer",
     },
     {
       id: "alan",
-      name: "Alan Turing",
+      name: "Alan Tauber",
       email: "alan@acme.example",
       role: "viewer",
     },

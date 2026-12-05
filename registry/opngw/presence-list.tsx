@@ -21,9 +21,13 @@ export function PresenceList({
   onlineLabel = (n) => `${n} online`,
   className,
 }: {
+  /** Everyone in the room. */
   members: PresenceMember[]
+  /** How many avatars show before "+n". */
   max?: number
+  /** The typing line from the names of those typing (announced politely). */
   typingLabel?: (names: string[]) => string
+  /** The count next to the avatars. */
   onlineLabel?: (n: number) => string
   className?: string
 }) {
@@ -38,11 +42,15 @@ export function PresenceList({
         <ul className="flex -space-x-1.5">
           {shown.map((m) => (
             <li key={m.name} title={m.name}>
-              <UserAvatar
-                name={m.name}
-                email={m.name}
-                className="size-6 rounded-full text-[10px] ring-2 ring-background"
-              />
+              {/* The initials alone mean nothing to a screen reader; read the name instead. */}
+              <span aria-hidden>
+                <UserAvatar
+                  name={m.name}
+                  email={m.name}
+                  className="size-6 rounded-full ring-2 ring-background [&_[data-slot=avatar-fallback]]:rounded-full [&_[data-slot=avatar-fallback]]:text-[10px]"
+                />
+              </span>
+              <span className="sr-only">{m.name}</span>
             </li>
           ))}
           {members.length > max && (

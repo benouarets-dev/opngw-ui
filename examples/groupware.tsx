@@ -66,10 +66,10 @@ export const gwCalendars: GwCalendar[] = [
   },
 ]
 
-const me = { name: "Ada Byron", email: "ada@opngw.com" }
-const grace = { name: "Grace Hopper", email: "grace@opngw.com" }
-const linus = { name: "Linus Pauling", email: "linus@opngw.com" }
-const marie = { name: "Marie Curie", email: "marie@acme-labs.io" }
+const me = { name: "Ada Brandt", email: "ada@opngw.com" }
+const grace = { name: "Grace Holm", email: "grace@opngw.com" }
+const linus = { name: "Linus Peters", email: "linus@opngw.com" }
+const marie = { name: "Marie Corbel", email: "marie@acme-labs.io" }
 
 export const gwEvents: GwEvent[] = [
   {
@@ -107,12 +107,12 @@ export const gwEvents: GwEvent[] = [
     start: at(0, 11),
     end: at(0, 12),
     timeZone: TIME_ZONE,
-    location: "Room Babbage",
+    location: "Room Birch",
     description: "Three-pane layout, keyboard shortcuts, sandboxed HTML.",
     organizer: me,
     attendees: [
       { name: "Tim Berners", email: "tim@w3.example", rsvp: "accepted" },
-      { name: "Hedy Lamarr", email: "hedy@frequency.fm", rsvp: "tentative" },
+      { name: "Hedy Lamberg", email: "hedy@frequency.fm", rsvp: "tentative" },
       { ...linus, rsvp: "needs-action" },
     ],
   },
@@ -306,13 +306,13 @@ const extras: Record<string, Partial<GwContact>> = {
     addresses: [
       {
         type: "work",
-        street: "12 rue Pierre et Marie Curie",
+        street: "12 rue Pierre et Marie Corbel",
         locality: "Paris",
         postcode: "75005",
         country: "France",
       },
     ],
-    custom: [{ label: "Account manager", value: "Ada Byron" }],
+    custom: [{ label: "Account manager", value: "Ada Brandt" }],
     starred: true,
   },
   "mum@byron.family": {
@@ -338,42 +338,42 @@ export const gwContacts: GwContact[] = [
     ...extras[c.email],
   })),
   ...[
-    ["Ada", "Lovelace", "ada.lovelace@analytical.engine"],
-    ["Charles", "Babbage", "charles@analytical.engine"],
-    ["Claude", "Shannon", "claude@information.theory"],
-    ["John", "von Neumann", "john@architecture.io"],
-    ["Margaret", "Hamilton", "margaret@apollo.space"],
-    ["Dennis", "Ritchie", "dmr@unix.example"],
-    ["Ken", "Thompson", "ken@unix.example"],
-    ["Frances", "Allen", "frances@compilers.dev"],
-    ["Donald", "Knuth", "knuth@taocp.example"],
-    ["Radia", "Perlman", "radia@spanning.tree"],
-    ["Vint", "Cerf", "vint@tcpip.example"],
-    ["Ángela", "Ruiz Robles", "angela@libro.es"],
-    ["Émile", "Baudot", "emile@telegraph.fr"],
-    ["Zhang", "Heng", "zhang@seismo.cn"],
-    ["Øystein", "Ore", "oystein@graphs.no"],
-    ["Yukihiro", "Matsumoto", "matz@ruby.example"],
+    ["Ada", "Lorenz", "ada.lorenz@example.com"],
+    ["Carl", "Brenner", "carl@brenner.example"],
+    ["Clara", "Sandvik", "clara@sandvik.example"],
+    ["Jonas", "Weidler", "jonas@weidler.example"],
+    ["Margaret", "Halden", "margaret@halden.example"],
+    ["Dennis", "Rook", "dennis@rook.example"],
+    ["Kenji", "Tamura", "kenji@tamura.example"],
+    ["Frances", "Albers", "frances@albers.example"],
+    ["Donald", "Kessler", "kessler@example.com"],
+    ["Rania", "Haddad", "rania@haddad.example"],
+    ["Victor", "Calloway", "victor@calloway.example"],
+    ["Ángela", "Ruiz Mora", "angela@ruizmora.example"],
+    ["Émile", "Garnier", "emile@garnier.example"],
+    ["Zhang", "Wei", "zhang.wei@example.cn"],
+    ["Øystein", "Lie", "oystein@lie.example"],
+    ["Yuki", "Morita", "yuki@morita.example"],
   ].map(([given, family, email], i): GwContact => ({
     id: `x${i}`,
     bookId: i % 3 === 0 ? "company" : i % 2 ? "work" : "personal",
     name: { given, family },
     emails: [{ type: "work", value: email }],
-    org: i % 4 === 0 ? "Analytical Engines Ltd" : undefined,
+    org: i % 4 === 0 ? "Northfield Instruments" : undefined,
   })),
   // Duplicates to merge.
   {
     id: "dup-grace",
     bookId: "personal",
-    name: { given: "Grace", family: "Hopper" },
+    name: { given: "Grace", family: "Holm" },
     emails: [{ type: "home", value: "grace@opngw.com" }],
     phones: [{ type: "home", value: "+49 30 555 0101" }],
   },
   {
     id: "dup-ken",
     bookId: "personal",
-    name: { given: "Kenneth", family: "Thompson" },
-    emails: [{ type: "home", value: "ken@unix.example" }],
+    name: { given: "Kenji", family: "Tamura" },
+    emails: [{ type: "home", value: "kenji.tamura@example.com" }],
   },
   // Groups.
   {
@@ -497,11 +497,11 @@ export interface GwFileItem {
 
 export const gwShares: FileShare[] = [
   { id: "home", name: "My files", access: "admin", sharedWith: 2 },
-  { id: "team", name: "Platform team", owner: "Grace Hopper", access: "write" },
+  { id: "team", name: "Platform team", owner: "Grace Holm", access: "write" },
   {
     id: "acme",
     name: "Acme Labs contracts",
-    owner: "Marie Curie",
+    owner: "Marie Corbel",
     access: "read",
   },
 ]
@@ -637,7 +637,7 @@ export const gwKeys: EncryptionKey[] = [
   {
     id: "k1",
     type: "openpgp",
-    subject: "Ada Byron <ada@opngw.com>",
+    subject: "Ada Brandt <ada@opngw.com>",
     fingerprint: "3A1F 9C22 0B7E 4D51 A9C0  6E2B 11F4 77D0 C5A2 9E10",
     expires: at(400, 0),
     status: "valid",
@@ -645,7 +645,7 @@ export const gwKeys: EncryptionKey[] = [
   {
     id: "k2",
     type: "smime",
-    subject: "CN=Ada Byron, O=opngw",
+    subject: "CN=Ada Brandt, O=opngw",
     fingerprint: "SHA256:9f:2c:41:aa:07:5e:…",
     expires: at(-3, 0),
     status: "expired",
@@ -866,7 +866,7 @@ export const gwPrincipals: MailPrincipal[] = [
   {
     id: "ada",
     kind: "individual",
-    name: "Ada Byron",
+    name: "Ada Brandt",
     email: "ada@opngw.com",
     used: 3.2e9,
     quota: 10e9,
@@ -875,7 +875,7 @@ export const gwPrincipals: MailPrincipal[] = [
   {
     id: "grace",
     kind: "individual",
-    name: "Grace Hopper",
+    name: "Grace Holm",
     email: "grace@opngw.com",
     used: 8.9e9,
     quota: 10e9,
@@ -883,7 +883,7 @@ export const gwPrincipals: MailPrincipal[] = [
   {
     id: "linus",
     kind: "individual",
-    name: "Linus Pauling",
+    name: "Linus Peters",
     email: "linus@opngw.com",
     used: 1.1e9,
     quota: 10e9,

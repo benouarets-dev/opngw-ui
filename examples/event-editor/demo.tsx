@@ -15,7 +15,7 @@ export default function EventEditorDemo() {
       <EventEditor
         defaultValue={gwEvents.find((e) => e.id === "review")!}
         calendars={gwCalendars}
-        me={{ name: "Ada Byron", email: "ada@opngw.com" }}
+        me={{ name: "Ada Brandt", email: "ada@opngw.com" }}
         onSave={setSaved}
         onCancel={() => setSaved(undefined)}
         onLookupFreeBusy={lookupFreeBusy}

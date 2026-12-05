@@ -35,6 +35,7 @@ export interface FormFieldControl {
   "aria-labelledby": string
   "aria-invalid"?: boolean
   required?: boolean
+  disabled?: boolean
 }
 
 /**
@@ -53,14 +54,18 @@ export function FormField({
   id: idProp,
   orientation = "vertical",
   labelAction,
+  disabled,
   labels: custom,
   className,
   children,
 }: {
+  /** The visible label, tied to the control. */
   label: React.ReactNode
+  /** A hint under the control. */
   description?: React.ReactNode
   /** Marks the control invalid and is announced. */
   error?: React.ReactNode
+  /** Adds a “*” mark (read as “required”) and `required` on the control. */
   required?: boolean
   /** Shows “Optional” after the label instead of a required mark. */
   optional?: boolean
@@ -70,9 +75,13 @@ export function FormField({
   maxLength?: number
   /** The control's id; generated when left out. */
   id?: string
+  /** `horizontal` puts the label in a column on the left (stacked below `sm`). */
   orientation?: "vertical" | "horizontal"
   /** Next to the label, e.g. a “Forgot password?” link. */
   labelAction?: React.ReactNode
+  /** Dims the field and passes `disabled` to the control (render prop). */
+  disabled?: boolean
+  /** Texts; see `FORM_FIELD_LABELS`. */
   labels?: Partial<FormFieldLabels>
   className?: string
   children: React.ReactNode | ((field: FormFieldControl) => React.ReactNode)
@@ -97,19 +106,26 @@ export function FormField({
         .join(" ") || undefined,
     "aria-invalid": invalid || undefined,
     required: required || undefined,
+    disabled: disabled || undefined,
   }
 
   return (
     <Field
       data-slot="form-field"
       data-invalid={invalid || undefined}
+      data-disabled={disabled || undefined}
       orientation={orientation}
-      className={cn("gap-2", className)}
+      className={cn(
+        "gap-2",
+        orientation === "horizontal" && "max-sm:flex-col max-sm:items-stretch",
+        className
+      )}
     >
       <div
         className={cn(
           "flex items-center gap-2",
-          orientation === "horizontal" && "w-48 shrink-0 self-start pt-1.5"
+          orientation === "horizontal" &&
+            "shrink-0 self-start sm:w-48 sm:pt-1.5"
         )}
       >
         <FieldLabel id={labelId} htmlFor={id} className="gap-1">

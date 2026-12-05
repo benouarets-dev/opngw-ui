@@ -67,6 +67,8 @@ export interface DealPipelineLabels {
   pipeline: string
   /** `{count}` deals. */
   count: string
+  /** The singular of `count` (`{count}` deal), picked by the locale's plural rules. */
+  countOne?: string
   total: string
   weighted: string
   /** `{days}` in stage. */
@@ -112,6 +114,7 @@ export const DEAL_PIPELINE_LABELS: DealPipelineLabels = {
   label: "Deal pipeline",
   pipeline: "Pipeline",
   count: "{count} deals",
+  countOne: "{count} deal",
   total: "Total",
   weighted: "Weighted",
   rotting: "Rotting · {days} d",
@@ -215,6 +218,8 @@ export function DealPipeline({
   className?: string
 }) {
   const labels = mergeLabels(DEAL_PIPELINE_LABELS, custom)
+  // A custom plural without its singular keeps the custom text for every count.
+  if (custom?.count && !custom.countOne) labels.countOne = undefined
   const [ownPipeline, setOwnPipeline] = React.useState(
     defaultPipelineId ?? pipelines[0]?.id
   )
@@ -389,7 +394,14 @@ export function DealPipeline({
                     {stage.name}
                   </h3>
                   <span className="text-xs text-muted-foreground tabular-nums">
-                    {fill(labels.count, { count: list.length })}
+                    {fill(
+                      labels.countOne &&
+                        new Intl.PluralRules(locale).select(list.length) ===
+                          "one"
+                        ? labels.countOne
+                        : labels.count,
+                      { count: list.length }
+                    )}
                   </span>
                   {stage.kind === "open" && (
                     <span className="ml-auto text-xs text-muted-foreground tabular-nums">

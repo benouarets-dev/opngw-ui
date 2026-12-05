@@ -11,6 +11,11 @@ import {
   FieldLabel,
 } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupInput,
+} from "@/components/ui/input-group"
 import { Textarea } from "@/components/ui/textarea"
 import { cn } from "@/lib/utils"
 
@@ -68,14 +73,17 @@ export function ProductForm({
   labels: custom,
   className,
 }: {
+  /** A Server Action receiving the fields as `multipart/form-data`. */
   save: Action
+  /** The product being edited; empty for a new one. */
   values?: ProductFormValues
-  /** Shown in front of the price field. */
+  /** The currency symbol or code shown in front of the price field. */
   currency?: string
   labels?: Partial<ProductFormLabels>
   className?: string
 }) {
   const labels = { ...PRODUCT_FORM_LABELS, ...custom }
+  const id = React.useId()
   const [preview, setPreview] = React.useState<string | undefined>()
   const shown = preview ?? values.imageUrl
   const choose = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -96,11 +104,11 @@ export function ProductForm({
       layout={({ outcome, button }) => (
         <FieldGroup>
           {values.id && <input type="hidden" name="id" value={values.id} />}
-          <div className="grid gap-6 md:grid-cols-[12rem_1fr]">
+          <div className="grid gap-6 md:grid-cols-[12rem_minmax(0,1fr)]">
             <Field>
-              <FieldLabel htmlFor="product-image">{labels.image}</FieldLabel>
+              <FieldLabel htmlFor={`${id}-image`}>{labels.image}</FieldLabel>
               <label
-                htmlFor="product-image"
+                htmlFor={`${id}-image`}
                 className={cn(
                   "group relative flex aspect-square cursor-pointer flex-col items-center justify-center gap-2 overflow-hidden rounded-lg border border-dashed bg-muted/40 text-center text-xs text-muted-foreground transition-colors hover:bg-muted",
                   "has-[input:focus-visible]:ring-3 has-[input:focus-visible]:ring-ring/50"
@@ -114,7 +122,7 @@ export function ProductForm({
                       alt=""
                       className="absolute inset-0 size-full object-cover"
                     />
-                    <span className="absolute inset-x-2 bottom-2 rounded-md bg-background/90 px-2 py-1 text-foreground opacity-0 transition-opacity group-hover:opacity-100">
+                    <span className="absolute inset-x-2 bottom-2 rounded-md bg-background/90 px-2 py-1 text-foreground opacity-0 transition-opacity group-hover:opacity-100 group-has-[input:focus-visible]:opacity-100">
                       {labels.replaceImage}
                     </span>
                   </>
@@ -125,21 +133,24 @@ export function ProductForm({
                   </>
                 )}
                 <input
-                  id="product-image"
+                  id={`${id}-image`}
                   name="image"
                   type="file"
                   accept="image/jpeg,image/png,image/webp,image/svg+xml"
                   onChange={choose}
+                  aria-describedby={`${id}-image-hint`}
                   className="sr-only"
                 />
               </label>
-              <FieldDescription>{labels.imageHint}</FieldDescription>
+              <FieldDescription id={`${id}-image-hint`}>
+                {labels.imageHint}
+              </FieldDescription>
             </Field>
             <div className="flex flex-col gap-6">
               <Field>
-                <FieldLabel htmlFor="product-name">{labels.name}</FieldLabel>
+                <FieldLabel htmlFor={`${id}-name`}>{labels.name}</FieldLabel>
                 <Input
-                  id="product-name"
+                  id={`${id}-name`}
                   name="name"
                   defaultValue={values.name}
                   required
@@ -148,31 +159,32 @@ export function ProductForm({
               </Field>
               <div className="grid gap-4 sm:grid-cols-2">
                 <Field>
-                  <FieldLabel htmlFor="product-price">
+                  <FieldLabel htmlFor={`${id}-price`}>
                     {labels.price}
                   </FieldLabel>
-                  <div className="relative">
-                    <span className="pointer-events-none absolute top-1/2 left-2.5 -translate-y-1/2 text-sm text-muted-foreground">
-                      {currency}
-                    </span>
-                    <Input
-                      id="product-price"
+                  <InputGroup>
+                    <InputGroupAddon aria-hidden>{currency}</InputGroupAddon>
+                    <InputGroupInput
+                      id={`${id}-price`}
                       name="price"
                       inputMode="decimal"
                       pattern="[0-9]+([.,][0-9]{1,2})?"
                       defaultValue={values.price}
                       required
-                      className="pl-7 tabular-nums"
+                      aria-describedby={`${id}-price-hint`}
+                      className="tabular-nums"
                     />
-                  </div>
-                  <FieldDescription>{labels.priceHint}</FieldDescription>
+                  </InputGroup>
+                  <FieldDescription id={`${id}-price-hint`}>
+                    {labels.priceHint}
+                  </FieldDescription>
                 </Field>
                 <Field>
-                  <FieldLabel htmlFor="product-stock">
+                  <FieldLabel htmlFor={`${id}-stock`}>
                     {labels.stock}
                   </FieldLabel>
                   <Input
-                    id="product-stock"
+                    id={`${id}-stock`}
                     name="stock"
                     type="number"
                     min={0}
@@ -184,11 +196,11 @@ export function ProductForm({
                 </Field>
               </div>
               <Field>
-                <FieldLabel htmlFor="product-description">
+                <FieldLabel htmlFor={`${id}-description`}>
                   {labels.description}
                 </FieldLabel>
                 <Textarea
-                  id="product-description"
+                  id={`${id}-description`}
                   name="description"
                   rows={4}
                   maxLength={2000}

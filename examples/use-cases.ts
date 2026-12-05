@@ -132,7 +132,7 @@ export async function done(): Promise<FormState> {
   return { ok: true }
 }
 
-export const AGENTS = ["Ada Byron", "Grace Hopper", "Linus Pauling"]
+export const AGENTS = ["Ada Brandt", "Grace Holm", "Linus Peters"]
 
 export const tickets: TicketSummary[] = [
   {
@@ -143,7 +143,7 @@ export const tickets: TicketSummary[] = [
     requester: "Mara Jensen",
     status: "open",
     priority: "urgent",
-    assignee: "Ada Byron",
+    assignee: "Ada Brandt",
     updated: "2 min ago",
     preview: "It happened again just now, screenshot attached.",
     sla: { state: "breached", label: "overdue 12 min" },
@@ -171,7 +171,7 @@ export const tickets: TicketSummary[] = [
     requester: "Ines Kowalski",
     status: "pending",
     priority: "high",
-    assignee: "Grace Hopper",
+    assignee: "Grace Holm",
     updated: "1 h ago",
     preview: "Thanks, I'll check with our accountant.",
     sla: { state: "met", label: "answered in 34 min" },
@@ -184,7 +184,7 @@ export const tickets: TicketSummary[] = [
     requester: "Ola Nwosu",
     status: "solved",
     priority: "low",
-    assignee: "Linus Pauling",
+    assignee: "Linus Peters",
     updated: "yesterday",
     preview: "Great, works perfectly.",
     sla: { state: "met", label: "answered in 3 h" },
@@ -230,7 +230,7 @@ export const thread: ThreadEntry[] = [
     id: "e3",
     kind: "note",
     role: "agent",
-    author: "Ada Byron",
+    author: "Ada Brandt",
     time: "09:47",
     body: "Gateway logs show the payment callback timing out at 09:11. Checking the order queue.",
   },
@@ -238,7 +238,7 @@ export const thread: ThreadEntry[] = [
     id: "e4",
     kind: "message",
     role: "agent",
-    author: "Ada Byron",
+    author: "Ada Brandt",
     time: "09:51",
     body: "Thanks for the details, Mara. Your payment went through and the order is being processed – you'll see it in your account within the hour. We're fixing the error page.",
   },
@@ -306,7 +306,7 @@ export const versions: DocumentVersion[] = [
     label: "v3",
     size: "412 KB",
     created: "Today, 09:14",
-    author: "Ada Byron",
+    author: "Ada Brandt",
     href: "#",
     current: true,
   },
@@ -315,7 +315,7 @@ export const versions: DocumentVersion[] = [
     label: "v2",
     size: "398 KB",
     created: "2 Dec, 16:20",
-    author: "Grace Hopper",
+    author: "Grace Holm",
     href: "#",
   },
   {
@@ -323,7 +323,7 @@ export const versions: DocumentVersion[] = [
     label: "v1",
     size: "371 KB",
     created: "28 Nov, 11:02",
-    author: "Ada Byron",
+    author: "Ada Brandt",
     href: "#",
   },
 ]
@@ -370,27 +370,27 @@ export const chat: ChatMessage[] = [
   },
   {
     id: "m2",
-    author: "Grace Hopper",
+    author: "Grace Holm",
     text: "Morning! The deploy of the shop is green.",
     time: "10:01",
   },
   {
     id: "m3",
-    author: "Grace Hopper",
+    author: "Grace Holm",
     text: "Preview for PR 42 is up too.",
     time: "10:01",
   },
   {
     id: "m4",
-    author: "Ada Byron",
+    author: "Ada Brandt",
     text: "Nice. I'll check the order workflow there.",
     time: "10:03",
   },
   {
     id: "m5",
-    author: "Linus Pauling",
+    author: "Linus Peters",
     text: "Can someone look at the SLA escalation in the help desk?",
     time: "10:04",
   },
-  { id: "m6", author: "Ada Byron", text: "On it 👍", time: "10:05" },
+  { id: "m6", author: "Ada Brandt", text: "On it 👍", time: "10:05" },
 ]

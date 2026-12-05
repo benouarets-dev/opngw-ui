@@ -1137,7 +1137,7 @@ function HistoryButton({
             {history.map((h, i) => {
               const who = byId(fmt.users, h.userId)?.name ?? h.source ?? ""
               return (
-                <li key={i} className="flex flex-col border-l-2 pl-2">
+                <li key={i} className="flex flex-col border-l pl-3">
                   <span className="text-sm break-words">
                     {formatPropertyValue(def, h.value, fmt) || labels.empty}
                   </span>

@@ -4,6 +4,7 @@ import {
   TicketStatusBadge,
 } from "@/components/opngw/ticket-badges"
 
+/** Every priority, status and SLA state side by side. */
 export default function TicketBadgesDemo() {
   return (
     <div className="flex flex-col gap-3">

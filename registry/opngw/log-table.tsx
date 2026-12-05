@@ -1,6 +1,7 @@
 import { SearchXIcon } from "lucide-react"
 
 import type { Tone } from "@/components/opngw/status-badge"
+import { Skeleton } from "@/components/ui/skeleton"
 import { cn } from "@/lib/utils"
 
 const DOT: Record<Tone, string> = {
@@ -40,9 +41,12 @@ export function LogTable({
   noMatch = "No records match these filters.",
   clearLabel = "Clear filters",
   levelLabel = "Level",
+  loading = false,
   linkAs: LinkAs = "a",
 }: {
+  /** The header cells after the dot column. */
   columns: LogColumn[]
+  /** The records, newest first. */
   rows: LogRow[]
   /** Shown when nothing was recorded at all. */
   empty?: string
@@ -52,9 +56,39 @@ export function LogTable({
   clearLabel?: string
   /** Accessible name of the dot column. */
   levelLabel?: string
+  /** Skeleton rows under the header while the records load. */
+  loading?: boolean
   /** A framework link (e.g. Next.js `Link`); defaults to `<a>`. */
   linkAs?: React.ElementType
 }) {
+  if (loading) {
+    return (
+      <div aria-busy className="flex flex-col">
+        <div className="flex h-8 items-center gap-4 border-b pr-3 pl-8">
+          {columns.map((column, i) => (
+            <Skeleton key={i} className="h-2.5 w-16" />
+          ))}
+        </div>
+        {Array.from({ length: 8 }, (_, row) => (
+          <div
+            key={row}
+            className="flex h-8 items-center gap-4 border-b pr-3 pl-3 last:border-0"
+          >
+            <Skeleton className="size-2 shrink-0 rounded-full" />
+            {columns.map((column, i) => (
+              <Skeleton
+                key={i}
+                className={cn(
+                  "h-3",
+                  i === columns.length - 1 ? "flex-1" : "w-20"
+                )}
+              />
+            ))}
+          </div>
+        ))}
+      </div>
+    )
+  }
   if (rows.length === 0) {
     return (
       <div className="flex h-full min-h-40 flex-col items-center justify-center gap-2 p-6 text-center">
@@ -63,7 +97,7 @@ export function LogTable({
         {clearHref && (
           <LinkAs
             href={clearHref}
-            className="text-sm text-muted-foreground underline underline-offset-4 hover:text-foreground"
+            className="rounded-sm text-sm text-muted-foreground underline underline-offset-4 outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50"
           >
             {clearLabel}
           </LinkAs>

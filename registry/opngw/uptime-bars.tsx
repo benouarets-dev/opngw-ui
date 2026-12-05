@@ -53,11 +53,6 @@ const BAR: Record<UptimeStatus, string> = {
   none: "bg-muted",
 }
 
-const percent = new Intl.NumberFormat("en", {
-  style: "percent",
-  maximumFractionDigits: 2,
-})
-
 /**
  * A status-page row: the service's name and overall uptime, then one bar per day (90 by default)
  * in green, amber or red, with a tooltip of the date, state, uptime and incident note per day.
@@ -78,12 +73,16 @@ export function UptimeBars({
   days: UptimeDay[]
   /** The overall figure; defaults to the mean of the days with an `uptime`. */
   uptime?: number
-  /** BCP 47 locale of the dates. */
+  /** BCP 47 locale of the dates and percentages. */
   locale?: string
   labels?: Partial<UptimeBarsLabels>
   className?: string
 }) {
   const labels = { ...UPTIME_BARS_LABELS, ...custom }
+  const percent = new Intl.NumberFormat(locale, {
+    style: "percent",
+    maximumFractionDigits: 2,
+  })
   const measured = days.filter((d) => d.uptime !== undefined)
   const overall =
     fixedUptime ??

@@ -4,6 +4,7 @@ import { TimeSeriesCard } from "@/registry/opngw/time-series-card"
 
 import { hourLabel, hours } from "../data"
 
+/** Requests per hour stacked over errors, the hour labels formatted by `formatX`. */
 export default function TimeSeriesCardDemo() {
   return (
     <TimeSeriesCard

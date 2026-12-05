@@ -13,7 +13,7 @@ import {
  * the URL (`?page=`). Renders nothing when everything fits on one page.
  */
 export function Pager({
-  page,
+  page: requested,
   total,
   params = {},
   name = "page",
@@ -23,22 +23,26 @@ export function Pager({
   previousLabel = "Previous page",
   nextLabel = "Next page",
 }: {
-  /** The current page, starting at 1. */
+  /** The current page, starting at 1; clamped to the existing pages. */
   page: number
+  /** The number of items over all pages. */
   total: number
   /** Query parameters to keep (search, tab, filters). */
   params?: Record<string, string | undefined>
   /** The page parameter (pages with two lists use different names). */
   name?: string
+  /** Items per page. */
   size?: number
   /** The range text, e.g. "1–25 of 80". */
   range?: (from: number, to: number, total: number) => string
+  /** The accessible name of the navigation. */
   label?: string
   previousLabel?: string
   nextLabel?: string
 }) {
   if (total <= size) return null
   const pages = Math.ceil(total / size)
+  const page = Math.min(Math.max(1, Math.floor(requested) || 1), pages)
   const href = (n: number) => {
     const query = new URLSearchParams()
     for (const [k, v] of Object.entries(params)) if (v) query.set(k, v)
@@ -58,7 +62,7 @@ export function Pager({
         <PaginationContent>
           <PaginationItem>
             <PaginationPrevious
-              href={href(page - 1)}
+              href={page > 1 ? href(page - 1) : undefined}
               aria-disabled={page <= 1}
               className={
                 page <= 1 ? "pointer-events-none opacity-50" : undefined
@@ -68,7 +72,7 @@ export function Pager({
           </PaginationItem>
           <PaginationItem>
             <PaginationNext
-              href={href(page + 1)}
+              href={page < pages ? href(page + 1) : undefined}
               aria-disabled={page >= pages}
               className={
                 page >= pages ? "pointer-events-none opacity-50" : undefined
@@ -107,6 +111,7 @@ export function CursorPager({
   next: string | null
   /** Text on the left, e.g. "Page 2 · 26–50". */
   range?: React.ReactNode
+  /** The accessible name of the navigation. */
   label?: string
   previousLabel?: string
   nextLabel?: string
@@ -126,7 +131,7 @@ export function CursorPager({
         <PaginationContent>
           <PaginationItem>
             <PaginationPrevious
-              href={previous}
+              href={cursor ? previous : undefined}
               aria-disabled={!cursor}
               className={!cursor ? "pointer-events-none opacity-50" : undefined}
               text={previousLabel}
@@ -134,7 +139,7 @@ export function CursorPager({
           </PaginationItem>
           <PaginationItem>
             <PaginationNext
-              href={following}
+              href={next ? following : undefined}
               aria-disabled={!next}
               className={!next ? "pointer-events-none opacity-50" : undefined}
               text={nextLabel}

@@ -21,6 +21,29 @@ import { Textarea } from "@/components/ui/textarea"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { cn } from "@/lib/utils"
 
+/** Arrow keys move the checked option of a radio group (selection follows focus). */
+function radioArrows(event: React.KeyboardEvent<HTMLElement>) {
+  const steps: Record<string, number> = {
+    ArrowRight: 1,
+    ArrowDown: 1,
+    ArrowLeft: -1,
+    ArrowUp: -1,
+  }
+  const step = steps[event.key]
+  if (!step) return
+  const radios = Array.from(
+    event.currentTarget.querySelectorAll<HTMLElement>(
+      '[role="radio"]:not(:disabled)'
+    )
+  )
+  const index = radios.indexOf(document.activeElement as HTMLElement)
+  if (index < 0) return
+  event.preventDefault()
+  const next = radios[(index + step + radios.length) % radios.length]
+  next.focus()
+  next.click()
+}
+
 /** Recipients, routing order and the message of an envelope. */
 export interface SigningRecipientsValue {
   recipients: SigningRecipient[]
@@ -266,7 +289,6 @@ export function SigningRecipients({
                 "rounded-lg border bg-card shadow-xs transition-shadow",
                 dragging === recipient.id && "shadow-lg ring-2 ring-primary/40"
               )}
-              style={{ borderLeft: `4px solid ${recipient.color}` }}
             >
               <div className="flex flex-wrap items-start gap-2 p-2 sm:flex-nowrap">
                 <div className="flex items-center gap-1 pt-1">
@@ -294,6 +316,11 @@ export function SigningRecipients({
                   >
                     <GripVerticalIcon aria-hidden className="size-4" />
                   </button>
+                  <span
+                    aria-hidden
+                    className="size-2.5 shrink-0 rounded-full"
+                    style={{ background: recipient.color }}
+                  />
                   {sequential && (
                     <span className="flex size-5 items-center justify-center rounded-full bg-muted text-xs font-medium tabular-nums">
                       {index + 1}
@@ -420,6 +447,7 @@ export function SigningRecipients({
                       role="radiogroup"
                       aria-labelledby={`${uid}-${recipient.id}-color`}
                       className="flex flex-wrap gap-1.5"
+                      onKeyDown={radioArrows}
                     >
                       {colors.map((color, i) => (
                         <button
@@ -427,6 +455,12 @@ export function SigningRecipients({
                           type="button"
                           role="radio"
                           aria-checked={recipient.color === color}
+                          tabIndex={
+                            recipient.color === color ||
+                            (!colors.includes(recipient.color ?? "") && i === 0)
+                              ? 0
+                              : -1
+                          }
                           aria-label={labels.colorOption.replace(
                             "{n}",
                             String(i + 1)

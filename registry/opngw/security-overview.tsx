@@ -246,7 +246,8 @@ function trendOf(
  * The security overview, like the CrowdSec console's home: KPI tiles (alerts, active decisions
  * and bans, blocked requests, the top scenario, attacking countries and networks), an attack
  * timeline stacked by scenario and a threat level gauge. Everything comes in as props; `action`
- * takes a time range picker or similar.
+ * takes a time range picker or similar. `loading` shows skeletons in the tiles and the timeline;
+ * past five scenarios the timeline folds the rest into "Other".
  */
 export function SecurityOverview({
   metrics,
@@ -256,6 +257,7 @@ export function SecurityOverview({
   formatX,
   action,
   locale = "en",
+  loading = false,
   labels: custom,
   className,
 }: {
@@ -271,6 +273,8 @@ export function SecurityOverview({
   /** Next to the timeline title, e.g. a time range picker. */
   action?: React.ReactNode
   locale?: string
+  /** Show skeletons while the figures load. */
+  loading?: boolean
   labels?: Partial<SecurityOverviewLabels>
   className?: string
 }) {
@@ -295,10 +299,12 @@ export function SecurityOverview({
   return (
     <div
       data-slot="security-overview"
-      className={cn("flex flex-col gap-4", className)}
+      className={cn("@container flex flex-col gap-4", className)}
     >
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
+      <div className="grid gap-4 @lg:grid-cols-2 @3xl:grid-cols-3 @5xl:grid-cols-5">
         <StatCard
+          locale={locale}
+          loading={loading}
           label={labels.alerts}
           value={number.format(m.alerts)}
           trend={trendOf(m.alerts, m.alertsPrevious, locale)}
@@ -307,6 +313,8 @@ export function SecurityOverview({
           tone="warning"
         />
         <StatCard
+          locale={locale}
+          loading={loading}
           label={labels.decisions}
           value={number.format(m.decisions)}
           trend={trendOf(m.decisions, m.decisionsPrevious, locale)}
@@ -317,6 +325,8 @@ export function SecurityOverview({
           }
         />
         <StatCard
+          locale={locale}
+          loading={loading}
           label={labels.blocked}
           value={compact.format(m.blocked)}
           trend={trendOf(m.blocked, m.blockedPrevious, locale)}
@@ -326,6 +336,8 @@ export function SecurityOverview({
           format={(v) => number.format(v)}
         />
         <StatCard
+          locale={locale}
+          loading={loading}
           label={labels.topScenario}
           value={
             <span
@@ -344,6 +356,8 @@ export function SecurityOverview({
           }
         />
         <StatCard
+          locale={locale}
+          loading={loading}
           label={labels.attackers}
           value={fillLabel(labels.attackersValue, {
             countries: number.format(m.countries),
@@ -361,7 +375,7 @@ export function SecurityOverview({
           }
         />
       </div>
-      <div className="grid gap-4 lg:grid-cols-[1fr_18rem]">
+      <div className="grid gap-4 @3xl:grid-cols-[1fr_18rem]">
         <TimeSeriesCard
           title={labels.timeline}
           description={labels.timelineDescription}
@@ -374,6 +388,8 @@ export function SecurityOverview({
           }))}
           stacked
           kind="bar"
+          locale={locale}
+          loading={loading}
           formatX={(at) =>
             formatX ? formatX(Number(at)) : day.format(Number(at))
           }

@@ -106,7 +106,7 @@ export const ORGANIZATIONS = [
   },
 ]
 
-export const USER = { name: "Ada Lovelace", email: "ada@acme.example" }
+export const USER = { name: "Ada Lorenz", email: "ada@acme.example" }
 
 /** Links of the blocks stay on the page, so a click never leaves a screenshot. */
 export function MockLink({

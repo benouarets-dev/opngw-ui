@@ -1,6 +1,7 @@
 import { Sparkline, type SparklineTone } from "@/components/opngw/sparkline"
 import { TrendBadge, type TrendDirection } from "@/components/opngw/trend-badge"
 import { Card } from "@/components/ui/card"
+import { Skeleton } from "@/components/ui/skeleton"
 import { cn } from "@/lib/utils"
 
 /** The change of a stat card against the previous period. */
@@ -16,7 +17,8 @@ export interface StatTrend {
  * A KPI tile: label, a large value with optional unit, the trend against the previous period
  * (green or red by the good direction), a comparison hint and a sparkline of the period along the
  * bottom edge. `href` turns the whole card into a link to the detail view (`linkAs` for a
- * framework link). Renders on the server.
+ * framework link). `loading` shows skeletons for the value and the sparkline. Renders on the
+ * server.
  */
 export function StatCard({
   label,
@@ -31,6 +33,8 @@ export function StatCard({
   href,
   linkAs: LinkAs = "a",
   format,
+  locale,
+  loading = false,
   className,
 }: {
   label: string
@@ -54,6 +58,10 @@ export function StatCard({
   }>
   /** Formats the numbers in the sparkline's accessible summary. */
   format?: (value: number) => string
+  /** Formats the sparkline's summary when no `format` is given. */
+  locale?: string
+  /** Show skeletons instead of the value, trend and sparkline while they load. */
+  loading?: boolean
   className?: string
 }) {
   const body = (
@@ -64,38 +72,49 @@ export function StatCard({
         </span>
         {action}
       </div>
-      <div className="flex flex-wrap items-baseline gap-x-2 px-4 pt-1">
-        <span className="text-2xl font-semibold tabular-nums">
-          {value}
-          {unit && (
-            <span className="ml-1 text-sm font-normal text-muted-foreground">
-              {unit}
-            </span>
-          )}
-        </span>
-        {trend && (
-          <TrendBadge
-            value={trend.value}
-            direction={trend.direction}
-            goodDirection={trend.goodDirection}
-          />
-        )}
-      </div>
-      <span className="min-h-4 px-4 pt-1 text-xs text-muted-foreground">
-        {hint}
-      </span>
-      {points ? (
-        <Sparkline
-          values={points}
-          label={label}
-          kind={kind}
-          tone={tone}
-          format={format}
-          showLast={false}
-          className="mt-auto h-12 w-full"
-        />
+      {loading ? (
+        <div aria-busy className="flex flex-1 flex-col gap-2 px-4 pt-2 pb-4">
+          <Skeleton className="h-7 w-24" />
+          <Skeleton className="h-3 w-32" />
+          <Skeleton className="mt-auto h-8 w-full" />
+        </div>
       ) : (
-        <span className="pb-4" />
+        <>
+          <div className="flex flex-wrap items-baseline gap-x-2 px-4 pt-1">
+            <span className="text-2xl font-semibold tabular-nums">
+              {value}
+              {unit && (
+                <span className="ml-1 text-sm font-normal text-muted-foreground">
+                  {unit}
+                </span>
+              )}
+            </span>
+            {trend && (
+              <TrendBadge
+                value={trend.value}
+                direction={trend.direction}
+                goodDirection={trend.goodDirection}
+              />
+            )}
+          </div>
+          <span className="min-h-4 px-4 pt-1 text-xs text-muted-foreground">
+            {hint}
+          </span>
+          {points ? (
+            <Sparkline
+              values={points}
+              label={label}
+              kind={kind}
+              tone={tone}
+              format={format}
+              locale={locale}
+              showLast={false}
+              className="mt-auto h-12 w-full"
+            />
+          ) : (
+            <span className="pb-4" />
+          )}
+        </>
       )}
     </>
   )

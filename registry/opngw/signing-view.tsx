@@ -43,6 +43,29 @@ import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
 import { cn } from "@/lib/utils"
 
+/** Arrow keys move the checked option of a radio group (selection follows focus). */
+function radioArrows(event: React.KeyboardEvent<HTMLElement>) {
+  const steps: Record<string, number> = {
+    ArrowRight: 1,
+    ArrowDown: 1,
+    ArrowLeft: -1,
+    ArrowUp: -1,
+  }
+  const step = steps[event.key]
+  if (!step) return
+  const radios = Array.from(
+    event.currentTarget.querySelectorAll<HTMLElement>(
+      '[role="radio"]:not(:disabled)'
+    )
+  )
+  const index = radios.indexOf(document.activeElement as HTMLElement)
+  if (index < 0) return
+  event.preventDefault()
+  const next = radios[(index + step + radios.length) % radios.length]
+  next.focus()
+  next.click()
+}
+
 /** What the signer entered: values, signature images and attached files, keyed by field id. */
 export interface SigningResult {
   values: Record<string, SigningValue>
@@ -430,13 +453,20 @@ export function SigningView({
             tabIndex={-1}
             style={style}
             className={cn(shell, "flex flex-col")}
+            onKeyDown={radioArrows}
           >
-            {options.map((option) => (
+            {options.map((option, i) => (
               <button
                 key={option}
                 type="button"
                 role="radio"
                 aria-checked={value === option}
+                tabIndex={
+                  value === option ||
+                  (!options.includes(String(value ?? "")) && i === 0)
+                    ? 0
+                    : -1
+                }
                 disabled={disabled}
                 onClick={() => setValue(f, option)}
                 className="flex min-h-0 flex-1 items-center gap-[0.4em] rounded-sm px-[0.1em] text-left text-slate-900 outline-none hover:bg-[color-mix(in_oklab,var(--field)_12%,white)] focus-visible:bg-[color-mix(in_oklab,var(--field)_18%,white)]"

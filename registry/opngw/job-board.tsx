@@ -88,6 +88,8 @@ export interface JobBoardLabels {
   moved: string
   /** `{n}` jobs. */
   count: string
+  /** The singular of `count` (`{n}` job), picked by the locale's plural rules. */
+  countOne?: string
   number: string
   title: string
   customer: string
@@ -120,6 +122,7 @@ export const JOB_BOARD_LABELS: JobBoardLabels = {
   moveTo: "Move to",
   moved: "{job} moved to {status}",
   count: "{n} jobs",
+  countOne: "{n} job",
   number: "No.",
   title: "Job",
   customer: "Customer",
@@ -203,6 +206,8 @@ export function JobBoard({
   className?: string
 }) {
   const labels = { ...JOB_BOARD_LABELS, ...custom }
+  // A custom plural without its singular keeps the custom text for every count.
+  if (custom?.count && !custom.countOne) labels.countOne = undefined
   const card = jobCardLabels(custom?.card)
   const [jobs, setJobs] = usePropState(jobsProp)
   const [viewState, setViewState] = React.useState(defaultView)
@@ -330,7 +335,13 @@ export function JobBoard({
         )}
         <div className="ml-auto flex items-center gap-2">
           <span className="text-xs text-muted-foreground tabular-nums">
-            {fill(labels.count, { n: visible.length })}
+            {fill(
+              labels.countOne &&
+                new Intl.PluralRules(locale).select(visible.length) === "one"
+                ? labels.countOne
+                : labels.count,
+              { n: visible.length }
+            )}
           </span>
           <ToggleGroup
             value={[view]}

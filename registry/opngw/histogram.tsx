@@ -348,7 +348,7 @@ export function Histogram({
               />
             }
           />
-          <Bar dataKey={y} radius={[3, 3, 0, 0]} isAnimationActive={false}>
+          <Bar dataKey={y} radius={[4, 4, 0, 0]} isAnimationActive={false}>
             {rows.map((b) => (
               <Cell
                 key={b.from}

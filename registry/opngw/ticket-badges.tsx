@@ -2,8 +2,11 @@ import {
   ArrowDownIcon,
   ArrowUpIcon,
   ChevronsUpIcon,
+  CircleCheckIcon,
+  ClockAlertIcon,
   ClockIcon,
   EqualIcon,
+  type LucideIcon,
 } from "lucide-react"
 
 import { StatusBadge, type Tone } from "@/components/opngw/status-badge"
@@ -107,8 +110,17 @@ const SLA_CLASS: Record<SlaState, string> = {
   none: "text-muted-foreground",
 }
 
+// A distinct icon per state, so "due" and "breached" do not rely on colour alone.
+const SLA_ICON: Record<SlaState, LucideIcon> = {
+  ok: ClockIcon,
+  due: ClockAlertIcon,
+  breached: ClockAlertIcon,
+  met: CircleCheckIcon,
+  none: ClockIcon,
+}
+
 /**
- * The service level of a ticket: a clock and a formatted text ("due in 2 h", "overdue 15 min",
+ * The service level of a ticket: a state icon and a formatted text ("due in 2 h", "overdue 15 min",
  * "answered in 40 min") coloured by its state.
  */
 export function SlaBadge({
@@ -121,6 +133,7 @@ export function SlaBadge({
   children: React.ReactNode
   className?: string
 }) {
+  const Icon = SLA_ICON[state]
   return (
     <Badge
       variant="outline"
@@ -131,7 +144,7 @@ export function SlaBadge({
         className
       )}
     >
-      <ClockIcon aria-hidden className="size-3" />
+      <Icon aria-hidden className="size-3" />
       {children}
     </Badge>
   )

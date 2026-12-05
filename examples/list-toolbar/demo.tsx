@@ -1,5 +1,6 @@
 import { ListToolbar } from "@/components/opngw/list-toolbar"
 
+/** Search, a status filter with a chosen option, sorting and the grid/list toggle. */
 export default function ListToolbarDemo() {
   return (
     <div className="flex w-full items-center gap-2">

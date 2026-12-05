@@ -1,9 +1,10 @@
 "use client"
 
-import { ChartColumnIcon, TableIcon } from "lucide-react"
+import { ChartColumnIcon, CircleAlertIcon, TableIcon } from "lucide-react"
 import * as React from "react"
 
 import { Button } from "@/components/ui/button"
+import { Skeleton } from "@/components/ui/skeleton"
 import {
   Card,
   CardAction,
@@ -58,6 +59,8 @@ export interface ChartCardLabels {
   legend: string
   /** Toggle of a series in an interactive legend: `{series}`. */
   toggleSeries: string
+  /** Announced while `loading`. */
+  loading: string
 }
 
 export const CHART_CARD_LABELS: ChartCardLabels = {
@@ -66,6 +69,7 @@ export const CHART_CARD_LABELS: ChartCardLabels = {
   empty: "No data",
   legend: "Legend",
   toggleSeries: "Show or hide {series}",
+  loading: "Loading chart",
 }
 
 /**
@@ -303,6 +307,8 @@ export function ChartCard({
   onViewChange,
   tableToggle = true,
   empty = false,
+  loading = false,
+  error,
   bare = false,
   labels: custom,
   className,
@@ -327,6 +333,10 @@ export function ChartCard({
   tableToggle?: boolean
   /** Show the empty text instead of the chart. */
   empty?: boolean
+  /** Show a skeleton instead of the chart while its data loads. */
+  loading?: boolean
+  /** Show this message (with an alert icon) instead of the chart when its data failed to load. */
+  error?: React.ReactNode
   bare?: boolean
   labels?: Partial<ChartCardLabels>
   className?: string
@@ -342,7 +352,7 @@ export function ChartCard({
     onViewChange?.(next)
   }
   const toggle =
-    table && tableToggle ? (
+    table && tableToggle && !loading && !error && !empty ? (
       <Button
         variant="ghost"
         size="icon-sm"
@@ -354,7 +364,22 @@ export function ChartCard({
         {view === "table" ? <ChartColumnIcon /> : <TableIcon />}
       </Button>
     ) : null
-  const body = empty ? (
+  const body = loading ? (
+    <div role="status" aria-label={labels.loading} className="h-40 w-full">
+      <Skeleton className="size-full" />
+    </div>
+  ) : error ? (
+    <div
+      role="alert"
+      className="flex h-40 w-full items-center justify-center gap-2 px-4 text-center text-sm text-muted-foreground"
+    >
+      <CircleAlertIcon
+        aria-hidden
+        className="size-4 shrink-0 text-destructive"
+      />
+      <span>{error}</span>
+    </div>
+  ) : empty ? (
     <div className="flex h-40 w-full items-center justify-center text-sm text-muted-foreground">
       {labels.empty}
     </div>

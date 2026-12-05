@@ -37,7 +37,7 @@ export function LiveIndicator({
         {state === "connected" && (
           <span
             aria-hidden
-            className="absolute inline-flex size-full animate-ping rounded-full bg-success opacity-60"
+            className="absolute inline-flex size-full animate-ping rounded-full bg-success opacity-60 motion-reduce:animate-none"
           />
         )}
         <span
@@ -45,7 +45,8 @@ export function LiveIndicator({
           className={cn(
             "relative inline-flex size-2 rounded-full",
             state === "connected" && "bg-success",
-            state === "connecting" && "animate-pulse bg-warning",
+            state === "connecting" &&
+              "animate-pulse bg-warning motion-reduce:animate-none",
             state === "offline" && "bg-muted-foreground/50"
           )}
         />

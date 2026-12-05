@@ -1,6 +1,7 @@
 import { DiffViewer } from "@/components/opngw/diff-viewer"
 import { manifestAfter, manifestBefore } from "@/examples/gaps"
 
+/** A manifest change with two context lines around each hunk. */
 export default function DiffViewerDemo() {
   return (
     <DiffViewer

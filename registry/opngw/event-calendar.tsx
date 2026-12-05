@@ -397,7 +397,6 @@ export function EventCalendar({
         filled
           ? "bg-[color-mix(in_oklab,var(--event)_22%,var(--card))] text-foreground hover:bg-[color-mix(in_oklab,var(--event)_32%,var(--card))]"
           : "hover:bg-muted",
-        filled && !segment.continuesBefore && "border-l-3 border-(--event)",
         segment.continuesBefore && "-ml-px rounded-l-none",
         segment.continuesAfter && "-mr-px rounded-r-none"
       )
@@ -709,7 +708,7 @@ export function EventCalendar({
                             </span>
                           )}
                         </>,
-                        "flex-1 rounded-md border-l-3 border-(--event) bg-[color-mix(in_oklab,var(--event)_18%,var(--card))] px-1.5 py-0.5 leading-4 text-foreground hover:bg-[color-mix(in_oklab,var(--event)_28%,var(--card))]"
+                        "flex-1 rounded-md border border-[color-mix(in_oklab,var(--event)_45%,transparent)] bg-[color-mix(in_oklab,var(--event)_18%,var(--card))] px-1.5 py-0.5 leading-4 text-foreground hover:bg-[color-mix(in_oklab,var(--event)_28%,var(--card))]"
                       )}
                     </div>
                   )

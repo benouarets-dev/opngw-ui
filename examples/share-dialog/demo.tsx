@@ -23,7 +23,7 @@ export default function ShareDialogDemo() {
         {
           id: "s1",
           expires: "Expires in 6 days",
-          created: "Created today by Ada Byron",
+          created: "Created today by Ada Brandt",
         },
       ]}
     />

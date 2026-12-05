@@ -97,14 +97,22 @@ export function EnvEditor({
   labels: custom,
   className,
 }: {
+  /** The initial variables; saved secrets come with `secret` and no value. */
   defaultValue?: EnvVariable[]
+  /** Called with the whole list after each edit. */
   onChange?: (variables: EnvVariable[]) => void
+  /** The prefix of the posted fields (`env[0].key`). */
   name?: string
+  /** Texts; see `ENV_EDITOR_LABELS`. */
   labels?: Partial<EnvEditorLabels>
   className?: string
 }) {
   const labels = { ...ENV_EDITOR_LABELS, ...custom }
+  const uid = React.useId()
   const next = React.useRef(defaultValue.length)
+  // The row whose key field takes the focus once it mounts (after "Add variable").
+  const focusRow = React.useRef<number | null>(null)
+  const addButton = React.useRef<HTMLButtonElement>(null)
   const [rows, setRows] = React.useState<Row[]>(() =>
     defaultValue.map((v, id) => ({
       ...v,
@@ -178,10 +186,19 @@ export function EnvEditor({
               >
                 <div className="col-span-2 flex flex-col gap-1 sm:col-span-1">
                   <Input
+                    ref={(element) => {
+                      if (element && focusRow.current === row.id) {
+                        focusRow.current = null
+                        element.focus()
+                      }
+                    }}
                     name={`${name}[${index}].key`}
                     value={row.key}
                     aria-label={labels.key}
                     aria-invalid={!!error || undefined}
+                    aria-describedby={
+                      error ? `${uid}-${row.id}-error` : undefined
+                    }
                     autoComplete="off"
                     spellCheck={false}
                     placeholder="API_URL"
@@ -201,7 +218,12 @@ export function EnvEditor({
                     }}
                   />
                   {error && (
-                    <span className="text-xs text-destructive">{error}</span>
+                    <span
+                      id={`${uid}-${row.id}-error`}
+                      className="text-xs text-destructive"
+                    >
+                      {error}
+                    </span>
                   )}
                 </div>
                 <div className="relative">
@@ -264,7 +286,11 @@ export function EnvEditor({
                     size="icon-sm"
                     aria-label={`${labels.remove} ${row.key}`}
                     title={labels.remove}
-                    onClick={() => update(rows.filter((r) => r.id !== row.id))}
+                    onClick={() => {
+                      update(rows.filter((r) => r.id !== row.id))
+                      // The button disappears with its row; keep the focus in the editor.
+                      addButton.current?.focus()
+                    }}
                   >
                     <Trash2Icon />
                   </Button>
@@ -311,12 +337,15 @@ export function EnvEditor({
       ) : (
         <div className="flex flex-wrap gap-2">
           <Button
+            ref={addButton}
             type="button"
             variant="outline"
             size="sm"
-            onClick={() =>
-              update([...rows, { id: next.current++, key: "", value: "" }])
-            }
+            onClick={() => {
+              const id = next.current++
+              focusRow.current = id
+              update([...rows, { id, key: "", value: "" }])
+            }}
           >
             <PlusIcon /> {labels.add}
           </Button>

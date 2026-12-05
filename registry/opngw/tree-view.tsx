@@ -15,9 +15,11 @@ import { cn } from "@/lib/utils"
 export interface TreeNode {
   id: string
   label: string
+  /** Instead of the file or folder icon. */
   icon?: LucideIcon
   /** Right-aligned detail: a size, a count, a badge. */
   meta?: React.ReactNode
+  /** Makes the node a folder (an empty array is an empty folder). */
   children?: TreeNode[]
 }
 
@@ -39,31 +41,50 @@ function flatten(
 
 /**
  * A file or resource tree with the keyboard model of a tree view: ↑ ↓ move, → opens or goes to
- * the first child, ← closes or goes to the parent, Enter selects, Home and End jump. Folders
- * open on click; `onSelect` gets leaves and folders. `defaultOpen` lists the folders open at
- * first; `selected` highlights a node.
+ * the first child, ← closes or goes to the parent, Enter or Space selects, Home and End jump.
+ * Folders open on click; `onSelect` gets leaves and folders. `defaultOpen` lists the folders
+ * open at first; `selected` highlights a node (controlled), otherwise the tree keeps the last
+ * selected node itself, starting at `defaultSelected`.
  */
 export function TreeView({
   nodes,
   label,
   defaultOpen = [],
-  selected,
+  selected: controlled,
+  defaultSelected,
   onSelect,
   className,
 }: {
+  /** The top-level nodes. */
   nodes: TreeNode[]
   /** Accessible name of the tree. */
   label: string
+  /** The ids of the folders open at first. */
   defaultOpen?: string[]
+  /** The selected node's id (controlled). */
   selected?: string
+  /** The node selected at first when `selected` is not set. */
+  defaultSelected?: string
+  /** Called with the node on click, Enter or Space. */
   onSelect?: (node: TreeNode) => void
   className?: string
 }) {
   const [open, setOpen] = React.useState(() => new Set(defaultOpen))
-  const [focused, setFocused] = React.useState<string | undefined>(
+  const [own, setOwn] = React.useState(defaultSelected)
+  const selected = controlled ?? own
+  const [focusedId, setFocused] = React.useState<string | undefined>(
     selected ?? nodes[0]?.id
   )
   const rows = flatten(nodes, open)
+  // A focused node hidden by closing its folder hands the tab stop to the first row.
+  const focused = rows.some((row) => row.node.id === focusedId)
+    ? focusedId
+    : rows[0]?.node.id
+
+  function select(node: TreeNode) {
+    setOwn(node.id)
+    onSelect?.(node)
+  }
   const items = React.useRef(new Map<string, HTMLDivElement>())
 
   function toggle(id: string, value?: boolean) {
@@ -95,8 +116,9 @@ export function TreeView({
         folder && open.has(node.id) ? toggle(node.id, false) : focus(parent),
       Enter: () => {
         if (folder) toggle(node.id)
-        onSelect?.(node)
+        select(node)
       },
+      " ": () => select(node),
     }
     const action = keys[event.key]
     if (!action) return
@@ -134,7 +156,7 @@ export function TreeView({
             onClick={() => {
               if (folder) toggle(node.id)
               setFocused(node.id)
-              onSelect?.(node)
+              select(node)
             }}
             style={{ paddingLeft: depth * 16 + 4 }}
             className={cn(

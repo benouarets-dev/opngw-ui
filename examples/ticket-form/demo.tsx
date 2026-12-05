@@ -3,6 +3,7 @@
 import { TicketForm } from "@/components/opngw/ticket-form"
 import { done } from "@/examples/use-cases"
 
+/** The form a requester fills to open a ticket. */
 export default function TicketFormDemo() {
   return (
     <TicketForm

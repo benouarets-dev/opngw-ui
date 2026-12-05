@@ -176,11 +176,15 @@ export function IbanInput({
   labels: custom,
   className,
 }: {
+  /** The prefix of the posted fields (`bank.iban`, `bank.holder`, `bank.bic`). */
   name?: string
+  /** Ask for the account holder (default on). */
   withHolder?: boolean
+  /** Ask for the BIC, optional for SEPA payments. */
   withBic?: boolean
   /** Show the SEPA direct debit mandate text under the fields. */
   mandate?: boolean
+  /** Every change with the parsed value; `valid` once country, length and checksum pass. */
   onChange?: (value: IbanValue) => void
   labels?: Partial<IbanInputLabels>
   className?: string

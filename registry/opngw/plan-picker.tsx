@@ -4,6 +4,7 @@ import { CheckIcon } from "lucide-react"
 import * as React from "react"
 
 import { Button } from "@/components/ui/button"
+import { Spinner } from "@/components/ui/spinner"
 import { cn } from "@/lib/utils"
 
 /** A plan; prices come formatted per interval. */
@@ -49,21 +50,43 @@ export function PlanPicker({
   plans,
   current,
   onChoose,
+  defaultInterval = "monthly",
   labels: custom,
   linkAs: LinkAs = "a",
   className,
 }: {
+  /** The plans, cheapest first; one with a `badge` is highlighted. */
   plans: Plan[]
+  /** The id of the plan the customer is on (its button is disabled). */
   current?: string
-  onChoose?: (plan: string, interval: "monthly" | "yearly") => void
+  /**
+   * Called with the plan and interval. When it returns a promise (a Server Action), the button
+   * shows a spinner and all buttons wait until it settles.
+   */
+  onChoose?: (
+    plan: string,
+    interval: "monthly" | "yearly"
+  ) => void | Promise<unknown>
+  /** The interval shown first. */
+  defaultInterval?: "monthly" | "yearly"
+  /** Texts; see `PLAN_PICKER_LABELS`. */
   labels?: Partial<PlanPickerLabels>
+  /** A framework link (e.g. Next.js `Link`); defaults to `<a>`. */
   linkAs?: React.ElementType
   className?: string
 }) {
   const labels = { ...PLAN_PICKER_LABELS, ...custom }
-  const [interval, setInterval] = React.useState<"monthly" | "yearly">(
-    "monthly"
+  const [interval, setBilling] = React.useState<"monthly" | "yearly">(
+    defaultInterval
   )
+  const [pending, start] = React.useTransition()
+  const [choosing, setChoosing] = React.useState<string>()
+  const choose = (plan: string) => {
+    setChoosing(plan)
+    start(async () => {
+      await onChoose?.(plan, interval)
+    })
+  }
   const yearly = plans.some((p) => p.price.yearly)
   return (
     <div
@@ -72,7 +95,7 @@ export function PlanPicker({
     >
       {yearly && (
         <div
-          role="radiogroup"
+          role="group"
           aria-label={`${labels.monthly} / ${labels.yearly}`}
           className="mx-auto flex items-center gap-1 rounded-full border p-1 text-sm"
         >
@@ -80,11 +103,10 @@ export function PlanPicker({
             <button
               key={value}
               type="button"
-              role="radio"
-              aria-checked={interval === value}
-              onClick={() => setInterval(value)}
+              aria-pressed={interval === value}
+              onClick={() => setBilling(value)}
               className={cn(
-                "rounded-full px-3 py-1 text-muted-foreground",
+                "rounded-full px-3 py-1 text-muted-foreground outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50",
                 interval === value && "bg-primary text-primary-foreground"
               )}
             >
@@ -131,7 +153,7 @@ export function PlanPicker({
                   </p>
                 )}
               </div>
-              <p className="flex items-baseline gap-1.5">
+              <p className="flex flex-wrap items-baseline gap-x-1.5">
                 <span className="text-3xl font-semibold tracking-tight tabular-nums">
                   {price}
                 </span>
@@ -167,8 +189,13 @@ export function PlanPicker({
               ) : (
                 <Button
                   variant={plan.badge ? "default" : "outline"}
-                  onClick={() => onChoose?.(plan.id, interval)}
+                  disabled={pending}
+                  aria-busy={(pending && choosing === plan.id) || undefined}
+                  onClick={() => choose(plan.id)}
                 >
+                  {pending && choosing === plan.id && (
+                    <Spinner data-icon="inline-start" />
+                  )}
                   {labels.choose.replace("{plan}", plan.name)}
                 </Button>
               )}

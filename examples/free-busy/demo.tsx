@@ -11,9 +11,9 @@ export default function FreeBusyDemo() {
   return (
     <FreeBusy
       attendees={[
-        { name: "Ada Byron", email: "ada@opngw.com" },
-        { name: "Grace Hopper", email: "grace@opngw.com" },
-        { name: "Marie Curie", email: "marie@acme-labs.io" },
+        { name: "Ada Brandt", email: "ada@opngw.com" },
+        { name: "Grace Holm", email: "grace@opngw.com" },
+        { name: "Marie Corbel", email: "marie@acme-labs.io" },
       ]}
       start={start}
       duration={60}

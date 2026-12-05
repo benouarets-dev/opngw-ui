@@ -1,3 +1,9 @@
+import {
+  CircleAlertIcon,
+  CircleCheckIcon,
+  TriangleAlertIcon,
+} from "lucide-react"
+
 import { cn } from "@/lib/utils"
 
 /** A level from which the gauge changes its tone. */
@@ -15,11 +21,11 @@ const STROKE = {
   danger: "var(--destructive)",
 } as const
 
-const TEXT = {
-  default: "text-muted-foreground",
-  success: "text-success",
-  warning: "text-warning",
-  danger: "text-destructive",
+// The state's icon carries its colour; the label stays in text ink, so it reads in both themes.
+const ICON = {
+  success: { icon: CircleCheckIcon, className: "text-success" },
+  warning: { icon: TriangleAlertIcon, className: "text-warning" },
+  danger: { icon: CircleAlertIcon, className: "text-destructive" },
 } as const
 
 /** Point on a circle of radius `r` around (50, 50); 0° is up, clockwise. */
@@ -51,7 +57,8 @@ export function Gauge({
   thresholds = [],
   direction = "above",
   variant = "arc",
-  formatValue = (v) => `${Math.round(v)}`,
+  formatValue,
+  locale = "en",
   unit,
   size = 140,
   thickness = 10,
@@ -66,7 +73,10 @@ export function Gauge({
   /** Whether a threshold applies at and above its value, or at and below it. */
   direction?: "above" | "below"
   variant?: "arc" | "ring"
+  /** Formats the value; by default a whole number in `locale`. */
   formatValue?: (value: number) => string
+  /** Formats the value when no `formatValue` is given. */
+  locale?: string
   /** After the value, e.g. "%". */
   unit?: string
   /** Width of the gauge in pixels. */
@@ -91,7 +101,12 @@ export function Gauge({
   const sweep = variant === "arc" ? 240 : 360
   const track =
     variant === "arc" ? arc(start, start + sweep, r) : arc(0, 359.99, r)
-  const text = `${formatValue(value)}${unit ?? ""}`
+  const format =
+    formatValue ??
+    ((v: number) =>
+      new Intl.NumberFormat(locale, { maximumFractionDigits: 0 }).format(v))
+  const text = `${format(value)}${unit ?? ""}`
+  const Icon = active ? ICON[active.tone].icon : null
   return (
     <div
       data-slot="gauge"
@@ -153,7 +168,7 @@ export function Gauge({
         )}
       >
         <span className="text-2xl font-semibold tabular-nums">
-          {formatValue(value)}
+          {format(value)}
           {unit && (
             <span className="text-sm font-normal text-muted-foreground">
               {unit}
@@ -163,8 +178,12 @@ export function Gauge({
         <span className="max-w-[80%] truncate text-xs text-muted-foreground">
           {label}
         </span>
-        {active?.label && (
-          <span className={cn("text-xs font-medium", TEXT[tone])}>
+        {active?.label && Icon && (
+          <span className="inline-flex items-center gap-1 text-xs font-medium">
+            <Icon
+              aria-hidden
+              className={cn("size-3.5 shrink-0", ICON[active.tone].className)}
+            />
             {active.label}
           </span>
         )}
