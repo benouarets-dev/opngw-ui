@@ -4,6 +4,11 @@ import { LockIcon, MessageSquareIcon, PaperclipIcon } from "lucide-react"
 import * as React from "react"
 
 import { type Action, ActionForm } from "@/components/opngw/action-form"
+import {
+  UnderlineTabs,
+  UnderlineTabsList,
+  UnderlineTabsTrigger,
+} from "@/components/opngw/underline-tabs"
 import { Textarea } from "@/components/ui/textarea"
 import { cn } from "@/lib/utils"
 
@@ -35,16 +40,26 @@ export const TICKET_COMPOSER_LABELS: TicketComposerLabels = {
 /**
  * Answers a ticket: "Reply" (the requester sees it) or "Internal note" (agents only), a text
  * field and attachments. Submits `kind` (`message` or `note`), `body` and `files` (zero or more
- * `File`s) to `send`. `canNote: false` hides the note tab (the requester's own view).
+ * `File`s) to `send`. `canNote: false` hides the note tab (the requester's own view). `body` and
+ * `onBodyChange` make the text controlled (e.g. to insert a macro); `toolbar` adds controls next
+ * to "Attach files", such as the `MacroPicker`.
  */
 export function TicketComposer({
   send,
   canNote = true,
+  body,
+  onBodyChange,
+  toolbar,
   labels: custom,
   className,
 }: {
   send: Action
   canNote?: boolean
+  /** The text (controlled); leave undefined for an uncontrolled field. */
+  body?: string
+  onBodyChange?: (body: string) => void
+  /** Extra controls in the footer, e.g. a macro picker. */
+  toolbar?: React.ReactNode
   labels?: Partial<TicketComposerLabels>
   className?: string
 }) {
@@ -57,7 +72,10 @@ export function TicketComposer({
       action={send}
       submit={note ? labels.addNote : labels.sendReply}
       success={note ? labels.noted : labels.sent}
-      onSuccess={() => setFiles([])}
+      onSuccess={() => {
+        setFiles([])
+        if (body !== undefined) onBodyChange?.("")
+      }}
       className={className}
       layout={({ outcome, button }) => (
         <div
@@ -68,37 +86,41 @@ export function TicketComposer({
         >
           <input type="hidden" name="kind" value={kind} />
           {canNote && (
-            <div role="tablist" className="flex gap-1 border-b px-2 pt-2">
-              {(["message", "note"] as const).map((value) => (
-                <button
-                  key={value}
-                  type="button"
-                  role="tab"
-                  aria-selected={kind === value}
-                  onClick={() => setKind(value)}
-                  className={cn(
-                    "-mb-px inline-flex items-center gap-1.5 border-b-2 border-transparent px-2 pb-2 text-sm text-muted-foreground transition-colors hover:text-foreground",
-                    kind === value && "border-foreground text-foreground",
-                    kind === value &&
+            <UnderlineTabs value={kind} onValueChange={setKind}>
+              <UnderlineTabsList className="px-2 pt-1">
+                {(["message", "note"] as const).map((value) => (
+                  <UnderlineTabsTrigger
+                    key={value}
+                    value={value}
+                    className={cn(
+                      // An internal note is marked in the warning colour.
                       value === "note" &&
-                      "border-warning text-warning"
-                  )}
-                >
-                  {value === "message" ? (
-                    <MessageSquareIcon aria-hidden className="size-3.5" />
-                  ) : (
-                    <LockIcon aria-hidden className="size-3.5" />
-                  )}
-                  {value === "message" ? labels.reply : labels.note}
-                </button>
-              ))}
-            </div>
+                        "data-active:border-warning data-active:text-warning focus-visible:data-active:border-warning dark:data-active:border-warning"
+                    )}
+                  >
+                    {value === "message" ? (
+                      <MessageSquareIcon aria-hidden className="size-3.5" />
+                    ) : (
+                      <LockIcon aria-hidden className="size-3.5" />
+                    )}
+                    {value === "message" ? labels.reply : labels.note}
+                  </UnderlineTabsTrigger>
+                ))}
+              </UnderlineTabsList>
+            </UnderlineTabs>
           )}
           <Textarea
             name="body"
             required
             rows={4}
             maxLength={10000}
+            {...(body !== undefined
+              ? {
+                  value: body,
+                  onChange: (event: React.ChangeEvent<HTMLTextAreaElement>) =>
+                    onBodyChange?.(event.target.value),
+                }
+              : {})}
             aria-label={note ? labels.note : labels.reply}
             placeholder={
               note ? labels.notePlaceholder : labels.replyPlaceholder
@@ -118,21 +140,24 @@ export function TicketComposer({
             </ul>
           )}
           <div className="flex items-center justify-between gap-2 border-t px-2 py-2">
-            <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-md px-2 py-1 text-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground has-[input:focus-visible]:ring-3 has-[input:focus-visible]:ring-ring/50">
-              <PaperclipIcon aria-hidden className="size-4" />
-              {labels.attach}
-              <input
-                type="file"
-                name="files"
-                multiple
-                className="sr-only"
-                onChange={(event) =>
-                  setFiles(
-                    [...(event.currentTarget.files ?? [])].map((f) => f.name)
-                  )
-                }
-              />
-            </label>
+            <div className="flex flex-wrap items-center gap-1">
+              <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-md px-2 py-1 text-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground has-[input:focus-visible]:ring-3 has-[input:focus-visible]:ring-ring/50">
+                <PaperclipIcon aria-hidden className="size-4" />
+                {labels.attach}
+                <input
+                  type="file"
+                  name="files"
+                  multiple
+                  className="sr-only"
+                  onChange={(event) =>
+                    setFiles(
+                      [...(event.currentTarget.files ?? [])].map((f) => f.name)
+                    )
+                  }
+                />
+              </label>
+              {toolbar}
+            </div>
             {button}
           </div>
           {outcome && <div className="px-3 pb-3 empty:hidden">{outcome}</div>}
