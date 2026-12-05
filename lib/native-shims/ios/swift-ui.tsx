@@ -1504,3 +1504,69 @@ export function Capsule({ modifiers }: Mods) {
     />
   )
 }
+
+// Popover and Circle -------------------------------------------------------------------------------
+
+function PopoverTrigger({ children }: { children?: ReactNode }) {
+  return <>{children}</>
+}
+function PopoverContent({ children }: { children?: ReactNode }) {
+  return <>{children}</>
+}
+
+/** SwiftUI's popover: a Liquid Glass bubble with an arrow, anchored to the trigger. */
+export function Popover({
+  isPresented,
+  onIsPresentedChange,
+  arrowEdge = "top",
+  children,
+}: {
+  isPresented?: boolean
+  onIsPresentedChange?: (presented: boolean) => void
+  arrowEdge?: "top" | "bottom" | "leading" | "trailing"
+  children?: ReactNode
+}) {
+  const trigger = slotOf(children, PopoverTrigger)?.props.children
+  const content = slotOf(children, PopoverContent)?.props.children
+  return (
+    <div className="sui-popover-anchor">
+      {trigger}
+      {isPresented ? (
+        <>
+          <div
+            className="sui-menu-backdrop"
+            onClick={() => onIsPresentedChange?.(false)}
+          />
+          <div
+            role="dialog"
+            className="sui-popover"
+            data-arrow={arrowEdge}
+            onKeyDown={(event) =>
+              event.key === "Escape" && onIsPresentedChange?.(false)
+            }
+          >
+            {content}
+          </div>
+        </>
+      ) : null}
+    </div>
+  )
+}
+Popover.Trigger = PopoverTrigger
+Popover.Content = PopoverContent
+
+/** SwiftUI's Circle shape, filled with its foregroundStyle and sized by frame. */
+export function Circle({ modifiers }: Mods) {
+  const mods = readModifiers(modifiers)
+  const l = layout(modifiers)
+  return (
+    <span
+      className="sui-circle"
+      style={{
+        ...l.style,
+        background:
+          foreground(arg(mods, "foregroundStyle")) ?? "var(--ios-label)",
+      }}
+    />
+  )
+}

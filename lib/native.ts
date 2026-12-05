@@ -80,7 +80,8 @@ export const NATIVE_COMPONENTS: NativeComponent[] = [
     name: "segmented-control",
     title: "Segmented control",
     exports: ["SegmentedControl"],
-    description: "Two to five mutually exclusive options, e.g. a time range.",
+    description:
+      "Two to five mutually exclusive options, e.g. a time range; options can be icons.",
     ios: "SwiftUI Picker with the segmented style",
     android: "SingleChoiceSegmentedButtonRow",
   },
@@ -314,6 +315,23 @@ export const NATIVE_COMPONENTS: NativeComponent[] = [
     description: 'Progress through a flow: "Step n of m" over segments.',
     ios: '"Step n of m" over capsule segments',
     android: "Pill segments",
+  },
+  {
+    name: "info-button",
+    title: "Info button",
+    exports: ["InfoButton"],
+    description: "A small info icon that explains a term or a setting.",
+    ios: "Borderless info.circle button with a popover",
+    android: "IconButton that opens an AlertDialog",
+  },
+  {
+    name: "legend",
+    title: "Legend",
+    exports: ["Legend"],
+    description:
+      "Coloured dots with labels and values, stacked or in a row, e.g. under a chart.",
+    ios: "Circle dots with labels in a VStack or HStack",
+    android: "Dots in a FlowRow",
   },
 ]
 
