@@ -10302,6 +10302,364 @@
           "target": "@components/opngw/browser-live-view-client.ts"
         }
       ]
+    },
+    {
+      "name": "agent-avatar",
+      "type": "registry:ui",
+      "title": "Agent avatar",
+      "description": "An agent as a square tile in its chart colour with a bot mark, a human as initials, each with an optional state dot; AgentStatusBadge shows idle, working, waiting for approval, paused or error with icon and label; AgentName adds name and role. Shared types (AgentSummary) and money, token, duration and time formatters of the agents items.",
+      "categories": [
+        "agents"
+      ],
+      "registryDependencies": [
+        "badge",
+        "@opngw/status-badge",
+        "@opngw/user-avatar"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/opngw/agent-avatar.tsx",
+          "type": "registry:ui",
+          "target": "@components/opngw/agent-avatar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "agent-card",
+      "type": "registry:ui",
+      "title": "Agent card",
+      "description": "One agent at a glance: avatar with state dot, name, role, state with icon and label, model, current task or the reason it stopped, spend against the period's budget as a meter, last and next heartbeat, and pause or resume.",
+      "categories": [
+        "agents"
+      ],
+      "registryDependencies": [
+        "button",
+        "skeleton",
+        "@opngw/agent-avatar"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/opngw/agent-card.tsx",
+          "type": "registry:ui",
+          "target": "@components/opngw/agent-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "agent-roster",
+      "type": "registry:ui",
+      "title": "Agent roster",
+      "description": "The company's agents as cards or a list: search by name, role or model, filter by state, select with checkboxes and pause or resume several at once; the list stacks in narrow containers.",
+      "categories": [
+        "agents"
+      ],
+      "registryDependencies": [
+        "button",
+        "checkbox",
+        "input-group",
+        "native-select",
+        "toggle-group",
+        "@opngw/agent-avatar",
+        "@opngw/agent-card"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/opngw/agent-roster.tsx",
+          "type": "registry:ui",
+          "target": "@components/opngw/agent-roster.tsx"
+        }
+      ]
+    },
+    {
+      "name": "budget-meter",
+      "type": "registry:ui",
+      "title": "Budget meter",
+      "description": "Spend against limits for the company, projects and agents: a bar per budget with the state in words (on track, near limit, forecast over, over, stopped at a hard limit), the amount, the share and a forecast marker.",
+      "categories": [
+        "agents"
+      ],
+      "registryDependencies": [
+        "skeleton",
+        "@opngw/agent-avatar"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/opngw/budget-meter.tsx",
+          "type": "registry:ui",
+          "target": "@components/opngw/budget-meter.tsx"
+        }
+      ]
+    },
+    {
+      "name": "cost-breakdown",
+      "type": "registry:ui",
+      "title": "Cost breakdown",
+      "description": "Spend grouped by agent, model or project as horizontal bars on one axis, stacked by model in fixed chart colours, with each group's budget as a tick, underline tabs for the grouping and a table view.",
+      "categories": [
+        "agents"
+      ],
+      "registryDependencies": [
+        "@opngw/agent-avatar",
+        "@opngw/chart-card",
+        "@opngw/underline-tabs"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/opngw/cost-breakdown.tsx",
+          "type": "registry:ui",
+          "target": "@components/opngw/cost-breakdown.tsx"
+        }
+      ]
+    },
+    {
+      "name": "agent-config-editor",
+      "type": "registry:ui",
+      "title": "Agent config editor",
+      "description": "An agent's settings as one form: name, role and manager, instructions in a Markdown editor, model cards, tools and skills with risky ones marked as asking for approval, the heartbeat schedule with the cron editor, a monthly budget with a hard stop, and the escalation target.",
+      "categories": [
+        "agents"
+      ],
+      "registryDependencies": [
+        "button",
+        "input",
+        "label",
+        "native-select",
+        "radio-group",
+        "switch",
+        "@opngw/agent-avatar",
+        "@opngw/cron-editor",
+        "@opngw/markdown-editor"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/opngw/agent-config-editor.tsx",
+          "type": "registry:ui",
+          "target": "@components/opngw/agent-config-editor.tsx"
+        }
+      ]
+    },
+    {
+      "name": "org-chart",
+      "type": "registry:ui",
+      "title": "Org chart",
+      "description": "The reporting hierarchy of agents and humans as a top-down chart of cards (avatar, role, state, model) with foldable subtrees, pan by dragging or scrolling, zoom with buttons or Ctrl + wheel, and the keyboard model of a tree; an indented list in narrow containers.",
+      "categories": [
+        "agents"
+      ],
+      "registryDependencies": [
+        "button",
+        "@opngw/agent-avatar",
+        "@opngw/status-badge"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/opngw/org-chart.tsx",
+          "type": "registry:ui",
+          "target": "@components/opngw/org-chart.tsx"
+        }
+      ]
+    },
+    {
+      "name": "goal-tree",
+      "type": "registry:ui",
+      "title": "Goal tree",
+      "description": "Mission, goals, projects and tasks as a keyboard tree: level, state with icon and word, progress rolled up from the children, tasks done, owner and due date per row; details wrap under the title in narrow containers.",
+      "categories": [
+        "agents"
+      ],
+      "registryDependencies": [
+        "button",
+        "@opngw/agent-avatar",
+        "@opngw/status-badge"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/opngw/goal-tree.tsx",
+          "type": "registry:ui",
+          "target": "@components/opngw/goal-tree.tsx"
+        }
+      ]
+    },
+    {
+      "name": "heartbeat-timeline",
+      "type": "registry:ui",
+      "title": "Heartbeat timeline",
+      "description": "Scheduled wake-ups of agents: one track per agent over a time window with a mark per run coloured and named by outcome, the now line, the next wake-up and the schedule in words; a runs tab lists what each run did with outcome, trigger, duration and cost. Lists and cards in narrow containers.",
+      "categories": [
+        "agents"
+      ],
+      "registryDependencies": [
+        "tooltip",
+        "@opngw/agent-avatar",
+        "@opngw/status-badge",
+        "@opngw/underline-tabs"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/opngw/heartbeat-timeline.tsx",
+          "type": "registry:ui",
+          "target": "@components/opngw/heartbeat-timeline.tsx"
+        }
+      ]
+    },
+    {
+      "name": "agent-task-board",
+      "type": "registry:ui",
+      "title": "Agent task board",
+      "description": "A Kanban board of the tickets assigned to agents: goal tag, key, priority, due date and assignee per card, a tag on tasks awaiting approval, assignee filter chips and an awaiting-approval toggle; drag or the keyboard move menu, moves reported with their position among all tasks.",
+      "categories": [
+        "agents"
+      ],
+      "registryDependencies": [
+        "@opngw/agent-avatar",
+        "@opngw/issue-badges",
+        "@opngw/issue-card",
+        "@opngw/kanban-board"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/opngw/agent-task-board.tsx",
+          "type": "registry:ui",
+          "target": "@components/opngw/agent-task-board.tsx"
+        }
+      ]
+    },
+    {
+      "name": "tool-call-card",
+      "type": "registry:ui",
+      "title": "Tool call card",
+      "description": "One tool call of an agent: the tool, its state with icon and label (pending, running, succeeded, failed), duration and attempts; arguments and result as collapsible JSON, the error always visible and a Retry button. ToolCallChip is the compact chip for chat messages.",
+      "categories": [
+        "agents"
+      ],
+      "registryDependencies": [
+        "button",
+        "collapsible",
+        "@opngw/agent-avatar",
+        "@opngw/json-viewer",
+        "@opngw/status-badge"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/opngw/tool-call-card.tsx",
+          "type": "registry:ui",
+          "target": "@components/opngw/tool-call-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "run-transcript",
+      "type": "registry:ui",
+      "title": "Run transcript",
+      "description": "One agent run: agent, trigger, state, tokens, cost and duration in the header; the transcript (messages in Markdown, collapsed thinking, plans, tool calls with JSON, handoffs) and the trace as a span waterfall on one time axis, coloured by kind in the fixed chart order, readable as a list and stacked on narrow widths. RunTrace and RunStatusBadge are exported on their own.",
+      "categories": [
+        "agents"
+      ],
+      "registryDependencies": [
+        "badge",
+        "collapsible",
+        "@opngw/agent-avatar",
+        "@opngw/markdown-editor",
+        "@opngw/status-badge",
+        "@opngw/tool-call-card",
+        "@opngw/underline-tabs"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/opngw/run-transcript.tsx",
+          "type": "registry:ui",
+          "target": "@components/opngw/run-transcript.tsx"
+        }
+      ]
+    },
+    {
+      "name": "agent-chat",
+      "type": "registry:ui",
+      "title": "Agent chat",
+      "description": "A chat with one agent: the conversation as a live log with Markdown answers and tool-call chips, a caret or typing dots while the agent writes, Send turning into Stop during an answer, first-prompt suggestions, and a log that follows new text unless you scrolled up.",
+      "categories": [
+        "agents"
+      ],
+      "registryDependencies": [
+        "button",
+        "@opngw/agent-avatar",
+        "@opngw/markdown-editor",
+        "@opngw/tool-call-card"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/opngw/agent-chat.tsx",
+          "type": "registry:ui",
+          "target": "@components/opngw/agent-chat.tsx"
+        }
+      ]
+    },
+    {
+      "name": "approval-queue",
+      "type": "registry:ui",
+      "title": "Approval queue",
+      "description": "The human-in-the-loop inbox: agents ask before they hire, raise a budget, run a risky action or change strategy. Pending, decided and all tabs over a keyboard listbox; the detail shows requester, reason, budget change, new hire or the exact action as JSON, approve, reject and comment, and the audit trail. Side by side when wide, stacked with a back button when narrow.",
+      "categories": [
+        "agents"
+      ],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "textarea",
+        "@opngw/agent-avatar",
+        "@opngw/json-viewer",
+        "@opngw/status-badge",
+        "@opngw/underline-tabs"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/opngw/approval-queue.tsx",
+          "type": "registry:ui",
+          "target": "@components/opngw/approval-queue.tsx"
+        }
+      ]
     }
   ]
 }

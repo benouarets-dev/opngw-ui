@@ -86,6 +86,12 @@ The items are listed in `registry.json` and documented on [ui.opngw.com](https:/
   retention cohorts, user journey (SVG Sankey), website switcher, site settings with tracking
   snippet; website, realtime and funnels & retention blocks.
 - **Activity:** activity feed, notification center.
+- **Agents:** AI-agent orchestration run like a company: agent avatar and status badge, agent
+  card, agent roster (filters, bulk pause and resume), org chart (tree with zoom, pan and a list
+  on phones), goal tree (mission to tasks with progress), agent task board, heartbeat timeline,
+  run transcript with trace waterfall, tool call card, agent chat, approval queue with audit
+  trail, budget meter, cost breakdown and agent config editor; agents dashboard, org chart,
+  agent, run, approvals and goals blocks.
 - **Developer tools:** JSON viewer, diff viewer, tree view, browser live view (Browser Run screencast
   with input forwarding).
 - **Databases:** data browser, SQL editor and result, database explorer, database studio (Prisma /
