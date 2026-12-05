@@ -2006,3 +2006,70 @@
 .sui-stack[data-axis="row"]:has(> .sui-spacer) {
   align-self: stretch;
 }
+
+/* SwiftUI inline picker, Compose radio button and snackbar ----------------------------------- */
+.sui-inline-picker {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+}
+.sui-inline-option {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border: 0;
+  background: transparent;
+  color: var(--ios-label);
+  font: inherit;
+  font-size: 17px;
+  text-align: left;
+}
+.sui-inline-option + .sui-inline-option {
+  border-top: 0.5px solid var(--ios-separator);
+}
+.sui-inline-option > svg {
+  color: var(--ios-blue);
+}
+.sui-inline-label {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+}
+.cmp-radio {
+  position: relative;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  margin: 10px;
+  border: 2px solid var(--cmp-radio, var(--md-on-surface-variant));
+  border-radius: 50%;
+  background: transparent;
+}
+.cmp-radio[data-selected] {
+  border-color: var(--cmp-radio, var(--md-primary));
+}
+.cmp-radio[data-selected]::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border-radius: 50%;
+  background: var(--cmp-radio, var(--md-primary));
+}
+.cmp-radio:disabled {
+  opacity: 0.38;
+}
+.cmp-snackbar {
+  margin: 0 12px;
+  padding: 14px 16px;
+  border-radius: 4px;
+  background: var(--md-inverse-surface, #313033);
+  color: var(--md-inverse-on-surface, #f4eff4);
+  font:
+    400 14px/20px Roboto,
+    system-ui,
+    sans-serif;
+  box-shadow: 0 3px 6px rgb(0 0 0 / 0.25);
+  animation: cmp-expand 0.2s var(--md-emphasized, ease-out);
+}

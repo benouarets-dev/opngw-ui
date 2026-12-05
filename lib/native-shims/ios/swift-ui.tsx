@@ -444,6 +444,32 @@ export function Picker<T>({
     0,
     options.findIndex((option) => option.tag === String(selection))
   )
+  if (arg<string>(mods, "pickerStyle") === "inline")
+    return (
+      <div
+        role="radiogroup"
+        aria-label={arg<string>(mods, "accessibilityLabel") ?? label}
+        aria-disabled={disabled || undefined}
+        className="sui-inline-picker"
+      >
+        {options.map((option) => (
+          <button
+            key={option.tag}
+            type="button"
+            role="radio"
+            aria-checked={option.tag === String(selection)}
+            disabled={disabled}
+            className="sui-inline-option"
+            onClick={() => onSelectionChange?.(option.tag as T)}
+          >
+            <span className="sui-inline-label">{option.label}</span>
+            {option.tag === String(selection) ? (
+              <SystemIcon name="checkmark" size={17} strokeWidth={2.6} />
+            ) : null}
+          </button>
+        ))}
+      </div>
+    )
   return (
     <div
       role="radiogroup"

@@ -1375,3 +1375,76 @@ export function Badge({
     </span>
   )
 }
+
+/** Material 3's RadioButton: a ring with a filled dot when selected. */
+export function RadioButton({
+  selected,
+  enabled = true,
+  onClick,
+  colors,
+}: {
+  selected?: boolean
+  enabled?: boolean
+  onClick?: () => void
+  colors?: { selectedColor?: string; unselectedColor?: string }
+}) {
+  return (
+    <button
+      type="button"
+      role="radio"
+      aria-checked={!!selected}
+      disabled={!enabled}
+      className="cmp-radio"
+      data-selected={selected ? "" : undefined}
+      style={
+        {
+          "--cmp-radio": selected
+            ? colors?.selectedColor
+            : colors?.unselectedColor,
+        } as CSSProperties
+      }
+      onClick={onClick}
+    />
+  )
+}
+
+export type SnackbarHostRef = {
+  showSnackbar: (options: {
+    message: string
+    actionLabel?: string
+    duration?: "short" | "long" | "indefinite"
+  }) => Promise<"dismissed" | "actionPerformed">
+}
+
+/** Material 3's SnackbarHost: showSnackbar shows a bar for its duration and then resolves. */
+export function SnackbarHost({
+  ref,
+  modifiers,
+}: Mods & { ref?: (host: SnackbarHostRef | null) => void }) {
+  const p = composeProps(modifiers)
+  const [message, setMessage] = useState<string | null>(null)
+  const [host] = useState<SnackbarHostRef>(() => ({
+    showSnackbar: ({ message, duration = "short" }) =>
+      new Promise((resolve) => {
+        setMessage(message)
+        setTimeout(
+          () => {
+            setMessage(null)
+            resolve("dismissed")
+          },
+          duration === "long" ? 10000 : 4000
+        )
+      }),
+  }))
+  // A stable callback, so the host is handed over once on mount and taken back on unmount.
+  const [attach] = useState(() => (element: HTMLDivElement | null) => {
+    if (!element) return
+    ref?.(host)
+    return () => ref?.(null)
+  })
+  return (
+    <div ref={attach} role="status" aria-live="polite" style={p.style}>
+      {message ? <div className="cmp-snackbar">{message}</div> : null}
+    </div>
+  )
+}
