@@ -12,6 +12,11 @@ type Range = "24h" | "7d" | "30d"
  */
 export default function Gallery({ backgroundColor }: { backgroundColor?: string } = {}) {
   const {
+    DateRow,
+    LoadingState,
+    MetricRow,
+    StatusHero,
+    Timeline,
     Avatar,
     Banner,
     ChipGroup,
@@ -37,6 +42,7 @@ export default function Gallery({ backgroundColor }: { backgroundColor?: string 
   } = useKit()
   const { colors } = useTheme()
   const [region, setRegion] = useState("eu-central")
+  const [when, setWhen] = useState(() => new Date(2026, 11, 5, 14, 30))
   const [share, setShare] = useState(0.25)
   const [replicas, setReplicas] = useState(3)
   const [chips, setChips] = useState<string[]>(["5xx"])
@@ -223,6 +229,35 @@ export default function Gallery({ backgroundColor }: { backgroundColor?: string 
           onPress: () => setSheetOpen(true),
         }}
       />
+
+      <ListSection>
+        <StatusHero
+          title="All systems operational"
+          subtitle="12 routes · 3 regions"
+          icon={{ sf: "checkmark.seal.fill", md: "verified" }}
+          tone="success"
+        />
+      </ListSection>
+
+      <MetricRow
+        items={[
+          { label: "Requests", value: "1.2M", delta: "+8%", deltaTone: "success" },
+          { label: "p95", value: "182 ms" },
+        ]}
+      />
+
+      <ListSection title="Rollout">
+        <Timeline
+          steps={[
+            { key: "build", title: "Build", detail: "1 min 12 s", state: "done" },
+            { key: "rollout", title: "Roll out", detail: "2 of 3 replicas", state: "active" },
+            { key: "verify", title: "Health checks", state: "pending" },
+          ]}
+        />
+        <DateRow label="Maintenance" value={when} onChange={setWhen} />
+      </ListSection>
+
+      <LoadingState label="Loading deployments…" />
 
       <Banner
         tone="warning"

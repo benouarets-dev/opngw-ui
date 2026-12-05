@@ -8,6 +8,11 @@ import { Banner } from "../src/banner.ios"
 import { ChipGroup } from "../src/chip-group.ios"
 import { Gauge } from "../src/gauge.ios"
 import { SelectRow, SliderRow, StepperRow, TextFieldRow } from "../src/form.ios"
+import { DateRow } from "../src/date-row.ios"
+import { LoadingState } from "../src/loading-state.ios"
+import { MetricRow } from "../src/metric-row.ios"
+import { StatusHero } from "../src/status-hero.ios"
+import { Timeline } from "../src/timeline.ios"
 import { BottomSheet } from "../src/bottom-sheet.ios"
 import { Button } from "../src/button.ios"
 import { EmptyState } from "../src/empty-state.ios"
@@ -23,6 +28,11 @@ import { StatusBadge } from "../src/status-badge.ios"
 import { Toolbar } from "../src/toolbar.ios"
 
 export const iosKit: Kit = {
+  DateRow,
+  LoadingState,
+  MetricRow,
+  StatusHero,
+  Timeline,
   Avatar,
   Banner,
   ChipGroup,

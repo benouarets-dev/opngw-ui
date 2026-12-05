@@ -37,6 +37,16 @@ import type * as BannerAndroid from "./banner.android"
 import type * as BannerIos from "./banner.ios"
 import type * as AvatarAndroid from "./avatar.android"
 import type * as AvatarIos from "./avatar.ios"
+import type * as StatusHeroAndroid from "./status-hero.android"
+import type * as StatusHeroIos from "./status-hero.ios"
+import type * as MetricRowAndroid from "./metric-row.android"
+import type * as MetricRowIos from "./metric-row.ios"
+import type * as DateRowAndroid from "./date-row.android"
+import type * as DateRowIos from "./date-row.ios"
+import type * as LoadingStateAndroid from "./loading-state.android"
+import type * as LoadingStateIos from "./loading-state.ios"
+import type * as TimelineAndroid from "./timeline.android"
+import type * as TimelineIos from "./timeline.ios"
 import type * as Fallback from "./index"
 
 type Same<A extends (...args: never[]) => unknown, B extends (...args: never[]) => unknown> =
@@ -92,4 +102,14 @@ export type Parity = [
   Check<Same<typeof BannerAndroid.Banner, typeof Fallback.Banner>>,
   Check<Same<typeof AvatarIos.Avatar, typeof Fallback.Avatar>>,
   Check<Same<typeof AvatarAndroid.Avatar, typeof Fallback.Avatar>>,
+  Check<Same<typeof StatusHeroIos.StatusHero, typeof Fallback.StatusHero>>,
+  Check<Same<typeof StatusHeroAndroid.StatusHero, typeof Fallback.StatusHero>>,
+  Check<Same<typeof MetricRowIos.MetricRow, typeof Fallback.MetricRow>>,
+  Check<Same<typeof MetricRowAndroid.MetricRow, typeof Fallback.MetricRow>>,
+  Check<Same<typeof DateRowIos.DateRow, typeof Fallback.DateRow>>,
+  Check<Same<typeof DateRowAndroid.DateRow, typeof Fallback.DateRow>>,
+  Check<Same<typeof LoadingStateIos.LoadingState, typeof Fallback.LoadingState>>,
+  Check<Same<typeof LoadingStateAndroid.LoadingState, typeof Fallback.LoadingState>>,
+  Check<Same<typeof TimelineIos.Timeline, typeof Fallback.Timeline>>,
+  Check<Same<typeof TimelineAndroid.Timeline, typeof Fallback.Timeline>>,
 ]
