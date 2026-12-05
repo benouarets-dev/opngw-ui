@@ -7,6 +7,8 @@ import {
   frame,
   glassEffect,
   lineLimit,
+  listRowBackground,
+  listRowInsets,
   padding,
   scrollTargetBehavior,
   scrollTargetLayout,
@@ -14,6 +16,7 @@ import {
 
 import type { CarouselItem, CarouselProps } from "./carousel.types"
 import { SwiftUIRoot, system, toneSystemColor } from "./internal/apple"
+import { useNativeTree } from "./internal/tree"
 
 function Card({ item, width }: { item: CarouselItem; width: number }) {
   const color = item.tone && item.tone !== "neutral" ? toneSystemColor(item.tone) : system.label
@@ -54,12 +57,21 @@ function Card({ item, width }: { item: CarouselItem; width: number }) {
 
 /** Glass cards in a horizontal `ScrollView` that snaps card by card (`viewAligned`). */
 export function Carousel({ items, itemWidth = 240, accessibilityLabel }: CarouselProps) {
+  // As a row of a ListScreen it stands on the list's background: no cell fill, the list's margins.
+  const row =
+    useNativeTree() === "swiftui"
+      ? [listRowBackground("clear"), listRowInsets({ top: 4, leading: 0, bottom: 4, trailing: 0 })]
+      : []
   return (
     <SwiftUIRoot>
       <ScrollView
         axes="horizontal"
         showsIndicators={false}
-        modifiers={[scrollTargetBehavior("viewAligned"), ...(accessibilityLabel ? [a11yLabel(accessibilityLabel)] : [])]}
+        modifiers={[
+          scrollTargetBehavior("viewAligned"),
+          ...row,
+          ...(accessibilityLabel ? [a11yLabel(accessibilityLabel)] : []),
+        ]}
       >
         <HStack spacing={12} modifiers={[scrollTargetLayout(), padding({ vertical: 4 })]}>
           {items.map((item) => (
