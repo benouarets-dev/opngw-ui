@@ -223,7 +223,9 @@ export function SqlEditor({
     },
     {}
   )
-  const number = new Intl.NumberFormat(locale, { maximumFractionDigits: 1 })
+  const number = new Intl.NumberFormat(locale ?? "en-US", {
+    maximumFractionDigits: 1,
+  })
   const result = state.result
 
   return (

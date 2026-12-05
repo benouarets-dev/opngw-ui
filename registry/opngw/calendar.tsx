@@ -386,24 +386,24 @@ export function Calendar({
     [autoFocus]
   )
 
-  const caption = new Intl.DateTimeFormat(locale, {
+  const caption = new Intl.DateTimeFormat(locale ?? "en-US", {
     month: "long",
     year: "numeric",
     timeZone: "UTC",
   })
-  const dayName = new Intl.DateTimeFormat(locale, {
+  const dayName = new Intl.DateTimeFormat(locale ?? "en-US", {
     weekday: "long",
     timeZone: "UTC",
   })
-  const dayShort = new Intl.DateTimeFormat(locale, {
+  const dayShort = new Intl.DateTimeFormat(locale ?? "en-US", {
     weekday: "narrow",
     timeZone: "UTC",
   })
-  const fullDate = new Intl.DateTimeFormat(locale, {
+  const fullDate = new Intl.DateTimeFormat(locale ?? "en-US", {
     dateStyle: "full",
     timeZone: "UTC",
   })
-  const dayNumber = new Intl.DateTimeFormat(locale, {
+  const dayNumber = new Intl.DateTimeFormat(locale ?? "en-US", {
     day: "numeric",
     timeZone: "UTC",
   })

@@ -94,16 +94,16 @@ export function AnalyticsOverview({
   className?: string
 }) {
   const labels = { ...ANALYTICS_OVERVIEW_LABELS, ...custom }
-  const compact = new Intl.NumberFormat(locale, {
+  const compact = new Intl.NumberFormat(locale ?? "en-US", {
     notation: "compact",
     maximumFractionDigits: 1,
   })
-  const number = new Intl.NumberFormat(locale)
-  const percent = new Intl.NumberFormat(locale, {
+  const number = new Intl.NumberFormat(locale ?? "en-US")
+  const percent = new Intl.NumberFormat(locale ?? "en-US", {
     style: "percent",
     maximumFractionDigits: 1,
   })
-  const oneDecimal = new Intl.NumberFormat(locale, {
+  const oneDecimal = new Intl.NumberFormat(locale ?? "en-US", {
     maximumFractionDigits: 1,
   })
   const display = (kind: AnalyticsMetricKind, value: number) =>

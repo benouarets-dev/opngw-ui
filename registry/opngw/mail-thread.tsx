@@ -494,7 +494,9 @@ export function MailInviteCard({
     >
       <div className="flex w-14 shrink-0 flex-col items-center overflow-hidden rounded-md border text-center">
         <span className="w-full bg-primary py-0.5 text-[10px] font-semibold text-primary-foreground uppercase">
-          {new Intl.DateTimeFormat(locale, { month: "short" }).format(start)}
+          {new Intl.DateTimeFormat(locale ?? "en-US", {
+            month: "short",
+          }).format(start)}
         </span>
         <span className="py-1 text-xl font-semibold">{start.getDate()}</span>
       </div>

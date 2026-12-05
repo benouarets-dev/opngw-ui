@@ -214,8 +214,8 @@ export function AlertDetail({
     labels.durations[1]?.value ?? 4 * HOUR
   )
   const [confirming, setConfirming] = React.useState(false)
-  const number = new Intl.NumberFormat(locale)
-  const time = new Intl.DateTimeFormat(locale, {
+  const number = new Intl.NumberFormat(locale ?? "en-US")
+  const time = new Intl.DateTimeFormat(locale ?? "en-US", {
     hour: "2-digit",
     minute: "2-digit",
     second: "2-digit",

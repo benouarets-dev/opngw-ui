@@ -407,7 +407,9 @@ export function ChartSpecPreview({
   const dimLabel =
     dataset?.fields.find((f) => f.key === spec.dimension)?.label ??
     spec.dimension
-  const number = new Intl.NumberFormat(locale, { maximumFractionDigits: 2 })
+  const number = new Intl.NumberFormat(locale ?? "en-US", {
+    maximumFractionDigits: 2,
+  })
   const short = compactNumber(locale)
   const config = Object.fromEntries(
     series.map((s) => [s.key, { label: s.label, color: s.color }])

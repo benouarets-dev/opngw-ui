@@ -77,7 +77,7 @@ export function WorldMap({
   className?: string
 }) {
   const labels = { ...WORLD_MAP_LABELS, ...custom }
-  const number = new Intl.NumberFormat(locale)
+  const number = new Intl.NumberFormat(locale ?? "en-US")
   const format = formatValue ?? ((v: number) => number.format(v))
   const values = new Map(data.map((d) => [d.country.toUpperCase(), d.value]))
   const max = Math.max(0, ...data.map((d) => d.value))

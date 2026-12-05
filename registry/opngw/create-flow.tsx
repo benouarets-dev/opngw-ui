@@ -126,7 +126,7 @@ export function CreateFlow({
         <div />
       </div>
 
-      <header className="relative flex h-16 shrink-0 items-center justify-between gap-4 px-4 lg:px-6">
+      <header className="relative flex h-16 shrink-0 items-center justify-between gap-4 px-4 lg:px-6 [&>*:first-child]:min-w-0 [&>*:first-child]:shrink">
         {brand ?? (
           <LinkAs
             href={cancelHref}
@@ -135,7 +135,7 @@ export function CreateFlow({
             <span className="truncate">{context}</span>
           </LinkAs>
         )}
-        <div className="flex items-center gap-1">
+        <div className="flex shrink-0 items-center gap-1">
           {actions}
           <Button
             variant="ghost"

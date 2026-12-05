@@ -197,7 +197,7 @@ export function MiniMonth({
     <div className={cn("flex flex-col gap-1 text-xs", className)}>
       <div className="flex items-center justify-between">
         <span className="pl-1 text-sm font-medium">
-          {new Intl.DateTimeFormat(locale, {
+          {new Intl.DateTimeFormat(locale ?? "en-US", {
             month: "long",
             year: "numeric",
           }).format(first)}
@@ -235,7 +235,9 @@ export function MiniMonth({
               role="columnheader"
               className="py-1 text-muted-foreground"
             >
-              {new Intl.DateTimeFormat(locale, { weekday: "narrow" }).format(d)}
+              {new Intl.DateTimeFormat(locale ?? "en-US", {
+                weekday: "narrow",
+              }).format(d)}
             </span>
           ))}
         </div>
@@ -251,7 +253,7 @@ export function MiniMonth({
                   type="button"
                   role="gridcell"
                   aria-selected={!!isSelected}
-                  aria-label={new Intl.DateTimeFormat(locale, {
+                  aria-label={new Intl.DateTimeFormat(locale ?? "en-US", {
                     dateStyle: "full",
                   }).format(d)}
                   onClick={() => onSelect?.(d)}
@@ -364,7 +366,7 @@ export function CalendarPlanner({
     return itemColor(calendars[i], Math.max(0, i))
   }
   const fmt = (o: Intl.DateTimeFormatOptions, d: Date) =>
-    new Intl.DateTimeFormat(locale, o).format(d)
+    new Intl.DateTimeFormat(locale ?? "en-US", o).format(d)
   const time = (d: Date) => fmt({ hour: "numeric", minute: "2-digit" }, d)
 
   const step = (dir: number) => {

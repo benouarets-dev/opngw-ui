@@ -108,7 +108,7 @@ export function UptimeBars({
   className?: string
 }) {
   const labels = { ...UPTIME_BARS_LABELS, ...custom }
-  const percent = new Intl.NumberFormat(locale, {
+  const percent = new Intl.NumberFormat(locale ?? "en-US", {
     style: "percent",
     maximumFractionDigits: 2,
   })
@@ -118,7 +118,7 @@ export function UptimeBars({
     (measured.length
       ? measured.reduce((s, d) => s + (d.uptime ?? 0), 0) / measured.length
       : undefined)
-  const date = new Intl.DateTimeFormat(locale, {
+  const date = new Intl.DateTimeFormat(locale ?? "en-US", {
     dateStyle: "medium",
     timeZone: "UTC",
   })

@@ -21,7 +21,7 @@ import { cn } from "@/lib/utils"
 const fill = (s: string, v: Record<string, string | number>) =>
   s.replace(/\{(\w+)\}/g, (_, k: string) => String(v[k] ?? ""))
 const fmtDate = (iso: string, locale?: string) =>
-  new Intl.DateTimeFormat(locale, {
+  new Intl.DateTimeFormat(locale ?? "en-US", {
     dateStyle: "medium",
     timeStyle: "short",
   }).format(new Date(iso))
@@ -613,7 +613,7 @@ export function EncryptionKeys({
               <span className="truncate font-mono text-xs text-muted-foreground">
                 {k.fingerprint}
                 {k.expires
-                  ? ` · ${fill(labels.expires, { date: new Intl.DateTimeFormat(locale, { dateStyle: "medium" }).format(new Date(k.expires)) })}`
+                  ? ` · ${fill(labels.expires, { date: new Intl.DateTimeFormat(locale ?? "en-US", { dateStyle: "medium" }).format(new Date(k.expires)) })}`
                   : ""}
               </span>
             </div>

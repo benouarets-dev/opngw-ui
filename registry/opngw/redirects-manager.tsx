@@ -471,7 +471,9 @@ export function RedirectsManager({
                             />
                           </span>
                           <span className="tabular-nums">
-                            {new Intl.NumberFormat(locale).format(r.hits)}
+                            {new Intl.NumberFormat(locale ?? "en-US").format(
+                              r.hits
+                            )}
                           </span>
                         </span>
                       </TableCell>

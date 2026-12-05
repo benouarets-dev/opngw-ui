@@ -139,7 +139,7 @@ export function InlineEdit({
       : format
         ? format(value)
         : type === "number"
-          ? Number(value).toLocaleString(locale)
+          ? Number(value).toLocaleString(locale ?? "en-US")
           : type === "select"
             ? (options.find((o) => o.value === value)?.label ?? value)
             : value

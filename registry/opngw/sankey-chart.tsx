@@ -161,7 +161,7 @@ export function SankeyChart({
       from: label(l.source),
       to: label(l.target),
       value: format(l.value),
-      share: new Intl.NumberFormat(locale, {
+      share: new Intl.NumberFormat(locale ?? "en-US", {
         style: "percent",
         maximumFractionDigits: 0,
       }).format(l.value / (outOf.get(l.source.key) || 1)),

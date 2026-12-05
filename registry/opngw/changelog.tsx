@@ -136,7 +136,7 @@ export function Changelog({
   }
   const tags = tagList ?? [...new Set(entries.flatMap((e) => e.tags ?? []))]
   const tagLabel = (t: string) => labels.tags[t] ?? t
-  const date = new Intl.DateTimeFormat(locale, {
+  const date = new Intl.DateTimeFormat(locale ?? "en-US", {
     dateStyle: "medium",
     timeZone: "UTC",
   })

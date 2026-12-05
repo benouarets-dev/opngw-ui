@@ -214,7 +214,7 @@ export function MaterialList({
   const [message, setMessage] = React.useState("")
   const totals = materialTotals(materials)
   const symbol =
-    new Intl.NumberFormat(locale, { style: "currency", currency })
+    new Intl.NumberFormat(locale ?? "en-US", { style: "currency", currency })
       .formatToParts(0)
       .find((p) => p.type === "currency")?.value ?? currency
 
@@ -359,7 +359,7 @@ export function MaterialList({
                 >
                   {readOnly ? (
                     <span className="tabular-nums">
-                      {m.quantity.toLocaleString(locale)}
+                      {m.quantity.toLocaleString(locale ?? "en-US")}
                     </span>
                   ) : (
                     <NumberInput

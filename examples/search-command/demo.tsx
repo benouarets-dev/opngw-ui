@@ -6,7 +6,7 @@ import { Kbd, KbdGroup } from "@/components/ui/kbd"
 /** No button: press ⌘K (Ctrl+K) to open the search. */
 export default function SearchCommandDemo() {
   return (
-    <p className="flex items-center gap-2 text-sm text-muted-foreground">
+    <div className="flex items-center gap-2 text-sm text-muted-foreground">
       Press
       <KbdGroup>
         <Kbd>⌘</Kbd>
@@ -39,6 +39,6 @@ export default function SearchCommandDemo() {
           },
         ]}
       />
-    </p>
+    </div>
   )
 }

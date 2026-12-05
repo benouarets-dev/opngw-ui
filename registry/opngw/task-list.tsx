@@ -196,7 +196,7 @@ export function TaskList({
               : t.listId === v.slice(5))
     ).length
   const fmtDue = (d: string) =>
-    new Intl.DateTimeFormat(locale, {
+    new Intl.DateTimeFormat(locale ?? "en-US", {
       weekday: "short",
       day: "numeric",
       month: "short",

@@ -215,7 +215,7 @@ export function formatMoney(
   currency = "EUR",
   display: "symbol" | "code" = "symbol"
 ): string {
-  return new Intl.NumberFormat(locale, {
+  return new Intl.NumberFormat(locale ?? "en-US", {
     style: "currency",
     currency,
     currencyDisplay: display,
@@ -525,7 +525,7 @@ export function formatDate(date: string | undefined, locale = "de-DE"): string {
   if (!date) return ""
   const d = new Date(`${date}T00:00:00Z`)
   if (Number.isNaN(d.getTime())) return date
-  return new Intl.DateTimeFormat(locale, {
+  return new Intl.DateTimeFormat(locale ?? "en-US", {
     day: "2-digit",
     month: "2-digit",
     year: "numeric",

@@ -36,7 +36,7 @@ import { cn } from "@/lib/utils"
 const fill = (s: string, v: Record<string, string | number>) =>
   s.replace(/\{(\w+)\}/g, (_, k: string) => String(v[k] ?? ""))
 const fmt = (iso: string, locale?: string) =>
-  new Intl.DateTimeFormat(locale, {
+  new Intl.DateTimeFormat(locale ?? "en-US", {
     dateStyle: "short",
     timeStyle: "short",
   }).format(new Date(iso))
@@ -709,8 +709,8 @@ export function MailReports({
     },
   }
   const [tab, setTab] = React.useState<"dmarc" | "tls">("dmarc")
-  const nf = new Intl.NumberFormat(locale)
-  const pf = new Intl.NumberFormat(locale, {
+  const nf = new Intl.NumberFormat(locale ?? "en-US")
+  const pf = new Intl.NumberFormat(locale ?? "en-US", {
     style: "percent",
     maximumFractionDigits: 1,
   })
@@ -950,9 +950,9 @@ export function DeliveryLog({
     tone: RESULT_TONE[e.result],
     toneLabel: labels.results[e.result],
     cells: [
-      new Intl.DateTimeFormat(locale, { timeStyle: "medium" }).format(
-        new Date(e.time)
-      ),
+      new Intl.DateTimeFormat(locale ?? "en-US", {
+        timeStyle: "medium",
+      }).format(new Date(e.time)),
       e.direction === "in" ? labels.in : labels.out,
       e.from,
       e.to,
@@ -1035,7 +1035,7 @@ export function SpamFilterOverview({
   className?: string
 }) {
   const labels = { ...SPAM_FILTER_OVERVIEW_LABELS, ...custom }
-  const nf = new Intl.NumberFormat(locale)
+  const nf = new Intl.NumberFormat(locale ?? "en-US")
   const set = (p: Partial<SpamFilterSettings>) => onChange({ ...value, ...p })
   return (
     <section

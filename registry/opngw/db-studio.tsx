@@ -679,7 +679,9 @@ export function DbStudio({
     `${t.schema ?? ""}.${t.name}`.toLowerCase().includes(needle)
   )
   const groups = [...new Set(shown.map((t) => t.schema ?? ""))]
-  const number = new Intl.NumberFormat(locale, { notation: "compact" })
+  const number = new Intl.NumberFormat(locale ?? "en-US", {
+    notation: "compact",
+  })
 
   const sidebar = (
     <aside
@@ -775,7 +777,7 @@ export function DbStudio({
                       <span
                         className="font-mono text-[0.7rem] text-muted-foreground tabular-nums"
                         title={fill(labels.rowCount, {
-                          count: t.rowCount.toLocaleString(locale),
+                          count: t.rowCount.toLocaleString(locale ?? "en-US"),
                         })}
                       >
                         {number.format(t.rowCount)}
@@ -1230,7 +1232,7 @@ export function DbStudio({
                   </span>
                   {t.rowCount !== undefined && (
                     <CommandShortcut>
-                      {t.rowCount.toLocaleString(locale)}
+                      {t.rowCount.toLocaleString(locale ?? "en-US")}
                     </CommandShortcut>
                   )}
                 </CommandItem>
@@ -1379,13 +1381,13 @@ function TableData({
                   <span>
                     {page.total !== undefined
                       ? fill(labels.range, {
-                          from: from.toLocaleString(locale),
-                          to: to.toLocaleString(locale),
-                          total: page.total.toLocaleString(locale),
+                          from: from.toLocaleString(locale ?? "en-US"),
+                          to: to.toLocaleString(locale ?? "en-US"),
+                          total: page.total.toLocaleString(locale ?? "en-US"),
                         })
                       : fill(labels.rangeOpen, {
-                          from: from.toLocaleString(locale),
-                          to: to.toLocaleString(locale),
+                          from: from.toLocaleString(locale ?? "en-US"),
+                          to: to.toLocaleString(locale ?? "en-US"),
                         })}
                   </span>
                   <span className="flex items-center">
@@ -1450,7 +1452,7 @@ function SqlView({
 }) {
   const [saveOpen, setSaveOpen] = React.useState(false)
   const [saveName, setSaveName] = React.useState("")
-  const when = new Intl.DateTimeFormat(locale, {
+  const when = new Intl.DateTimeFormat(locale ?? "en-US", {
     dateStyle: "short",
     timeStyle: "short",
   })

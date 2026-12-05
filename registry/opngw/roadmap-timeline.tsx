@@ -106,12 +106,12 @@ export function RoadmapTimeline({
   const width = columns.length * columnWidth
   const x = (time: number) =>
     ((Math.min(Math.max(time, origin), end) - origin) / (end - origin)) * width
-  const header = new Intl.DateTimeFormat(locale, {
+  const header = new Intl.DateTimeFormat(locale ?? "en-US", {
     month: "short",
     year: "numeric",
     timeZone: "UTC",
   })
-  const short = new Intl.DateTimeFormat(locale, {
+  const short = new Intl.DateTimeFormat(locale ?? "en-US", {
     month: "short",
     day: "numeric",
     timeZone: "UTC",

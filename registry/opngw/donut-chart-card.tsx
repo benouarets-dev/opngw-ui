@@ -96,8 +96,8 @@ export function DonutChartCard({
 }) {
   const labels = { ...DONUT_CHART_CARD_LABELS, ...custom }
   const formatValue =
-    formatProp ?? ((value: number) => value.toLocaleString(locale))
-  const percent = new Intl.NumberFormat(locale, {
+    formatProp ?? ((value: number) => value.toLocaleString(locale ?? "en-US"))
+  const percent = new Intl.NumberFormat(locale ?? "en-US", {
     style: "percent",
     maximumFractionDigits: 1,
   })

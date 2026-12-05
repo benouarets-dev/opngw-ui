@@ -331,7 +331,7 @@ export function formatMoney(
     compact = false,
   }: { locale?: string; currency?: string; compact?: boolean } = {}
 ): string {
-  return new Intl.NumberFormat(locale, {
+  return new Intl.NumberFormat(locale ?? "en-US", {
     style: "currency",
     currency,
     notation: compact ? "compact" : "standard",
@@ -345,12 +345,12 @@ export function formatNumber(
   locale = "en-US",
   options?: Intl.NumberFormatOptions
 ): string {
-  return new Intl.NumberFormat(locale, options).format(value)
+  return new Intl.NumberFormat(locale ?? "en-US", options).format(value)
 }
 
 /** Formats a share 0–1 as a percentage. */
 export function formatPercent(share: number, locale = "en-US", digits = 0) {
-  return new Intl.NumberFormat(locale, {
+  return new Intl.NumberFormat(locale ?? "en-US", {
     style: "percent",
     maximumFractionDigits: digits,
   }).format(share)
@@ -367,7 +367,7 @@ export function formatDate(
   }
 ): string {
   const date = new Date(iso.length === 10 ? `${iso}T00:00:00Z` : iso)
-  return new Intl.DateTimeFormat(locale, {
+  return new Intl.DateTimeFormat(locale ?? "en-US", {
     timeZone: "UTC",
     ...options,
   }).format(date)
@@ -375,7 +375,7 @@ export function formatDate(
 
 /** Formats the time of an ISO date-time ("14:30"), in UTC unless a time zone is given. */
 export function formatTime(iso: string, locale = "en-US", timeZone = "UTC") {
-  return new Intl.DateTimeFormat(locale, {
+  return new Intl.DateTimeFormat(locale ?? "en-US", {
     hour: "2-digit",
     minute: "2-digit",
     timeZone,
@@ -403,7 +403,9 @@ export function daysBetween(from: string, to: string): number {
 /** "3 days ago", "in 2 days", "today", relative to `now`. */
 export function formatRelative(iso: string, now: string, locale = "en-US") {
   const days = daysBetween(now.slice(0, 10), iso.slice(0, 10))
-  const rtf = new Intl.RelativeTimeFormat(locale, { numeric: "auto" })
+  const rtf = new Intl.RelativeTimeFormat(locale ?? "en-US", {
+    numeric: "auto",
+  })
   if (Math.abs(days) >= 60) return rtf.format(Math.round(days / 30), "month")
   if (Math.abs(days) >= 14) return rtf.format(Math.round(days / 7), "week")
   return rtf.format(days, "day")

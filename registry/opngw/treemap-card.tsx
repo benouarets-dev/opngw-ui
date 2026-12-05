@@ -39,7 +39,7 @@ export const TREEMAP_CARD_LABELS: TreemapCardLabels = {
 }
 
 const percentFormat = (locale: string) =>
-  new Intl.NumberFormat(locale, {
+  new Intl.NumberFormat(locale ?? "en-US", {
     style: "percent",
     maximumFractionDigits: 1,
   })
@@ -149,7 +149,8 @@ export function TreemapCard({
 }) {
   const labels = { ...TREEMAP_CARD_LABELS, ...custom }
   const formatValue =
-    formatValueProp ?? ((value: number) => value.toLocaleString(locale))
+    formatValueProp ??
+    ((value: number) => value.toLocaleString(locale ?? "en-US"))
   const percent = percentFormat(locale)
   const total = data.reduce((s, d) => s + d.value, 0)
   const max = Math.max(1, ...data.map((d) => d.value))

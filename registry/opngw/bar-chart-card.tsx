@@ -91,8 +91,8 @@ export function BarChartCard({
 }) {
   const labels = { ...BAR_CHART_CARD_LABELS, ...custom }
   const formatValue =
-    formatProp ?? ((value: number) => value.toLocaleString(locale))
-  const compact = new Intl.NumberFormat(locale, {
+    formatProp ?? ((value: number) => value.toLocaleString(locale ?? "en-US"))
+  const compact = new Intl.NumberFormat(locale ?? "en-US", {
     notation: "compact",
     maximumFractionDigits: 1,
   })

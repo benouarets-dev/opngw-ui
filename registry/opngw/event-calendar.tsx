@@ -305,12 +305,12 @@ export function EventCalendar({
   }
 
   const weekStart = startOfWeek(date, firstDay)
-  const monthTitle = new Intl.DateTimeFormat(locale, {
+  const monthTitle = new Intl.DateTimeFormat(locale ?? "en-US", {
     month: "long",
     year: "numeric",
     timeZone: "UTC",
   })
-  const rangeTitle = new Intl.DateTimeFormat(locale, {
+  const rangeTitle = new Intl.DateTimeFormat(locale ?? "en-US", {
     month: "short",
     day: "numeric",
     year: "numeric",
@@ -327,14 +327,14 @@ export function EventCalendar({
     view === "month"
       ? monthTitle.format(parseIsoDate(date))
       : span(weekStart, addDays(weekStart, 6))
-  const time = new Intl.DateTimeFormat(locale, {
+  const time = new Intl.DateTimeFormat(locale ?? "en-US", {
     hour: "numeric",
     minute: "2-digit",
     timeZone: "UTC",
   })
   const formatTime = (total: number) =>
     plain(time.format(new Date(total * 60_000)))
-  const fullDate = new Intl.DateTimeFormat(locale, {
+  const fullDate = new Intl.DateTimeFormat(locale ?? "en-US", {
     dateStyle: "full",
     timeZone: "UTC",
   })
@@ -461,11 +461,11 @@ export function EventCalendar({
     </div>
   )
 
-  const weekdayFormat = new Intl.DateTimeFormat(locale, {
+  const weekdayFormat = new Intl.DateTimeFormat(locale ?? "en-US", {
     weekday: "short",
     timeZone: "UTC",
   })
-  const dayNumber = new Intl.DateTimeFormat(locale, {
+  const dayNumber = new Intl.DateTimeFormat(locale ?? "en-US", {
     day: "numeric",
     timeZone: "UTC",
   })
@@ -578,7 +578,7 @@ export function EventCalendar({
       weekStart
     )
     const allDayLanes = Math.max(1, ...allDay.map((s) => s.lane + 1))
-    const hourLabel = new Intl.DateTimeFormat(locale, {
+    const hourLabel = new Intl.DateTimeFormat(locale ?? "en-US", {
       hour: "numeric",
       timeZone: "UTC",
     })

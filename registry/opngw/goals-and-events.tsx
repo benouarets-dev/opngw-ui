@@ -110,12 +110,14 @@ export function GoalsAndEvents({
   const props = selected ? (properties[selected.key] ?? []) : []
   const [propName, setPropName] = React.useState<string | undefined>()
   const prop = props.find((p) => p.name === propName) ?? props[0]
-  const number = new Intl.NumberFormat(locale)
-  const percent = new Intl.NumberFormat(locale, {
+  const number = new Intl.NumberFormat(locale ?? "en-US")
+  const percent = new Intl.NumberFormat(locale ?? "en-US", {
     style: "percent",
     maximumFractionDigits: 1,
   })
-  const oneDecimal = new Intl.NumberFormat(locale, { maximumFractionDigits: 1 })
+  const oneDecimal = new Intl.NumberFormat(locale ?? "en-US", {
+    maximumFractionDigits: 1,
+  })
   const rate = (g: AnalyticsGoal) =>
     totalVisitors > 0 ? g.visitors / totalVisitors : 0
   const select = (key: string) => {
@@ -128,18 +130,18 @@ export function GoalsAndEvents({
     <div
       data-slot="goals-and-events"
       className={cn(
-        "grid gap-4 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]",
+        "grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]",
         className
       )}
     >
-      <Card className="gap-2 px-4 py-4">
+      <Card className="min-w-0 gap-2 px-4 py-4">
         <h3 className="text-sm font-medium">{labels.goals}</h3>
         {goals.length === 0 ? (
           <p className="py-8 text-center text-sm text-muted-foreground">
             {labels.empty}
           </p>
         ) : (
-          <div className="overflow-x-auto">
+          <div className="relative max-w-full min-w-0 overflow-x-auto">
             <table className="w-full min-w-[32rem] border-separate border-spacing-y-0.5 text-sm">
               <caption className="sr-only">{labels.goals}</caption>
               <thead>

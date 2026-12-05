@@ -216,8 +216,8 @@ export function IpReputationCard({
   className?: string
 }) {
   const labels = { ...IP_REPUTATION_LABELS, ...custom }
-  const number = new Intl.NumberFormat(locale)
-  const percent = new Intl.NumberFormat(locale, {
+  const number = new Intl.NumberFormat(locale ?? "en-US")
+  const percent = new Intl.NumberFormat(locale ?? "en-US", {
     style: "percent",
     maximumFractionDigits: 0,
   })

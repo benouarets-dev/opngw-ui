@@ -585,7 +585,7 @@ export function BlocklistManager({
 }) {
   const labels = { ...BLOCKLIST_MANAGER_LABELS, ...custom }
   const current = useNow(now, initialNow, 30_000)
-  const number = new Intl.NumberFormat(locale)
+  const number = new Intl.NumberFormat(locale ?? "en-US")
   const [listId, setListId] = React.useState(customLists[0]?.id)
   const [allowId, setAllowId] = React.useState(allowlists[0]?.id)
   const [importing, setImporting] = React.useState(false)

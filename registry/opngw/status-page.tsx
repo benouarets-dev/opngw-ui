@@ -291,7 +291,7 @@ export function StatusIncidents({
   className?: string
 }) {
   const labels = { ...STATUS_PAGE_LABELS, ...custom }
-  const time = new Intl.DateTimeFormat(locale, {
+  const time = new Intl.DateTimeFormat(locale ?? "en-US", {
     dateStyle: "medium",
     timeStyle: "short",
     timeZone: "UTC",
@@ -427,7 +427,7 @@ export function StatusPage({
   const state = overallStatus(components)
   const banner = BANNER[state]
   const BannerIcon = banner.icon
-  const time = new Intl.DateTimeFormat(locale, {
+  const time = new Intl.DateTimeFormat(locale ?? "en-US", {
     dateStyle: "medium",
     timeStyle: "short",
     timeZone: "UTC",

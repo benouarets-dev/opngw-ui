@@ -377,7 +377,9 @@ export function JobBoard({
           <span className="text-xs text-muted-foreground tabular-nums">
             {fill(
               labels.countOne &&
-                new Intl.PluralRules(locale).select(visible.length) === "one"
+                new Intl.PluralRules(locale ?? "en-US").select(
+                  visible.length
+                ) === "one"
                 ? labels.countOne
                 : labels.count,
               { n: visible.length }

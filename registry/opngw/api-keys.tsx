@@ -196,8 +196,10 @@ export function ApiKeys({
     scopes[0] ? [scopes[0].value] : []
   )
   const [expiry, setExpiry] = React.useState(expiries[0]?.value ?? "")
-  const relative = new Intl.RelativeTimeFormat(locale, { numeric: "auto" })
-  const date = new Intl.DateTimeFormat(locale, {
+  const relative = new Intl.RelativeTimeFormat(locale ?? "en-US", {
+    numeric: "auto",
+  })
+  const date = new Intl.DateTimeFormat(locale ?? "en-US", {
     dateStyle: "medium",
     timeZone: "UTC",
   })

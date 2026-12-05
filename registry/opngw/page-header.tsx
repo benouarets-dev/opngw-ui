@@ -156,7 +156,7 @@ export function PageHeader({
           </div>
         </div>
         {right && (
-          <div className="flex flex-wrap items-center gap-2 md:shrink-0">
+          <div className="flex min-w-0 flex-wrap items-center gap-2 md:max-w-[60%] md:justify-end">
             {right}
           </div>
         )}

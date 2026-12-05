@@ -369,8 +369,10 @@ export function CommentThread({
 }) {
   const labels = { ...COMMENT_THREAD_LABELS, ...custom }
   const [replyTo, setReplyTo] = React.useState<string | null>(null)
-  const relative = new Intl.RelativeTimeFormat(locale, { numeric: "auto" })
-  const full = new Intl.DateTimeFormat(locale, {
+  const relative = new Intl.RelativeTimeFormat(locale ?? "en-US", {
+    numeric: "auto",
+  })
+  const full = new Intl.DateTimeFormat(locale ?? "en-US", {
     dateStyle: "medium",
     timeStyle: "short",
     timeZone: "UTC",

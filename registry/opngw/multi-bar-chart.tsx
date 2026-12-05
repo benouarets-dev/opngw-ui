@@ -416,7 +416,7 @@ export function DivergingBarChart({
   const format =
     formatValue ??
     ((v: number) =>
-      new Intl.NumberFormat(locale, {
+      new Intl.NumberFormat(locale ?? "en-US", {
         maximumFractionDigits: 1,
         signDisplay: "exceptZero",
       }).format(v))

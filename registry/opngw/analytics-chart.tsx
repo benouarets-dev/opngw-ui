@@ -217,8 +217,8 @@ export function AnalyticsChart({
     setViewState(next)
     onViewChange?.(next)
   }
-  const number = new Intl.NumberFormat(locale)
-  const percent = new Intl.NumberFormat(locale, {
+  const number = new Intl.NumberFormat(locale ?? "en-US")
+  const percent = new Intl.NumberFormat(locale ?? "en-US", {
     style: "percent",
     maximumFractionDigits: 1,
     signDisplay: "exceptZero",
@@ -426,7 +426,7 @@ export function AnalyticsChart({
                 axisLine={false}
                 width={44}
                 tickFormatter={(v: number) =>
-                  new Intl.NumberFormat(locale, {
+                  new Intl.NumberFormat(locale ?? "en-US", {
                     notation: "compact",
                   }).format(v)
                 }

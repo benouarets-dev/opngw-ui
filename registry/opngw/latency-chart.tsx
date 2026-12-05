@@ -144,7 +144,8 @@ export function LatencyChart({
   const labels = { ...LATENCY_CHART_LABELS, ...custom }
   const formatValue =
     formatProp ??
-    ((value: number) => `${Math.round(value).toLocaleString(locale)} ms`)
+    ((value: number) =>
+      `${Math.round(value).toLocaleString(locale ?? "en-US")} ms`)
   const config = Object.fromEntries(
     KEYS.map((k) => [k, { label: labels[k], color: colors[k] }])
   ) satisfies ChartConfig

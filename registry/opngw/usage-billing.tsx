@@ -143,7 +143,7 @@ export function UsageBilling({
   }
   const [open, setOpen] = React.useState(false)
   const plan = plans.find((p) => p.id === currentPlan)
-  const date = new Intl.DateTimeFormat(locale, {
+  const date = new Intl.DateTimeFormat(locale ?? "en-US", {
     dateStyle: "medium",
     timeZone: "UTC",
   })

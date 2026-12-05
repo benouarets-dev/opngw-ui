@@ -39,7 +39,7 @@ function formatBytes(bytes: number, locale?: string) {
     v /= 1000
     u++
   }
-  return new Intl.NumberFormat(locale, {
+  return new Intl.NumberFormat(locale ?? "en-US", {
     style: "unit",
     unit: units[u],
     unitDisplay: "short",

@@ -484,7 +484,9 @@ export function TeamMembers({
   const labels = { ...TEAM_INVITE_LABELS, ...custom }
   const [open, setOpen] = React.useState(false)
   const [query, setQuery] = React.useState("")
-  const relative = new Intl.RelativeTimeFormat(locale, { numeric: "auto" })
+  const relative = new Intl.RelativeTimeFormat(locale ?? "en-US", {
+    numeric: "auto",
+  })
   const ago = (iso: string) => {
     const h = (Date.parse(iso) - now) / 3_600_000
     if (Math.abs(h) < 1) return relative.format(Math.round(h * 60), "minute")

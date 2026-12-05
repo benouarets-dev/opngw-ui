@@ -104,9 +104,9 @@ export function ScatterChartCard({
 }) {
   const labels = { ...SCATTER_CHART_CARD_LABELS, ...custom }
   const formatX =
-    formatXProp ?? ((value: number) => value.toLocaleString(locale))
+    formatXProp ?? ((value: number) => value.toLocaleString(locale ?? "en-US"))
   const formatY =
-    formatYProp ?? ((value: number) => value.toLocaleString(locale))
+    formatYProp ?? ((value: number) => value.toLocaleString(locale ?? "en-US"))
   const config = Object.fromEntries(
     series.map((s, i) => [
       s.key,
