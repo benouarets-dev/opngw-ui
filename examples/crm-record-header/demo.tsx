@@ -27,7 +27,7 @@ export default function CrmRecordHeaderDemo() {
   const [starred, setStarred] = React.useState(false)
   const [log, setLog] = React.useState("")
   return (
-    <div className="grid w-full gap-3">
+    <div className="grid w-full grid-cols-[minmax(0,1fr)] gap-3">
       <CrmRecordHeader
         type="person"
         name={fullName(c)}

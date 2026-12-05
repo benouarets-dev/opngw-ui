@@ -48,6 +48,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
+import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select"
 import { Textarea } from "@/components/ui/textarea"
 import { cn } from "@/lib/utils"
 
@@ -65,6 +66,8 @@ export interface DealMove {
 export interface DealPipelineLabels {
   label: string
   pipeline: string
+  /** The stage picker that scrolls the board on narrow widths. */
+  goToStage: string
   /** `{count}` deals. */
   count: string
   /** The singular of `count` (`{count}` deal), picked by the locale's plural rules. */
@@ -113,6 +116,7 @@ export interface DealPipelineLabels {
 export const DEAL_PIPELINE_LABELS: DealPipelineLabels = {
   label: "Deal pipeline",
   pipeline: "Pipeline",
+  goToStage: "Go to stage",
   count: "{count} deals",
   countOne: "{count} deal",
   total: "Total",
@@ -229,6 +233,7 @@ export function DealPipeline({
   const [over, setOver] = React.useState<string | null>(null)
   const [pending, setPending] = React.useState<Pending | null>(null)
   const [announcement, setAnnouncement] = React.useState("")
+  const boardRef = React.useRef<HTMLDivElement>(null)
 
   const inPipeline = deals.filter((d) => d.pipelineId === pipeline.id)
   const columns = pipeline.stages.filter((s) => showClosed || s.kind === "open")
@@ -337,7 +342,10 @@ export function DealPipeline({
       data-slot="deal-pipeline"
       // min-w-0: as a grid or flex child the board would otherwise widen the pipeline tabs to
       // its full width instead of scrolling inside the region below.
-      className={cn("flex min-h-0 min-w-0 flex-col gap-3", className)}
+      className={cn(
+        "@container flex min-h-0 min-w-0 flex-col gap-3",
+        className
+      )}
     >
       {pipelines.length > 1 && (
         <UnderlineTabs value={pipeline.id} onValueChange={choosePipeline}>
@@ -360,12 +368,39 @@ export function DealPipeline({
           </UnderlineTabsList>
         </UnderlineTabs>
       )}
+      {/* On narrow widths a stage picker jumps the board to a column. */}
+      <NativeSelect
+        size="sm"
+        aria-label={labels.goToStage}
+        defaultValue={columns[0]?.id}
+        onChange={(e) => {
+          const id = e.currentTarget.value
+          boardRef.current
+            ?.querySelector<HTMLElement>(`[data-stage-id="${CSS.escape(id)}"]`)
+            ?.scrollIntoView({
+              behavior: "smooth",
+              block: "nearest",
+              inline: "start",
+            })
+        }}
+        className="w-full @2xl:hidden"
+      >
+        {columns.map((stage) => (
+          <NativeSelectOption key={stage.id} value={stage.id}>
+            {`${stage.name} (${inPipeline.filter((d) => d.stageId === stage.id).length})`}
+          </NativeSelectOption>
+        ))}
+      </NativeSelect>
       <div
+        ref={boardRef}
         role="region"
         aria-label={labels.label}
         // relative: keeps the absolutely positioned sr-only totals inside the scroller, so they
         // cannot widen the page.
-        className="relative flex min-h-0 [scrollbar-width:thin] flex-col gap-4 overflow-x-auto pb-2"
+        className={cn(
+          "relative flex min-h-0 snap-x snap-mandatory [scrollbar-width:thin] flex-col gap-4 overflow-x-auto pb-2 @2xl:snap-none",
+          swimlanes === "owner" && "scroll-ps-39"
+        )}
       >
         {/* Stage headers with totals. */}
         <div className="flex gap-3">
@@ -386,7 +421,8 @@ export function DealPipeline({
             return (
               <header
                 key={stage.id}
-                className="group/stage flex w-72 shrink-0 flex-col gap-0.5 rounded-lg bg-muted/50 px-3 py-2"
+                data-stage-id={stage.id}
+                className="group/stage flex w-[min(18rem,85cqw)] shrink-0 snap-start flex-col gap-0.5 rounded-lg bg-muted/50 px-3 py-2"
                 data-kind={stage.kind}
               >
                 <div className="flex items-center gap-2">
@@ -498,7 +534,7 @@ export function DealPipeline({
                   }}
                   onDrop={(e) => drop(e, stage.id)}
                   className={cn(
-                    "flex w-72 shrink-0 flex-col rounded-lg bg-muted/30 p-1.5 transition-colors",
+                    "flex w-[min(18rem,85cqw)] shrink-0 flex-col rounded-lg bg-muted/30 p-1.5 transition-colors",
                     over === target && "bg-primary/10 ring-2 ring-primary/40"
                   )}
                 >

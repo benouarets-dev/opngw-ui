@@ -551,7 +551,8 @@ export function ProductVariantsEditor({
             <table className="w-full min-w-[64rem] text-sm">
               <thead className="text-left text-xs text-muted-foreground">
                 <tr className="border-b">
-                  <th className="w-10 px-4 py-2">
+                  {/* The checkbox and variant columns stay put while the fields scroll. */}
+                  <th className="sticky left-0 z-10 w-12 bg-card px-4 py-2">
                     <Checkbox
                       aria-label={labels.selectAll}
                       checked={allSelected}
@@ -564,7 +565,9 @@ export function ProductVariantsEditor({
                       }
                     />
                   </th>
-                  <th className="px-2 py-2 font-medium">{labels.variant}</th>
+                  <th className="sticky left-12 z-10 bg-card px-2 py-2 font-medium shadow-[inset_-1px_0_0_var(--color-border)]">
+                    {labels.variant}
+                  </th>
                   <th className="px-2 py-2 font-medium">{labels.sku}</th>
                   <th className="px-2 py-2 font-medium">{labels.price}</th>
                   <th className="px-2 py-2 font-medium">{labels.compareAt}</th>
@@ -594,7 +597,7 @@ export function ProductVariantsEditor({
                         !variant.enabled && "text-muted-foreground"
                       )}
                     >
-                      <td className="px-4 py-2">
+                      <td className="sticky left-0 z-10 w-12 bg-card px-4 py-2 in-data-[state=selected]:bg-muted">
                         <Checkbox
                           aria-label={labels.selectVariant.replace(
                             "{variant}",
@@ -609,7 +612,7 @@ export function ProductVariantsEditor({
                           }}
                         />
                       </td>
-                      <td className="px-2 py-2">
+                      <td className="sticky left-12 z-10 bg-card px-2 py-2 shadow-[inset_-1px_0_0_var(--color-border)] in-data-[state=selected]:bg-muted">
                         <div className="flex items-center gap-2">
                           <VariantImagePicker
                             images={images}

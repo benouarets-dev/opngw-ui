@@ -4,6 +4,7 @@ import {
   ChevronLeftIcon,
   ChevronRightIcon,
   MapPinIcon,
+  PanelLeftIcon,
   PlusIcon,
   RepeatIcon,
   VideoIcon,
@@ -26,6 +27,13 @@ import {
 } from "@/components/opngw/groupware-shared"
 import { Button } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"
+import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select"
+import {
+  Sheet,
+  SheetContent,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet"
 import { cn } from "@/lib/utils"
 
 export type CalendarPlannerView = "day" | "week" | "month" | "agenda" | "year"
@@ -776,75 +784,103 @@ export function CalendarPlanner({
     ).map((o) => dateKey(o.start))
   )
 
+  // The sidebar (new event, mini month, calendars): a column from lg, a sheet below.
+  const sidebarBody = (
+    <>
+      {onCreate ? (
+        <Button
+          onClick={() => {
+            const start = new Date(startOfDay(date).getTime() + 9 * 3_600_000)
+            onCreate({
+              start,
+              end: new Date(start.getTime() + 3_600_000),
+              allDay: false,
+            })
+          }}
+          className="justify-start"
+        >
+          <PlusIcon /> {labels.newEvent}
+        </Button>
+      ) : null}
+      <MiniMonth
+        month={miniMonth ?? date}
+        onMonthChange={setMiniMonth}
+        selected={date}
+        onSelect={setDate}
+        marked={markedMonth}
+        weekStartsOn={weekStartsOn}
+        now={now}
+        locale={locale}
+        labels={labels}
+      />
+      <section className="flex flex-col gap-1">
+        <h3 className="px-1 text-xs font-medium text-muted-foreground">
+          {labels.calendars}
+        </h3>
+        <ul className="flex flex-col">
+          {calendars.map((c, i) => (
+            <li key={c.id}>
+              <label className="flex items-center gap-2.5 rounded-md px-1 py-1.5 text-sm hover:bg-muted">
+                <Checkbox
+                  checked={c.visible !== false}
+                  onCheckedChange={(v) => onCalendarToggle?.(c.id, !!v)}
+                  style={{
+                    backgroundColor:
+                      c.visible !== false ? itemColor(c, i) : undefined,
+                    borderColor: itemColor(c, i),
+                  }}
+                />
+                <span className="min-w-0 flex-1 truncate">{c.name}</span>
+                {c.owner ? (
+                  <span className="truncate text-xs text-muted-foreground">
+                    {c.owner}
+                  </span>
+                ) : null}
+              </label>
+            </li>
+          ))}
+        </ul>
+      </section>
+      {sidebarExtra}
+    </>
+  )
+
   return (
     <div
-      className={cn("flex min-h-0", className)}
+      className={cn("@container/planner flex min-h-0", className)}
       aria-label={labels.calendar}
       role="region"
     >
       {showSidebar ? (
         <aside className="hidden w-60 shrink-0 flex-col gap-5 overflow-y-auto border-r p-3 lg:flex">
-          {onCreate ? (
-            <Button
-              onClick={() => {
-                const start = new Date(
-                  startOfDay(date).getTime() + 9 * 3_600_000
-                )
-                onCreate({
-                  start,
-                  end: new Date(start.getTime() + 3_600_000),
-                  allDay: false,
-                })
-              }}
-              className="justify-start"
-            >
-              <PlusIcon /> {labels.newEvent}
-            </Button>
-          ) : null}
-          <MiniMonth
-            month={miniMonth ?? date}
-            onMonthChange={setMiniMonth}
-            selected={date}
-            onSelect={setDate}
-            marked={markedMonth}
-            weekStartsOn={weekStartsOn}
-            now={now}
-            locale={locale}
-            labels={labels}
-          />
-          <section className="flex flex-col gap-1">
-            <h3 className="px-1 text-xs font-medium text-muted-foreground">
-              {labels.calendars}
-            </h3>
-            <ul className="flex flex-col">
-              {calendars.map((c, i) => (
-                <li key={c.id}>
-                  <label className="flex items-center gap-2.5 rounded-md px-1 py-1.5 text-sm hover:bg-muted">
-                    <Checkbox
-                      checked={c.visible !== false}
-                      onCheckedChange={(v) => onCalendarToggle?.(c.id, !!v)}
-                      style={{
-                        backgroundColor:
-                          c.visible !== false ? itemColor(c, i) : undefined,
-                        borderColor: itemColor(c, i),
-                      }}
-                    />
-                    <span className="min-w-0 flex-1 truncate">{c.name}</span>
-                    {c.owner ? (
-                      <span className="truncate text-xs text-muted-foreground">
-                        {c.owner}
-                      </span>
-                    ) : null}
-                  </label>
-                </li>
-              ))}
-            </ul>
-          </section>
-          {sidebarExtra}
+          {sidebarBody}
         </aside>
       ) : null}
       <div className="flex min-w-0 flex-1 flex-col">
         <div className="flex flex-wrap items-center gap-2 border-b px-3 py-2">
+          {showSidebar ? (
+            <Sheet>
+              <SheetTrigger
+                render={
+                  <Button
+                    variant="ghost"
+                    size="icon-sm"
+                    aria-label={labels.calendars}
+                    className="lg:hidden"
+                  />
+                }
+              >
+                <PanelLeftIcon />
+              </SheetTrigger>
+              <SheetContent
+                side="left"
+                className="w-72 gap-5 overflow-y-auto p-3 pt-12"
+              >
+                <SheetTitle className="sr-only">{labels.calendars}</SheetTitle>
+                {sidebarBody}
+              </SheetContent>
+            </Sheet>
+          ) : null}
           <Button
             variant="outline"
             size="sm"
@@ -870,14 +906,30 @@ export function CalendarPlanner({
           </Button>
           <h2
             aria-live="polite"
-            className="min-w-40 flex-1 truncate font-semibold"
+            className="min-w-0 flex-1 truncate font-semibold @lg/planner:min-w-40"
           >
             {title}
           </h2>
+          {/* Narrow: the views as a select, so the toolbar stays one row. */}
+          <NativeSelect
+            size="sm"
+            aria-label={labels.calendar}
+            value={view}
+            onChange={(e) =>
+              setView(e.currentTarget.value as CalendarPlannerView)
+            }
+            className="w-auto @2xl/planner:hidden"
+          >
+            {(Object.keys(labels.views) as CalendarPlannerView[]).map((v) => (
+              <NativeSelectOption key={v} value={v}>
+                {labels.views[v]}
+              </NativeSelectOption>
+            ))}
+          </NativeSelect>
           <div
             role="group"
             aria-label={labels.calendar}
-            className="flex rounded-lg border p-0.5"
+            className="hidden rounded-lg border p-0.5 @2xl/planner:flex"
           >
             {(Object.keys(labels.views) as CalendarPlannerView[]).map((v) => (
               <button

@@ -422,7 +422,9 @@ export function AlertDetail({
               <Table className="font-mono text-xs">
                 <TableHeader className="sticky top-0 bg-background">
                   <TableRow>
-                    <TableHead>{labels.eventTime}</TableHead>
+                    <TableHead className="sticky left-0 z-10 bg-background">
+                      {labels.eventTime}
+                    </TableHead>
                     {metaKeys.map((k) => (
                       <TableHead key={k}>{k}</TableHead>
                     ))}
@@ -431,7 +433,7 @@ export function AlertDetail({
                 <TableBody>
                   {events.map((e, i) => (
                     <TableRow key={i}>
-                      <TableCell className="tabular-nums">
+                      <TableCell className="sticky left-0 bg-background tabular-nums">
                         {time.format(e.at)}
                       </TableCell>
                       {metaKeys.map((k) => (

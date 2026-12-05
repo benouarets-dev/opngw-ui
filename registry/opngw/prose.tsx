@@ -3,7 +3,7 @@ import { cn } from "@/lib/utils"
 // The typography of a docs article, scoped to the wrapper (no global CSS): headings, paragraphs,
 // links, lists, inline code, quotes, images and tables of rendered Markdown or MDX.
 const PROSE = cn(
-  "flex min-w-0 flex-col gap-6 text-foreground/90",
+  "flex min-w-0 flex-col gap-6 wrap-break-word text-foreground/90",
   "[&_:is(h2,h3,h4)]:scroll-mt-20 [&_:is(h2,h3,h4)]:tracking-tight [&_:is(h2,h3,h4)]:text-foreground",
   "[&>h2]:mt-6 [&>h2]:text-xl [&>h2]:font-semibold [&>h2:first-child]:mt-0",
   "[&>h3]:mt-2 [&>h3]:text-base [&>h3]:font-semibold",
@@ -14,6 +14,7 @@ const PROSE = cn(
   "[&_ol:not([data-slot])]:ml-6 [&_ol:not([data-slot])]:list-decimal [&_ol:not([data-slot])]:space-y-1.5 [&_ol:not([data-slot])]:leading-7",
   "[&_li>:is(ul,ol)]:mt-1.5",
   "[&_:not(pre)>code]:rounded-md [&_:not(pre)>code]:bg-muted [&_:not(pre)>code]:px-1.5 [&_:not(pre)>code]:py-0.5 [&_:not(pre)>code]:font-mono [&_:not(pre)>code]:text-[0.85em] [&_:not(pre)>code]:break-words",
+  "[&_pre]:max-w-full [&_pre]:overflow-x-auto",
   "[&_strong]:font-semibold [&_strong]:text-foreground",
   "[&>blockquote]:border-l-2 [&>blockquote]:pl-4 [&>blockquote]:text-muted-foreground",
   "[&>hr]:border-border",
@@ -55,7 +56,7 @@ export function ProseTable({
   return (
     <div
       data-slot="prose-table"
-      className={cn("overflow-x-auto rounded-xl border", className)}
+      className={cn("relative overflow-x-auto rounded-xl border", className)}
     >
       <table>{children}</table>
     </div>

@@ -239,7 +239,7 @@ export function SigningRecipients({
     <section
       data-slot="signing-recipients"
       aria-labelledby={`${uid}-title`}
-      className={cn("flex flex-col gap-4", className)}
+      className={cn("@container/recipients flex flex-col gap-4", className)}
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h3 id={`${uid}-title`} className="text-sm font-semibold">
@@ -290,7 +290,7 @@ export function SigningRecipients({
                 dragging === recipient.id && "shadow-lg ring-2 ring-primary/40"
               )}
             >
-              <div className="flex flex-wrap items-start gap-2 p-2 sm:flex-nowrap">
+              <div className="flex flex-wrap items-start gap-2 p-2 @xl/recipients:flex-nowrap">
                 <div className="flex items-center gap-1 pt-1">
                   <button
                     type="button"
@@ -327,7 +327,7 @@ export function SigningRecipients({
                     </span>
                   )}
                 </div>
-                <div className="grid min-w-0 flex-1 gap-2 sm:grid-cols-[1fr_1.2fr_11rem]">
+                <div className="grid min-w-0 flex-1 gap-2 @xl/recipients:grid-cols-[1fr_1.2fr_11rem]">
                   <Input
                     aria-label={labels.name}
                     placeholder={labels.name}
@@ -416,7 +416,7 @@ export function SigningRecipients({
               {expanded && (
                 <div
                   id={`${uid}-${recipient.id}-more`}
-                  className="grid gap-3 border-t px-3 py-3 sm:grid-cols-2"
+                  className="grid gap-3 border-t px-3 py-3 @xl/recipients:grid-cols-2"
                 >
                   <div className="flex flex-col gap-1.5">
                     <Label htmlFor={`${uid}-${recipient.id}-code`}>

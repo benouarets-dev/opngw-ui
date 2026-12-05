@@ -155,7 +155,7 @@ export function EnvEditor({
   return (
     <div
       data-slot="env-editor"
-      className={cn("flex flex-col gap-3", className)}
+      className={cn("@container/env flex flex-col gap-3", className)}
     >
       {rows.length === 0 ? (
         <p className="rounded-lg border border-dashed px-3 py-6 text-center text-sm text-muted-foreground">
@@ -165,7 +165,7 @@ export function EnvEditor({
         <div className="flex flex-col gap-2">
           <div
             aria-hidden
-            className="hidden grid-cols-[minmax(0,2fr)_minmax(0,3fr)_auto] gap-2 px-1 text-xs font-medium text-muted-foreground sm:grid"
+            className="hidden grid-cols-[minmax(0,2fr)_minmax(0,3fr)_auto] gap-2 px-1 text-xs font-medium text-muted-foreground @lg/env:grid"
           >
             <span>{labels.key}</span>
             <span>{labels.value}</span>
@@ -183,9 +183,9 @@ export function EnvEditor({
             return (
               <div
                 key={row.id}
-                className="grid grid-cols-[minmax(0,1fr)_auto] gap-2 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)_auto]"
+                className="grid grid-cols-[minmax(0,1fr)_auto] gap-2 @lg/env:grid-cols-[minmax(0,2fr)_minmax(0,3fr)_auto]"
               >
-                <div className="col-span-2 flex flex-col gap-1 sm:col-span-1">
+                <div className="col-span-2 flex flex-col gap-1 @lg/env:col-span-1">
                   <Input
                     ref={(element) => {
                       if (element && focusRow.current === row.id) {

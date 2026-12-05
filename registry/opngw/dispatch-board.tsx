@@ -125,6 +125,10 @@ export interface DispatchBoardLabels {
   /** `{title}`, `{resource}`, `{from}`, `{to}` */
   assigned: string
   conflictWarning: string
+  /** The day picker of the list on narrow widths. */
+  days: string
+  /** A resource without assignments on the picked day (list on narrow widths). */
+  nothingPlanned: string
   priority: Record<JobPriority, string>
   trades: Record<string, string>
 }
@@ -164,6 +168,8 @@ export const DISPATCH_BOARD_LABELS: DispatchBoardLabels = {
   moved: "{title} moved to {resource}, {from} to {to}",
   assigned: "{title} planned for {resource}, {from} to {to}",
   conflictWarning: "Conflict",
+  days: "Days",
+  nothingPlanned: "Nothing planned",
   priority: JOB_PRIORITY_LABELS,
   trades: TRADE_LABELS,
 }
@@ -340,6 +346,7 @@ export function DispatchBoard({
   const [draggingJob, setDraggingJob] = React.useState<Job | null>(null)
   const [dialogJob, setDialogJob] = React.useState<Job | null>(null)
   const [announcement, setAnnouncement] = React.useState("")
+  const [listDayState, setListDay] = React.useState<string | null>(null)
   const hintId = React.useId()
 
   const days = dispatchDays(start, zoom, weekends)
@@ -355,6 +362,13 @@ export function DispatchBoard({
     (c) => c.kind === "absence" || c.assignmentId < c.withId
   )
   const openJobs = unplanned.filter((j) => !planned.includes(j.id))
+  // The day the list shows on narrow widths: the picked one, else today, else the first.
+  const listDay =
+    listDayState && days.includes(listDayState)
+      ? listDayState
+      : days.includes(today)
+        ? today
+        : days[0]!
 
   /* geometry ----------------------------------------------------------------------------------- */
 
@@ -581,7 +595,7 @@ export function DispatchBoard({
   return (
     <section
       aria-label={labels.label}
-      className={cn("flex min-h-0 flex-col gap-3", className)}
+      className={cn("@container flex min-h-0 flex-col gap-3", className)}
     >
       <div className="flex flex-wrap items-center gap-2">
         <div className="flex items-center gap-1">
@@ -636,8 +650,164 @@ export function DispatchBoard({
         </div>
       </div>
 
-      <div className="flex min-h-0 flex-1 flex-col gap-3 lg:flex-row">
-        <div className="min-h-0 min-w-0 flex-1 overflow-auto rounded-xl border bg-card">
+      {/* Below @5xl the panes stack and scroll together; from @5xl they sit side by side. */}
+      <div className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto *:shrink-0 @5xl:flex-row @5xl:overflow-visible @5xl:*:shrink">
+        {/* Narrow widths: one day at a time, the people and vans as a list. */}
+        <div className="flex min-w-0 flex-col gap-2 @xl:hidden">
+          {days.length > 1 && (
+            <div
+              role="group"
+              aria-label={labels.days}
+              className="flex [scrollbar-width:none] gap-1 overflow-x-auto"
+            >
+              {days.map((d) => (
+                <Button
+                  key={d}
+                  variant={d === listDay ? "default" : "outline"}
+                  aria-pressed={d === listDay}
+                  className="h-11 min-w-12 shrink-0 flex-col gap-0 px-2 text-xs leading-tight"
+                  onClick={() => setListDay(d)}
+                >
+                  <span className="font-normal opacity-80">
+                    {formatDay(d, locale, { weekday: "short" })}
+                  </span>
+                  <span className="font-medium tabular-nums">
+                    {formatDay(d, locale, { day: "numeric" })}
+                  </span>
+                </Button>
+              ))}
+            </div>
+          )}
+          {groups.map(([title, list]) =>
+            list.length ? (
+              <section
+                key={title}
+                aria-label={title}
+                className="overflow-hidden rounded-xl border bg-card"
+              >
+                <h3 className="border-b bg-muted/60 px-3 py-1 text-[11px] font-medium tracking-wide text-muted-foreground uppercase">
+                  {title}
+                </h3>
+                <ul className="divide-y">
+                  {list.map((resource) => {
+                    const absence = absences.find(
+                      (ab) =>
+                        ab.resourceId === resource.id &&
+                        ab.start <= listDay &&
+                        ab.end >= listDay
+                    )
+                    const items = assignments
+                      .filter(
+                        (a) =>
+                          a.resourceId === resource.id &&
+                          a.start.slice(0, 10) <= listDay &&
+                          a.end.slice(0, 10) >= listDay
+                      )
+                      .sort((a, b) => a.start.localeCompare(b.start))
+                    return (
+                      <li key={resource.id} className="flex gap-3 px-3 py-2.5">
+                        {resource.kind === "vehicle" ? (
+                          <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-muted">
+                            <TruckIcon
+                              className="size-4 text-muted-foreground"
+                              aria-hidden
+                            />
+                          </span>
+                        ) : (
+                          <UserAvatar
+                            name={resource.name}
+                            email={resource.email ?? resource.id}
+                            className="size-8"
+                          />
+                        )}
+                        <div className="flex min-w-0 flex-1 flex-col gap-1.5">
+                          <div className="flex items-baseline gap-2">
+                            <span className="truncate text-sm font-medium">
+                              {resource.name}
+                            </span>
+                            {resource.role && (
+                              <span className="truncate text-xs text-muted-foreground">
+                                {resource.role}
+                              </span>
+                            )}
+                            {absence && (
+                              <span
+                                className={cn(
+                                  "ml-auto shrink-0 rounded-full bg-muted px-2 py-0.5 text-[11px] font-medium",
+                                  ABSENCE_TONES[absence.kind]
+                                )}
+                              >
+                                {labels.absence[absence.kind]}
+                              </span>
+                            )}
+                          </div>
+                          {items.length ? (
+                            <ul className="flex flex-col gap-1">
+                              {items.map((a) => {
+                                const job = a.jobId
+                                  ? jobById.get(a.jobId)
+                                  : undefined
+                                const trade = a.trade ?? job?.trade
+                                const color = trade
+                                  ? tradeColor(trade)
+                                  : "var(--muted-foreground)"
+                                const bad = conflicted.has(a.id)
+                                const sameDay =
+                                  a.start.slice(0, 10) === a.end.slice(0, 10)
+                                return (
+                                  <li key={a.id}>
+                                    <button
+                                      type="button"
+                                      disabled={!onAssignmentOpen}
+                                      onClick={() => onAssignmentOpen?.(a)}
+                                      className={cn(
+                                        "flex min-h-11 w-full items-center gap-2 rounded-md border px-2 py-1 text-left text-sm disabled:cursor-default",
+                                        a.kind === "appointment" &&
+                                          "border-dashed",
+                                        bad
+                                          ? "border-destructive ring-2 ring-destructive/40"
+                                          : "border-transparent"
+                                      )}
+                                      style={{
+                                        background: `color-mix(in oklch, ${color} 18%, var(--card))`,
+                                      }}
+                                    >
+                                      {bad && (
+                                        <AlertTriangleIcon
+                                          className="size-3.5 shrink-0 text-destructive"
+                                          aria-label={labels.conflictWarning}
+                                        />
+                                      )}
+                                      <span className="min-w-0 flex-1 truncate font-medium">
+                                        {a.title}
+                                      </span>
+                                      <span className="shrink-0 text-xs text-muted-foreground tabular-nums">
+                                        {sameDay
+                                          ? `${formatTime(a.start)}–${formatTime(a.end)}`
+                                          : `${formatDay(a.start, locale, { day: "numeric", month: "short" })} – ${formatDay(a.end, locale, { day: "numeric", month: "short" })}`}
+                                      </span>
+                                    </button>
+                                  </li>
+                                )
+                              })}
+                            </ul>
+                          ) : (
+                            !absence && (
+                              <p className="text-xs text-muted-foreground">
+                                {labels.nothingPlanned}
+                              </p>
+                            )
+                          )}
+                        </div>
+                      </li>
+                    )
+                  })}
+                </ul>
+              </section>
+            ) : null
+          )}
+        </div>
+        <div className="hidden max-h-[32rem] min-h-0 min-w-0 flex-1 overflow-auto rounded-xl border bg-card @xl:block @5xl:max-h-none">
           <div className="relative" style={{ width: width + 224 }}>
             {/* header */}
             <div className="sticky top-0 z-20 flex border-b bg-card">
@@ -1038,7 +1208,7 @@ export function DispatchBoard({
         </div>
 
         <aside
-          className="flex max-h-80 w-full shrink-0 flex-col rounded-xl border bg-card lg:max-h-none lg:w-72"
+          className="flex max-h-80 w-full shrink-0 flex-col rounded-xl border bg-card @5xl:max-h-none @5xl:w-72"
           aria-label={labels.unplanned}
         >
           <div className="border-b px-3 py-2">

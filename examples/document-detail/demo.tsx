@@ -9,7 +9,7 @@ import { done, versions } from "@/examples/use-cases"
 
 export default function DocumentDetailDemo() {
   return (
-    <div className="grid w-full gap-6 md:grid-cols-[1fr_18rem]">
+    <div className="grid w-full grid-cols-[minmax(0,1fr)] gap-6 md:grid-cols-[minmax(0,1fr)_18rem]">
       <DocumentPreview
         preview={{
           kind: "text",

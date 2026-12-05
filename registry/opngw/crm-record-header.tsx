@@ -234,7 +234,10 @@ export function CrmRecordHeader({
           onClick={a.run}
         >
           <a.icon />
-          {actionsStyle === "buttons" && !compact && a.label}
+          {/* Below @md the labels hide (still read out), so the row stays on one line. */}
+          {actionsStyle === "buttons" && !compact && (
+            <span className="sr-only @md:not-sr-only">{a.label}</span>
+          )}
         </Button>
       ))}
       {actions.length > 0 && (
@@ -302,7 +305,7 @@ export function CrmRecordHeader({
   return (
     <header
       data-slot="crm-record-header"
-      className={cn("flex flex-col gap-4", className)}
+      className={cn("@container flex flex-col gap-4", className)}
     >
       {back}
       <div className="flex flex-wrap items-start gap-4">

@@ -381,7 +381,10 @@ export function EnvelopeList({
     <section
       aria-label={labels.list}
       data-slot="envelope-list"
-      className={cn("flex min-w-0 flex-col gap-3", className)}
+      className={cn(
+        "@container/envelopes flex min-w-0 flex-col gap-3",
+        className
+      )}
     >
       <div className="flex flex-col gap-2">
         <div className="relative flex-1">
@@ -442,7 +445,7 @@ export function EnvelopeList({
                   aria-current={selected === envelope.id || undefined}
                   onClick={() => onSelect?.(envelope)}
                   className={cn(
-                    "grid w-full gap-x-4 gap-y-1 px-3 py-2.5 text-left outline-none hover:bg-muted/50 focus-visible:bg-muted sm:grid-cols-[1fr_auto_8.5rem]",
+                    "grid w-full gap-x-4 gap-y-1 px-3 py-2.5 text-left outline-none hover:bg-muted/50 focus-visible:bg-muted @lg/envelopes:grid-cols-[1fr_auto_8.5rem]",
                     selected === envelope.id && "bg-muted"
                   )}
                 >
@@ -456,7 +459,7 @@ export function EnvelopeList({
                         .join(", ")}
                     </span>
                   </span>
-                  <span className="flex items-center gap-2 sm:flex-col sm:items-end sm:justify-center">
+                  <span className="flex items-center gap-2 @lg/envelopes:flex-col @lg/envelopes:items-end @lg/envelopes:justify-center">
                     <EnvelopeStatusBadge
                       status={envelope.status}
                       labels={labels}
@@ -469,7 +472,7 @@ export function EnvelopeList({
                       </span>
                     )}
                   </span>
-                  <span className="text-xs text-muted-foreground sm:self-center sm:text-right">
+                  <span className="text-xs text-muted-foreground @lg/envelopes:self-center @lg/envelopes:text-right">
                     <span className="sr-only">{labels.updated}: </span>
                     <time dateTime={updated}>{formatTime(updated)}</time>
                   </span>
@@ -664,7 +667,10 @@ export function EnvelopeDetail({
     <article
       data-slot="envelope-detail"
       aria-labelledby={`${uid}-title`}
-      className={cn("flex min-w-0 flex-col gap-6", className)}
+      className={cn(
+        "@container/envelope flex min-w-0 flex-col gap-6",
+        className
+      )}
     >
       <header className="flex flex-col gap-3">
         <div className="flex flex-wrap items-start justify-between gap-3">
@@ -738,7 +744,7 @@ export function EnvelopeDetail({
         )}
       </header>
 
-      <div className="grid gap-6 lg:grid-cols-[1fr_18rem]">
+      <div className="grid gap-6 @3xl/envelope:grid-cols-[1fr_18rem]">
         <section
           aria-labelledby={`${uid}-routing`}
           className="flex min-w-0 flex-col gap-3"

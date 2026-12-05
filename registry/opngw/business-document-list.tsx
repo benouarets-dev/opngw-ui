@@ -265,7 +265,7 @@ export function BusinessDocumentList({
     <UnderlineTabs
       value={tab}
       onValueChange={changeTab}
-      className={cn("flex min-w-0 flex-col gap-3", className)}
+      className={cn("@container flex min-w-0 flex-col gap-3", className)}
     >
       <UnderlineTabsList aria-label={labels.caption}>
         {tabs.map((t) => (
@@ -386,11 +386,12 @@ export function BusinessDocumentList({
         value={tab}
         className="relative flex-none overflow-x-auto rounded-lg border"
       >
-        <table className="w-full min-w-[56rem] text-sm [&_td]:whitespace-nowrap">
+        {/* Below @2xl each row is a card: number and total, customer and status, dates. */}
+        <table className="w-full text-sm @max-2xl:block @2xl:min-w-[56rem] [&_td]:whitespace-nowrap">
           <caption className="sr-only">
             {labels.caption}: {labels.tabs[tab]}
           </caption>
-          <thead className="bg-muted/50 text-xs text-muted-foreground">
+          <thead className="bg-muted/50 text-xs text-muted-foreground @max-2xl:hidden">
             <tr className="border-b">
               <th scope="col" className="w-10 px-3 py-2">
                 {onBulkAction && (
@@ -434,12 +435,12 @@ export function BusinessDocumentList({
               </th>
             </tr>
           </thead>
-          <tbody>
+          <tbody className="@max-2xl:block">
             {shown.length === 0 && (
-              <tr>
+              <tr className="@max-2xl:block">
                 <td
                   colSpan={9}
-                  className="px-3 py-10 text-center text-muted-foreground"
+                  className="px-3 py-10 text-center text-muted-foreground @max-2xl:block"
                 >
                   {labels.empty}
                 </td>
@@ -450,10 +451,11 @@ export function BusinessDocumentList({
                 key={doc.number}
                 className={cn(
                   "border-b last:border-b-0 hover:bg-muted/30",
+                  "@max-2xl:grid @max-2xl:grid-cols-[auto_minmax(0,1fr)_auto] @max-2xl:gap-x-3 @max-2xl:gap-y-1 @max-2xl:px-3 @max-2xl:py-2.5 @max-2xl:*:block @max-2xl:*:p-0",
                   selected.has(doc.number) && "bg-muted/40"
                 )}
               >
-                <td className="px-3 py-2">
+                <td className="px-3 py-2 @max-2xl:row-span-2">
                   {onBulkAction && (
                     <Checkbox
                       aria-label={labels.select.replace("{number}", doc.number)}
@@ -464,7 +466,7 @@ export function BusinessDocumentList({
                 </td>
                 <th
                   scope="row"
-                  className="px-3 py-2 text-left font-medium whitespace-nowrap tabular-nums"
+                  className="px-3 py-2 text-left font-medium whitespace-nowrap tabular-nums @max-2xl:col-start-2 @max-2xl:row-start-1"
                 >
                   {onOpen ? (
                     <button
@@ -478,32 +480,36 @@ export function BusinessDocumentList({
                     doc.number
                   )}
                 </th>
-                <td className="max-w-56 truncate px-3 py-2">
+                <td className="max-w-56 truncate px-3 py-2 @max-2xl:col-start-2 @max-2xl:row-start-2 @max-2xl:max-w-none">
                   {doc.recipient.name}
                 </td>
-                <td className="px-3 py-2 tabular-nums">
+                <td
+                  data-label={labels.date}
+                  className="px-3 py-2 tabular-nums @max-2xl:col-start-2 @max-2xl:row-start-3 @max-2xl:text-xs @max-2xl:before:block @max-2xl:before:text-[11px] @max-2xl:before:text-muted-foreground @max-2xl:before:content-[attr(data-label)]"
+                >
                   {formatDate(doc.date, locale)}
                 </td>
                 <td
+                  data-label={labels.due}
                   className={cn(
-                    "px-3 py-2 tabular-nums",
+                    "px-3 py-2 tabular-nums @max-2xl:col-start-3 @max-2xl:row-start-3 @max-2xl:text-right @max-2xl:text-xs @max-2xl:before:block @max-2xl:before:text-[11px] @max-2xl:before:text-muted-foreground @max-2xl:before:content-[attr(data-label)]",
                     state.status === "overdue" && "font-medium text-destructive"
                   )}
                 >
                   {formatDate(doc.dueDate, locale)}
                 </td>
-                <td className="px-3 py-2 text-right tabular-nums">
+                <td className="px-3 py-2 text-right tabular-nums @max-2xl:hidden!">
                   {money(amounts.totals.net)}
                 </td>
-                <td className="px-3 py-2 text-right font-medium tabular-nums">
+                <td className="px-3 py-2 text-right font-medium tabular-nums @max-2xl:col-start-3 @max-2xl:row-start-1">
                   {money(amounts.totals.gross)}
                 </td>
-                <td className="px-3 py-2">
+                <td className="px-3 py-2 @max-2xl:col-start-3 @max-2xl:row-start-2 @max-2xl:justify-self-end">
                   <StatusBadge tone={TONES[state.status]}>
                     {labels.statuses[state.status]}
                   </StatusBadge>
                 </td>
-                <td className="px-3 py-2">
+                <td className="px-3 py-2 @max-2xl:col-span-2 @max-2xl:col-start-2 @max-2xl:row-start-4 @max-2xl:pt-1!">
                   <div
                     role="progressbar"
                     aria-valuemin={0}
@@ -530,13 +536,13 @@ export function BusinessDocumentList({
             ))}
           </tbody>
           {visible.length > 0 && (
-            <tfoot className="border-t bg-muted/30 font-medium">
-              <tr>
-                <td />
+            <tfoot className="border-t bg-muted/30 font-medium @max-2xl:block">
+              <tr className="@max-2xl:grid @max-2xl:grid-cols-[minmax(0,1fr)_auto] @max-2xl:gap-x-3 @max-2xl:px-3 @max-2xl:py-2 @max-2xl:*:block @max-2xl:*:p-0">
+                <td className="@max-2xl:hidden!" />
                 <th scope="row" colSpan={4} className="px-3 py-2 text-left">
                   {labels.sum.replace("{count}", String(visible.length))}
                 </th>
-                <td className="px-3 py-2 text-right tabular-nums">
+                <td className="px-3 py-2 text-right tabular-nums @max-2xl:hidden!">
                   {money(sum((r) => r.amounts.totals.net))}
                 </td>
                 <td className="px-3 py-2 text-right tabular-nums">
@@ -544,7 +550,7 @@ export function BusinessDocumentList({
                 </td>
                 <td
                   colSpan={2}
-                  className="px-3 py-2 text-xs text-muted-foreground tabular-nums"
+                  className="px-3 py-2 text-xs text-muted-foreground tabular-nums @max-2xl:col-span-2"
                 >
                   {labels.paidOf
                     .replace("{paid}", money(sum((r) => r.state.paid)))

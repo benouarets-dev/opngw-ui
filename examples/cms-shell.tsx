@@ -82,7 +82,7 @@ export function CmsShell({
 }) {
   return (
     <div className="flex min-h-svh flex-col bg-background md:flex-row">
-      <aside className="flex shrink-0 flex-col gap-4 border-b bg-sidebar p-3 text-sidebar-foreground md:w-56 md:border-r md:border-b-0">
+      <aside className="flex min-w-0 shrink-0 flex-col gap-3 border-b bg-sidebar p-3 text-sidebar-foreground md:w-56 md:gap-4 md:border-r md:border-b-0">
         <div className="flex items-center gap-2 px-2 pt-1">
           <span className="flex size-7 items-center justify-center rounded-md bg-primary text-sm font-bold text-primary-foreground">
             N
@@ -90,8 +90,11 @@ export function CmsShell({
           <span className="font-semibold">Northwind CMS</span>
         </div>
         {collections ? (
-          <nav aria-label="Collections" className="flex flex-col gap-0.5">
-            <p className="px-2 text-xs font-medium text-muted-foreground">
+          <nav
+            aria-label="Collections"
+            className="flex [scrollbar-width:none] gap-0.5 overflow-x-auto md:flex-col md:overflow-visible"
+          >
+            <p className="hidden px-2 text-xs font-medium text-muted-foreground md:block">
               Collections
             </p>
             {collections.map((c) => (
@@ -100,7 +103,7 @@ export function CmsShell({
                 type="button"
                 aria-current={c.id === activeCollection ? "page" : undefined}
                 onClick={() => onCollection?.(c.id)}
-                className="flex items-center gap-2 rounded-md px-2 py-1.5 text-left text-sm outline-none hover:bg-sidebar-accent focus-visible:ring-2 focus-visible:ring-ring aria-[current=page]:bg-sidebar-accent aria-[current=page]:font-medium"
+                className="flex shrink-0 items-center gap-2 rounded-md px-2 py-1.5 text-left text-sm outline-none hover:bg-sidebar-accent focus-visible:ring-2 focus-visible:ring-ring aria-[current=page]:bg-sidebar-accent aria-[current=page]:font-medium"
               >
                 <span className="flex-1 truncate">{c.label}</span>
                 {c.count !== undefined ? (
@@ -112,14 +115,18 @@ export function CmsShell({
             ))}
           </nav>
         ) : null}
-        <nav aria-label="Admin" className="flex flex-wrap gap-0.5 md:flex-col">
+        {/* Phones: one scrolling row instead of a wrapped block of links. */}
+        <nav
+          aria-label="Admin"
+          className="flex [scrollbar-width:none] gap-0.5 overflow-x-auto md:flex-col md:overflow-visible"
+        >
           {CMS_AREAS.map((a) => (
             <a
               key={a.id}
               href={a.href}
               aria-current={a.id === active ? "page" : undefined}
               className={cn(
-                "flex items-center gap-2 rounded-md px-2 py-1.5 text-sm text-muted-foreground outline-none hover:bg-sidebar-accent hover:text-sidebar-foreground focus-visible:ring-2 focus-visible:ring-ring",
+                "flex shrink-0 items-center gap-2 rounded-md px-2 py-1.5 text-sm text-muted-foreground outline-none hover:bg-sidebar-accent hover:text-sidebar-foreground focus-visible:ring-2 focus-visible:ring-ring",
                 "aria-[current=page]:bg-sidebar-accent aria-[current=page]:font-medium aria-[current=page]:text-sidebar-foreground"
               )}
             >

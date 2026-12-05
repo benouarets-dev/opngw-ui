@@ -54,6 +54,8 @@ export interface AlertListLabels {
   next: string
   severities: Record<SecuritySeverity, string>
   statuses: Record<AlertStatus, string>
+  /** The accessible name of the card list that replaces the table on narrow widths. */
+  label: string
 }
 
 export const ALERT_LIST_LABELS: AlertListLabels = {
@@ -70,6 +72,7 @@ export const ALERT_LIST_LABELS: AlertListLabels = {
   time: "Time",
   empty: "No alerts",
   noMatch: "No alerts match the filters",
+  label: "Alerts",
   open: "Open alert {scenario} from {source}",
   range: "{from}–{to} of {total}",
   previous: "Previous page",
@@ -94,7 +97,8 @@ const matches = (a: SecurityAlert, q: string) =>
  * Alerts like the CrowdSec console's alert list: severity, scenario (`crowdsecurity/http-probing`),
  * source address or range with its flag, AS name and number, event count, the machine that raised
  * it, time and status. Search and status/severity filters run in the browser over `alerts`;
- * selecting a row calls `onSelect`. Paged by `pageSize`.
+ * selecting a row calls `onSelect`. Paged by `pageSize`. Below 42rem of its own width (a container
+ * query) the rows turn into cards.
  */
 export function AlertList({
   alerts,
@@ -142,7 +146,7 @@ export function AlertList({
   return (
     <div
       data-slot="alert-list"
-      className={cn("flex flex-col gap-3", className)}
+      className={cn("@container/alerts flex flex-col gap-3", className)}
     >
       <div className="flex flex-wrap items-center gap-2">
         <div className="relative min-w-48 flex-1">
@@ -195,7 +199,82 @@ export function AlertList({
           ))}
         </NativeSelect>
       </div>
-      <div className="overflow-x-auto rounded-lg border">
+      <ul
+        aria-label={labels.label}
+        className="flex flex-col divide-y rounded-lg border @2xl/alerts:hidden"
+      >
+        {shown.length === 0 && (
+          <li className="flex h-24 items-center justify-center px-4 text-center text-sm text-muted-foreground">
+            {alerts.length ? labels.noMatch : labels.empty}
+          </li>
+        )}
+        {shown.map((a) => {
+          const source = a.source.ip ?? a.source.range ?? ""
+          return (
+            <li
+              key={a.id}
+              data-state={a.id === selectedId ? "selected" : undefined}
+              className={cn(
+                "flex min-w-0 flex-col gap-1.5 p-3 data-[state=selected]:bg-muted",
+                onSelect && "cursor-pointer"
+              )}
+              onClick={() => onSelect?.(a)}
+            >
+              <div className="flex items-center gap-2">
+                <SeverityBadge
+                  severity={a.severity}
+                  labels={labels.severities}
+                />
+                <AlertStatusBadge status={a.status} labels={labels.statuses} />
+                <time
+                  dateTime={new Date(a.createdAt).toISOString()}
+                  title={formatDateTime(a.createdAt, locale)}
+                  className="ml-auto shrink-0 text-xs whitespace-nowrap text-muted-foreground"
+                >
+                  {formatAgo(a.createdAt, current, locale)}
+                </time>
+              </div>
+              {onSelect ? (
+                <button
+                  type="button"
+                  title={a.scenario}
+                  className="block min-h-8 max-w-full truncate rounded-sm text-left font-mono text-xs outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring"
+                  aria-label={fillLabel(labels.open, {
+                    scenario: a.scenario,
+                    source,
+                  })}
+                  onClick={(e) => {
+                    e.stopPropagation()
+                    onSelect(a)
+                  }}
+                >
+                  {a.scenario}
+                </button>
+              ) : (
+                <span
+                  title={a.scenario}
+                  className="block truncate font-mono text-xs"
+                >
+                  {a.scenario}
+                </span>
+              )}
+              <div className="flex min-w-0 items-center justify-between gap-2 text-sm">
+                <span className="min-w-0 truncate">
+                  <SourceAddress
+                    value={source}
+                    country={a.source.country}
+                    locale={locale}
+                  />
+                </span>
+                <span className="shrink-0 text-xs text-muted-foreground tabular-nums">
+                  {number.format(a.events)} {labels.events}
+                </span>
+              </div>
+            </li>
+          )
+        })}
+      </ul>
+      <div className="hidden overflow-x-auto rounded-lg border @2xl/alerts:block">
         <Table>
           <TableHeader>
             <TableRow>

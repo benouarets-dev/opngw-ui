@@ -481,7 +481,7 @@ export function MarkdownEditor({
     <div
       data-slot="markdown-editor"
       className={cn(
-        "flex flex-col overflow-hidden rounded-lg border border-input shadow-xs focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/50 dark:bg-input/30",
+        "@container/editor flex flex-col overflow-hidden rounded-lg border border-input shadow-xs focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/50 dark:bg-input/30",
         disabled && "opacity-50",
         className
       )}
@@ -500,7 +500,7 @@ export function MarkdownEditor({
               onClick={() => setView(v)}
               className={cn(
                 "rounded-sm px-2 py-0.5 text-xs font-medium text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring",
-                v === "split" && "hidden md:block",
+                v === "split" && "hidden @2xl/editor:block",
                 view === v && "bg-background text-foreground shadow-sm"
               )}
             >
@@ -546,7 +546,7 @@ export function MarkdownEditor({
       <div
         className={cn(
           "grid min-h-0",
-          view === "split" && "md:grid-cols-2 md:divide-x"
+          view === "split" && "@2xl/editor:grid-cols-2 @2xl/editor:divide-x"
         )}
       >
         <textarea
@@ -573,7 +573,7 @@ export function MarkdownEditor({
             role="region"
             className={cn(
               "flex min-w-0 flex-col gap-3 overflow-auto px-3 py-2 text-sm",
-              view === "split" && "border-t md:border-t-0"
+              view === "split" && "border-t @2xl/editor:border-t-0"
             )}
             style={{ minHeight: `${rows * 1.625 + 1}rem` }}
           >

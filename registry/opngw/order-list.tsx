@@ -27,6 +27,7 @@ import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
 import { Checkbox } from "@/components/ui/checkbox"
+import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select"
 import {
   InputGroup,
   InputGroupAddon,
@@ -388,14 +389,88 @@ export function OrderList({
     "open",
     "archived",
   ]
+  const viewCount = (v: OrderView) =>
+    orders.filter((o) => matchesView(o, v)).length
+  const toggle = (id: string, checked: boolean) => {
+    const next = new Set(selected)
+    if (checked) next.add(id)
+    else next.delete(id)
+    setSelected(next)
+  }
+  const numberLink = (order: Order) => {
+    const open = <span className="font-medium">{order.number}</span>
+    const href = hrefFor?.(order)
+    if (href)
+      return (
+        <LinkAs href={href} className="hover:underline">
+          {open}
+        </LinkAs>
+      )
+    if (onOpen)
+      return (
+        <button
+          type="button"
+          className="hover:underline"
+          onClick={() => onOpen(order)}
+        >
+          {open}
+        </button>
+      )
+    return open
+  }
+  const rowClick = (order: Order) =>
+    onOpen && !hrefFor?.(order)
+      ? (event: React.MouseEvent) => {
+          if (
+            (event.target as HTMLElement).closest(
+              "button,a,input,[role=checkbox]"
+            )
+          )
+            return
+          onOpen(order)
+        }
+      : undefined
+  const rowState = (order: Order) =>
+    order.id === selectedId
+      ? "open"
+      : selected.has(order.id)
+        ? "selected"
+        : undefined
 
   return (
-    <Card data-slot="order-list" className={cn("gap-0 py-0", className)}>
-      <div className="flex flex-col-reverse gap-2 px-2 pt-2 shadow-[inset_0_-1px_0_var(--color-border)] sm:flex-row sm:items-end sm:pt-0">
-        <UnderlineTabs value={view} onValueChange={setView} className="min-w-0">
+    <Card
+      data-slot="order-list"
+      className={cn("@container gap-0 py-0", className)}
+    >
+      <div className="flex gap-2 p-2 shadow-[inset_0_-1px_0_var(--color-border)] @xl:items-end @xl:py-0">
+        <NativeSelect
+          size="sm"
+          aria-label={labels.order}
+          value={view}
+          onChange={(event) => setView(event.currentTarget.value as OrderView)}
+          className="w-36 shrink-0 @xl:hidden"
+        >
+          {views.map((v) => {
+            const count = viewCount(v)
+            return (
+              <NativeSelectOption key={v} value={v}>
+                {`${labels.views[v]}${
+                  v !== "all" && v !== "archived" && count > 0
+                    ? ` (${formatNumber(count, locale)})`
+                    : ""
+                }`}
+              </NativeSelectOption>
+            )
+          })}
+        </NativeSelect>
+        <UnderlineTabs
+          value={view}
+          onValueChange={setView}
+          className="hidden min-w-0 @xl:flex"
+        >
           <UnderlineTabsList aria-label={labels.order}>
             {views.map((v) => {
-              const count = orders.filter((o) => matchesView(o, v)).length
+              const count = viewCount(v)
               return (
                 <UnderlineTabsTrigger key={v} value={v}>
                   {labels.views[v]}
@@ -409,7 +484,7 @@ export function OrderList({
             })}
           </UnderlineTabsList>
         </UnderlineTabs>
-        <InputGroup className="h-7 sm:my-1 sm:ml-auto sm:w-64">
+        <InputGroup className="h-7 min-w-0 flex-1 @xl:my-1 @xl:ml-auto @xl:w-64 @xl:flex-none">
           <InputGroupAddon>
             <SearchIcon />
           </InputGroupAddon>
@@ -456,7 +531,98 @@ export function OrderList({
           ))}
         </div>
       )}
-      <div className="relative overflow-x-auto">
+      <ul
+        aria-label={labels.order}
+        className="divide-y text-sm @xl:hidden"
+        data-slot="order-list-cards"
+      >
+        {rows.length === 0 && (
+          <li className="px-4 py-12 text-center text-muted-foreground">
+            {labels.empty}
+          </li>
+        )}
+        {onBulkAction && rows.length > 0 && (
+          <li className="flex items-center gap-3 px-3 py-2 text-xs text-muted-foreground">
+            <Checkbox
+              aria-label={labels.selectAll}
+              checked={allSelected}
+              onCheckedChange={(checked) =>
+                setSelected(
+                  checked ? new Set(rows.map((o) => o.id)) : new Set()
+                )
+              }
+            />
+            {selected.size > 0
+              ? labels.selected.replace("{count}", String(selected.size))
+              : labels.selectAll}
+          </li>
+        )}
+        {rows.map((order) => {
+          const totals = orderTotals(order)
+          const onClick = rowClick(order)
+          return (
+            <li
+              key={order.id}
+              data-state={rowState(order)}
+              onClick={onClick}
+              className={cn(
+                "flex gap-3 px-3 py-2.5 data-[state=open]:bg-muted data-[state=selected]:bg-muted/50",
+                onClick && "cursor-pointer"
+              )}
+            >
+              {onBulkAction && (
+                <Checkbox
+                  className="mt-0.5"
+                  aria-label={labels.selectOrder.replace(
+                    "{number}",
+                    order.number
+                  )}
+                  checked={selected.has(order.id)}
+                  onCheckedChange={(checked) => toggle(order.id, checked)}
+                />
+              )}
+              <div className="flex min-w-0 flex-1 flex-col gap-1">
+                <div className="flex items-baseline gap-2">
+                  <span className="whitespace-nowrap">{numberLink(order)}</span>
+                  <span className="min-w-0 truncate text-xs text-muted-foreground">
+                    {formatDateTime(order.createdAt, locale)}
+                  </span>
+                  <span className="ml-auto font-medium whitespace-nowrap tabular-nums">
+                    {formatMoney(totals.total, money)}
+                  </span>
+                </div>
+                <div className="flex items-baseline gap-2 text-muted-foreground">
+                  <span
+                    className="min-w-0 truncate"
+                    title={order.customer.name}
+                  >
+                    {order.customer.name}
+                  </span>
+                  <span className="ml-auto shrink-0 text-xs whitespace-nowrap">
+                    {pluralLabel(
+                      totals.items,
+                      labels.itemsCount,
+                      labels.itemsCountOne,
+                      locale
+                    ).replace("{count}", formatNumber(totals.items, locale))}
+                  </span>
+                </div>
+                <div className="flex flex-wrap gap-1">
+                  <PaymentBadge
+                    status={order.payment}
+                    labels={labels.payments}
+                  />
+                  <FulfillmentBadge
+                    status={fulfillmentStatus(order)}
+                    labels={labels.fulfillments}
+                  />
+                </div>
+              </div>
+            </li>
+          )
+        })}
+      </ul>
+      <div className="relative hidden overflow-x-auto @xl:block">
         <table className="w-full text-sm">
           <thead className="text-left text-xs text-muted-foreground">
             <tr className="border-b">
@@ -475,11 +641,13 @@ export function OrderList({
               )}
               <th className="px-3 py-2 font-medium">{labels.order}</th>
               {!compact && (
-                <th className="px-3 py-2 font-medium">{labels.date}</th>
+                <th className="hidden px-3 py-2 font-medium @2xl:table-cell">
+                  {labels.date}
+                </th>
               )}
               <th className="px-3 py-2 font-medium">{labels.customer}</th>
               {!compact && (
-                <th className="hidden px-3 py-2 font-medium lg:table-cell">
+                <th className="hidden px-3 py-2 font-medium @4xl:table-cell">
                   {labels.channel}
                 </th>
               )}
@@ -489,7 +657,7 @@ export function OrderList({
               <th className="px-3 py-2 font-medium">{labels.payment}</th>
               <th className="px-3 py-2 font-medium">{labels.fulfillment}</th>
               {!compact && (
-                <th className="hidden px-3 py-2 font-medium md:table-cell">
+                <th className="hidden px-3 py-2 font-medium @3xl:table-cell">
                   {labels.items}
                 </th>
               )}
@@ -571,14 +739,17 @@ export function OrderList({
                     ) : (
                       open
                     )}
-                    {compact && (
-                      <span className="block text-xs text-muted-foreground">
-                        {formatDateTime(order.createdAt, locale)}
-                      </span>
-                    )}
+                    <span
+                      className={cn(
+                        "block text-xs text-muted-foreground",
+                        !compact && "@2xl:hidden"
+                      )}
+                    >
+                      {formatDateTime(order.createdAt, locale)}
+                    </span>
                   </td>
                   {!compact && (
-                    <td className="px-3 py-2 whitespace-nowrap text-muted-foreground">
+                    <td className="hidden px-3 py-2 whitespace-nowrap text-muted-foreground @2xl:table-cell">
                       {formatDateTime(order.createdAt, locale)}
                     </td>
                   )}
@@ -586,7 +757,7 @@ export function OrderList({
                     {order.customer.name}
                   </td>
                   {!compact && (
-                    <td className="hidden px-3 py-2 text-muted-foreground lg:table-cell">
+                    <td className="hidden px-3 py-2 text-muted-foreground @4xl:table-cell">
                       {order.channel}
                     </td>
                   )}
@@ -606,7 +777,7 @@ export function OrderList({
                     />
                   </td>
                   {!compact && (
-                    <td className="hidden px-3 py-2 text-muted-foreground md:table-cell">
+                    <td className="hidden px-3 py-2 text-muted-foreground @3xl:table-cell">
                       <span className="whitespace-nowrap">
                         {pluralLabel(
                           totals.items,

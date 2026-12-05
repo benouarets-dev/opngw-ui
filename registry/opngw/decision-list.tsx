@@ -431,6 +431,8 @@ export interface DecisionListLabels {
   origins: Record<DecisionOrigin, string>
   countdown: DecisionCountdownLabels
   newDecision: Partial<NewDecisionLabels>
+  /** The accessible name of the card list that replaces the table on narrow widths. */
+  label: string
 }
 
 export const DECISION_LIST_LABELS: DecisionListLabels = {
@@ -459,12 +461,14 @@ export const DECISION_LIST_LABELS: DecisionListLabels = {
   origins: DECISION_ORIGIN_LABELS,
   countdown: DECISION_COUNTDOWN_LABELS,
   newDecision: {},
+  label: "Decisions",
 }
 
 /**
  * The rows of decisions without toolbar: remediation, scope and value (with the flag of a
  * country), origin, scenario and a live countdown. Shared by the decision list and the alert
- * detail; `selected`/`onSelectedChange` add checkboxes.
+ * detail; `selected`/`onSelectedChange` add checkboxes. Below 42rem of its own width (a container
+ * query) the rows turn into cards.
  */
 export function DecisionTable({
   decisions,
@@ -497,115 +501,207 @@ export function DecisionTable({
     else next.delete(id)
     onSelectedChange?.(next)
   }
+  const toggleAll = (on: boolean) => {
+    const next = new Set(selected)
+    for (const d of decisions)
+      if (on) next.add(d.id)
+      else next.delete(d.id)
+    onSelectedChange?.(next)
+  }
   return (
-    <div className="overflow-x-auto rounded-lg border">
-      <Table>
-        <TableHeader>
-          <TableRow>
+    <div data-slot="decision-table" className="@container/decisions">
+      <ul
+        aria-label={labels.label}
+        className="flex flex-col divide-y rounded-lg border @2xl/decisions:hidden"
+      >
+        {decisions.length === 0 && (
+          <li className="flex h-20 items-center justify-center px-4 text-center text-sm text-muted-foreground">
+            {empty ?? labels.empty}
+          </li>
+        )}
+        {selectable && decisions.length > 0 && (
+          <li className="flex items-center gap-3 px-3 py-2 text-xs text-muted-foreground">
+            <Checkbox
+              aria-label={labels.selectAll}
+              checked={all}
+              indeterminate={some && !all}
+              onCheckedChange={toggleAll}
+            />
+            <span aria-hidden>{labels.selectAll}</span>
+          </li>
+        )}
+        {decisions.map((d) => (
+          <li
+            key={d.id}
+            data-state={selected?.has(d.id) ? "selected" : undefined}
+            className="flex min-w-0 items-start gap-3 p-3 data-[state=selected]:bg-muted"
+          >
             {selectable && (
-              <TableHead className="w-8">
-                <Checkbox
-                  aria-label={labels.selectAll}
-                  checked={all}
-                  indeterminate={some && !all}
-                  onCheckedChange={(on) => {
-                    const next = new Set(selected)
-                    for (const d of decisions)
-                      if (on) next.add(d.id)
-                      else next.delete(d.id)
-                    onSelectedChange?.(next)
-                  }}
-                />
-              </TableHead>
+              <Checkbox
+                className="mt-1"
+                aria-label={fillLabel(labels.select, { value: d.value })}
+                checked={selected.has(d.id)}
+                onCheckedChange={(on) => toggle(d.id, !!on)}
+              />
             )}
-            <TableHead>{labels.type}</TableHead>
-            <TableHead>{labels.scope}</TableHead>
-            <TableHead>{labels.value}</TableHead>
-            <TableHead>{labels.origin}</TableHead>
-            <TableHead className="hidden md:table-cell">
-              {labels.scenario}
-            </TableHead>
-            <TableHead>{labels.expires}</TableHead>
-            {onDelete && (
-              <TableHead className="w-10">
-                <span className="sr-only">{labels.delete}</span>
-              </TableHead>
-            )}
-          </TableRow>
-        </TableHeader>
-        <TableBody>
-          {decisions.length === 0 && (
-            <TableRow>
-              <TableCell
-                colSpan={8}
-                className="h-20 text-center text-muted-foreground"
-              >
-                {empty ?? labels.empty}
-              </TableCell>
-            </TableRow>
-          )}
-          {decisions.map((d) => (
-            <TableRow
-              key={d.id}
-              data-state={selected?.has(d.id) ? "selected" : undefined}
-            >
-              {selectable && (
-                <TableCell>
-                  <Checkbox
-                    aria-label={fillLabel(labels.select, { value: d.value })}
-                    checked={selected.has(d.id)}
-                    onCheckedChange={(on) => toggle(d.id, !!on)}
-                  />
-                </TableCell>
-              )}
-              <TableCell>
+            <div className="flex min-w-0 flex-1 flex-col gap-1.5">
+              <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
                 <DecisionTypeBadge type={d.type} labels={labels.types} />
-              </TableCell>
-              <TableCell className="text-xs text-muted-foreground">
-                {labels.scopes[d.scope]}
-              </TableCell>
-              <TableCell>
+                <span className="text-xs text-muted-foreground">
+                  {labels.scopes[d.scope]}
+                </span>
+                <span className="ml-auto text-xs">
+                  <DecisionCountdown
+                    createdAt={d.createdAt}
+                    expiresAt={d.expiresAt}
+                    now={now}
+                    locale={locale}
+                    labels={labels.countdown}
+                  />
+                </span>
+              </div>
+              <div className="min-w-0 truncate">
                 <SourceAddress
                   value={d.value}
                   country={d.scope === "country" ? d.value : undefined}
                   locale={locale}
                 />
-              </TableCell>
-              <TableCell className="max-w-40">
+              </div>
+              <div className="flex min-w-0 items-center gap-2 text-xs text-muted-foreground">
                 <DecisionOriginLabel
                   origin={d.origin}
                   list={d.list}
                   labels={labels.origins}
                 />
-              </TableCell>
-              <TableCell className="hidden max-w-64 truncate font-mono text-xs md:table-cell">
-                {d.scenario}
-              </TableCell>
-              <TableCell>
-                <DecisionCountdown
-                  createdAt={d.createdAt}
-                  expiresAt={d.expiresAt}
-                  now={now}
-                  locale={locale}
-                  labels={labels.countdown}
-                />
-              </TableCell>
-              {onDelete && (
-                <TableCell>
-                  <Button
-                    variant="ghost"
-                    size="icon-sm"
-                    aria-label={fillLabel(labels.deleteOne, { value: d.value })}
-                    onClick={() => onDelete([d.id])}
+                {d.scenario && (
+                  <span
+                    title={d.scenario}
+                    className="min-w-0 truncate font-mono"
                   >
-                    <Trash2Icon />
-                  </Button>
-                </TableCell>
+                    {d.scenario}
+                  </span>
+                )}
+              </div>
+            </div>
+            {onDelete && (
+              <Button
+                variant="ghost"
+                size="icon-sm"
+                className="-mr-1"
+                aria-label={fillLabel(labels.deleteOne, { value: d.value })}
+                onClick={() => onDelete([d.id])}
+              >
+                <Trash2Icon />
+              </Button>
+            )}
+          </li>
+        ))}
+      </ul>
+      <div className="hidden overflow-x-auto rounded-lg border @2xl/decisions:block">
+        <Table>
+          <TableHeader>
+            <TableRow>
+              {selectable && (
+                <TableHead className="w-8">
+                  <Checkbox
+                    aria-label={labels.selectAll}
+                    checked={all}
+                    indeterminate={some && !all}
+                    onCheckedChange={toggleAll}
+                  />
+                </TableHead>
+              )}
+              <TableHead>{labels.type}</TableHead>
+              <TableHead>{labels.scope}</TableHead>
+              <TableHead>{labels.value}</TableHead>
+              <TableHead>{labels.origin}</TableHead>
+              <TableHead className="hidden md:table-cell">
+                {labels.scenario}
+              </TableHead>
+              <TableHead>{labels.expires}</TableHead>
+              {onDelete && (
+                <TableHead className="w-10">
+                  <span className="sr-only">{labels.delete}</span>
+                </TableHead>
               )}
             </TableRow>
-          ))}
-        </TableBody>
-      </Table>
+          </TableHeader>
+          <TableBody>
+            {decisions.length === 0 && (
+              <TableRow>
+                <TableCell
+                  colSpan={8}
+                  className="h-20 text-center text-muted-foreground"
+                >
+                  {empty ?? labels.empty}
+                </TableCell>
+              </TableRow>
+            )}
+            {decisions.map((d) => (
+              <TableRow
+                key={d.id}
+                data-state={selected?.has(d.id) ? "selected" : undefined}
+              >
+                {selectable && (
+                  <TableCell>
+                    <Checkbox
+                      aria-label={fillLabel(labels.select, { value: d.value })}
+                      checked={selected.has(d.id)}
+                      onCheckedChange={(on) => toggle(d.id, !!on)}
+                    />
+                  </TableCell>
+                )}
+                <TableCell>
+                  <DecisionTypeBadge type={d.type} labels={labels.types} />
+                </TableCell>
+                <TableCell className="text-xs text-muted-foreground">
+                  {labels.scopes[d.scope]}
+                </TableCell>
+                <TableCell>
+                  <SourceAddress
+                    value={d.value}
+                    country={d.scope === "country" ? d.value : undefined}
+                    locale={locale}
+                  />
+                </TableCell>
+                <TableCell className="max-w-40">
+                  <DecisionOriginLabel
+                    origin={d.origin}
+                    list={d.list}
+                    labels={labels.origins}
+                  />
+                </TableCell>
+                <TableCell className="hidden max-w-64 truncate font-mono text-xs md:table-cell">
+                  {d.scenario}
+                </TableCell>
+                <TableCell>
+                  <DecisionCountdown
+                    createdAt={d.createdAt}
+                    expiresAt={d.expiresAt}
+                    now={now}
+                    locale={locale}
+                    labels={labels.countdown}
+                  />
+                </TableCell>
+                {onDelete && (
+                  <TableCell>
+                    <Button
+                      variant="ghost"
+                      size="icon-sm"
+                      aria-label={fillLabel(labels.deleteOne, {
+                        value: d.value,
+                      })}
+                      onClick={() => onDelete([d.id])}
+                    >
+                      <Trash2Icon />
+                    </Button>
+                  </TableCell>
+                )}
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+      </div>
     </div>
   )
 }

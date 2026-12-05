@@ -592,7 +592,7 @@ export function PdfViewer({
       data-slot="pdf-viewer"
       onKeyDown={rootKeyDown}
       className={cn(
-        "flex flex-col overflow-hidden rounded-xl border bg-card",
+        "@container/pdf flex flex-col overflow-hidden rounded-xl border bg-card",
         fullscreen && "rounded-none border-0",
         className
       )}
@@ -841,7 +841,11 @@ export function PdfViewer({
             aria-label={labels.thumbnails}
             className={cn(
               "w-36 shrink-0 [scrollbar-width:thin] overflow-y-auto border-r bg-muted/30 p-3",
-              rail === undefined ? "hidden md:block" : rail ? "block" : "hidden"
+              rail === undefined
+                ? "hidden @2xl/pdf:block"
+                : rail
+                  ? "block"
+                  : "hidden"
             )}
           >
             <ol className="flex flex-col items-center gap-3">

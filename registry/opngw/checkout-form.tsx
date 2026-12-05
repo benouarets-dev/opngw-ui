@@ -151,7 +151,7 @@ export function CheckoutForm({
                 maxLength={200}
               />
             </Field>
-            <div className="grid gap-4 sm:grid-cols-[10rem_minmax(0,1fr)]">
+            <div className="grid gap-4 @sm:grid-cols-[10rem_minmax(0,1fr)]">
               <Field>
                 <FieldLabel htmlFor={`${id}-postal`}>
                   {labels.postalCode}

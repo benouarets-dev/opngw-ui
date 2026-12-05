@@ -4,6 +4,7 @@ import type { JSONContent } from "@tiptap/core"
 import {
   ChevronRightIcon,
   Clock3Icon,
+  MenuIcon,
   PlusIcon,
   SearchIcon,
   Share2Icon,
@@ -23,6 +24,12 @@ import {
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb"
 import { Button } from "@/components/ui/button"
+import {
+  Sheet,
+  SheetContent,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet"
 import {
   bullets,
   callout,
@@ -269,7 +276,7 @@ export default function NotesPageBlock() {
                   type="button"
                   aria-label={`Add a page inside ${note.title || "Untitled"}`}
                   onClick={() => add(note.id)}
-                  className="grid size-5 shrink-0 place-items-center rounded text-muted-foreground opacity-0 group-hover/item:opacity-100 hover:bg-foreground/10 focus-visible:opacity-100"
+                  className="grid size-5 shrink-0 place-items-center rounded text-muted-foreground group-hover/item:opacity-100 hover:bg-foreground/10 focus-visible:opacity-100 pointer-fine:opacity-0"
                 >
                   <PlusIcon className="size-3.5" />
                 </button>
@@ -282,50 +289,75 @@ export default function NotesPageBlock() {
     )
   }
 
+  const sidebar = (
+    <>
+      <div className="flex h-12 items-center gap-2 px-3">
+        <span className="grid size-6 place-items-center rounded-md bg-primary text-xs font-semibold text-primary-foreground">
+          A
+        </span>
+        <span className="truncate text-sm font-medium">Acme workspace</span>
+      </div>
+      <div className="px-2">
+        <button
+          type="button"
+          className="flex h-8 w-full items-center gap-2 rounded-md px-2 text-sm text-muted-foreground hover:bg-accent"
+        >
+          <SearchIcon className="size-4" />
+          Search
+        </button>
+        <button
+          type="button"
+          className="flex h-8 w-full items-center gap-2 rounded-md px-2 text-sm text-muted-foreground hover:bg-accent"
+        >
+          <Clock3Icon className="size-4" />
+          Recent
+        </button>
+      </div>
+      <p className="mt-4 px-4 pb-1 text-xs font-medium text-muted-foreground">
+        Pages
+      </p>
+      <nav aria-label="Pages" className="min-h-0 flex-1 overflow-y-auto px-2">
+        {tree(null, 0)}
+      </nav>
+      <div className="border-t p-2">
+        <button
+          type="button"
+          onClick={() => add(null)}
+          className="flex h-8 w-full items-center gap-2 rounded-md px-2 text-sm text-muted-foreground hover:bg-accent"
+        >
+          <PlusIcon className="size-4" />
+          New page
+        </button>
+      </div>
+    </>
+  )
+
   return (
     <div className="flex h-svh bg-background text-foreground">
       <aside className="hidden w-64 shrink-0 flex-col border-r bg-muted/30 md:flex">
-        <div className="flex h-12 items-center gap-2 px-3">
-          <span className="grid size-6 place-items-center rounded-md bg-primary text-xs font-semibold text-primary-foreground">
-            A
-          </span>
-          <span className="truncate text-sm font-medium">Acme workspace</span>
-        </div>
-        <div className="px-2">
-          <button
-            type="button"
-            className="flex h-8 w-full items-center gap-2 rounded-md px-2 text-sm text-muted-foreground hover:bg-accent"
-          >
-            <SearchIcon className="size-4" />
-            Search
-          </button>
-          <button
-            type="button"
-            className="flex h-8 w-full items-center gap-2 rounded-md px-2 text-sm text-muted-foreground hover:bg-accent"
-          >
-            <Clock3Icon className="size-4" />
-            Recent
-          </button>
-        </div>
-        <p className="mt-4 px-4 pb-1 text-xs font-medium text-muted-foreground">
-          Pages
-        </p>
-        <nav aria-label="Pages" className="min-h-0 flex-1 overflow-y-auto px-2">
-          {tree(null, 0)}
-        </nav>
-        <div className="border-t p-2">
-          <button
-            type="button"
-            onClick={() => add(null)}
-            className="flex h-8 w-full items-center gap-2 rounded-md px-2 text-sm text-muted-foreground hover:bg-accent"
-          >
-            <PlusIcon className="size-4" />
-            New page
-          </button>
-        </div>
+        {sidebar}
       </aside>
       <main className="flex min-w-0 flex-1 flex-col">
         <header className="flex h-12 shrink-0 items-center gap-3 px-4">
+          {/* Phones: the page tree opens as a sheet. */}
+          <Sheet>
+            <SheetTrigger
+              render={
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  aria-label="Pages"
+                  className="-ml-2 md:hidden"
+                />
+              }
+            >
+              <MenuIcon />
+            </SheetTrigger>
+            <SheetContent side="left" className="w-72 gap-0 bg-muted p-0 pt-10">
+              <SheetTitle className="sr-only">Pages</SheetTitle>
+              {sidebar}
+            </SheetContent>
+          </Sheet>
           <Breadcrumb className="min-w-0 flex-1">
             <BreadcrumbList className="flex-nowrap">
               {path.map((note, i) => (

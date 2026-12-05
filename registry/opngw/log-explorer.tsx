@@ -1,7 +1,14 @@
-import { RefreshCwIcon, SearchIcon } from "lucide-react"
+import { ListFilterIcon, RefreshCwIcon, SearchIcon } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
+import {
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet"
 import {
   Tooltip,
   TooltipContent,
@@ -13,7 +20,8 @@ import { cn } from "@/lib/utils"
  * A log page as an explorer (Supabase Logs style): the filter panel on the left, the toolbar,
  * the histogram and the table on the right. It is as high as the screen below a 3.5rem top bar,
  * so only the panel and the table scroll; inside a padded layout, cancel the padding with
- * `className` (e.g. `-mx-4 -my-8`).
+ * `className` (e.g. `-mx-4 -my-8`). On phones the panel moves into a bottom sheet behind a
+ * "Filters" button at the start of the toolbar (`activeFilters` adds the count to it).
  */
 export function LogExplorer({
   panel,
@@ -22,6 +30,7 @@ export function LogExplorer({
   children,
   footer,
   filtersLabel = "Filters",
+  activeFilters = 0,
   className,
 }: {
   /** The filter panel: time range, facets, text filters. */
@@ -32,8 +41,10 @@ export function LogExplorer({
   /** The table (`LogTable`). */
   children: React.ReactNode
   footer?: React.ReactNode
-  /** Accessible name of the filter panel. */
+  /** Accessible name of the filter panel and the text of its button on phones. */
   filtersLabel?: string
+  /** How many filters are set; shown on the phone button as "Filters (n)". */
+  activeFilters?: number
   className?: string
 }) {
   return (
@@ -46,12 +57,46 @@ export function LogExplorer({
     >
       <aside
         aria-label={filtersLabel}
-        className="flex max-h-[40svh] shrink-0 flex-col overflow-y-auto border-b md:max-h-none md:w-64 md:border-r md:border-b-0"
+        className="hidden w-64 shrink-0 flex-col overflow-y-auto border-r md:flex"
       >
         {panel}
       </aside>
       <div className="flex min-h-0 min-w-0 flex-1 flex-col">
         <div className="flex h-11 shrink-0 items-center gap-1 border-b pr-2 pl-3">
+          <Sheet>
+            <SheetTrigger
+              render={
+                <Button
+                  variant="outline"
+                  size="sm"
+                  className="mr-1 shrink-0 md:hidden"
+                />
+              }
+            >
+              <ListFilterIcon data-icon="inline-start" />
+              {filtersLabel}
+              {activeFilters > 0 && (
+                <span className="text-muted-foreground tabular-nums">
+                  ({activeFilters})
+                </span>
+              )}
+            </SheetTrigger>
+            <SheetContent
+              side="bottom"
+              className="max-h-[85svh] gap-0 rounded-t-xl p-0"
+            >
+              <SheetHeader className="border-b">
+                <SheetTitle>{filtersLabel}</SheetTitle>
+              </SheetHeader>
+              <div
+                aria-label={filtersLabel}
+                role="region"
+                className="flex min-h-0 flex-1 flex-col overflow-y-auto"
+              >
+                {panel}
+              </div>
+            </SheetContent>
+          </Sheet>
           {toolbar}
         </div>
         {histogram && (

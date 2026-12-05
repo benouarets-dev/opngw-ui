@@ -525,7 +525,7 @@ export function ContactsList({
                         checked={selectedSet.has(r.contact!.id)}
                         className={cn(
                           !selected.length &&
-                            "opacity-0 group-hover/contact:opacity-100"
+                            "group-hover/contact:opacity-100 pointer-fine:opacity-0"
                         )}
                       />
                     </span>

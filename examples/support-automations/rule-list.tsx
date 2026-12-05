@@ -13,13 +13,15 @@ export default function AutomationRuleListExample() {
   const [selected, setSelected] = React.useState(AUTOMATION_RULES[0].id)
   const rule = AUTOMATION_RULES.find((r) => r.id === selected)!
   return (
-    <div className="grid w-full gap-6 lg:grid-cols-[18rem_1fr]">
-      <AutomationRuleList
-        defaultRules={AUTOMATION_RULES}
-        selected={selected}
-        onSelect={setSelected}
-      />
-      <AutomationRuleBuilder key={rule.id} defaultValue={rule} />
+    <div className="@container w-full">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-6 @3xl:grid-cols-[18rem_minmax(0,1fr)]">
+        <AutomationRuleList
+          defaultRules={AUTOMATION_RULES}
+          selected={selected}
+          onSelect={setSelected}
+        />
+        <AutomationRuleBuilder key={rule.id} defaultValue={rule} />
+      </div>
     </div>
   )
 }

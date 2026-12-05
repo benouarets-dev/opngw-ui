@@ -444,7 +444,7 @@ export function DiscountBuilder({
     onChange: (ids: string[]) => void,
     legend: string
   ) => (
-    <fieldset className="grid gap-2 rounded-lg border p-3 sm:grid-cols-2">
+    <fieldset className="grid gap-2 rounded-lg border p-3 @lg:grid-cols-2">
       <legend className="sr-only">{legend}</legend>
       {list.map((t) => (
         <label key={t.id} className="flex items-center gap-2 text-sm">
@@ -492,7 +492,7 @@ export function DiscountBuilder({
         className
       )}
     >
-      <div className="flex min-w-0 flex-col gap-4">
+      <div className="@container flex min-w-0 flex-col gap-4">
         <Card>
           <CardHeader>
             <CardTitle>{labels.methodTitle}</CardTitle>
@@ -644,7 +644,7 @@ export function DiscountBuilder({
               </div>
             )}
             {d.type === "bxgy" && (
-              <FieldGroup className="grid gap-3 sm:grid-cols-3">
+              <FieldGroup className="grid gap-3 @xl:grid-cols-3">
                 {(
                   [
                     ["buyQuantity", labels.customerBuys, 1, 99],
@@ -846,7 +846,7 @@ export function DiscountBuilder({
           <CardHeader>
             <CardTitle>{labels.datesTitle}</CardTitle>
           </CardHeader>
-          <CardContent className="grid gap-3 sm:grid-cols-2">
+          <CardContent className="grid gap-3 @lg:grid-cols-2">
             <Field>
               <FieldLabel htmlFor={`${id}-start`}>{labels.startsAt}</FieldLabel>
               <Input
@@ -886,7 +886,7 @@ export function DiscountBuilder({
               <CardDescription>{labels.bulkDescription}</CardDescription>
             </CardHeader>
             <CardContent className="flex flex-col gap-3">
-              <div className="grid gap-3 sm:grid-cols-[1fr_8rem_8rem_auto] sm:items-end">
+              <div className="grid gap-3 @xl:grid-cols-[1fr_8rem_8rem_auto] @xl:items-end">
                 <Field>
                   <FieldLabel htmlFor={`${id}-prefix`}>
                     {labels.prefix}
@@ -984,7 +984,7 @@ export function DiscountBuilder({
                       <CopyIcon /> {labels.copyAll}
                     </Button>
                   </div>
-                  <ul className="grid max-h-40 grid-cols-2 gap-x-4 overflow-y-auto p-3 font-mono text-xs sm:grid-cols-3">
+                  <ul className="grid max-h-40 grid-cols-2 gap-x-4 overflow-y-auto p-3 font-mono text-xs @lg:grid-cols-3">
                     {codes.map((c) => (
                       <li key={c}>{c}</li>
                     ))}

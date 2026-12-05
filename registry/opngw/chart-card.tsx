@@ -1,6 +1,11 @@
 "use client"
 
-import { ChartColumnIcon, CircleAlertIcon, TableIcon } from "lucide-react"
+import {
+  ChartColumnIcon,
+  CircleAlertIcon,
+  MoveHorizontalIcon,
+  TableIcon,
+} from "lucide-react"
 import * as React from "react"
 
 import { Button } from "@/components/ui/button"
@@ -61,6 +66,8 @@ export interface ChartCardLabels {
   toggleSeries: string
   /** Announced while `loading`. */
   loading: string
+  /** Under a `ChartScroll` that is wider than its box. */
+  scrollHint: string
 }
 
 export const CHART_CARD_LABELS: ChartCardLabels = {
@@ -70,6 +77,7 @@ export const CHART_CARD_LABELS: ChartCardLabels = {
   legend: "Legend",
   toggleSeries: "Show or hide {series}",
   loading: "Loading chart",
+  scrollHint: "Scroll sideways to see more",
 }
 
 /**
@@ -203,6 +211,78 @@ export function ChartDataTable({
           ))}
         </TableBody>
       </Table>
+    </div>
+  )
+}
+
+/**
+ * A horizontal scroller for charts and tables that are wider than a phone: the content keeps its
+ * width (`minWidth`), the cut edge fades while there is more to the side, and a hint shows under
+ * it. Measured with a ResizeObserver in a ref callback, so nothing renders differently on the
+ * server.
+ */
+export function ChartScroll({
+  minWidth,
+  hint = CHART_CARD_LABELS.scrollHint,
+  className,
+  frameClassName,
+  contentClassName,
+  children,
+}: {
+  /** The width the content needs (px or any CSS length); without it the content sizes itself. */
+  minWidth?: number | string
+  /** The hint under the scroller; `null` hides it. */
+  hint?: React.ReactNode
+  className?: string
+  /** The frame around the scroller (a border, rounded corners). */
+  frameClassName?: string
+  contentClassName?: string
+  children: React.ReactNode
+}) {
+  const [state, setState] = React.useState({ overflow: false, end: true })
+  const ref = React.useCallback((el: HTMLDivElement | null) => {
+    if (!el) return
+    const measure = () => {
+      const overflow = el.scrollWidth > el.clientWidth + 1
+      const end = el.scrollLeft + el.clientWidth >= el.scrollWidth - 1
+      setState((s) =>
+        s.overflow === overflow && s.end === end ? s : { overflow, end }
+      )
+    }
+    measure()
+    const observer = new ResizeObserver(measure)
+    observer.observe(el)
+    if (el.firstElementChild) observer.observe(el.firstElementChild)
+    el.addEventListener("scroll", measure, { passive: true })
+    return () => {
+      observer.disconnect()
+      el.removeEventListener("scroll", measure)
+    }
+  }, [])
+  return (
+    <div
+      data-slot="chart-scroll"
+      className={cn("flex min-w-0 flex-col gap-1.5", className)}
+    >
+      <div className={cn("relative min-w-0 overflow-hidden", frameClassName)}>
+        <div ref={ref} className="overflow-x-auto overscroll-x-contain">
+          <div className={contentClassName} style={{ minWidth }}>
+            {children}
+          </div>
+        </div>
+        {state.overflow && !state.end && (
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-y-0 right-0 w-8 bg-linear-to-l from-background to-transparent"
+          />
+        )}
+      </div>
+      {state.overflow && hint !== null && (
+        <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
+          <MoveHorizontalIcon aria-hidden className="size-3.5" />
+          {hint}
+        </p>
+      )}
     </div>
   )
 }

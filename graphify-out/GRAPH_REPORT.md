@@ -1,89 +1,89 @@
 # Graph Report - opngw-ui  (2026-12-05)
 
 ## Corpus Check
-- 2175 files · ~1,579,347 words
+- 2182 files · ~1,589,751 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 15543 nodes · 33140 edges · 659 communities (615 shown, 44 thin omitted)
-- Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 295 edges (avg confidence: 0.85)
+- 15578 nodes · 33290 edges · 692 communities (642 shown, 50 thin omitted)
+- Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 296 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `bf6ddcf8`
+- Built from commit: `a961c2d5`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
 - security.tsx
 - utils.ts
-- signing.tsx
+- ticket-badges.tsx
 - ui/button.tsx
-- support.tsx
-- cms.tsx
+- field.tsx
+- signature-pad.tsx
 - formatMoney
 - storefront.tsx
 - commerce.tsx
-- crm.ts
+- crm-badges.tsx
 - mock.tsx
-- use-cases.ts
-- badge.tsx
-- order-detail.tsx
-- page-kit.tsx
+- decision-list.tsx
+- cmsId
+- ui/card.tsx
+- storefront-account.tsx
 - block-editor.tsx
-- content-type-builder.tsx
+- entry-editor.tsx
 - team-calendar.tsx
-- chart-card.tsx
-- projects.tsx
-- crm.tsx
+- fill
+- issue-detail.tsx
+- user-avatar.tsx
 - useTheme
-- mail-app.tsx
-- macros-manager.tsx
+- mail-shortcuts.tsx
+- opngw/site-header.tsx
 - crm-record-table.tsx
 - android/compose.tsx
 - index.ts
-- mail-thread.tsx
-- CURRENCY
-- dropdown-menu.tsx
+- mail-app.tsx
+- collection-page.tsx
+- attack-map.tsx
 - opngw/status-badge.tsx
-- dashboards-pro.tsx
+- alert-detail.tsx
 - ios.ts
-- sales-dashboard.tsx
-- trades.ts
-- sql-editor.tsx
+- order-detail.tsx
+- dispatch-board.tsx
+- data-browser.tsx
 - standard.tsx
-- dashboard-saas.tsx
-- trades-job.tsx
-- export-share.tsx
-- action-form.tsx
+- dashboards-pro.tsx
+- trades.tsx
+- page-header.tsx
+- ActionForm
 - android.ts
-- storage-buckets.tsx
+- blocks/console-shell.tsx
 - product-variants-editor.tsx
-- crm-contact.tsx
+- crm.tsx
 - dashboard-overview.tsx
 - receipt-scanner.tsx
-- business-document.ts
+- line-items-editor.tsx
 - store-product.tsx
 - db-filter-bar.tsx
-- crm-import.tsx
+- sql-editor.tsx
 - ios/modifiers.ts
-- knowledge-base.tsx
+- support.tsx
 - previews.tsx
 - notes-page.tsx
 - blocks/log-explorer.tsx
-- select-box.tsx
-- sections.tsx
-- opngw/console-shell.tsx
-- drilldown-pie.tsx
-- ui/chart.tsx
+- org-switcher.tsx
+- chart-card.tsx
+- cms.tsx
+- box-plot.tsx
+- mock.ts
 - opngw/db-studio.tsx
-- docs.tsx
-- cart-drawer.tsx
+- agent-workspace.tsx
+- cms-page-builder.tsx
 - native/package.json
-- dispatch-board.tsx
+- DispatchBoard
 - analytics.tsx
-- card-input.tsx
-- multi-select.tsx
+- block-editor-nodes.tsx
+- select-box.tsx
 - email-sequence.tsx
 - groupware.tsx
 - swift-ui.tsx
@@ -92,23 +92,23 @@
 - groupware-apps.tsx
 - pdf-viewer.tsx
 - chart-builder.tsx
-- field.tsx
+- inventory-manager.tsx
 - business.tsx
 - opngw/mail-admin.tsx
 - calendar-planner.tsx
-- sample
-- chat-room.tsx
+- section-features.tsx
+- room-list.tsx
 - groupware-shared.ts
 - registryDependencies
 - registryDependencies
 - quote-builder.tsx
-- analytics-realtime.tsx
-- cn
+- security-hub.tsx
+- stepper.tsx
 - registryDependencies
 - registryDependencies
 - document-editor-engine.ts
 - time-tracker.tsx
-- page-renderer.tsx
+- sections.tsx
 - code.tsx
 - contact-detail.tsx
 - dependencies
@@ -118,56 +118,56 @@
 - browser-live-view-client.ts
 - opngw/copy-button.tsx
 - list.android.tsx
-- registry.ts
-- blocks/docs-page.tsx
+- components/[name]/page.tsx
+- callout.tsx
 - docs-highlight.ts
 - bot-protection.json
 - hub-collections.json
 - scenario-list.json
 - compilerOptions
 - analytics-dashboard.tsx
-- bouncer-list.tsx
-- mock.ts
-- section-error.tsx
+- action-form.tsx
+- use-cases.ts
+- signing.tsx
 - alert-list.json
 - dependencies
 - ip-reputation.json
 - registryDependencies
 - db-grid.tsx
-- native/[name]/page.tsx
+- native-preview.tsx
 - dashboard-grid.tsx
 - number-input.tsx
 - log-view.android.tsx
 - security-overview.json
 - blocks/[name]/page.tsx
 - dependencies
-- action-form/actions.ts
-- user-avatar.tsx
+- StatusBadge
+- waf-rules.tsx
 - support-automations.tsx
 - readModifiers
 - Tone
 - attack-map.json
 - document-editor.tsx
-- components/[name]/page.tsx
+- [slug]/page.tsx
 - registryDependencies
 - registryDependencies
 - registryDependencies
 - app-diagram-view.tsx
 - status-page.tsx
-- dashboard-templates.tsx
+- studio.tsx
 - material-list.tsx
 - registryDependencies
-- browser-live-view.tsx
-- chart-palette.tsx
+- docs-code-block.tsx
+- app/layout.tsx
 - mail-security.tsx
 - mail-account.tsx
 - measurement-sheet.tsx
-- section-shared.tsx
+- useSectionId
 - registryDependencies
 - stat-card.json
 - status-badge.json
 - devDependencies
-- analytics-format.ts
+- funnel-analysis/demo.tsx
 - shortcut-hint.tsx
 - callout.json
 - registryDependencies
@@ -175,31 +175,31 @@
 - registryDependencies
 - refresh-picker.json
 - nav.ts
-- dashboard-builder.tsx
+- revenueByPlan
 - otp-input.tsx
 - app-diagram.tsx
-- opngw/security-overview.tsx
-- invoice-pdf.tsx
+- signing-field-editor.tsx
+- audit-log.tsx
 - compilerOptions
 - registryDependencies
 - registryDependencies
 - metric-cell.json
 - top-list.json
-- renderBusinessDocument
-- analytics-overview.tsx
+- opngw/security-overview.tsx
+- dashboard-templates.tsx
 - LineItemsEditor
-- rate-limit-rules.tsx
-- site-documentation.tsx
+- RateLimitRules
+- browser-live-view.tsx
 - registryDependencies
 - registryDependencies
 - registryDependencies
 - registryDependencies
 - registryDependencies
-- BrowserLiveView
+- native/[name]/page.tsx
 - QuoteBuilder
 - components.json
 - chart-annotations.tsx
-- docs-code-block.tsx
+- envelope-status.tsx
 - android/modifiers.ts
 - src/form.tsx
 - registryDependencies
@@ -215,10 +215,10 @@
 - registryDependencies
 - registryDependencies
 - trend-badge.json
-- app-data.tsx
+- card-input.tsx
 - queryAnalytics
 - gaps.ts
-- section-pricing.tsx
+- section-shared.tsx
 - usePreview
 - registryDependencies
 - chart-annotations.json
@@ -237,14 +237,14 @@
 - registryDependencies
 - uptime-bars.json
 - registryDependencies
-- world-map.tsx
+- analytics-realtime.tsx
 - action-form.json
 - api-keys.json
 - crm-timeline.json
 - knowledge-base.json
 - mail-thread.json
 - navigation-editor.json
-- order-list.json
+- registryDependencies
 - profile-page.json
 - signing-recipients.json
 - sparkline.json
@@ -253,9 +253,9 @@
 - team-invite.json
 - createLiveViewStore
 - db-schema-diagram.tsx
-- sankey-chart.tsx
+- page-settings.tsx
 - section-blog.tsx
-- section-hero.tsx
+- csat-nps.tsx
 - business-document-list.json
 - cart.json
 - deal-pipeline.json
@@ -273,7 +273,7 @@
 - storefront-account.json
 - work-report.json
 - opngw/pager.tsx
-- heatmap.tsx
+- underline-tabs.tsx
 - markdown-editor.tsx
 - section-app-badges.tsx
 - section-footer.tsx
@@ -293,13 +293,13 @@
 - sales-dashboard.json
 - site-documentation.json
 - stepper.json
-- [slug]/page.tsx
-- color-picker.tsx
-- page-skeletons.tsx
+- dashboard-builder.tsx
+- analytics-overview.tsx
+- error-page.tsx
 - section-content.tsx
 - section-cta.tsx
 - section-stats.tsx
-- section-team.tsx
+- sample
 - reanimated.tsx
 - app-diagram.json
 - audit-log.json
@@ -325,12 +325,12 @@
 - time-tracker.json
 - usage-billing.json
 - shop-order.tsx
-- native-preview.tsx
-- feedback-widget.tsx
+- returns-manager.tsx
+- lead-scoring.tsx
 - ImageLightbox
 - SectionBaseProps
-- section-contact.tsx
-- useSectionId
+- toggle-group.tsx
+- signed-pdf.tsx
 - seo-panel.tsx
 - agent-workspace.json
 - analytics-chart.json
@@ -383,13 +383,13 @@
 - time-series-card.json
 - top-bar.json
 - widget-frame.json
-- opngw/docs-sidebar.tsx
-- reaction-picker.tsx
+- bot-protection.tsx
+- comment-thread.tsx
 - cron-editor.tsx
-- env-editor.tsx
+- EnvEditor
 - goals-and-events.tsx
 - phone-input.tsx
-- stat-card.tsx
+- signing-field-editor/demo.tsx
 - scripts
 - announcement.json
 - area-chart-card.json
@@ -446,10 +446,10 @@
 - waterfall-chart.json
 - website-switcher.json
 - wishlist.json
-- data-table-view.tsx
-- site/site-header.tsx
-- combo-chart.tsx
-- waterfall-chart.tsx
+- content-calendar.tsx
+- pivot-table.tsx
+- with-tabs.tsx
+- live-chat-console/demo.tsx
 - section-faq.tsx
 - user-journey.tsx
 - activity-feed.json
@@ -483,15 +483,15 @@
 - search-field.json
 - section-picker.json
 - ticket-badges.json
-- e-invoice.ts
+- sla-policies.tsx
 - retention-cohorts.tsx
-- changelog.tsx
-- kpi-forecast.tsx
-- diff-viewer.tsx
-- on-this-page.tsx
+- BrowserLiveView
+- renderBusinessDocument
+- page-kit.tsx
+- heatmap.tsx
 - TreeView
 - password-input.tsx
-- uptime-bars.tsx
+- sieve-editor.tsx
 - toast.ios.tsx
 - analytics-overview.json
 - calendar.json
@@ -524,10 +524,10 @@
 - table-chart.json
 - ticket-thread.json
 - upload-dropzone.json
-- code-tabs.tsx
+- mdx-components.tsx
 - opngw/gauge.tsx
-- json-viewer.tsx
-- roadmap-timeline.tsx
+- BlockEditor
+- projects.tsx
 - tag-input.tsx
 - date-row.android.tsx
 - avatar-group.json
@@ -563,9 +563,9 @@
 - usage-meter.json
 - variant-picker.json
 - DocumentEditor
-- usage-meter.tsx
-- deployment-status.tsx
-- rating.tsx
+- list-toolbar.tsx
+- live-chat-widget.tsx
+- cn
 - button.android.tsx
 - area-nav.json
 - binding-list.json
@@ -591,9 +591,9 @@
 - user-avatar.json
 - user-journey.json
 - view-toggle.json
-- activity-feed.tsx
-- plan-picker.tsx
-- website-switcher.tsx
+- usage-meter.tsx
+- content-type-builder/demo.tsx
+- task-list.tsx
 - chart-kit.json
 - commerce-format.json
 - funnel-chart.json
@@ -602,32 +602,32 @@
 - retention-cohorts.json
 - site-header.json
 - world-map.json
-- binding-list.tsx
-- WidgetFrame
+- section-navbar.tsx
+- document-detail.tsx
 - link-tabs.json
-- LeadList
-- docsScreenshot
+- app-settings.tsx
+- blocks/docs-page.tsx
 - document-editor/demo.tsx
 - @opngw/native-ui
 - Examples
 - Examples
 - installation.mdx
-- DetailList
+- opngw/docs-sidebar.tsx
 - legend.android.tsx
 - @opngw/ui
 - FindPanel
-- Diagram
-- InlineEdit
+- inline-svg.tsx
+- waterfall-chart.tsx
 - glass-effect.tsx
-- SignaturePad
+- stat-card.tsx
 - Examples
 - Examples
 - Examples
 - introduction.mdx
 - theming.mdx
-- DonutChartCard
+- media-library.tsx
 - r/registry.json
-- DiagramState
+- data-table-view.tsx
 - document-editor-ruler.tsx
 - world-map-paths.py
 - slot
@@ -670,135 +670,168 @@
 - @tiptap/suggestion
 - tw-animate-css
 - postcss.config.mjs
+- Tone
+- section-contact.tsx
+- section-logo-cloud.tsx
+- section-timeline.tsx
+- deployment-status.tsx
+- world-map.tsx
+- section-error.tsx
+- site/site-header.tsx
+- activity-feed.tsx
+- breakdown-table.tsx
+- props.ts
+- opngw/console-shell.tsx
+- presence-list.tsx
+- opngw/empty-state.tsx
+- registry.json
+- uptime-bars.tsx
+- pricing-matrix.tsx
+- signing-view.tsx
+- changelog.tsx
+- json-viewer.tsx
+- breadcrumbs.tsx
+- BusinessDocumentList
+- plan-picker.tsx
+- save-bar.tsx
+- DonutChartCard
+- radar-chart-card/demo.tsx
+- notification-center/demo.tsx
+- usage-billing/demo.tsx
+- ProfilePage
+- TimeRangePicker
+- InlineEdit
+- RefreshPicker
+- zz-e2e.tsx
 
 ## God Nodes (most connected - your core abstractions)
-1. `cn()` - 980 edges
-2. `Button()` - 332 edges
+1. `cn()` - 983 edges
+2. `Button()` - 333 edges
 3. `sample()` - 188 edges
 4. `useTheme()` - 162 edges
 5. `Input()` - 136 edges
-6. `NativeSelect()` - 81 edges
-7. `NativeSelectOption()` - 80 edges
+6. `NativeSelect()` - 86 edges
+7. `NativeSelectOption()` - 85 edges
 8. `Badge()` - 78 edges
 9. `formatMoney()` - 65 edges
 10. `PageHeader()` - 64 edges
 
 ## Surprising Connections (you probably didn't know these)
+- `ComponentsPage()` --calls--> `getItems()`  [EXTRACTED]
+  app/(site)/docs/components/page.tsx → lib/registry.ts
 - `RootLayout()` --calls--> `cn()`  [EXTRACTED]
   app/layout.tsx → lib/utils.ts
+- `AnalyticsRealtimeBlock()` --calls--> `countryName()`  [EXTRACTED]
+  blocks/analytics-realtime.tsx → registry/opngw/analytics-format.ts
+- `CmsEntryBlock()` --indirect_call--> `simulateUpload()`  [INFERRED]
+  blocks/cms-entry.tsx → examples/cms.tsx
 - `CrmSequencesBlock()` --calls--> `cn()`  [EXTRACTED]
   blocks/crm-sequences.tsx → lib/utils.ts
-- `DbStudioBlock()` --calls--> `createMockStudio()`  [EXTRACTED]
-  blocks/db-studio.tsx → examples/studio.tsx
-- `ListPageBlock()` --indirect_call--> `save()`  [INFERRED]
-  blocks/list-page.tsx → examples/action-form/actions.ts
-- `SettingsMembersBlock()` --indirect_call--> `save()`  [INFERRED]
-  blocks/settings-members.tsx → examples/action-form/actions.ts
 
 ## Import Cycles
 - None detected.
 
-## Communities (659 total, 44 thin omitted)
+## Communities (692 total, 50 thin omitted)
 
 ### Community 0 - "security.tsx"
-Cohesion: 0.02
-Nodes (213): label(), ReceiptInboxBlock(), SecurityAlertsBlock(), SecurityIpBlock(), FieldError(), Table(), TableBody(), TableCaption() (+205 more)
+Cohesion: 0.05
+Nodes (53): SecurityAlertsBlock(), SecurityIpBlock(), { metrics, timeline, series, threat }, RFC-3849, RFC-5398, RFC-5737, AlertDetailDemo(), { events, lines, payload } (+45 more)
 
 ### Community 1 - "utils.ts"
 Cohesion: 0.02
-Nodes (127): IMAGES, WIDTHS, Dialog(), DialogClose(), DialogContent(), DialogDescription(), DialogFooter(), DialogHeader() (+119 more)
+Nodes (169): Badge(), badgeVariants, Checkbox(), Dialog(), DialogClose(), DialogContent(), DialogDescription(), DialogFooter() (+161 more)
 
-### Community 2 - "signing.tsx"
-Cohesion: 0.02
-Nodes (123): Label(), STATUSES, formatTime(), SignedPdfDeclinedGerman(), typed(), SignedPdfDemo(), typed(), capitalize() (+115 more)
+### Community 2 - "ticket-badges.tsx"
+Cohesion: 0.07
+Nodes (31): FilterContext, FILTERS, AGENTS, tickets, CustomerPortalLabels, PortalRequest, PortalTicket, MacrosManagerLabels (+23 more)
 
 ### Community 3 - "ui/button.tsx"
 Cohesion: 0.02
-Nodes (67): EMPTY, View, VIEWS, Button(), Empty(), EmptyContent(), EmptyDescription(), EmptyHeader() (+59 more)
+Nodes (126): THEMES, Button(), DropdownMenu(), DropdownMenuCheckboxItem(), DropdownMenuContent(), DropdownMenuGroup(), DropdownMenuItem(), DropdownMenuLabel() (+118 more)
 
-### Community 4 - "support.tsx"
-Cohesion: 0.03
-Nodes (102): SupportHelpCenterBlock(), VISITOR_REPLIES, LiveChatWidgetDemo(), LiveChatEmbedded(), LiveChatSidePanel(), a(), AGENT_REPLIES, AGENTS_DIR (+94 more)
+### Community 4 - "field.tsx"
+Cohesion: 0.06
+Nodes (30): ListPageBlock(), SettingsMembersBlock(), Field(), FieldDescription(), FieldGroup(), FieldLabel(), FieldLegend(), FieldSet() (+22 more)
 
-### Community 5 - "cms.tsx"
-Cohesion: 0.03
-Nodes (105): CmsCollectionsBlock(), COLLECTIONS, CmsEntryBlock(), CmsMediaBlock(), Slider(), buildEntries(), buildMedia(), CMS_BROKEN_LINKS (+97 more)
+### Community 5 - "signature-pad.tsx"
+Cohesion: 0.11
+Nodes (17): DemoEnvelope, initialsOf(), mid(), paint(), Point, SIGNATURE_COLORS, SIGNATURE_FONTS, SIGNATURE_PAD_LABELS (+9 more)
 
 ### Community 6 - "formatMoney"
-Cohesion: 0.03
-Nodes (92): INITIAL, ShopDiscountsBlock(), InputGroup(), InputGroupAddon(), inputGroupAddonVariants, InputGroupButton(), inputGroupButtonVariants, InputGroupInput() (+84 more)
+Cohesion: 0.04
+Nodes (85): INITIAL, ShopDiscountsBlock(), InputGroup(), InputGroupAddon(), inputGroupAddonVariants, InputGroupButton(), inputGroupButtonVariants, InputGroupInput() (+77 more)
 
 ### Community 7 - "storefront.tsx"
 Cohesion: 0.04
-Nodes (85): Stage, StoreCartCheckoutBlock(), TODAY, CollapsibleCode(), GiftCardInputDemo(), StorefrontAccountDemo(), ACCOUNT_ORDERS, AddressAutocompleteDemo() (+77 more)
+Nodes (75): StoreAccountBlock(), Stage, StoreCartCheckoutBlock(), BottomSheetCart(), CartDrawerDemo(), MiniCartExample(), CURRENCY, CollapsibleCode() (+67 more)
 
 ### Community 8 - "commerce.tsx"
 Cohesion: 0.04
-Nodes (57): ShopOrdersBlock(), ADMIN_NAV, APPAREL_SIZES, between(), CARRIERS, CATALOG, CatalogProduct, CHANNELS (+49 more)
+Nodes (45): ShopOrdersBlock(), ADMIN_NAV, APPAREL_SIZES, between(), CARRIERS, CATALOG, CatalogProduct, CHANNELS (+37 more)
 
-### Community 9 - "crm.ts"
-Cohesion: 0.04
-Nodes (94): leads, LIFECYCLE, PRIORITY, TASKS, ACTIVITY_LABELS, ACTIVITY_TYPES, ActivityType, ASSOCIATION_ROLES (+86 more)
+### Community 9 - "crm-badges.tsx"
+Cohesion: 0.05
+Nodes (53): leads, LIFECYCLE, PRIORITY, TASKS, CrmTimelineWithMailComposer(), ACTIVITY_TYPES, AssociationSection, ACTIVITY_ICONS (+45 more)
 
 ### Community 10 - "mock.tsx"
-Cohesion: 0.04
-Nodes (41): DEPLOYMENTS, APPS, DEPLOYMENTS, BASE, MockConsole(), MockLink(), NAV, ORGANIZATIONS (+33 more)
+Cohesion: 0.08
+Nodes (17): BASE, MockLink(), NAV, ORGANIZATIONS, USER, SidebarInset(), SidebarTrigger(), ConsoleShell() (+9 more)
 
-### Community 11 - "use-cases.ts"
-Cohesion: 0.03
-Nodes (49): cents(), euro(), ShopCheckoutBlock(), cartLines, done(), files, folders, products (+41 more)
+### Community 11 - "decision-list.tsx"
+Cohesion: 0.07
+Nodes (51): DecisionListEmpty(), AddEntry(), AllowList, BLOCKLIST_MANAGER_LABELS, BlocklistManagerLabels, CustomList, ImportDialog(), ListEntry (+43 more)
 
-### Community 12 - "badge.tsx"
-Cohesion: 0.04
-Nodes (63): linkable, ACTIONS, ROLES, SecurityHubBlock(), update(), Badge(), badgeVariants, CMS_TRANSLATIONS (+55 more)
+### Community 12 - "cmsId"
+Cohesion: 0.09
+Nodes (24): CmsPageBuilderBlock(), SortableItems(), apiKey(), cmsId(), moveItem(), useReorder(), BlockTypes(), FieldList() (+16 more)
 
-### Community 13 - "order-detail.tsx"
+### Community 13 - "ui/card.tsx"
 Cohesion: 0.04
-Nodes (84): Card(), CardAction(), CardContent(), CardDescription(), CardFooter(), CardHeader(), CardTitle(), Separator() (+76 more)
+Nodes (47): DEPLOYMENTS, Card(), CardAction(), CardContent(), CardDescription(), CardFooter(), CardHeader(), CardTitle() (+39 more)
 
-### Community 14 - "page-kit.tsx"
-Cohesion: 0.04
-Nodes (58): ITEMS, me, people, actions, actors, apiKeys, apiScopes, auditEvents (+50 more)
+### Community 14 - "storefront-account.tsx"
+Cohesion: 0.07
+Nodes (34): TODAY, StorefrontAccountDemo(), ACCOUNT_ORDERS, INTERVALS, SAVED_ADDRESSES, SAVED_PAYMENTS, SHIPMENT, SUBSCRIPTIONS (+26 more)
 
 ### Community 15 - "block-editor.tsx"
-Cohesion: 0.04
-Nodes (89): dependencies, lucide-react, @tiptap/core, blockAtPoint(), BlockEditor(), addBelow(), attach(), handleRange() (+81 more)
+Cohesion: 0.08
+Nodes (42): turnInto(), BlockEditorCommentTarget, Bridge, BubbleToolbar(), CONTENT_CLASS, CoverPicker(), createExtensions(), Hover (+34 more)
 
-### Community 16 - "content-type-builder.tsx"
-Cohesion: 0.04
-Nodes (85): CmsPageBuilderBlock(), Checkbox(), CMS_FIELD_INPUT_LABELS, CmsFieldInput(), CmsFieldInputLabels, CmsFieldsForm(), Common, DynamicZone() (+77 more)
+### Community 16 - "entry-editor.tsx"
+Cohesion: 0.06
+Nodes (56): CMS_SITE_TREE, pages, CMS_FIELD_INPUT_LABELS, CmsFieldInput(), validateEntry(), CMS_FIELD_TYPE_LABELS, CMS_STATUS_TONE, CMS_VALIDATION_LABELS (+48 more)
 
 ### Community 17 - "team-calendar.tsx"
 Cohesion: 0.05
 Nodes (73): describeTime(), NAV, plain(), TeamCalendarBlock(), time, when, events, holidays (+65 more)
 
-### Community 18 - "chart-card.tsx"
-Cohesion: 0.04
-Nodes (55): days, ChartCardDemo(), rows, latencySamples, planScores, repResponse, BOX_PLOT_LABELS, BoxGroup (+47 more)
+### Community 18 - "fill"
+Cohesion: 0.05
+Nodes (45): RFC-4180, ChartKitScalesAndFormats(), values, quarterGoals, repResponse, SOURCE_SERIES, trafficBySource, data (+37 more)
 
-### Community 19 - "projects.tsx"
-Cohesion: 0.04
-Nodes (64): NAV, PRIORITIES, PRIORITY_DE, backlogSections, boardColumns, burndown, done, epics (+56 more)
+### Community 19 - "issue-detail.tsx"
+Cohesion: 0.09
+Nodes (30): PRIORITIES, PRIORITY_DE, sprintIssues, BacklogSection, EstimateBadge(), ISSUE_PRIORITY_LABELS, ISSUE_TYPE_LABELS, IssueLabel() (+22 more)
 
-### Community 20 - "crm.tsx"
-Cohesion: 0.04
-Nodes (68): addDays(), at(), AVAILABILITY, between(), BUSY, CITIES, COMPANY_PROPERTIES, COMPANY_ROWS (+60 more)
+### Community 20 - "user-avatar.tsx"
+Cohesion: 0.08
+Nodes (25): Avatar(), AvatarFallback(), AvatarImage(), AVAILABILITY, BUSY, Availability, AVAILABILITY_SETTINGS_LABELS, AvailabilitySettings() (+17 more)
 
 ### Community 21 - "useTheme"
 Cohesion: 0.06
 Nodes (55): Banner(), Banner(), BottomSheet(), BottomSheet(), BottomSheet(), BottomSheetProps, Button(), Carousel() (+47 more)
 
-### Community 22 - "mail-app.tsx"
-Cohesion: 0.04
-Nodes (65): EMPTY, FOLDERS, MailApp(), stripHtml(), ago(), alan, barbara, MailComposerDemo() (+57 more)
+### Community 22 - "mail-shortcuts.tsx"
+Cohesion: 0.21
+Nodes (11): ACTIONS, MailShortcutsDemo(), isTyping(), AFTER_G, MAIL_SHORTCUTS, MAIL_SHORTCUTS_DIALOG_LABELS, MailShortcutAction, MailShortcutsDialog() (+3 more)
 
-### Community 23 - "macros-manager.tsx"
-Cohesion: 0.04
-Nodes (61): MacroPickerInComposer(), SCHEDULE, SCHEDULES, SLA_POLICIES, AGENTS, thread, tickets, makeIdFactory() (+53 more)
+### Community 23 - "opngw/site-header.tsx"
+Cohesion: 0.08
+Nodes (16): NAV, NAV, backlogSections, boardColumns, BacklogList(), drop(), move(), KanbanBoard() (+8 more)
 
 ### Community 24 - "crm-record-table.tsx"
-Cohesion: 0.04
-Nodes (69): CONTACT_ROWS, CONTACT_VIEWS, countSegment(), CrmFilterBuilderDemo(), SEGMENT_EVENTS, CrmSegmentsDemo(), CrmSegmentsStacked(), byId() (+61 more)
+Cohesion: 0.03
+Nodes (91): countSegment(), SEGMENT_EVENTS, CrmSegmentsDemo(), CrmSegmentsStacked(), fill(), CHOICE, ConditionRow(), CRM_FILTER_BUILDER_LABELS (+83 more)
 
 ### Community 25 - "android/compose.tsx"
 Cohesion: 0.04
@@ -808,233 +841,233 @@ Nodes (80): AlertConfirm, AlertDismiss, AlertText, AlertTitle, align(), Arrangem
 Cohesion: 0.05
 Nodes (48): KitProvider(), KITS, Component, defaultKit, Kit, KitContext, PREVIEWS, iosKit (+40 more)
 
-### Community 27 - "mail-thread.tsx"
-Cohesion: 0.05
-Nodes (69): MailComposeRequest, localInput(), MAIL_COMPOSER_DOCK_LABELS, MAIL_COMPOSER_LABELS, MailComposer(), MailComposerDock(), MailComposerDockLabels, MailComposerLabels (+61 more)
+### Community 27 - "mail-app.tsx"
+Cohesion: 0.03
+Nodes (131): EMPTY, FOLDERS, MailApp(), MailComposeRequest, stripHtml(), ago(), alan, barbara (+123 more)
 
-### Community 28 - "CURRENCY"
-Cohesion: 0.06
-Nodes (50): StoreCollectionBlock(), Spinner(), CollectionPageDemo(), DrawerInfinite(), LoadMore(), CURRENCY, BundleExample(), ProductCompareDemo() (+42 more)
+### Community 28 - "collection-page.tsx"
+Cohesion: 0.07
+Nodes (37): StoreCollectionBlock(), CollectionPageDemo(), DrawerInfinite(), LoadMore(), BundleExample(), ProductCompareDemo(), CompareTrayExample(), COMPARE_ATTRIBUTES (+29 more)
 
-### Community 29 - "dropdown-menu.tsx"
-Cohesion: 0.06
-Nodes (54): THEMES, DropdownMenu(), DropdownMenuCheckboxItem(), DropdownMenuContent(), DropdownMenuGroup(), DropdownMenuItem(), DropdownMenuLabel(), DropdownMenuRadioGroup() (+46 more)
+### Community 29 - "attack-map.tsx"
+Cohesion: 0.10
+Nodes (39): valueLabel(), AlertDetail(), AlertList(), AnalyticsChange, countryName(), flagEmoji(), regionNames, arc() (+31 more)
 
 ### Community 30 - "opngw/status-badge.tsx"
-Cohesion: 0.05
-Nodes (25): APPS, MEMBERS, apps, TONE, projects, apps, DataTable(), LIST_TOOLBAR_LABELS (+17 more)
+Cohesion: 0.13
+Nodes (9): BUCKETS, apps, ResourceCard(), ResourceGrid(), ResourceList(), DOT, StatusDot(), TONE_ICONS (+1 more)
 
-### Community 31 - "dashboards-pro.tsx"
-Cohesion: 0.04
-Nodes (28): channelConversion, commitDays, kpiTargets, LOCALE, nrrChange, orderValues, PLAN_SERIES, quarterGoals (+20 more)
+### Community 31 - "alert-detail.tsx"
+Cohesion: 0.10
+Nodes (31): label(), ReceiptInboxBlock(), FieldError(), Table(), TableBody(), TableCaption(), TableCell(), TableHead() (+23 more)
 
 ### Community 32 - "ios.ts"
 Cohesion: 0.09
 Nodes (41): Banner(), Card(), Carousel(), ChipGroup(), CodeBlock(), FILL, ConfirmDialog(), DetailList() (+33 more)
 
-### Community 33 - "sales-dashboard.tsx"
-Cohesion: 0.09
-Nodes (43): CrmCompanyBlock(), CrmDashboardBlock(), CrmPipelineBlock(), ACTIVITIES, COMPANIES, CrmFrame(), CURRENCY, DEALS (+35 more)
+### Community 33 - "order-detail.tsx"
+Cohesion: 0.10
+Nodes (33): formatDateTime(), AddressLines(), FulfillForm(), FulfillInput, ORDER_DETAIL_LABELS, OrderDetail(), fulfill(), refund() (+25 more)
 
-### Community 34 - "trades.ts"
-Cohesion: 0.07
-Nodes (56): byStatus, max, open, today, TradesDashboardBlock(), unbilled, urgent, TradesJobBlock() (+48 more)
-
-### Community 35 - "sql-editor.tsx"
+### Community 34 - "dispatch-board.tsx"
 Cohesion: 0.06
-Nodes (42): NavigateContext, SCHEMAS, TABLES, View, buttonVariants, runStatement(), wait(), EMAILS (+34 more)
+Nodes (49): CUSTOMER_SITE_CARD_LABELS, CustomerSiteCard(), CustomerSiteCardLabels, SiteAccess, ABSENCE_TONES, AssignDialog(), DAY_WIDTH, DISPATCH_BOARD_LABELS (+41 more)
+
+### Community 35 - "data-browser.tsx"
+Cohesion: 0.11
+Nodes (20): EMAILS, orderColumns, orders, STATUS, DATA_BROWSER_LABELS, DataBrowser(), DataBrowserLabels, fill() (+12 more)
 
 ### Community 36 - "standard.tsx"
-Cohesion: 0.06
-Nodes (26): RadioGroup(), RadioGroupItem(), CheckboxCardsForm(), channelChoices, labelOptions, periodSegments, planChoices, REPOSITORIES (+18 more)
-
-### Community 37 - "dashboard-saas.tsx"
-Cohesion: 0.06
-Nodes (44): Widgets(), CATEGORIES, EcommerceWidgets(), QUARTERS, cac, CHANNELS, MarketingWidgets(), spend (+36 more)
-
-### Community 38 - "trades-job.tsx"
-Cohesion: 0.06
-Nodes (35): planned, unplanned, days, slots, planned, unplanned, A(), absences (+27 more)
-
-### Community 39 - "export-share.tsx"
 Cohesion: 0.05
-Nodes (48): RFC-4180, ChartKitDemo(), rows, series, salesRows, fields, PivotTableDemo(), csvCell() (+40 more)
+Nodes (32): RadioGroup(), RadioGroupItem(), channelChoices, periodSegments, planChoices, REPOSITORIES, resourceKinds, searchRepositories() (+24 more)
 
-### Community 40 - "action-form.tsx"
-Cohesion: 0.09
-Nodes (43): ActionFormFieldErrors(), Fields(), FieldChecks, validated(), ChannelsField(), AccentField(), ColorPickerForm(), DateRangePickerForm() (+35 more)
+### Community 37 - "dashboards-pro.tsx"
+Cohesion: 0.04
+Nodes (50): Widgets(), CATEGORIES, EcommerceWidgets(), QUARTERS, cac, CHANNELS, MarketingWidgets(), spend (+42 more)
+
+### Community 38 - "trades.tsx"
+Cohesion: 0.05
+Nodes (42): byStatus, max, open, today, unbilled, urgent, planned, unplanned (+34 more)
+
+### Community 39 - "page-header.tsx"
+Cohesion: 0.08
+Nodes (17): linkable, SAMPLES, CMS_BROKEN_LINKS, CMS_REDIRECTS, CMS_AREAS, CmsNavLink, CmsShell(), BusinessDocument (+9 more)
+
+### Community 40 - "ActionForm"
+Cohesion: 0.11
+Nodes (36): ActionFormFieldErrors(), Fields(), FieldChecks, validated(), ChannelsField(), CheckboxCardsForm(), AccentField(), ColorPickerForm() (+28 more)
 
 ### Community 41 - "android.ts"
 Cohesion: 0.08
 Nodes (35): androidKit, BANNER_ICON, BannerProps, BannerTone, CarouselItem, CarouselProps, CodeBlock(), EmptyState() (+27 more)
 
-### Community 42 - "storage-buckets.tsx"
-Cohesion: 0.07
-Nodes (30): ConsoleShellBlock(), DetailPageBlock(), BUCKETS, StorageBucketsBlock(), buckets, END, hourLabel(), hours (+22 more)
+### Community 42 - "blocks/console-shell.tsx"
+Cohesion: 0.06
+Nodes (34): APPS, ConsoleShellBlock(), DetailPageBlock(), NAV, DAYS, series(), ShopAdminBlock(), StorageBucketsBlock() (+26 more)
 
 ### Community 43 - "product-variants-editor.tsx"
-Cohesion: 0.06
-Nodes (39): options, ShopProductsAdminBlock(), variants, img(), p(), options, ProductVariantsEditorDemo(), variants (+31 more)
+Cohesion: 0.07
+Nodes (33): options, ShopProductsAdminBlock(), variants, img(), p(), options, ProductVariantsEditorDemo(), variants (+25 more)
 
-### Community 44 - "crm-contact.tsx"
-Cohesion: 0.08
-Nodes (38): CrmContactBlock(), CrmDealBlock(), activitiesOf(), CrmAssociationsDemo(), CrmAssociationsGrid(), CrmAssociationsList(), associationSections(), COMPANY_RELATIONS (+30 more)
+### Community 44 - "crm.tsx"
+Cohesion: 0.02
+Nodes (191): CrmCompanyBlock(), CrmContactBlock(), CrmDashboardBlock(), CrmDealBlock(), CrmPipelineBlock(), ACTIVITIES, activitiesOf(), addDays() (+183 more)
 
 ### Community 45 - "dashboard-overview.tsx"
 Cohesion: 0.07
-Nodes (28): DashboardOverviewBlock(), thresholds, buckets, compact, deploymentDays, devices, hourLabel(), hourly (+20 more)
+Nodes (29): DashboardOverviewBlock(), thresholds, buckets, compact, deploymentDays, hourLabel(), hourly, isoDay() (+21 more)
 
 ### Community 46 - "receipt-scanner.tsx"
 Cohesion: 0.05
-Nodes (42): RECEIPT_SAMPLES, apply(), CropEditor(), DEFAULT_PAYMENT_METHODS, DEFAULT_RECEIPT_CATEGORIES, Filter, FULL, invert() (+34 more)
+Nodes (43): RECEIPT_SAMPLES, apply(), CropEditor(), DEFAULT_PAYMENT_METHODS, DEFAULT_RECEIPT_CATEGORIES, Filter, FULL, invert() (+35 more)
 
-### Community 47 - "business-document.ts"
+### Community 47 - "line-items-editor.tsx"
 Cohesion: 0.07
-Nodes (44): InvoicesOverviewBlock(), SAMPLE_DOCUMENTS, BusinessDocument, computeTotals(), daysBetween(), DEFAULT_VAT_RATES, deriveDocument(), deriveKinds() (+36 more)
+Nodes (52): InvoicesOverviewBlock(), ArticleLine, computeTotals(), daysBetween(), decimal(), DEFAULT_VAT_RATES, deriveDocument(), DeriveOptions (+44 more)
 
 ### Community 48 - "store-product.tsx"
 Cohesion: 0.06
-Nodes (30): MEDIA_BY_COLOUR, StoreProductBlock(), MEASURE_TIPS, REVIEWS, SHIRT_OPTIONS, SHIRT_VARIANTS, SIZE_CHART, PRODUCT_REVIEWS_LABELS (+22 more)
+Nodes (29): MEDIA_BY_COLOUR, StoreProductBlock(), MEASURE_TIPS, SHIRT_OPTIONS, SHIRT_VARIANTS, SIZE_CHART, QUANTITY_STEPPER_LABELS, QuantityStepper() (+21 more)
 
 ### Community 49 - "db-filter-bar.tsx"
-Cohesion: 0.08
-Nodes (45): DbFilterBarDemo(), DbGridDemo(), DbGridReadOnly(), DbStudioReadOnly(), createMockStudio(), ON_DELETE, parseLiteral(), random() (+37 more)
+Cohesion: 0.14
+Nodes (26): DbFilterBarDemo(), coerce(), compareValues(), countConditions(), DB_FILTER_BAR_LABELS, DbFilterBar(), DbFilterBarLabels, EMPTY_QUERY (+18 more)
 
-### Community 50 - "crm-import.tsx"
-Cohesion: 0.06
-Nodes (38): DUPLICATE_CANDIDATES, DUPLICATES, EXISTING_CONTACT_KEYS, IMPORT_PROPERTIES, IMPORT_SAMPLE, formatPercent(), coerce(), Count() (+30 more)
+### Community 50 - "sql-editor.tsx"
+Cohesion: 0.10
+Nodes (21): NavigateContext, SCHEMAS, TABLES, View, runStatement(), wait(), IconLink(), DATABASE_EXPLORER_LABELS (+13 more)
 
 ### Community 51 - "ios/modifiers.ts"
 Cohesion: 0.04
 Nodes (51): accessibilityElement, accessibilityHint, accessibilityLabel, accessibilityValue, autocorrectionDisabled, background, badge, buttonBorderShape (+43 more)
 
-### Community 52 - "knowledge-base.tsx"
-Cohesion: 0.08
-Nodes (32): GoContext, PUBLIC, PUBLIC, SupportPortalBlock(), CustomerPortalDemo(), PortalNewRequestExample(), HELP_ARTICLES, HELP_CATEGORIES (+24 more)
+### Community 52 - "support.tsx"
+Cohesion: 0.05
+Nodes (54): PUBLIC, GoContext, PUBLIC, PUBLIC, SupportPortalBlock(), CustomerPortalDemo(), PortalNewRequestExample(), a() (+46 more)
 
 ### Community 53 - "previews.tsx"
 Cohesion: 0.07
 Nodes (48): Gallery(), Range, useKit(), AvatarPreview(), AvatarRowsPreview(), BadgeSizesPreview(), BannerPreview(), ButtonPreview() (+40 more)
 
 ### Community 54 - "notes-page.tsx"
-Cohesion: 0.08
-Nodes (36): doc(), INITIAL, Note, NotesPageBlock(), add(), open(), toggleOpen(), pathOf() (+28 more)
+Cohesion: 0.10
+Nodes (27): doc(), INITIAL, Note, NotesPageBlock(), add(), open(), toggleOpen(), pathOf() (+19 more)
 
 ### Community 55 - "blocks/log-explorer.tsx"
+Cohesion: 0.10
+Nodes (24): facet(), LogExplorerBlock(), METHODS, PATHS, ROWS, STATUS, time, LogFacetsCollapsedGerman() (+16 more)
+
+### Community 56 - "org-switcher.tsx"
+Cohesion: 0.09
+Nodes (29): CommandMenu(), isTyping(), Command(), CommandDialog(), CommandEmpty(), CommandGroup(), CommandInput(), CommandItem() (+21 more)
+
+### Community 57 - "chart-card.tsx"
+Cohesion: 0.04
+Nodes (60): ChartConfig, ChartContainer(), ChartContext, ChartContextProps, ChartLegendContent(), ChartTooltipContent(), getPayloadConfigFromPayload(), INITIAL_DIMENSION (+52 more)
+
+### Community 58 - "cms.tsx"
 Cohesion: 0.07
-Nodes (31): facet(), LogExplorerBlock(), METHODS, PATHS, ROWS, STATUS, time, LogFacetsCollapsedGerman() (+23 more)
+Nodes (51): CmsCollectionsBlock(), COLLECTIONS, CmsEntryBlock(), buildEntries(), buildMedia(), CMS_DELIVERIES, CMS_ENTRIES, CMS_FOLDERS (+43 more)
 
-### Community 56 - "select-box.tsx"
-Cohesion: 0.07
-Nodes (30): CommandMenu(), isTyping(), Command(), CommandDialog(), CommandEmpty(), CommandGroup(), CommandInput(), CommandItem() (+22 more)
-
-### Community 57 - "sections.tsx"
-Cohesion: 0.06
-Nodes (41): SectionNavbarCentered(), SectionNavbarDemo(), SectionNavbarFloating(), SectionNavbarInverted(), SectionNavbarMega(), APP_BADGES, BRAND, CONTACT_CHANNELS (+33 more)
-
-### Community 58 - "opngw/console-shell.tsx"
+### Community 59 - "box-plot.tsx"
 Cohesion: 0.08
-Nodes (29): Kbd(), KbdGroup(), SidebarInset(), items, AppSidebarLabels, ConsoleShellLabels, HelpButtonsLabels, OrgSwitcherLabels (+21 more)
+Nodes (18): ChartCardDemo(), rows, kpiTargets, latencySamples, values, BOX_PLOT_LABELS, BoxGroup, BoxPlot() (+10 more)
 
-### Community 59 - "drilldown-pie.tsx"
-Cohesion: 0.07
-Nodes (24): ChartKitScalesAndFormats(), values, revenueByRegion, SOURCE_SERIES, trafficBySource, values, AREA_CHART_CARD_LABELS, AreaChartCard() (+16 more)
-
-### Community 60 - "ui/chart.tsx"
-Cohesion: 0.06
-Nodes (31): ChartConfig, ChartContainer(), ChartContext, ChartContextProps, ChartLegendContent(), ChartTooltipContent(), getPayloadConfigFromPayload(), INITIAL_DIMENSION (+23 more)
+### Community 60 - "mock.ts"
+Cohesion: 0.11
+Nodes (25): BrowserLiveViewDemo(), createMockLiveView(), openSocket(), draw(), encode(), genericLayout(), inside(), MockLiveViewOptions (+17 more)
 
 ### Community 61 - "opngw/db-studio.tsx"
-Cohesion: 0.07
-Nodes (35): DbStudioBlock(), DbRelationsCountFailed(), DbRelationsDemo(), STUDIO_SAVED_QUERIES, FilterGroup, PlainFilter, formatValue(), schemaRelations() (+27 more)
+Cohesion: 0.09
+Nodes (32): CommandShortcut(), FilterGroup, filterId(), formatValue(), schemaRelations(), StudioRelation, StudioRow, StudioSchema (+24 more)
 
-### Community 62 - "docs.tsx"
-Cohesion: 0.08
-Nodes (20): docsAreaCards, docsAreas, docsCurrent, docsDiagramSvg, docsGo, docsInstall, docsPython, docsSearchIndex (+12 more)
-
-### Community 63 - "cart-drawer.tsx"
+### Community 62 - "agent-workspace.tsx"
 Cohesion: 0.07
-Nodes (27): StoreAccountBlock(), Sheet(), SheetContent(), SheetDescription(), SheetFooter(), SheetHeader(), SheetTitle(), SheetTrigger() (+19 more)
+Nodes (36): CHANNEL_SPLIT, LEADERBOARD, METRICS, PREVIOUS_METRICS, QUEUES, SPARKLINES, TEAM, VOLUME (+28 more)
+
+### Community 63 - "cms-page-builder.tsx"
+Cohesion: 0.07
+Nodes (24): ChatRoomBlock(), time(), IMAGES, WIDTHS, DocsNav(), Sheet(), SheetClose(), SheetContent() (+16 more)
 
 ### Community 64 - "native/package.json"
 Cohesion: 0.05
 Nodes (44): expo, expo-font, expo-glass-effect, expo-symbols, @expo/ui, description, devDependencies, expo (+36 more)
 
-### Community 65 - "dispatch-board.tsx"
-Cohesion: 0.09
-Nodes (39): ToggleGroup(), ToggleGroupContext, ToggleGroupItem(), Toggle(), toggleVariants, ABSENCE_TONES, AssignDialog(), DAY_WIDTH (+31 more)
+### Community 65 - "DispatchBoard"
+Cohesion: 0.32
+Nodes (13): DispatchBoard(), commit(), fit(), onBarKeyDown(), onBarPointerDown(), onBarPointerUp(), planJob(), preview() (+5 more)
 
 ### Community 66 - "analytics.tsx"
 Cohesion: 0.06
-Nodes (39): ANNOTATIONS, base(), BREAKDOWN_GROUPS, BROWSERS, Campaign, CAMPAIGNS, COUNTRIES, Country (+31 more)
+Nodes (40): ANNOTATIONS, base(), BREAKDOWN_GROUPS, BROWSERS, Campaign, CAMPAIGNS, COUNTRIES, Country (+32 more)
 
-### Community 67 - "card-input.tsx"
-Cohesion: 0.08
-Nodes (27): BrandRule, CARD_BRANDS, CARD_INPUT_LABELS, CardBrand, CardBrandMark(), CardInput(), emit(), CardInputLabels (+19 more)
-
-### Community 68 - "multi-select.tsx"
+### Community 67 - "block-editor-nodes.tsx"
 Cohesion: 0.07
-Nodes (24): regions, scopes, MULTI_SELECT_LABELS, MultiSelect(), change(), create(), selectAll(), toggle() (+16 more)
+Nodes (28): blockAround(), BlockColorAttribute, BlockRange, BlockSelection, blockSelectionKey, Bookmark, BookmarkView(), Callout (+20 more)
+
+### Community 68 - "select-box.tsx"
+Cohesion: 0.07
+Nodes (31): labelOptions, regions, scopes, MULTI_SELECT_LABELS, MultiSelect(), change(), create(), selectAll() (+23 more)
 
 ### Community 69 - "email-sequence.tsx"
 Cohesion: 0.07
 Nodes (32): CrmSequencesBlock(), TONES, SEQUENCE_STEPS, SEQUENCE_TEMPLATES, SEQUENCES, collect(), Ctx, DEFAULT_SEQUENCE_VARIABLES (+24 more)
 
 ### Community 70 - "groupware.tsx"
-Cohesion: 0.07
-Nodes (32): at(), day(), dayStart(), extras, grace, GW_TODAY, gwDeliveries, gwDmarc (+24 more)
+Cohesion: 0.08
+Nodes (24): at(), day(), dayStart(), extras, grace, gwDeliveries, gwDmarc, gwDomains (+16 more)
 
 ### Community 71 - "swift-ui.tsx"
 Cohesion: 0.06
 Nodes (32): Host(), MatchContents, RNHostView(), ActionProps, ChartPoint, ConfirmationDialog(), ConfirmationDialogActions(), ConfirmationDialogMessage() (+24 more)
 
 ### Community 72 - "ui/sidebar.tsx"
-Cohesion: 0.10
-Nodes (30): Sidebar(), SidebarContent(), SidebarContext, SidebarContextProps, SidebarFooter(), SidebarGroup(), SidebarGroupContent(), SidebarGroupLabel() (+22 more)
+Cohesion: 0.08
+Nodes (31): DocsSidebar(), Sidebar(), SidebarContent(), SidebarContext, SidebarContextProps, SidebarFooter(), SidebarGroup(), SidebarGroupContent() (+23 more)
 
 ### Community 73 - "opngw/mail-settings.tsx"
-Cohesion: 0.07
-Nodes (36): RFC-5228, htmlToText(), MAIL_FILTERS_BUILDER_LABELS, MAIL_IDENTITIES_LABELS, MAIL_SIGNATURES_EDITOR_LABELS, MAIL_VACATION_RESPONDER_LABELS, MailDkimBadge(), MailDkimStatus (+28 more)
+Cohesion: 0.11
+Nodes (21): htmlToText(), MAIL_FILTERS_BUILDER_LABELS, MAIL_IDENTITIES_LABELS, MAIL_SIGNATURES_EDITOR_LABELS, MAIL_VACATION_RESPONDER_LABELS, MailDkimBadge(), MailDkimStatus, MailFiltersBuilder() (+13 more)
 
 ### Community 74 - "groupware-apps.tsx"
-Cohesion: 0.08
-Nodes (23): App, APPS, GroupwareAppBlock(), ADMIN_TABS, AdminSection(), CalendarSection(), contactSearch(), ContactsSection() (+15 more)
+Cohesion: 0.07
+Nodes (28): App, APPS, GroupwareAppBlock(), ADMIN_TABS, AdminSection(), CalendarSection(), contactSearch(), ContactsSection() (+20 more)
 
 ### Community 75 - "pdf-viewer.tsx"
 Cohesion: 0.07
 Nodes (29): SAMPLE_DUNNING, store, InvoicePdfDunning(), listeners, subscribe(), fetchDocumentFonts(), DocumentState, DocumentStore (+21 more)
 
 ### Community 76 - "chart-builder.tsx"
-Cohesion: 0.09
-Nodes (24): base, datasets, START, TYPE_OF, Widget, ChartBuilderDemo(), builderDatasets, aggregate() (+16 more)
+Cohesion: 0.07
+Nodes (28): base, datasets, START, TYPE_OF, Widget, ChartBuilderDemo(), builderDatasets, aggregate() (+20 more)
 
-### Community 77 - "field.tsx"
-Cohesion: 0.11
-Nodes (20): Field(), FieldDescription(), FieldGroup(), FieldLabel(), FieldLegend(), FieldSet(), fieldVariants, Action (+12 more)
+### Community 77 - "inventory-manager.tsx"
+Cohesion: 0.10
+Nodes (22): ADJUST_REASONS, AdjustForm(), AdjustmentReason, available(), EMPTY, INVENTORY_MANAGER_LABELS, InventoryAdjustment, InventoryItem (+14 more)
 
 ### Community 78 - "business.tsx"
-Cohesion: 0.10
-Nodes (29): InvoiceEditorBlock(), SAMPLES, ARTICLES, BOOKED_RECEIPTS, box(), counters, createCustomer(), CUSTOMERS (+21 more)
+Cohesion: 0.08
+Nodes (27): InvoiceEditorBlock(), ARTICLES, BOOKED_RECEIPTS, box(), counters, createCustomer(), CUSTOMERS, deriveSample() (+19 more)
 
 ### Community 79 - "opngw/mail-admin.tsx"
 Cohesion: 0.06
 Nodes (35): RFC-7489, RFC-8460, gwQueue, CHECK_ICON, DeliveryEvent, DeliveryLog(), DeliveryLogLabels, DmarcRecord (+27 more)
 
 ### Community 80 - "calendar-planner.tsx"
-Cohesion: 0.10
-Nodes (29): gwEvents, CALENDAR_PLANNER_LABELS, CalendarPlanner(), CalendarPlannerLabels, CalendarPlannerView, calendarRange(), fill(), isoWeek() (+21 more)
-
-### Community 81 - "sample"
 Cohesion: 0.11
-Nodes (24): SectionFeaturesAlternating(), SectionFeaturesBento(), SectionFeaturesCards(), SectionFeaturesComparison(), SectionFeaturesDemo(), SectionFeaturesTabs(), SectionTimelineAlternating(), SectionTimelineDemo() (+16 more)
+Nodes (28): MAIL_NOW, CALENDAR_PLANNER_LABELS, CalendarPlanner(), CalendarPlannerLabels, CalendarPlannerView, calendarRange(), fill(), isoWeek() (+20 more)
 
-### Community 82 - "chat-room.tsx"
-Cohesion: 0.08
-Nodes (14): ChatRoomBlock(), time(), names, chat, rooms, ChatComposer(), ChatMessage, MessageList() (+6 more)
+### Community 81 - "section-features.tsx"
+Cohesion: 0.12
+Nodes (17): SectionFeaturesAlternating(), SectionFeaturesBento(), SectionFeaturesCards(), SectionFeaturesComparison(), SectionFeaturesDemo(), SectionFeaturesTabs(), SECTION_FEATURES_LABELS, SectionComparisonColumn (+9 more)
+
+### Community 82 - "room-list.tsx"
+Cohesion: 0.24
+Nodes (5): rooms, ROOM_LIST_LABELS, RoomList(), RoomListLabels, RoomSummary
 
 ### Community 83 - "groupware-shared.ts"
-Cohesion: 0.11
-Nodes (30): RFC-5545, gwCalendars, EVENT_EDITOR_LABELS, EventEditor(), EventEditorLabels, RepeatKind, repeatKindOf(), RSVP_TONE (+22 more)
+Cohesion: 0.10
+Nodes (32): RFC-5545, gwCalendars, EVENT_EDITOR_LABELS, EventEditor(), EventEditorLabels, RepeatKind, repeatKindOf(), RSVP_TONE (+24 more)
 
 ### Community 84 - "registryDependencies"
 Cohesion: 0.06
@@ -1045,16 +1078,16 @@ Cohesion: 0.06
 Nodes (35): categories, cssVars, dark, light, theme, info, success, warning (+27 more)
 
 ### Community 86 - "quote-builder.tsx"
-Cohesion: 0.08
-Nodes (33): CashDiscount, DeriveKind, DocumentType, EInvoiceCheckId, Recipient, RecurringSettings, DocumentFonts, InvoicePdfLabels (+25 more)
+Cohesion: 0.05
+Nodes (50): CashDiscount, DeriveKind, DocumentLanguage, DocumentStatus, DocumentType, DUNNING_TYPES, EInvoiceCheckId, INVOICE_TYPES (+42 more)
 
-### Community 87 - "analytics-realtime.tsx"
-Cohesion: 0.08
-Nodes (23): countries, referrers, mockFavicon(), mulberry32(), NOW, REALTIME_VISITS, realtimeClock(), realtimeHit() (+15 more)
+### Community 87 - "security-hub.tsx"
+Cohesion: 0.09
+Nodes (19): SecurityHubBlock(), update(), ScenarioListDemo(), update(), HUB_CATALOG, HUB_ITEMS, NOTIFICATION_EVENTS, NOTIFICATION_RULES (+11 more)
 
-### Community 88 - "cn"
-Cohesion: 0.07
-Nodes (23): CrmBookingBlock(), cn(), PickerEditor(), PropertyRow(), CellEditor(), Chip(), CommentBox(), FilterChip() (+15 more)
+### Community 88 - "stepper.tsx"
+Cohesion: 0.27
+Nodes (3): Stepper(), STEPPER_LABELS, StepperLabels
 
 ### Community 89 - "registryDependencies"
 Cohesion: 0.06
@@ -1070,19 +1103,19 @@ Nodes (33): afterPrint(), beforePrint(), buildPrintClone(), chosenStack(), Comma
 
 ### Community 92 - "time-tracker.tsx"
 Cohesion: 0.09
-Nodes (32): ACTIVITY_COLORS, ACTIVITY_ICONS, ActivityBar(), APPROVAL_TONES, entryMinutes(), sumEntries(), TIME_TRACKER_LABELS, TimeActivity (+24 more)
+Nodes (38): TradesDashboardBlock(), TradesJobBlock(), slots, Tab, TABS, todaysJobs, TradesMobileBlock(), jobById() (+30 more)
 
-### Community 93 - "page-renderer.tsx"
-Cohesion: 0.08
-Nodes (17): SECTIONS, TYPES, AGENCY_PAGE, PRODUCT_PAGE, SAAS_PAGE, SECTION_CATALOG, PAGE_RENDERER_LABELS, PageRenderer() (+9 more)
+### Community 93 - "sections.tsx"
+Cohesion: 0.04
+Nodes (45): SECTIONS, TYPES, AGENCY_PAGE, APP_BADGES, BRAND, CONTACT_CHANNELS, CONTENT_BODY, DESKTOP_BADGES (+37 more)
 
 ### Community 94 - "code.tsx"
-Cohesion: 0.09
-Nodes (17): Alert(), AlertDescription(), AlertTitle(), alertVariants, CodeBlock(), CodeBlockActions(), CodeBlockContent(), CodeBlockHeader() (+9 more)
+Cohesion: 0.16
+Nodes (11): CodeBlock(), CodeBlockActions(), CodeBlockContent(), CodeBlockHeader(), CodeBlockLine(), codeBlockLineVariants, CodeBlockTitle(), codeBlockVariants (+3 more)
 
 ### Community 95 - "contact-detail.tsx"
 Cohesion: 0.11
-Nodes (25): ContactsListDemo(), gwBooks, CONTACT_DETAIL_LABELS, CONTACT_EDITOR_LABELS, ContactDetail(), ContactDetailLabels, ContactEditor(), ContactEditorLabels (+17 more)
+Nodes (24): ContactsListDemo(), gwBooks, CONTACT_DETAIL_LABELS, CONTACT_EDITOR_LABELS, ContactDetail(), ContactDetailLabels, ContactEditor(), ContactEditorLabels (+16 more)
 
 ### Community 96 - "dependencies"
 Cohesion: 0.06
@@ -1102,27 +1135,27 @@ Nodes (33): categories, cssVars, dark, light, theme, info, success, warning (+25
 
 ### Community 100 - "browser-live-view-client.ts"
 Cohesion: 0.06
-Nodes (31): DEFAULT_BACKOFF, ERROR_CLEAR_MS, isSignedLiveViewUrl(), LIVE_VIEW_MODIFIERS, LiveViewAckMessage, LiveViewClosedMessage, LiveViewCloseTargetMessage, LiveViewConfigureMessage (+23 more)
+Nodes (31): decodeJpeg(), DEFAULT_BACKOFF, ERROR_CLEAR_MS, LIVE_VIEW_MODIFIERS, LiveViewAckMessage, LiveViewClosedMessage, LiveViewCloseTargetMessage, LiveViewConfigureMessage (+23 more)
 
 ### Community 101 - "opngw/copy-button.tsx"
-Cohesion: 0.10
-Nodes (17): Tooltip(), TooltipContent(), TooltipTrigger(), AVATAR_GROUP_LABELS, AvatarGroupLabels, AvatarPerson, SIZES, COPY_BUTTON_LABELS (+9 more)
+Cohesion: 0.09
+Nodes (17): Tooltip(), TooltipContent(), TooltipTrigger(), SEGMENTS, AVATAR_GROUP_LABELS, AvatarGroupLabels, AvatarPerson, SIZES (+9 more)
 
 ### Community 102 - "list.android.tsx"
 Cohesion: 0.12
 Nodes (21): Avatar(), Avatar(), Avatar(), initials(), nameTone(), TONES, AvatarProps, ListRow() (+13 more)
 
-### Community 103 - "registry.ts"
-Cohesion: 0.10
-Nodes (26): generateStaticParams(), ComponentsPage(), metadata, FEATURED, Home(), WIDE, dynamicParams, generateStaticParams() (+18 more)
+### Community 103 - "components/[name]/page.tsx"
+Cohesion: 0.14
+Nodes (29): ComponentPage(), dynamicParams, generateMetadata(), generateStaticParams(), FEATURED, Home(), WIDE, dynamicParams (+21 more)
 
-### Community 104 - "blocks/docs-page.tsx"
-Cohesion: 0.12
-Nodes (14): docsConfig, Callout(), CALLOUT_LABELS, CalloutLabels, CalloutType, KINDS, DocsCodeBlock(), DocsArticle() (+6 more)
+### Community 104 - "callout.tsx"
+Cohesion: 0.17
+Nodes (9): Callout(), CALLOUT_LABELS, CalloutLabels, CalloutType, KINDS, DocsHeading(), Prose, ProseTable() (+1 more)
 
 ### Community 105 - "docs-highlight.ts"
-Cohesion: 0.10
-Nodes (10): useHighlightedCode(), aliases, getHighlighter(), getLanguage(), highlightCode(), languages, loadHighlighter(), ALIASES (+2 more)
+Cohesion: 0.08
+Nodes (19): DocsCodeBlockServer(), aliases, getHighlighter(), getLanguage(), highlightCode(), languages, loadHighlighter(), PlainCode() (+11 more)
 
 ### Community 106 - "bot-protection.json"
 Cohesion: 0.06
@@ -1144,17 +1177,17 @@ Nodes (31): dom.iterable, **/*.mts, native, .next/dev/types/**/*.ts, next-env.d.
 Cohesion: 0.12
 Nodes (23): AnalyticsDashboardBlock(), AnalyticsInsightsBlock(), breakdown(), DEFAULT_GRANULARITY, AnalyticsFilterBarDemo(), DIMENSIONS, GRANULARITIES, journeyPaths() (+15 more)
 
-### Community 111 - "bouncer-list.tsx"
+### Community 111 - "action-form.tsx"
+Cohesion: 0.08
+Nodes (32): Alert(), AlertDescription(), AlertTitle(), alertVariants, AlertDialog(), AlertDialogAction(), AlertDialogCancel(), AlertDialogContent() (+24 more)
+
+### Community 112 - "use-cases.ts"
+Cohesion: 0.03
+Nodes (39): cents(), euro(), ShopCheckoutBlock(), cartLines, chat, done(), files, folders (+31 more)
+
+### Community 113 - "signing.tsx"
 Cohesion: 0.12
-Nodes (24): AlertDialog(), AlertDialogAction(), AlertDialogCancel(), AlertDialogContent(), AlertDialogDescription(), AlertDialogFooter(), AlertDialogHeader(), AlertDialogMedia() (+16 more)
-
-### Community 112 - "mock.ts"
-Cohesion: 0.11
-Nodes (25): BrowserLiveViewDemo(), createMockLiveView(), openSocket(), draw(), encode(), genericLayout(), inside(), MockLiveViewOptions (+17 more)
-
-### Community 113 - "section-error.tsx"
-Cohesion: 0.10
-Nodes (16): SectionErrorComingSoon(), SectionErrorDemo(), SectionErrorIllustrated(), SectionErrorMaintenance(), SectionErrorMinimal(), ACCENT, ERROR_PAGE_LABELS, ErrorPage() (+8 more)
+Nodes (16): capitalize(), ev(), globex, hr, jonas, nextId(), person(), Prepare() (+8 more)
 
 ### Community 114 - "alert-list.json"
 Cohesion: 0.06
@@ -1176,17 +1209,17 @@ Nodes (30): categories, description, files, @opngw/section-error, sections, meta
 Cohesion: 0.12
 Nodes (29): ConditionRow(), operatorsFor(), columnKind(), csvField(), DB_GRID_LABELS, DbGrid(), DbGridLabels, DbValue() (+21 more)
 
-### Community 119 - "native/[name]/page.tsx"
-Cohesion: 0.10
-Nodes (17): dynamicParams, generateMetadata(), NativeComponentPage(), metadata, CodeBlock(), ColorTokens(), CopyButton(), ALIASES (+9 more)
+### Community 119 - "native-preview.tsx"
+Cohesion: 0.18
+Nodes (13): isPlatform(), listeners, NativePreview(), NOTE, PLATFORMS, PlatformSwitch(), readPlatform(), roboto (+5 more)
 
 ### Community 120 - "dashboard-grid.tsx"
-Cohesion: 0.10
-Nodes (20): CONTENT, FRAME, ROWS, DASHBOARD_GRID_LABELS, DashboardGrid(), move(), remove(), resize() (+12 more)
+Cohesion: 0.08
+Nodes (25): CONTENT, FRAME, Item, ROWS, DASHBOARD_GRID_LABELS, DashboardGrid(), move(), remove() (+17 more)
 
 ### Community 121 - "number-input.tsx"
-Cohesion: 0.11
-Nodes (20): decimals(), NUMBER_INPUT_LABELS, NumberInput(), clamp(), commit(), start(), stepBy(), stop() (+12 more)
+Cohesion: 0.10
+Nodes (21): Slider(), decimals(), NUMBER_INPUT_LABELS, NumberInput(), clamp(), commit(), start(), stepBy() (+13 more)
 
 ### Community 122 - "log-view.android.tsx"
 Cohesion: 0.18
@@ -1204,13 +1237,13 @@ Nodes (24): BlockEmbed(), dynamicParams, generateStaticParams(), metadata, Block
 Cohesion: 0.07
 Nodes (29): @base-ui/react, clsx, cmdk, cn, next, @next/mdx, next-themes, dependencies (+21 more)
 
-### Community 126 - "action-form/actions.ts"
-Cohesion: 0.13
-Nodes (11): ListPageBlock(), SettingsMembersBlock(), createToken(), fail(), save(), wait(), RowActionsDemo(), RowActionsStates() (+3 more)
-
-### Community 127 - "user-avatar.tsx"
+### Community 126 - "StatusBadge"
 Cohesion: 0.11
-Nodes (19): Avatar(), AvatarFallback(), AvatarImage(), FORECAST_LABELS, forecastCategory, CATEGORIES, COLORS, Counted (+11 more)
+Nodes (13): APPS, MockConsole(), MEMBERS, FOLDERS, OBJECTS, apps, apps, DataTable() (+5 more)
+
+### Community 127 - "waf-rules.tsx"
+Cohesion: 0.08
+Nodes (26): INSPECTED_REQUEST, MockScenario, testWafRequest(), VIRTUAL_PATCHES, WAF_EXCLUSIONS, WAF_RULE_SETS, SecuritySeverity, highlight() (+18 more)
 
 ### Community 128 - "support-automations.tsx"
 Cohesion: 0.09
@@ -1232,9 +1265,9 @@ Nodes (28): categories, cssVars, dark, light, theme, info, success, warning (+20
 Cohesion: 0.08
 Nodes (25): applied, DOCUMENT_EDITOR_LABELS, DOCUMENT_FONTS, DOCUMENT_HIGHLIGHT_COLORS, DOCUMENT_TEXT_COLORS, DocumentColor, DocumentContent, DocumentEditorLabels (+17 more)
 
-### Community 133 - "components/[name]/page.tsx"
-Cohesion: 0.15
-Nodes (21): ComponentPage(), dynamicParams, generateMetadata(), Heading(), InstallTabs(), PropsTable(), TableOfContents(), exampleDoc() (+13 more)
+### Community 133 - "[slug]/page.tsx"
+Cohesion: 0.20
+Nodes (11): IntroductionPage(), metadata, dynamicParams, find(), generateMetadata(), Page(), DOCS_PAGES, DocsPage (+3 more)
 
 ### Community 134 - "registryDependencies"
 Cohesion: 0.07
@@ -1256,25 +1289,25 @@ Nodes (25): DIAGRAM_STATE_TONE, DiagramColumn, DiagramGraphEdge, DiagramGraphNod
 Cohesion: 0.11
 Nodes (18): incidents, maintenances, statusComponents, BANNER, COMPONENT_TONE, ComponentStatus, INCIDENT_TONE, IncidentStatus (+10 more)
 
-### Community 139 - "dashboard-templates.tsx"
-Cohesion: 0.10
-Nodes (18): Item, CatalogWidget, CHART_ICONS, ChartTypeChooser(), DASHBOARD_TEMPLATES, DASHBOARD_TEMPLATES_LABELS, DashboardTemplate, DashboardTemplatesLabels (+10 more)
+### Community 139 - "studio.tsx"
+Cohesion: 0.11
+Nodes (23): DbStudioBlock(), DbGridDemo(), DbGridReadOnly(), DbRelationsCountFailed(), DbRelationsDemo(), DbStudioReadOnly(), createMockStudio(), ON_DELETE (+15 more)
 
 ### Community 140 - "material-list.tsx"
-Cohesion: 0.11
-Nodes (20): materials, JobBoard(), move(), matchesJobFilters(), ArticleSearch(), Material, MATERIAL_LIST_LABELS, MATERIAL_UNITS (+12 more)
+Cohesion: 0.09
+Nodes (26): materials, JobBoard(), move(), matchesJobFilters(), MoveMenu(), BudgetBar(), ArticleSearch(), Material (+18 more)
 
 ### Community 141 - "registryDependencies"
 Cohesion: 0.07
-Nodes (26): categories, dependencies, description, files, button, cms, dialog, dropdown-menu (+18 more)
+Nodes (27): categories, dependencies, description, files, button, cms, dialog, dropdown-menu (+19 more)
 
-### Community 142 - "browser-live-view.tsx"
+### Community 142 - "docs-code-block.tsx"
 Cohesion: 0.09
-Nodes (21): AddressForm(), BROWSER_LIVE_VIEW_LABELS, BrowserLiveViewError, BrowserLiveViewLabels, BrowserLiveViewProps, BUTTON_NAMES, LIVE_VIEW_DEVICES, LiveViewDevice (+13 more)
+Nodes (18): CODE_TABS_LABELS, CodeTab, CodeTabs(), CodeTabsLabels, NO_STORE, Store, storeOf(), stores (+10 more)
 
-### Community 143 - "chart-palette.tsx"
-Cohesion: 0.12
-Nodes (18): metadata, mono, RootLayout(), sans, ThemeProvider(), Toaster(), TooltipProvider(), ChartPaletteDemo() (+10 more)
+### Community 143 - "app/layout.tsx"
+Cohesion: 0.22
+Nodes (8): metadata, mono, RootLayout(), sans, ThemeProvider(), Toaster(), TooltipProvider(), CHART_PALETTE_SCRIPT
 
 ### Community 144 - "mail-security.tsx"
 Cohesion: 0.10
@@ -1285,12 +1318,12 @@ Cohesion: 0.11
 Nodes (21): gwEndpoints, gwSharedResources, gwSharedWithMe, ClientEndpoint, fill(), formatBytes(), MAIL_CLIENT_SETUP_LABELS, MAIL_FORWARDING_LABELS (+13 more)
 
 ### Community 146 - "measurement-sheet.tsx"
-Cohesion: 0.14
-Nodes (21): rooms, MEASUREMENT_SHEET_LABELS, MeasurementLine, MeasurementPosition, MeasurementRoom, MeasurementSheet(), addLine(), mapPosition() (+13 more)
+Cohesion: 0.10
+Nodes (26): rooms, MEASUREMENT_SHEET_LABELS, MeasurementLine, MeasurementPosition, MeasurementRoom, MeasurementSheet(), addLine(), mapPosition() (+18 more)
 
-### Community 147 - "section-shared.tsx"
-Cohesion: 0.12
-Nodes (19): SectionTestimonialsCarousel(), SectionTestimonialsDemo(), SectionTestimonialsSingle(), SectionTestimonialsSplit(), SectionTestimonialsWall(), SectionFeature, initials(), SECTION_ICONS (+11 more)
+### Community 147 - "useSectionId"
+Cohesion: 0.20
+Nodes (11): SectionTestimonialsCarousel(), SectionTestimonialsDemo(), SectionTestimonialsSingle(), SectionTestimonialsSplit(), SectionTestimonialsWall(), useSectionId(), SECTION_TESTIMONIALS_LABELS, SectionTestimonials() (+3 more)
 
 ### Community 148 - "registryDependencies"
 Cohesion: 0.08
@@ -1308,13 +1341,13 @@ Nodes (25): categories, cssVars, dark, light, theme, info, success, warning (+17
 Cohesion: 0.08
 Nodes (25): eslint, eslint-config-next, devDependencies, eslint, eslint-config-next, prettier, prettier-plugin-tailwindcss, shadcn (+17 more)
 
-### Community 152 - "analytics-format.ts"
-Cohesion: 0.12
-Nodes (21): EVENTS, FUNNEL_STEPS, funnelResults(), median(), PAGES, FunnelAnalysisDemo(), { visits }, FunnelAnalysisGermanReport() (+13 more)
+### Community 152 - "funnel-analysis/demo.tsx"
+Cohesion: 0.17
+Nodes (13): EVENTS, FUNNEL_STEPS, funnelResults(), median(), PAGES, FunnelAnalysisDemo(), { visits }, FunnelAnalysisGermanReport() (+5 more)
 
 ### Community 153 - "shortcut-hint.tsx"
-Cohesion: 0.11
-Nodes (15): INITIAL, SAVE_BAR_LABELS, SaveBar(), SaveBarLabels, COMMON, isMacSnapshot(), MAC, OTHER (+7 more)
+Cohesion: 0.17
+Nodes (11): COMMON, isMacSnapshot(), MAC, OTHER, SHORTCUT_HINT_LABELS, ShortcutHint(), ShortcutHintLabels, ShortcutLegend() (+3 more)
 
 ### Community 154 - "callout.json"
 Cohesion: 0.08
@@ -1338,27 +1371,27 @@ Nodes (24): categories, cssVars, dark, light, theme, success, warning, dependenc
 
 ### Community 159 - "nav.ts"
 Cohesion: 0.13
-Nodes (18): BlocksLayout(), DocsLayout(), DocsNav(), DocsSidebar(), Pager(), PagerLink(), navArea, blockSections() (+10 more)
+Nodes (18): BlocksLayout(), ComponentsPage(), metadata, DocsLayout(), DocsPage(), Pager(), PagerLink(), TableOfContents() (+10 more)
 
-### Community 160 - "dashboard-builder.tsx"
-Cohesion: 0.11
-Nodes (14): CATALOG, DashboardBuilderBlock(), add(), INITIAL, typeOf(), WidgetType, funnel, WidgetSize (+6 more)
+### Community 160 - "revenueByPlan"
+Cohesion: 0.15
+Nodes (4): rows, PLAN_SERIES, revenueByPlan, plans
 
 ### Community 161 - "otp-input.tsx"
 Cohesion: 0.11
 Nodes (17): InputOTP(), InputOTPGroup(), InputOTPSeparator(), InputOTPSlot(), categories, description, files, forms (+9 more)
 
 ### Community 162 - "app-diagram.tsx"
-Cohesion: 0.11
-Nodes (18): APP_DIAGRAM_LABELS, AppDiagram(), AppDiagramLabels, DiagramLink, DiagramMetric, DiagramResourceKind, DiagramRoute, DiagramSection (+10 more)
+Cohesion: 0.06
+Nodes (37): ARCH_BINDINGS, ARCH_COMPONENTS, ARCH_DOMAINS, ARCH_RESOURCES, ARCH_ROUTES, BINDINGS, COMPONENTS, DOMAINS (+29 more)
 
-### Community 163 - "opngw/security-overview.tsx"
-Cohesion: 0.11
-Nodes (17): { metrics, timeline, series, threat }, { metrics, timeline, series, threat }, { metrics, series, threat }, securityOverview(), shortName(), LEVEL_ICON, LEVEL_TONE, SECURITY_OVERVIEW_LABELS (+9 more)
-
-### Community 164 - "invoice-pdf.tsx"
+### Community 163 - "signing-field-editor.tsx"
 Cohesion: 0.09
-Nodes (22): ArticleLine, DocumentLanguage, documentLocale(), DUNNING_TYPES, INVOICE_TYPES, Color, dataUrlBytes(), DE (+14 more)
+Nodes (32): SigningDocumentDemo(), fieldFontSize(), SIGNING_FIELD_TYPES, SigningFieldType, SigningValidation, canvasRef(), canvasRefs, documentStore() (+24 more)
+
+### Community 164 - "audit-log.tsx"
+Cohesion: 0.10
+Nodes (16): InlineAlertToasts(), wait(), AUDIT_LOG_LABELS, AuditEvent, AuditLog(), AuditLogLabels, EMPTY, AlertTone (+8 more)
 
 ### Community 165 - "compilerOptions"
 Cohesion: 0.08
@@ -1380,25 +1413,25 @@ Nodes (23): categories, cssVars, dark, light, theme, success, warning, dependenc
 Cohesion: 0.08
 Nodes (23): categories, cssVars, dark, light, theme, success, warning, dependencies (+15 more)
 
-### Community 170 - "renderBusinessDocument"
-Cohesion: 0.24
-Nodes (24): epcPayload(), mix(), qrPath(), renderBusinessDocument(), carryRow(), decimalText(), drawLogo(), dunningTable() (+16 more)
+### Community 170 - "opngw/security-overview.tsx"
+Cohesion: 0.09
+Nodes (17): { metrics, timeline, series, threat }, { metrics, timeline, series, threat }, { metrics, series, threat }, securityOverview(), shortName(), ToneBadge(), LEVEL_ICON, LEVEL_TONE (+9 more)
 
-### Community 171 - "analytics-overview.tsx"
-Cohesion: 0.11
-Nodes (11): LIVE_NOW, { metrics }, { metrics }, ANALYTICS_METRIC_KEYS, ANALYTICS_OVERVIEW_LABELS, AnalyticsMetric, AnalyticsMetricKind, AnalyticsOverviewLabels (+3 more)
+### Community 171 - "dashboard-templates.tsx"
+Cohesion: 0.15
+Nodes (12): CatalogWidget, CHART_ICONS, ChartTypeChooser(), DASHBOARD_TEMPLATES_LABELS, DashboardTemplatesLabels, PickedWidget, SPAN, TemplateWidget (+4 more)
 
 ### Community 172 - "LineItemsEditor"
-Cohesion: 0.16
-Nodes (19): lineId(), newArticleLine(), LineItemsEditor(), add(), addArticle(), articleFields(), commit(), dropRow() (+11 more)
+Cohesion: 0.19
+Nodes (16): LineItemsEditor(), add(), addArticle(), articleFields(), commit(), dropRow(), duplicate(), endDrag() (+8 more)
 
-### Community 173 - "rate-limit-rules.tsx"
-Cohesion: 0.11
-Nodes (18): RATE_LIMIT_RULES, ACTION_ICON, ACTION_TONE, emptyRule(), formatWindow(), METHODS, RATE_LIMIT_RULES_LABELS, RateLimitAction (+10 more)
+### Community 173 - "RateLimitRules"
+Cohesion: 0.18
+Nodes (7): RATE_LIMIT_RULES, emptyRule(), formatWindow(), RateLimitRule, RateLimitRules(), RuleEditor(), touchedFields()
 
-### Community 174 - "site-documentation.tsx"
-Cohesion: 0.10
-Nodes (16): AnnotationCanvas(), AnnotationColor, AnnotationLayer(), COLOR_VARS, DEFECT_TONES, DefectList(), PhotoAnnotation, SITE_DOCUMENTATION_LABELS (+8 more)
+### Community 174 - "browser-live-view.tsx"
+Cohesion: 0.09
+Nodes (21): AddressForm(), BROWSER_LIVE_VIEW_LABELS, BrowserLiveViewError, BrowserLiveViewLabels, BrowserLiveViewProps, BUTTON_NAMES, LIVE_VIEW_DEVICES, LiveViewDevice (+13 more)
 
 ### Community 175 - "registryDependencies"
 Cohesion: 0.09
@@ -1420,25 +1453,25 @@ Nodes (22): categories, dependencies, description, files, badge, button, cms, di
 Cohesion: 0.09
 Nodes (22): categories, dependencies, description, files, badge, button, card, commerce (+14 more)
 
-### Community 180 - "BrowserLiveView"
-Cohesion: 0.15
-Nodes (11): attachInput(), BrowserLiveView(), clampToImage(), fitRect(), LiveViewStore, mapPoint(), modifiersOf(), toPage() (+3 more)
+### Community 180 - "native/[name]/page.tsx"
+Cohesion: 0.14
+Nodes (15): dynamicParams, generateMetadata(), NativeComponentPage(), metadata, CodeBlock(), CopyButton(), ALIASES, getHighlighter() (+7 more)
 
 ### Community 181 - "QuoteBuilder"
-Cohesion: 0.15
-Nodes (21): addDays(), nextRecurringDate(), downloadIcs(), createPreview(), now(), formatDocumentNumber(), QuoteBuilder(), changeDate() (+13 more)
+Cohesion: 0.11
+Nodes (26): listDoc(), addDays(), deriveKinds(), nextRecurringDate(), validateEInvoice(), downloadIcs(), createPreview(), now() (+18 more)
 
 ### Community 182 - "components.json"
 Cohesion: 0.09
 Nodes (21): aliases, components, hooks, lib, ui, utils, iconLibrary, menuAccent (+13 more)
 
 ### Community 183 - "chart-annotations.tsx"
-Cohesion: 0.15
-Nodes (14): ChartAnnotationsLayers(), compact, dailyTraffic, trafficAnnotations, AnnotatedTimeChart(), annotationLayers(), AnnotationList(), AnnotationTone (+6 more)
+Cohesion: 0.07
+Nodes (26): days, ChartAnnotationsLayers(), compact, dailyTraffic, services, trafficAnnotations, days, days (+18 more)
 
-### Community 184 - "docs-code-block.tsx"
-Cohesion: 0.13
-Nodes (18): DocsCodeBlockServer(), docsDockerfile, cache, cachedHighlight(), CODE_CLASSES, CopyCode(), DOCS_CODE_BLOCK_LABELS, DocsCodeBlockLabels (+10 more)
+### Community 184 - "envelope-status.tsx"
+Cohesion: 0.11
+Nodes (21): STATUSES, SAMPLE_ENVELOPES, Envelope, ENVELOPE_STATUS_LABELS, EnvelopeDetail(), EnvelopeList(), EnvelopeRecipient, EnvelopeRecipientStatus (+13 more)
 
 ### Community 185 - "android/modifiers.ts"
 Cohesion: 0.10
@@ -1458,7 +1491,7 @@ Nodes (21): categories, dependencies, description, files, badge, button, card, c
 
 ### Community 189 - "registryDependencies"
 Cohesion: 0.09
-Nodes (21): categories, dependencies, description, files, badge, button, card, checkbox (+13 more)
+Nodes (22): categories, dependencies, description, files, badge, button, card, checkbox (+14 more)
 
 ### Community 190 - "registryDependencies"
 Cohesion: 0.09
@@ -1500,9 +1533,9 @@ Nodes (21): categories, dependencies, description, files, badge, button, card, c
 Cohesion: 0.09
 Nodes (21): categories, cssVars, dark, light, theme, success, warning, dependencies (+13 more)
 
-### Community 200 - "app-data.tsx"
-Cohesion: 0.21
-Nodes (8): ARCH_BINDINGS, ARCH_COMPONENTS, ARCH_DOMAINS, ARCH_RESOURCES, ARCH_ROUTES, COMPONENTS, DOMAINS, ROUTES
+### Community 200 - "card-input.tsx"
+Cohesion: 0.08
+Nodes (27): BrandRule, CARD_BRANDS, CARD_INPUT_LABELS, CardBrand, CardBrandMark(), CardInput(), emit(), CardInputLabels (+19 more)
 
 ### Community 201 - "queryAnalytics"
 Cohesion: 0.13
@@ -1510,19 +1543,19 @@ Nodes (16): AnalyticsChartDemo(), AnalyticsChartLast24Hours(), goalsOf(), queryA
 
 ### Community 202 - "gaps.ts"
 Cohesion: 0.14
-Nodes (12): ada, all, grace, grants, notifications, permissionGroups, roles, system (+4 more)
+Nodes (13): ada, all, grace, grants, permissionGroups, roles, system, EnvVariable (+5 more)
 
-### Community 203 - "section-pricing.tsx"
-Cohesion: 0.15
-Nodes (14): SectionPricingComparison(), SectionPricingDemo(), SectionPricingEnterprise(), SectionPricingHighlight(), SectionPricingSimple(), COLS, SECTION_PRICING_LABELS, SectionPricing() (+6 more)
+### Community 203 - "section-shared.tsx"
+Cohesion: 0.11
+Nodes (19): SectionPricingComparison(), SectionPricingDemo(), SectionPricingEnterprise(), SectionPricingHighlight(), SectionPricingSimple(), COLS, SECTION_PRICING_LABELS, SectionPricing() (+11 more)
 
 ### Community 204 - "usePreview"
 Cohesion: 0.12
 Nodes (16): AlertDialog(), DatePickerDialog(), ModalBottomSheet(), ICONS, SymbolName, SymbolView(), SystemIcon(), BottomSheet() (+8 more)
 
 ### Community 205 - "registryDependencies"
-Cohesion: 0.10
-Nodes (20): categories, description, files, button, input, label, native-select, @opngw/commerce-format (+12 more)
+Cohesion: 0.08
+Nodes (23): categories, dependencies, description, files, button, input, label, lucide-react (+15 more)
 
 ### Community 206 - "chart-annotations.json"
 Cohesion: 0.10
@@ -1588,9 +1621,9 @@ Nodes (20): categories, cssVars, dark, light, theme, success, warning, descripti
 Cohesion: 0.10
 Nodes (20): categories, dependencies, description, files, badge, button, cms, dialog (+12 more)
 
-### Community 222 - "world-map.tsx"
-Cohesion: 0.15
-Nodes (14): AnalyticsRealtimeBlock(), valueLabel(), { countries }, { countries }, countryName(), flagEmoji(), fill(), WORLD_COUNTRY_PATHS (+6 more)
+### Community 222 - "analytics-realtime.tsx"
+Cohesion: 0.09
+Nodes (22): AnalyticsRealtimeBlock(), countries, referrers, mockFavicon(), mulberry32(), NOW, REALTIME_VISITS, realtimeClock() (+14 more)
 
 ### Community 223 - "action-form.json"
 Cohesion: 0.10
@@ -1616,9 +1649,9 @@ Nodes (19): categories, dependencies, description, files, badge, button, dialog,
 Cohesion: 0.10
 Nodes (19): categories, dependencies, description, files, badge, button, cms, input (+11 more)
 
-### Community 229 - "order-list.json"
+### Community 229 - "registryDependencies"
 Cohesion: 0.10
-Nodes (19): categories, dependencies, description, files, badge, button, card, checkbox (+11 more)
+Nodes (20): categories, dependencies, description, files, badge, button, card, checkbox (+12 more)
 
 ### Community 230 - "profile-page.json"
 Cohesion: 0.10
@@ -1649,20 +1682,20 @@ Cohesion: 0.23
 Nodes (18): createLiveViewStore(), clearTimers(), closed(), configure(), connect(), detach(), draw(), emit() (+10 more)
 
 ### Community 237 - "db-schema-diagram.tsx"
-Cohesion: 0.15
-Nodes (12): SCHEMA, StudioSchema, StudioTable, clamp(), DB_SCHEMA_DIAGRAM_LABELS, DbSchemaDiagram(), DbSchemaDiagramLabels, DiagramEdge (+4 more)
-
-### Community 238 - "sankey-chart.tsx"
 Cohesion: 0.16
-Nodes (11): funnelFlow, SANKEY_CHART_LABELS, SankeyChart(), SankeyChartLabels, SankeyChartNode, layoutSankey(), SankeyLink, SankeyLinkInput (+3 more)
+Nodes (12): SCHEMA, STUDIO_SCHEMA, StudioTable, clamp(), DB_SCHEMA_DIAGRAM_LABELS, DbSchemaDiagram(), DbSchemaDiagramLabels, DiagramEdge (+4 more)
+
+### Community 238 - "page-settings.tsx"
+Cohesion: 0.15
+Nodes (13): ITEMS, apiKeys, apiScopes, NOW, pendingInvites, roles, team, ApiKey (+5 more)
 
 ### Community 239 - "section-blog.tsx"
 Cohesion: 0.16
 Nodes (11): SectionBlogDemo(), SectionBlogFeatured(), SectionBlogHorizontal(), SectionBlogList(), SectionBlogMinimal(), SECTION_BLOG_LABELS, SectionBlog(), SectionBlogLabels (+3 more)
 
-### Community 240 - "section-hero.tsx"
-Cohesion: 0.18
-Nodes (12): SectionHeroDemo(), SectionHeroForm(), SectionHeroGradient(), SectionHeroLogos(), SectionHeroSplit(), SectionHeroVideo(), SECTION_HERO_LABELS, SectionHero() (+4 more)
+### Community 240 - "csat-nps.tsx"
+Cohesion: 0.09
+Nodes (13): CSAT_RESPONSES, CSAT_TREND, NPS_RESPONSES, NPS_TREND, CSAT_NPS_LABELS, CsatNpsLabels, csatScore(), CsatSurvey() (+5 more)
 
 ### Community 241 - "business-document-list.json"
 Cohesion: 0.11
@@ -1673,8 +1706,8 @@ Cohesion: 0.11
 Nodes (18): categories, dependencies, description, files, button, card, commerce, lucide-react (+10 more)
 
 ### Community 243 - "deal-pipeline.json"
-Cohesion: 0.11
-Nodes (18): categories, dependencies, description, files, button, crm, dialog, dropdown-menu (+10 more)
+Cohesion: 0.10
+Nodes (19): categories, dependencies, description, files, button, crm, dialog, dropdown-menu (+11 more)
 
 ### Community 244 - "dispatch-board.json"
 Cohesion: 0.11
@@ -1697,8 +1730,8 @@ Cohesion: 0.11
 Nodes (18): categories, dependencies, description, files, badge, button, cms, input (+10 more)
 
 ### Community 249 - "log-explorer.json"
-Cohesion: 0.11
-Nodes (18): categories, dependencies, description, files, button, input, logs, lucide-react (+10 more)
+Cohesion: 0.10
+Nodes (19): categories, dependencies, description, files, button, input, logs, lucide-react (+11 more)
 
 ### Community 250 - "product-reviews.json"
 Cohesion: 0.11
@@ -1730,11 +1763,11 @@ Nodes (18): categories, dependencies, description, files, button, dialog, input,
 
 ### Community 257 - "opngw/pager.tsx"
 Cohesion: 0.16
-Nodes (10): Pagination(), PaginationContent(), PaginationItem(), PaginationLinkProps, PaginationNext(), PaginationPrevious(), CursorPager(), Pager() (+2 more)
+Nodes (9): Pagination(), PaginationContent(), PaginationItem(), PaginationLinkProps, PaginationNext(), PaginationPrevious(), CursorPager(), PAGER_LABELS (+1 more)
 
-### Community 258 - "heatmap.tsx"
-Cohesion: 0.18
-Nodes (13): CalendarHeatmap(), CELL, fill(), HeatLegend(), HEATMAP_LABELS, HeatmapDay, HeatmapLabels, HourHeatmap() (+5 more)
+### Community 258 - "underline-tabs.tsx"
+Cohesion: 0.09
+Nodes (26): ACTIONS, ROLES, days, JOB_TABS, slots, CMS_TRANSLATIONS, documents, pages (+18 more)
 
 ### Community 259 - "markdown-editor.tsx"
 Cohesion: 0.15
@@ -1745,12 +1778,12 @@ Cohesion: 0.16
 Nodes (12): SectionAppBadgesCard(), SectionAppBadgesDemo(), SectionAppBadgesPlatforms(), SectionAppBadgesSplit(), AppBadge(), SECTION_APP_BADGES_LABELS, SectionAppBadge, SectionAppBadges() (+4 more)
 
 ### Community 261 - "section-footer.tsx"
-Cohesion: 0.19
-Nodes (12): SectionFooterBrand(), SectionFooterCentered(), SectionFooterDemo(), SectionFooterNewsletter(), SectionFooterSimple(), SECTION_FOOTER_LABELS, SectionFooter(), SectionFooterColumn (+4 more)
+Cohesion: 0.18
+Nodes (13): SectionFooterBrand(), SectionFooterCentered(), SectionFooterDemo(), SectionFooterNewsletter(), SectionFooterSimple(), SECTION_FOOTER_LABELS, SectionFooter(), SectionFooterColumn (+5 more)
 
 ### Community 262 - "section-gallery.tsx"
-Cohesion: 0.18
-Nodes (12): SectionGalleryCarousel(), SectionGalleryDemo(), SectionGalleryFeatured(), SectionGalleryLightbox(), SectionGalleryMasonry(), Picture(), SECTION_GALLERY_LABELS, SectionGallery() (+4 more)
+Cohesion: 0.19
+Nodes (11): SectionGalleryCarousel(), SectionGalleryDemo(), SectionGalleryFeatured(), SectionGalleryLightbox(), SectionGalleryMasonry(), SECTION_GALLERY_LABELS, SectionGallery(), SectionGalleryImage (+3 more)
 
 ### Community 263 - "backlog-list.json"
 Cohesion: 0.11
@@ -1786,7 +1819,7 @@ Nodes (17): categories, dependencies, description, files, badge, button, groupwa
 
 ### Community 271 - "job-board.json"
 Cohesion: 0.11
-Nodes (17): categories, dependencies, description, files, button, dropdown-menu, input, lucide-react (+9 more)
+Nodes (18): categories, dependencies, description, files, button, dropdown-menu, input, lucide-react (+10 more)
 
 ### Community 272 - "live-chat-widget.json"
 Cohesion: 0.11
@@ -1812,21 +1845,21 @@ Nodes (17): categories, dependencies, description, files, button, dialog, input,
 Cohesion: 0.11
 Nodes (17): categories, cssVars, dark, light, theme, success, dependencies, description (+9 more)
 
-### Community 278 - "[slug]/page.tsx"
-Cohesion: 0.20
-Nodes (11): IntroductionPage(), metadata, dynamicParams, find(), generateMetadata(), Page(), DOCS_PAGES, DocsPage (+3 more)
-
-### Community 279 - "color-picker.tsx"
-Cohesion: 0.18
-Nodes (12): COLOR_PICKER_LABELS, COLOR_SWATCHES, ColorPicker(), choose(), ColorPickerLabels, listeners, moveInGrid(), normalizeHex() (+4 more)
-
-### Community 280 - "page-skeletons.tsx"
+### Community 278 - "dashboard-builder.tsx"
 Cohesion: 0.15
-Nodes (8): TYPES, PAGE_SKELETON_LABELS, PageSkeleton(), PageSkeletonLabels, PageSkeletonType, Rows(), TableRows(), W
+Nodes (13): CATALOG, DashboardBuilderBlock(), add(), INITIAL, typeOf(), WidgetType, funnel, WidgetSize (+5 more)
+
+### Community 279 - "analytics-overview.tsx"
+Cohesion: 0.12
+Nodes (13): LIVE_NOW, { metrics }, { metrics }, changeOf(), ANALYTICS_METRIC_KEYS, ANALYTICS_OVERVIEW_LABELS, AnalyticsMetric, AnalyticsMetricKind (+5 more)
+
+### Community 280 - "error-page.tsx"
+Cohesion: 0.07
+Nodes (18): EMPTY, View, VIEWS, TYPES, ACCENT, ERROR_PAGE_LABELS, ErrorPage(), ErrorPageCode (+10 more)
 
 ### Community 281 - "section-content.tsx"
-Cohesion: 0.19
-Nodes (10): SectionContentColumns(), SectionContentDemo(), SectionContentImage(), SectionContentQuote(), SectionContentSplit(), SectionContent(), SectionContentBlock, SectionContentProps (+2 more)
+Cohesion: 0.21
+Nodes (9): SectionContentColumns(), SectionContentDemo(), SectionContentImage(), SectionContentQuote(), SectionContentSplit(), SectionContent(), SectionContentBlock, SectionContentProps (+1 more)
 
 ### Community 282 - "section-cta.tsx"
 Cohesion: 0.19
@@ -1836,9 +1869,9 @@ Nodes (11): SectionCtaCard(), SectionCtaDemo(), SectionCtaNewsletter(), SectionC
 Cohesion: 0.19
 Nodes (11): SectionStatsCards(), SectionStatsDemo(), SectionStatsDividers(), SectionStatsInverted(), SectionStatsSplit(), SectionTone, LG_COLS, SectionStat (+3 more)
 
-### Community 284 - "section-team.tsx"
-Cohesion: 0.19
-Nodes (10): SectionTeamCards(), SectionTeamCompact(), SectionTeamDemo(), SectionTeamList(), SectionTeamSplit(), Portrait(), SectionTeam(), SectionTeamMember (+2 more)
+### Community 284 - "sample"
+Cohesion: 0.13
+Nodes (20): SectionHeroDemo(), SectionHeroForm(), SectionHeroGradient(), SectionHeroLogos(), SectionHeroSplit(), SectionHeroVideo(), SectionTeamCards(), SectionTeamCompact() (+12 more)
 
 ### Community 285 - "reanimated.tsx"
 Cohesion: 0.12
@@ -1940,29 +1973,29 @@ Nodes (16): categories, dependencies, description, files, button, dialog, lucide
 Cohesion: 0.17
 Nodes (9): SCRIPT, STEPS, DOT, ICON, STEP_TIMELINE_LABELS, StepState, StepTimeline(), StepTimelineLabels (+1 more)
 
-### Community 310 - "native-preview.tsx"
-Cohesion: 0.18
-Nodes (13): isPlatform(), listeners, NativePreview(), NOTE, PLATFORMS, PlatformSwitch(), readPlatform(), roboto (+5 more)
+### Community 310 - "returns-manager.tsx"
+Cohesion: 0.11
+Nodes (14): Separator(), RETURNS, ItemCondition, ReturnLabel, ReturnLine, ReturnReason, ReturnRequest, ReturnResolution (+6 more)
 
-### Community 311 - "feedback-widget.tsx"
-Cohesion: 0.15
-Nodes (7): FACES, FEEDBACK_WIDGET_LABELS, FeedbackScale, FeedbackValue, FeedbackWidget(), FeedbackWidgetLabels, RatingInput()
+### Community 311 - "lead-scoring.tsx"
+Cohesion: 0.04
+Nodes (43): Popover(), PopoverContent(), PopoverTrigger(), FACES, FEEDBACK_WIDGET_LABELS, FeedbackScale, FeedbackValue, FeedbackWidget() (+35 more)
 
 ### Community 312 - "ImageLightbox"
-Cohesion: 0.18
-Nodes (11): IMAGES, IMAGES, clamp(), ImageLightbox(), keyDown(), pointerMove(), pointerUp(), show() (+3 more)
+Cohesion: 0.19
+Nodes (10): IMAGES, IMAGES, clamp(), ImageLightbox(), keyDown(), pointerMove(), pointerUp(), show() (+2 more)
 
 ### Community 313 - "SectionBaseProps"
-Cohesion: 0.20
-Nodes (11): SectionBannerDemo(), SectionBannerFloating(), SectionBannerGradient(), SectionBannerInline(), SECTION_BANNER_LABELS, SectionBanner(), SectionBannerLabels, SectionBannerProps (+3 more)
-
-### Community 314 - "section-contact.tsx"
-Cohesion: 0.19
-Nodes (11): SectionContactCards(), SectionContactCentered(), SectionContactDemo(), SectionContactMap(), SECTION_CONTACT_LABELS, SectionContact(), SectionContactChannel, SectionContactLabels (+3 more)
-
-### Community 315 - "useSectionId"
 Cohesion: 0.22
-Nodes (9): SectionLogoCloudCards(), SectionLogoCloudDemo(), SectionLogoCloudGrid(), SectionLogoCloudMarquee(), SectionLogoCloudSplit(), SectionLogoCloud(), SectionLogoCloudProps, SectionLogoCloudVariant (+1 more)
+Nodes (10): SectionBannerDemo(), SectionBannerFloating(), SectionBannerGradient(), SectionBannerInline(), SECTION_BANNER_LABELS, SectionBanner(), SectionBannerLabels, SectionBannerProps (+2 more)
+
+### Community 314 - "toggle-group.tsx"
+Cohesion: 0.53
+Nodes (4): ToggleGroupContext, ToggleGroupItem(), Toggle(), toggleVariants
+
+### Community 315 - "signed-pdf.tsx"
+Cohesion: 0.15
+Nodes (19): formatTime(), SignedPdfDeclinedGerman(), typed(), SignedPdfDemo(), typed(), SAMPLE_ENVELOPE, SAMPLE_PDF_NAME, certificate() (+11 more)
 
 ### Community 316 - "seo-panel.tsx"
 Cohesion: 0.23
@@ -2050,7 +2083,7 @@ Nodes (15): categories, dependencies, description, files, chart, charts, lucide-
 
 ### Community 337 - "live-chat-console.json"
 Cohesion: 0.12
-Nodes (15): categories, dependencies, description, files, badge, button, lucide-react, @opngw/user-avatar (+7 more)
+Nodes (16): categories, dependencies, description, files, badge, button, lucide-react, @opngw/user-avatar (+8 more)
 
 ### Community 338 - "mail-list.json"
 Cohesion: 0.12
@@ -2172,33 +2205,33 @@ Nodes (15): categories, dependencies, description, files, button, dropdown-menu,
 Cohesion: 0.12
 Nodes (15): categories, dependencies, description, files, button, card, dashboards, dropdown-menu (+7 more)
 
-### Community 368 - "opngw/docs-sidebar.tsx"
-Cohesion: 0.21
-Nodes (12): Collapsible(), CollapsibleContent(), CollapsibleTrigger(), DiagramCard(), DiagramPanel(), contains(), DOCS_SIDEBAR_LABELS, DocsNavLink (+4 more)
+### Community 368 - "bot-protection.tsx"
+Cohesion: 0.12
+Nodes (16): BOT_HISTOGRAM, BOT_SETTINGS, BOT_USER_AGENTS, BOT_PROTECTION_LABELS, BotAction, BotChallenge, BotProtection(), BotProtectionLabels (+8 more)
 
-### Community 369 - "reaction-picker.tsx"
-Cohesion: 0.17
-Nodes (10): CommentThreadDemo(), ReactionPickerDemo(), DEFAULT_EMOJI, EmojiCategory, EmojiEntry, REACTION_PICKER_LABELS, ReactionBar(), ReactionPicker() (+2 more)
+### Community 369 - "comment-thread.tsx"
+Cohesion: 0.12
+Nodes (16): CommentThreadDemo(), me, people, comments, ReactionPickerDemo(), COMMENT_THREAD_LABELS, CommentThread(), CommentThreadLabels (+8 more)
 
 ### Community 370 - "cron-editor.tsx"
 Cohesion: 0.20
 Nodes (10): CRON_EDITOR_LABELS, CRON_PRESETS, CronEditor(), change(), CronEditorLabels, CronPreset, expand(), FIELDS (+2 more)
 
-### Community 371 - "env-editor.tsx"
-Cohesion: 0.18
-Nodes (10): envVariables, ENV_EDITOR_LABELS, EnvEditor(), add(), patch(), update(), EnvEditorLabels, EnvVariable (+2 more)
+### Community 371 - "EnvEditor"
+Cohesion: 0.24
+Nodes (6): envVariables, EnvEditor(), add(), patch(), update(), parseDotenv()
 
 ### Community 372 - "goals-and-events.tsx"
 Cohesion: 0.16
-Nodes (9): data, data, NAMES, changeOf(), AnalyticsGoal, EventProperty, GOALS_AND_EVENTS_LABELS, GoalsAndEvents() (+1 more)
+Nodes (8): data, data, NAMES, AnalyticsGoal, EventProperty, GOALS_AND_EVENTS_LABELS, GoalsAndEvents(), GoalsAndEventsLabels
 
 ### Community 373 - "phone-input.tsx"
 Cohesion: 0.19
 Nodes (10): flagEmoji(), parseE164(), PHONE_COUNTRIES, PHONE_INPUT_LABELS, PhoneCountry, PhoneInput(), emit(), PhoneInputLabels (+2 more)
 
-### Community 374 - "stat-card.tsx"
-Cohesion: 0.19
-Nodes (7): DE, StatCard(), StatTrend, TREND_BADGE_LABELS, TrendBadge(), TrendBadgeLabels, TrendDirection
+### Community 374 - "signing-field-editor/demo.tsx"
+Cohesion: 0.13
+Nodes (7): SAMPLE_PDF, SAMPLE_RECIPIENTS, SAMPLE_TEMPLATE, SigningTemplate, newRecipient(), SigningRecipients(), SigningRecipientsValue
 
 ### Community 375 - "scripts"
 Cohesion: 0.13
@@ -2305,8 +2338,8 @@ Cohesion: 0.13
 Nodes (14): categories, dependencies, description, files, chart, charts, @opngw/chart-card, @opngw/chart-kit (+6 more)
 
 ### Community 401 - "pivot-table.json"
-Cohesion: 0.13
-Nodes (14): categories, dependencies, description, files, button, dashboards, lucide-react, native-select (+6 more)
+Cohesion: 0.12
+Nodes (15): categories, dependencies, description, files, button, dashboards, lucide-react, native-select (+7 more)
 
 ### Community 402 - "product-detail.json"
 Cohesion: 0.13
@@ -2424,29 +2457,25 @@ Nodes (14): categories, dependencies, description, files, analytics, button, inp
 Cohesion: 0.13
 Nodes (14): categories, dependencies, description, files, button, lucide-react, @opngw/commerce-format, @opngw/empty-state (+6 more)
 
-### Community 431 - "data-table-view.tsx"
-Cohesion: 0.20
-Nodes (14): compareSortValues(), DataTableColumn, DataTableRow, DataTableView(), features, listeners, memory, readHidden() (+6 more)
+### Community 431 - "content-calendar.tsx"
+Cohesion: 0.23
+Nodes (9): CMS_CALENDAR, CMS_STATUS_LABELS, addDays(), CalendarPublish, CONTENT_CALENDAR_LABELS, ContentCalendar(), dayKey(), fmt() (+1 more)
 
-### Community 432 - "site/site-header.tsx"
-Cohesion: 0.21
-Nodes (8): GitHubIcon(), Mark(), MobileNav(), SiteFooter(), LINKS, SiteHeader(), getNav(), GITHUB_URL
+### Community 432 - "pivot-table.tsx"
+Cohesion: 0.06
+Nodes (34): ChartKitDemo(), rows, series, fields, PivotTableDemo(), csvCell(), downloadText(), foldOther() (+26 more)
 
-### Community 433 - "combo-chart.tsx"
-Cohesion: 0.20
-Nodes (7): rows, signups, ChartSeries, COMBO_CHART_LABELS, ComboChart(), ComboChartLabels, ComboSeries
-
-### Community 434 - "waterfall-chart.tsx"
-Cohesion: 0.19
-Nodes (7): mrrMovements, Row, WATERFALL_CHART_LABELS, WaterfallChart(), WaterfallChartLabels, waterfallRows(), WaterfallStep
+### Community 434 - "live-chat-console/demo.tsx"
+Cohesion: 0.11
+Nodes (16): VISITOR_REPLIES, MacroPickerInComposer(), AGENTS_DIR, CONVERSATIONS, MACRO_CONTEXT, MACRO_VARIABLES, MACROS, NOW (+8 more)
 
 ### Community 435 - "section-faq.tsx"
 Cohesion: 0.23
 Nodes (9): SectionFaqCards(), SectionFaqDemo(), SectionFaqSplit(), SectionFaqTwoColumn(), SectionFaq(), SectionFaqItem, SectionFaqProps, SectionFaqVariant (+1 more)
 
 ### Community 436 - "user-journey.tsx"
-Cohesion: 0.18
-Nodes (9): paths, paths, JourneyPath, Link, Node, truncate(), USER_JOURNEY_LABELS, UserJourney() (+1 more)
+Cohesion: 0.13
+Nodes (15): paths, paths, layoutSankey(), SankeyLink, SankeyLinkInput, SankeyNode, SankeyNodeInput, sankeyRibbon() (+7 more)
 
 ### Community 437 - "activity-feed.json"
 Cohesion: 0.14
@@ -2461,8 +2490,8 @@ Cohesion: 0.14
 Nodes (13): categories, dependencies, description, files, card, chart, projects, recharts (+5 more)
 
 ### Community 440 - "calendar-planner.json"
-Cohesion: 0.14
-Nodes (13): categories, dependencies, description, files, button, checkbox, groupware, lucide-react (+5 more)
+Cohesion: 0.12
+Nodes (15): categories, dependencies, description, files, button, checkbox, groupware, lucide-react (+7 more)
 
 ### Community 441 - "chart-palette.json"
 Cohesion: 0.14
@@ -2477,8 +2506,8 @@ Cohesion: 0.14
 Nodes (13): categories, dependencies, description, files, button, forms, lucide-react, @opngw/action-form (+5 more)
 
 ### Community 444 - "dashboard-filters.json"
-Cohesion: 0.14
-Nodes (13): categories, dependencies, description, files, button, dashboards, dropdown-menu, lucide-react (+5 more)
+Cohesion: 0.11
+Nodes (17): categories, dependencies, description, files, button, checkbox, dashboards, dropdown-menu (+9 more)
 
 ### Community 445 - "db-schema-diagram.json"
 Cohesion: 0.14
@@ -2572,29 +2601,29 @@ Nodes (13): categories, dependencies, description, files, input, lucide-react, s
 Cohesion: 0.14
 Nodes (13): categories, dependencies, description, files, badge, lucide-react, @opngw/status-badge, support (+5 more)
 
-### Community 468 - "e-invoice.ts"
-Cohesion: 0.29
-Nodes (13): decimal(), structuredAddress(), validateEInvoice(), compact(), EInvoiceOptions, invoiceData(), Line, num() (+5 more)
+### Community 468 - "sla-policies.tsx"
+Cohesion: 0.10
+Nodes (17): SCHEDULE, SCHEDULES, SLA_POLICIES, makeIdFactory(), BusinessHoursEditor(), BusinessSchedule, DayHours, METRICS (+9 more)
 
 ### Community 469 - "retention-cohorts.tsx"
 Cohesion: 0.24
 Nodes (10): bucketStart(), retentionCohorts(), RetentionCohortsDemo(), RetentionCohortsGermanMonthly(), heat(), RETENTION_COHORTS_LABELS, RetentionCohort, RetentionCohorts() (+2 more)
 
-### Community 470 - "changelog.tsx"
-Cohesion: 0.21
-Nodes (6): changelog, Changelog(), CHANGELOG_LABELS, ChangelogEntry, ChangelogLabels, TAG_TONE
+### Community 470 - "BrowserLiveView"
+Cohesion: 0.15
+Nodes (11): attachInput(), BrowserLiveView(), clampToImage(), fitRect(), LiveViewStore, mapPoint(), modifiersOf(), toPage() (+3 more)
 
-### Community 471 - "kpi-forecast.tsx"
-Cohesion: 0.21
-Nodes (6): weeklyRevenue, data, KPI_FORECAST_LABELS, KpiForecast(), KpiForecastLabels, KpiPoint
-
-### Community 472 - "diff-viewer.tsx"
-Cohesion: 0.21
-Nodes (8): manifestAfter, manifestBefore, DIFF_VIEWER_LABELS, diffLines(), DiffViewer(), DiffViewerLabels, fold(), Op
-
-### Community 473 - "on-this-page.tsx"
+### Community 471 - "renderBusinessDocument"
 Cohesion: 0.19
-Nodes (6): docsHeadings, DocsShell(), ON_THIS_PAGE_LABELS, OnThisPage(), OnThisPageLabels, PageHeading
+Nodes (28): documentLocale(), dataUrlBytes(), epcPayload(), hex(), mix(), qrPath(), renderBusinessDocument(), carryRow() (+20 more)
+
+### Community 472 - "page-kit.tsx"
+Cohesion: 0.14
+Nodes (13): TONE, actions, actors, auditEvents, day(), history(), iso(), LOCALE (+5 more)
+
+### Community 473 - "heatmap.tsx"
+Cohesion: 0.18
+Nodes (14): CalendarHeatmap(), CELL, fill(), HeatLegend(), HEATMAP_LABELS, HeatmapDay, HeatmapLabels, HourHeatmap() (+6 more)
 
 ### Community 474 - "TreeView"
 Cohesion: 0.23
@@ -2604,9 +2633,9 @@ Nodes (8): fileTree, flatten(), TreeNode, TreeView(), focus(), keyDown(), select
 Cohesion: 0.18
 Nodes (7): LEVEL_COLORS, PASSWORD_INPUT_LABELS, PASSWORD_RULES, PasswordInput(), PasswordInputLabels, PasswordRule, SIZES
 
-### Community 476 - "uptime-bars.tsx"
-Cohesion: 0.18
-Nodes (8): DE, BAR, ICON, INK, UPTIME_BARS_LABELS, UptimeBars(), UptimeBarsLabels, UptimeStatus
+### Community 476 - "sieve-editor.tsx"
+Cohesion: 0.16
+Nodes (14): RFC-5228, MailFiltersBuilderLabels, MailRule, MailVacationResponder(), MailVacationSettings, highlight(), lintSieve(), q() (+6 more)
 
 ### Community 477 - "toast.ios.tsx"
 Cohesion: 0.26
@@ -2736,21 +2765,21 @@ Nodes (12): categories, dependencies, description, files, lucide-react, @opngw/u
 Cohesion: 0.15
 Nodes (12): categories, dependencies, description, files, documents, lucide-react, @opngw/action-form, name (+4 more)
 
-### Community 509 - "code-tabs.tsx"
-Cohesion: 0.21
-Nodes (9): CODE_TABS_LABELS, CodeTab, CodeTabs(), CodeTabsLabels, NO_STORE, Store, storeOf(), stores (+1 more)
+### Community 509 - "mdx-components.tsx"
+Cohesion: 0.26
+Nodes (5): ColorTokens(), Heading(), slugify(), textOf(), components
 
 ### Community 510 - "opngw/gauge.tsx"
 Cohesion: 0.24
 Nodes (7): thresholds, arc(), Gauge(), GaugeThreshold, ICON, polar(), STROKE
 
-### Community 511 - "json-viewer.tsx"
-Cohesion: 0.21
-Nodes (6): event, body, Json, JsonViewer(), Node(), pathOf()
+### Community 511 - "BlockEditor"
+Cohesion: 0.13
+Nodes (16): blockAtPoint(), BlockEditor(), addBelow(), attach(), handleRange(), openMenu(), readToc(), track() (+8 more)
 
-### Community 512 - "roadmap-timeline.tsx"
-Cohesion: 0.24
-Nodes (7): roadmap, day(), periods(), ROADMAP_TIMELINE_LABELS, RoadmapItem, RoadmapTimeline(), RoadmapTimelineLabels
+### Community 512 - "projects.tsx"
+Cohesion: 0.07
+Nodes (25): NAV, burndown, done, epics, inProgress, inReview, issueActivity, issueDetail (+17 more)
 
 ### Community 513 - "tag-input.tsx"
 Cohesion: 0.23
@@ -2892,17 +2921,17 @@ Nodes (11): categories, dependencies, description, files, lucide-react, storefro
 Cohesion: 0.24
 Nodes (12): DocumentEditor(), BlockFormat, changeIndent(), clearFormatting(), currentFontSize(), printStack(), pt(), setBlockAttrs() (+4 more)
 
-### Community 548 - "usage-meter.tsx"
-Cohesion: 0.27
-Nodes (4): usage, tone(), UsageItem, UsageMeter()
+### Community 548 - "list-toolbar.tsx"
+Cohesion: 0.16
+Nodes (8): LIST_TOOLBAR_LABELS, ListFilter, ListState, ListToolbar(), listUrl(), View, VIEW_TOGGLE_LABELS, ViewToggle()
 
-### Community 549 - "deployment-status.tsx"
-Cohesion: 0.27
-Nodes (6): rows, busy(), DeploymentBadge(), DeploymentDot(), DeploymentStatus, TONE
+### Community 549 - "live-chat-widget.tsx"
+Cohesion: 0.09
+Nodes (28): SupportHelpCenterBlock(), LiveChatWidgetDemo(), LiveChatEmbedded(), LiveChatSidePanel(), CHAT_AGENTS, nextMessageId(), useChatSimulation(), VISITOR_CHAT (+20 more)
 
-### Community 550 - "rating.tsx"
-Cohesion: 0.22
-Nodes (4): Rating(), RATING_LABELS, RatingLabels, SIZES
+### Community 550 - "cn"
+Cohesion: 0.03
+Nodes (52): CrmBookingBlock(), Splitter(), REVIEWS, ITEMS, WishlistList(), cn(), Badge(), CmsFieldsForm() (+44 more)
 
 ### Community 551 - "button.android.tsx"
 Cohesion: 0.25
@@ -2966,7 +2995,7 @@ Nodes (10): categories, dependencies, description, files, docs, name, registryDe
 
 ### Community 566 - "radio-cards.json"
 Cohesion: 0.18
-Nodes (10): categories, description, files, forms, name, registryDependencies, $schema, title (+2 more)
+Nodes (10): categories, description, files, forms, radio-group, name, registryDependencies, $schema (+2 more)
 
 ### Community 567 - "roadmap-timeline.json"
 Cohesion: 0.18
@@ -3004,17 +3033,13 @@ Nodes (10): categories, description, files, analytics, native-select, name, regi
 Cohesion: 0.18
 Nodes (10): categories, dependencies, description, files, lists, lucide-react, name, $schema (+2 more)
 
-### Community 576 - "activity-feed.tsx"
-Cohesion: 0.24
-Nodes (5): activity, ActivityDay, ActivityEvent, ActivityFeed(), TONE
-
-### Community 577 - "plan-picker.tsx"
+### Community 576 - "usage-meter.tsx"
 Cohesion: 0.27
-Nodes (5): plans, Plan, PLAN_PICKER_LABELS, PlanPicker(), PlanPickerLabels
+Nodes (4): usage, tone(), UsageItem, UsageMeter()
 
-### Community 578 - "website-switcher.tsx"
-Cohesion: 0.22
-Nodes (6): SITES, AnalyticsSite, LiveCount(), WEBSITE_SWITCHER_LABELS, WebsiteSwitcher(), WebsiteSwitcherLabels
+### Community 578 - "task-list.tsx"
+Cohesion: 0.17
+Nodes (12): GW_TODAY, gwTaskLists, gwTasks, GwTask, GwTaskList, itemColor(), bucket(), fill() (+4 more)
 
 ### Community 579 - "chart-kit.json"
 Cohesion: 0.20
@@ -3048,25 +3073,25 @@ Nodes (9): categories, description, files, page, name, registryDependencies, $sc
 Cohesion: 0.20
 Nodes (9): categories, description, files, analytics, name, registryDependencies, $schema, title (+1 more)
 
-### Community 587 - "binding-list.tsx"
-Cohesion: 0.28
-Nodes (4): BINDINGS, Binding, BindingGroup, BindingList()
+### Community 587 - "section-navbar.tsx"
+Cohesion: 0.19
+Nodes (11): SectionNavbarCentered(), SectionNavbarDemo(), SectionNavbarFloating(), SectionNavbarInverted(), SectionNavbarMega(), SECTION_NAVBAR_LABELS, SectionNavbar(), SectionNavbarLabels (+3 more)
 
-### Community 588 - "WidgetFrame"
-Cohesion: 0.22
-Nodes (3): SEGMENTS, DistributionBar(), WidgetFrame()
+### Community 588 - "document-detail.tsx"
+Cohesion: 0.18
+Nodes (9): versions, DOCUMENT_VERSIONS_LABELS, DocumentPreview(), DocumentPreviewContent, DocumentVersion, DocumentVersions(), DocumentVersionsLabels, TagEditor() (+1 more)
 
 ### Community 589 - "link-tabs.json"
 Cohesion: 0.22
 Nodes (8): categories, description, files, lists, name, $schema, title, type
 
-### Community 590 - "LeadList"
-Cohesion: 0.25
-Nodes (8): formatRelative(), LeadList(), toggle(), matches(), nextRuleId(), scoreLead(), ScoreRulesEditor(), add()
+### Community 590 - "app-settings.tsx"
+Cohesion: 0.20
+Nodes (8): manifestAfter, manifestBefore, DIFF_VIEWER_LABELS, diffLines(), DiffViewer(), DiffViewerLabels, fold(), Op
 
-### Community 591 - "docsScreenshot"
-Cohesion: 0.43
-Nodes (5): DocsPageBlock(), docsScreenshot(), FigureDemo(), FigureUnframed(), Figure()
+### Community 591 - "blocks/docs-page.tsx"
+Cohesion: 0.06
+Nodes (36): DocsPageBlock(), docsAreaCards, docsAreas, docsConfig, docsCurrent, docsDiagramSvg, docsDockerfile, docsGo (+28 more)
 
 ### Community 593 - "@opngw/native-ui"
 Cohesion: 0.25
@@ -3084,6 +3109,10 @@ Nodes (6): Area, Empty, Examples, Lines, States, Usage
 Cohesion: 0.29
 Nodes (6): Add components, Add the registry, Don't edit installed files, Requirements, Use a component, Without the namespace
 
+### Community 597 - "opngw/docs-sidebar.tsx"
+Cohesion: 0.23
+Nodes (11): Collapsible(), CollapsibleContent(), CollapsibleTrigger(), DiagramCard(), DiagramPanel(), contains(), DOCS_SIDEBAR_LABELS, DocsNavLink (+3 more)
+
 ### Community 598 - "legend.android.tsx"
 Cohesion: 0.43
 Nodes (4): Legend(), Legend(), LegendItem, LegendProps
@@ -3096,17 +3125,13 @@ Nodes (6): Deploy, Develop, Items, License, @opngw/ui, Use
 Cohesion: 0.43
 Nodes (7): findStep(), getFind(), replaceAll(), replaceCurrent(), search(), setFind(), FindPanel()
 
-### Community 601 - "Diagram"
-Cohesion: 0.33
-Nodes (4): box, text, Diagram(), prefixIds()
+### Community 602 - "waterfall-chart.tsx"
+Cohesion: 0.11
+Nodes (12): mrrMovements, DIVERGING, SLOPE_CHART_LABELS, SlopeChart(), SlopeChartLabels, SlopeItem, Row, WATERFALL_CHART_LABELS (+4 more)
 
-### Community 602 - "InlineEdit"
-Cohesion: 0.40
-Nodes (3): InlineEditTypes(), wait(), InlineEdit()
-
-### Community 604 - "SignaturePad"
-Cohesion: 0.40
-Nodes (6): initialsOf(), mid(), paint(), SignaturePad(), svgPath(), trim()
+### Community 604 - "stat-card.tsx"
+Cohesion: 0.19
+Nodes (7): DE, StatCard(), StatTrend, TREND_BADGE_LABELS, TrendBadge(), TrendBadgeLabels, TrendDirection
 
 ### Community 605 - "Examples"
 Cohesion: 0.40
@@ -3128,13 +3153,17 @@ Nodes (4): Next steps, Not a component library, Principles, What is in it
 Cohesion: 0.40
 Nodes (4): Chart colours, Radius and fonts, Status colours, Surface and text
 
+### Community 610 - "media-library.tsx"
+Cohesion: 0.13
+Nodes (26): CmsMediaBlock(), simulateUpload(), MediaLibraryDemo(), MediaLibraryPicker(), CmsFieldContext, CmsCrop, CmsFolder, CmsMedia (+18 more)
+
 ### Community 611 - "r/registry.json"
 Cohesion: 0.40
 Nodes (4): homepage, items, name, $schema
 
-### Community 612 - "DiagramState"
-Cohesion: 0.60
-Nodes (5): DiagramComponent, DiagramGateway, DiagramNodeExtras, DiagramResource, DiagramState
+### Community 612 - "data-table-view.tsx"
+Cohesion: 0.19
+Nodes (15): buttonVariants, compareSortValues(), DataTableColumn, DataTableRow, DataTableView(), features, listeners, memory (+7 more)
 
 ### Community 613 - "document-editor-ruler.tsx"
 Cohesion: 0.40
@@ -3144,25 +3173,137 @@ Nodes (4): DocumentRuler(), Handle, RulerLabels, UNIT_PX
 Cohesion: 0.70
 Nodes (4): equal_earth(), main(), project(), ring_path()
 
+### Community 659 - "Tone"
+Cohesion: 0.17
+Nodes (9): ROWS, AlertLogLine, DOT, FOOTER_LABELS, LogColumn, LogFooter(), LogRow, LogTable() (+1 more)
+
+### Community 660 - "section-contact.tsx"
+Cohesion: 0.19
+Nodes (11): SectionContactCards(), SectionContactCentered(), SectionContactDemo(), SectionContactMap(), SECTION_CONTACT_LABELS, SectionContact(), SectionContactChannel, SectionContactLabels (+3 more)
+
+### Community 661 - "section-logo-cloud.tsx"
+Cohesion: 0.21
+Nodes (9): SectionLogoCloudCards(), SectionLogoCloudDemo(), SectionLogoCloudGrid(), SectionLogoCloudMarquee(), SectionLogoCloudSplit(), SectionLogoCloud(), SectionLogoCloudProps, SectionLogoCloudVariant (+1 more)
+
+### Community 662 - "section-timeline.tsx"
+Cohesion: 0.21
+Nodes (10): SectionTimelineAlternating(), SectionTimelineDemo(), SectionTimelineHorizontal(), SectionTimelineNumbered(), SectionTimelineSteps(), IconTile(), SectionTimeline(), SectionTimelineItem (+2 more)
+
+### Community 663 - "deployment-status.tsx"
+Cohesion: 0.27
+Nodes (6): rows, busy(), DeploymentBadge(), DeploymentDot(), DeploymentStatus, TONE
+
+### Community 664 - "world-map.tsx"
+Cohesion: 0.17
+Nodes (10): { countries }, { countries }, fill(), WORLD_COUNTRY_PATHS, WORLD_MAP_VIEWBOX, WorldCountryPath, strength(), WORLD_MAP_LABELS (+2 more)
+
+### Community 665 - "section-error.tsx"
+Cohesion: 0.19
+Nodes (11): SectionErrorComingSoon(), SectionErrorDemo(), SectionErrorIllustrated(), SectionErrorMaintenance(), SectionErrorMinimal(), SECTION_ERROR_LABELS, SectionError(), SectionErrorLabels (+3 more)
+
+### Community 666 - "site/site-header.tsx"
+Cohesion: 0.21
+Nodes (8): GitHubIcon(), Mark(), MobileNav(), SiteFooter(), LINKS, SiteHeader(), getNav(), GITHUB_URL
+
+### Community 667 - "activity-feed.tsx"
+Cohesion: 0.24
+Nodes (5): activity, ActivityDay, ActivityEvent, ActivityFeed(), TONE
+
+### Community 668 - "breakdown-table.tsx"
+Cohesion: 0.16
+Nodes (11): LABELS, NAMES, { tabs }, fillLabel(), BREAKDOWN_TABLE_LABELS, BreakdownDetails(), BreakdownRow, BreakdownTab (+3 more)
+
+### Community 669 - "props.ts"
+Cohesion: 0.36
+Nodes (7): PropsTable(), compact(), ComponentDoc, componentDocs(), jsDoc(), members(), PropDoc
+
+### Community 670 - "opngw/console-shell.tsx"
+Cohesion: 0.18
+Nodes (15): AppSidebarLabels, ConsoleShellLabels, HelpButtonsLabels, OrgSwitcherLabels, SwitcherFooter, SwitcherOrganization, SearchCommandLabels, SearchItem (+7 more)
+
+### Community 671 - "presence-list.tsx"
+Cohesion: 0.32
+Nodes (3): names, PresenceList(), PresenceMember
+
+### Community 672 - "opngw/empty-state.tsx"
+Cohesion: 0.22
+Nodes (10): Empty(), EmptyContent(), EmptyDescription(), EmptyHeader(), EmptyMedia(), emptyMediaVariants, EmptyTitle(), ACCENT (+2 more)
+
+### Community 673 - "registry.json"
+Cohesion: 0.40
+Nodes (4): homepage, items, name, $schema
+
+### Community 674 - "uptime-bars.tsx"
+Cohesion: 0.18
+Nodes (9): uptimeDays, DE, BAR, ICON, INK, UPTIME_BARS_LABELS, UptimeBars(), UptimeBarsLabels (+1 more)
+
+### Community 675 - "pricing-matrix.tsx"
+Cohesion: 0.22
+Nodes (7): comparison, plans, PRICING_MATRIX_LABELS, PricingMatrix(), PricingMatrixGroup, PricingMatrixLabels, PricingMatrixRow
+
+### Community 676 - "signing-view.tsx"
+Cohesion: 0.20
+Nodes (11): SignaturePadLabels, hasValue(), SigningField, SigningPageSize, validateValue(), SIGNING_FIELD_ICONS, History, reading() (+3 more)
+
+### Community 677 - "changelog.tsx"
+Cohesion: 0.21
+Nodes (6): changelog, Changelog(), CHANGELOG_LABELS, ChangelogEntry, ChangelogLabels, TAG_TONE
+
+### Community 678 - "json-viewer.tsx"
+Cohesion: 0.19
+Nodes (7): event, body, CopyButton(), Json, JsonViewer(), Node(), pathOf()
+
+### Community 679 - "breadcrumbs.tsx"
+Cohesion: 0.26
+Nodes (9): Breadcrumb(), BreadcrumbItem(), BreadcrumbLink(), BreadcrumbList(), BreadcrumbPage(), BreadcrumbSeparator(), BREADCRUMBS_LABELS, BreadcrumbsLabels (+1 more)
+
+### Community 680 - "BusinessDocumentList"
+Cohesion: 0.22
+Nodes (6): formatDate(), formatMoney(), BusinessDocumentList(), changePage(), changeTab(), inTab()
+
+### Community 681 - "plan-picker.tsx"
+Cohesion: 0.27
+Nodes (5): plans, Plan, PLAN_PICKER_LABELS, PlanPicker(), PlanPickerLabels
+
+### Community 682 - "save-bar.tsx"
+Cohesion: 0.28
+Nodes (4): INITIAL, SAVE_BAR_LABELS, SaveBar(), SaveBarLabels
+
+### Community 686 - "usage-billing/demo.tsx"
+Cohesion: 0.33
+Nodes (3): invoices, usage, UsageBilling()
+
+### Community 687 - "ProfilePage"
+Cohesion: 0.33
+Nodes (3): profile, deviceIcon(), ProfilePage()
+
+### Community 688 - "TimeRangePicker"
+Cohesion: 0.38
+Nodes (4): TimeRangePickerDemo(), customTimeRange(), parseTimeRange(), TimeRangePicker()
+
+### Community 689 - "InlineEdit"
+Cohesion: 0.40
+Nodes (3): InlineEditTypes(), wait(), InlineEdit()
+
 ## Knowledge Gaps
-- **6914 isolated node(s):** `dynamicParams`, `metadata`, `dynamicParams`, `dynamicParams`, `metadata` (+6909 more)
+- **6930 isolated node(s):** `dynamicParams`, `metadata`, `dynamicParams`, `dynamicParams`, `metadata` (+6925 more)
   These have ≤1 connection - possible missing edges or undocumented components.
-- **44 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **50 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `cn()` connect `cn` to `security.tsx`, `utils.ts`, `signing.tsx`, `ui/button.tsx`, `support.tsx`, `cms.tsx`, `formatMoney`, `storefront.tsx`, `commerce.tsx`, `crm.ts`, `mock.tsx`, `use-cases.ts`, `badge.tsx`, `order-detail.tsx`, `page-kit.tsx`, `block-editor.tsx`, `content-type-builder.tsx`, `team-calendar.tsx`, `chart-card.tsx`, `projects.tsx`, `crm.tsx`, `roadmap-timeline.tsx`, `mail-app.tsx`, `macros-manager.tsx`, `crm-record-table.tsx`, `tag-input.tsx`, `mail-thread.tsx`, `CURRENCY`, `dropdown-menu.tsx`, `opngw/status-badge.tsx`, `dashboards-pro.tsx`, `sales-dashboard.tsx`, `trades.ts`, `sql-editor.tsx`, `standard.tsx`, `dashboard-saas.tsx`, `DocumentEditor`, `export-share.tsx`, `action-form.tsx`, `rating.tsx`, `storage-buckets.tsx`, `product-variants-editor.tsx`, `crm-contact.tsx`, `dashboard-overview.tsx`, `receipt-scanner.tsx`, `business-document.ts`, `store-product.tsx`, `db-filter-bar.tsx`, `crm-import.tsx`, `knowledge-base.tsx`, `notes-page.tsx`, `blocks/log-explorer.tsx`, `select-box.tsx`, `sections.tsx`, `opngw/console-shell.tsx`, `drilldown-pie.tsx`, `ui/chart.tsx`, `opngw/db-studio.tsx`, `docs.tsx`, `cart-drawer.tsx`, `activity-feed.tsx`, `dispatch-board.tsx`, `plan-picker.tsx`, `card-input.tsx`, `multi-select.tsx`, `email-sequence.tsx`, `groupware.tsx`, `analytics.tsx`, `ui/sidebar.tsx`, `opngw/mail-settings.tsx`, `groupware-apps.tsx`, `pdf-viewer.tsx`, `chart-builder.tsx`, `field.tsx`, `WidgetFrame`, `docsScreenshot`, `calendar-planner.tsx`, `LeadList`, `chat-room.tsx`, `groupware-shared.ts`, `opngw/mail-admin.tsx`, `DetailList`, `quote-builder.tsx`, `analytics-realtime.tsx`, `FindPanel`, `Diagram`, `InlineEdit`, `SignaturePad`, `page-renderer.tsx`, `code.tsx`, `contact-detail.tsx`, `time-tracker.tsx`, `DonutChartCard`, `opngw/copy-button.tsx`, `document-editor-ruler.tsx`, `registry.ts`, `blocks/docs-page.tsx`, `analytics-dashboard.tsx`, `bouncer-list.tsx`, `section-error.tsx`, `db-grid.tsx`, `native/[name]/page.tsx`, `dashboard-grid.tsx`, `number-input.tsx`, `user-avatar.tsx`, `support-automations.tsx`, `document-editor.tsx`, `components/[name]/page.tsx`, `app-diagram-view.tsx`, `status-page.tsx`, `dashboard-templates.tsx`, `material-list.tsx`, `browser-live-view.tsx`, `chart-palette.tsx`, `mail-security.tsx`, `mail-account.tsx`, `measurement-sheet.tsx`, `section-shared.tsx`, `analytics-format.ts`, `shortcut-hint.tsx`, `nav.ts`, `dashboard-builder.tsx`, `otp-input.tsx`, `opngw/security-overview.tsx`, `analytics-overview.tsx`, `LineItemsEditor`, `rate-limit-rules.tsx`, `site-documentation.tsx`, `BrowserLiveView`, `QuoteBuilder`, `chart-annotations.tsx`, `docs-code-block.tsx`, `usage-meter.tsx`, `queryAnalytics`, `gaps.ts`, `section-pricing.tsx`, `world-map.tsx`, `db-schema-diagram.tsx`, `sankey-chart.tsx`, `section-blog.tsx`, `section-hero.tsx`, `heatmap.tsx`, `markdown-editor.tsx`, `section-app-badges.tsx`, `section-footer.tsx`, `section-gallery.tsx`, `color-picker.tsx`, `page-skeletons.tsx`, `section-content.tsx`, `section-cta.tsx`, `section-stats.tsx`, `section-team.tsx`, `shop-order.tsx`, `native-preview.tsx`, `feedback-widget.tsx`, `ImageLightbox`, `SectionBaseProps`, `section-contact.tsx`, `useSectionId`, `seo-panel.tsx`, `website-switcher.tsx`, `opngw/docs-sidebar.tsx`, `reaction-picker.tsx`, `cron-editor.tsx`, `env-editor.tsx`, `goals-and-events.tsx`, `phone-input.tsx`, `stat-card.tsx`, `sample`, `data-table-view.tsx`, `site/site-header.tsx`, `section-faq.tsx`, `user-journey.tsx`, `retention-cohorts.tsx`, `changelog.tsx`, `kpi-forecast.tsx`, `diff-viewer.tsx`, `on-this-page.tsx`, `TreeView`, `password-input.tsx`, `uptime-bars.tsx`, `code-tabs.tsx`, `opngw/gauge.tsx`, `json-viewer.tsx`?**
-  _High betweenness centrality (0.163) - this node is a cross-community bridge._
-- **Why does `Button()` connect `ui/button.tsx` to `security.tsx`, `utils.ts`, `signing.tsx`, `support.tsx`, `cms.tsx`, `formatMoney`, `storefront.tsx`, `commerce.tsx`, `crm.ts`, `mock.tsx`, `use-cases.ts`, `badge.tsx`, `order-detail.tsx`, `page-kit.tsx`, `content-type-builder.tsx`, `team-calendar.tsx`, `chart-card.tsx`, `projects.tsx`, `crm.tsx`, `mail-app.tsx`, `macros-manager.tsx`, `crm-record-table.tsx`, `mail-thread.tsx`, `CURRENCY`, `dropdown-menu.tsx`, `opngw/status-badge.tsx`, `sales-dashboard.tsx`, `trades.ts`, `sql-editor.tsx`, `standard.tsx`, `usage-meter.tsx`, `trades-job.tsx`, `export-share.tsx`, `action-form.tsx`, `dashboard-saas.tsx`, `storage-buckets.tsx`, `product-variants-editor.tsx`, `receipt-scanner.tsx`, `business-document.ts`, `store-product.tsx`, `db-filter-bar.tsx`, `crm-import.tsx`, `knowledge-base.tsx`, `notes-page.tsx`, `blocks/log-explorer.tsx`, `select-box.tsx`, `sections.tsx`, `opngw/console-shell.tsx`, `opngw/db-studio.tsx`, `docs.tsx`, `cart-drawer.tsx`, `dispatch-board.tsx`, `plan-picker.tsx`, `website-switcher.tsx`, `email-sequence.tsx`, `groupware.tsx`, `ui/sidebar.tsx`, `opngw/mail-settings.tsx`, `groupware-apps.tsx`, `pdf-viewer.tsx`, `chart-builder.tsx`, `field.tsx`, `opngw/mail-admin.tsx`, `calendar-planner.tsx`, `chat-room.tsx`, `groupware-shared.ts`, `quote-builder.tsx`, `time-tracker.tsx`, `code.tsx`, `contact-detail.tsx`, `opngw/copy-button.tsx`, `registry.ts`, `blocks/docs-page.tsx`, `analytics-dashboard.tsx`, `bouncer-list.tsx`, `mock.ts`, `section-error.tsx`, `db-grid.tsx`, `native/[name]/page.tsx`, `dashboard-grid.tsx`, `blocks/[name]/page.tsx`, `user-avatar.tsx`, `support-automations.tsx`, `document-editor.tsx`, `status-page.tsx`, `dashboard-templates.tsx`, `material-list.tsx`, `browser-live-view.tsx`, `chart-palette.tsx`, `mail-security.tsx`, `mail-account.tsx`, `measurement-sheet.tsx`, `section-shared.tsx`, `analytics-format.ts`, `shortcut-hint.tsx`, `dashboard-builder.tsx`, `analytics-overview.tsx`, `rate-limit-rules.tsx`, `site-documentation.tsx`, `chart-annotations.tsx`, `docs-code-block.tsx`, `section-pricing.tsx`, `db-schema-diagram.tsx`, `section-hero.tsx`, `opngw/pager.tsx`, `section-footer.tsx`, `page-skeletons.tsx`, `section-cta.tsx`, `shop-order.tsx`, `feedback-widget.tsx`, `section-contact.tsx`, `seo-panel.tsx`, `reaction-picker.tsx`, `env-editor.tsx`, `goals-and-events.tsx`, `data-table-view.tsx`, `site/site-header.tsx`, `changelog.tsx`?**
-  _High betweenness centrality (0.031) - this node is a cross-community bridge._
+- **Why does `cn()` connect `cn` to `projects.tsx`, `utils.ts`, `tag-input.tsx`, `ui/button.tsx`, `field.tsx`, `signature-pad.tsx`, `formatMoney`, `storefront.tsx`, `ticket-badges.tsx`, `crm-badges.tsx`, `mock.tsx`, `decision-list.tsx`, `cmsId`, `ui/card.tsx`, `storefront-account.tsx`, `block-editor.tsx`, `entry-editor.tsx`, `team-calendar.tsx`, `fill`, `issue-detail.tsx`, `user-avatar.tsx`, `opngw/site-header.tsx`, `crm-record-table.tsx`, `mail-app.tsx`, `collection-page.tsx`, `attack-map.tsx`, `opngw/status-badge.tsx`, `alert-detail.tsx`, `order-detail.tsx`, `dispatch-board.tsx`, `DocumentEditor`, `standard.tsx`, `dashboards-pro.tsx`, `trades.tsx`, `page-header.tsx`, `ActionForm`, `live-chat-widget.tsx`, `blocks/console-shell.tsx`, `product-variants-editor.tsx`, `crm.tsx`, `dashboard-overview.tsx`, `receipt-scanner.tsx`, `line-items-editor.tsx`, `store-product.tsx`, `db-filter-bar.tsx`, `sql-editor.tsx`, `support.tsx`, `notes-page.tsx`, `blocks/log-explorer.tsx`, `org-switcher.tsx`, `chart-card.tsx`, `cms.tsx`, `box-plot.tsx`, `opngw/db-studio.tsx`, `agent-workspace.tsx`, `cms-page-builder.tsx`, `usage-meter.tsx`, `content-type-builder/demo.tsx`, `DispatchBoard`, `block-editor-nodes.tsx`, `select-box.tsx`, `email-sequence.tsx`, `groupware.tsx`, `analytics.tsx`, `task-list.tsx`, `opngw/mail-settings.tsx`, `groupware-apps.tsx`, `pdf-viewer.tsx`, `chart-builder.tsx`, `document-detail.tsx`, `app-settings.tsx`, `blocks/docs-page.tsx`, `calendar-planner.tsx`, `inventory-manager.tsx`, `opngw/mail-admin.tsx`, `groupware-shared.ts`, `room-list.tsx`, `opngw/docs-sidebar.tsx`, `quote-builder.tsx`, `security-hub.tsx`, `FindPanel`, `section-features.tsx`, `waterfall-chart.tsx`, `stepper.tsx`, `time-tracker.tsx`, `sections.tsx`, `code.tsx`, `contact-detail.tsx`, `stat-card.tsx`, `media-library.tsx`, `data-table-view.tsx`, `opngw/copy-button.tsx`, `document-editor-ruler.tsx`, `components/[name]/page.tsx`, `callout.tsx`, `analytics-dashboard.tsx`, `action-form.tsx`, `use-cases.ts`, `db-grid.tsx`, `native-preview.tsx`, `dashboard-grid.tsx`, `number-input.tsx`, `StatusBadge`, `waf-rules.tsx`, `support-automations.tsx`, `document-editor.tsx`, `app-diagram-view.tsx`, `status-page.tsx`, `material-list.tsx`, `docs-code-block.tsx`, `app/layout.tsx`, `mail-security.tsx`, `mail-account.tsx`, `measurement-sheet.tsx`, `Tone`, `section-contact.tsx`, `section-logo-cloud.tsx`, `section-timeline.tsx`, `useSectionId`, `funnel-analysis/demo.tsx`, `section-error.tsx`, `site/site-header.tsx`, `activity-feed.tsx`, `breakdown-table.tsx`, `shortcut-hint.tsx`, `opngw/console-shell.tsx`, `nav.ts`, `opngw/empty-state.tsx`, `otp-input.tsx`, `presence-list.tsx`, `pricing-matrix.tsx`, `audit-log.tsx`, `changelog.tsx`, `json-viewer.tsx`, `breadcrumbs.tsx`, `BusinessDocumentList`, `plan-picker.tsx`, `save-bar.tsx`, `dashboard-templates.tsx`, `DonutChartCard`, `LineItemsEditor`, `browser-live-view.tsx`, `notification-center/demo.tsx`, `ProfilePage`, `InlineEdit`, `RateLimitRules`, `RefreshPicker`, `native/[name]/page.tsx`, `QuoteBuilder`, `data-browser.tsx`, `chart-annotations.tsx`, `envelope-status.tsx`, `TimeRangePicker`, `list-toolbar.tsx`, `card-input.tsx`, `queryAnalytics`, `gaps.ts`, `section-shared.tsx`, `analytics-realtime.tsx`, `db-schema-diagram.tsx`, `page-settings.tsx`, `section-blog.tsx`, `csat-nps.tsx`, `underline-tabs.tsx`, `markdown-editor.tsx`, `section-app-badges.tsx`, `section-footer.tsx`, `section-gallery.tsx`, `world-map.tsx`, `dashboard-builder.tsx`, `analytics-overview.tsx`, `error-page.tsx`, `section-content.tsx`, `section-cta.tsx`, `section-stats.tsx`, `sample`, `signing-field-editor.tsx`, `returns-manager.tsx`, `lead-scoring.tsx`, `ImageLightbox`, `SectionBaseProps`, `shop-order.tsx`, `seo-panel.tsx`, `uptime-bars.tsx`, `signing-view.tsx`, `opngw/security-overview.tsx`, `ui/sidebar.tsx`, `bot-protection.tsx`, `comment-thread.tsx`, `cron-editor.tsx`, `EnvEditor`, `goals-and-events.tsx`, `phone-input.tsx`, `signing-field-editor/demo.tsx`, `usage-billing/demo.tsx`, `section-navbar.tsx`, `content-calendar.tsx`, `pivot-table.tsx`, `with-tabs.tsx`, `live-chat-console/demo.tsx`, `section-faq.tsx`, `user-journey.tsx`, `sla-policies.tsx`, `retention-cohorts.tsx`, `BrowserLiveView`, `heatmap.tsx`, `TreeView`, `password-input.tsx`, `sieve-editor.tsx`, `mdx-components.tsx`, `opngw/gauge.tsx`, `BlockEditor`?**
+  _High betweenness centrality (0.165) - this node is a cross-community bridge._
+- **Why does `Button()` connect `ui/button.tsx` to `projects.tsx`, `security.tsx`, `utils.ts`, `field.tsx`, `signature-pad.tsx`, `formatMoney`, `storefront.tsx`, `commerce.tsx`, `crm-badges.tsx`, `mock.tsx`, `decision-list.tsx`, `ui/card.tsx`, `storefront-account.tsx`, `entry-editor.tsx`, `team-calendar.tsx`, `user-avatar.tsx`, `mail-shortcuts.tsx`, `opngw/site-header.tsx`, `crm-record-table.tsx`, `mail-app.tsx`, `collection-page.tsx`, `attack-map.tsx`, `opngw/status-badge.tsx`, `alert-detail.tsx`, `order-detail.tsx`, `dispatch-board.tsx`, `data-browser.tsx`, `standard.tsx`, `live-chat-widget.tsx`, `trades.tsx`, `page-header.tsx`, `cn`, `blocks/console-shell.tsx`, `product-variants-editor.tsx`, `crm.tsx`, `receipt-scanner.tsx`, `line-items-editor.tsx`, `store-product.tsx`, `db-filter-bar.tsx`, `sql-editor.tsx`, `support.tsx`, `notes-page.tsx`, `org-switcher.tsx`, `chart-card.tsx`, `cms.tsx`, `mock.ts`, `opngw/db-studio.tsx`, `agent-workspace.tsx`, `cms-page-builder.tsx`, `usage-meter.tsx`, `task-list.tsx`, `email-sequence.tsx`, `ui/sidebar.tsx`, `opngw/mail-settings.tsx`, `groupware-apps.tsx`, `pdf-viewer.tsx`, `chart-builder.tsx`, `document-detail.tsx`, `app-settings.tsx`, `blocks/docs-page.tsx`, `calendar-planner.tsx`, `inventory-manager.tsx`, `opngw/mail-admin.tsx`, `groupware-shared.ts`, `section-navbar.tsx`, `quote-builder.tsx`, `security-hub.tsx`, `time-tracker.tsx`, `code.tsx`, `contact-detail.tsx`, `media-library.tsx`, `data-table-view.tsx`, `opngw/copy-button.tsx`, `components/[name]/page.tsx`, `analytics-dashboard.tsx`, `action-form.tsx`, `use-cases.ts`, `signing.tsx`, `db-grid.tsx`, `dashboard-grid.tsx`, `blocks/[name]/page.tsx`, `StatusBadge`, `waf-rules.tsx`, `support-automations.tsx`, `document-editor.tsx`, `status-page.tsx`, `material-list.tsx`, `docs-code-block.tsx`, `mail-security.tsx`, `mail-account.tsx`, `measurement-sheet.tsx`, `useSectionId`, `section-contact.tsx`, `shortcut-hint.tsx`, `site/site-header.tsx`, `section-error.tsx`, `breakdown-table.tsx`, `app-diagram.tsx`, `pricing-matrix.tsx`, `audit-log.tsx`, `changelog.tsx`, `signing-field-editor.tsx`, `signing-view.tsx`, `plan-picker.tsx`, `save-bar.tsx`, `dashboard-templates.tsx`, `browser-live-view.tsx`, `native/[name]/page.tsx`, `chart-annotations.tsx`, `envelope-status.tsx`, `section-shared.tsx`, `db-schema-diagram.tsx`, `csat-nps.tsx`, `opngw/pager.tsx`, `underline-tabs.tsx`, `section-footer.tsx`, `dashboard-builder.tsx`, `error-page.tsx`, `section-cta.tsx`, `sample`, `shop-order.tsx`, `returns-manager.tsx`, `lead-scoring.tsx`, `signed-pdf.tsx`, `seo-panel.tsx`, `comment-thread.tsx`, `goals-and-events.tsx`, `content-calendar.tsx`, `pivot-table.tsx`, `with-tabs.tsx`, `sla-policies.tsx`?**
+  _High betweenness centrality (0.033) - this node is a cross-community bridge._
 - **Why does `Gallery()` connect `previews.tsx` to `useTheme`, `native-preview.tsx`?**
-  _High betweenness centrality (0.020) - this node is a cross-community bridge._
+  _High betweenness centrality (0.011) - this node is a cross-community bridge._
 - **What connects `dynamicParams`, `metadata`, `dynamicParams` to the rest of the system?**
-  _6914 weakly-connected nodes found - possible documentation gaps or missing edges._
+  _6930 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `security.tsx` be split into smaller, more focused modules?**
-  _Cohesion score 0.019743907476249482 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.05171907140758154 - nodes in this community are weakly interconnected._
 - **Should `utils.ts` be split into smaller, more focused modules?**
-  _Cohesion score 0.02401883830455259 - nodes in this community are weakly interconnected._
-- **Should `signing.tsx` be split into smaller, more focused modules?**
-  _Cohesion score 0.024543343167409453 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.020710807563397205 - nodes in this community are weakly interconnected._
+- **Should `ticket-badges.tsx` be split into smaller, more focused modules?**
+  _Cohesion score 0.07239819004524888 - nodes in this community are weakly interconnected._

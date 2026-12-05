@@ -859,7 +859,7 @@ export function Timesheet({
     <section
       aria-label={labels.label}
       className={cn(
-        "flex flex-col gap-3 rounded-xl border bg-card p-4",
+        "flex min-w-0 flex-col gap-3 rounded-xl border bg-card p-4",
         className
       )}
     >

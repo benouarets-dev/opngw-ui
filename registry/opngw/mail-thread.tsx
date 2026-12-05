@@ -815,9 +815,9 @@ export function MailThread({
   return (
     <article
       aria-label={labels.thread}
-      className={cn("flex min-h-0 flex-col", className)}
+      className={cn("@container/thread flex min-h-0 flex-col", className)}
     >
-      <header className="flex flex-col gap-2 px-4 pt-4 pb-3 sm:px-6">
+      <header className="flex flex-col gap-2 px-4 pt-4 pb-3 @lg/thread:px-6">
         {headerActions ? (
           <div className="-mx-2 flex items-center gap-1">{headerActions}</div>
         ) : null}
@@ -905,7 +905,7 @@ export function MailThread({
                 type="button"
                 onClick={toggle}
                 aria-expanded={false}
-                className="flex items-center gap-3 border-b px-4 py-2.5 text-left text-sm hover:bg-muted/50 sm:px-6"
+                className="flex items-center gap-3 border-b px-4 py-2.5 text-left text-sm hover:bg-muted/50 @lg/thread:px-6"
               >
                 <UserAvatar
                   name={addressName(message.from)}
@@ -953,7 +953,7 @@ export function MailThread({
         })}
       </div>
       {last && (onReply || onReplyAll || onForward) ? (
-        <div className="flex flex-wrap gap-2 px-4 py-4 sm:px-6">
+        <div className="flex flex-wrap gap-2 px-4 py-4 @lg/thread:px-6">
           {onReply ? (
             <Button variant="outline" onClick={() => onReply(last)}>
               <ReplyIcon /> {labels.reply}
@@ -1030,7 +1030,7 @@ function MessageView({
   return (
     <section
       aria-label={`${addressName(message.from)}, ${formatMailDate(message.date, { locale, style: "long" })}`}
-      className="flex flex-col gap-3 border-b px-4 py-4 sm:px-6"
+      className="flex flex-col gap-3 border-b px-4 py-4 @lg/thread:px-6"
     >
       <div className="flex items-start gap-3">
         <UserAvatar
@@ -1081,7 +1081,7 @@ function MessageView({
         </div>
         <div className="flex shrink-0 items-center gap-0.5">
           <span
-            className="mr-1 hidden text-xs text-muted-foreground sm:inline"
+            className="mr-1 hidden text-xs text-muted-foreground @lg/thread:inline"
             title={formatMailDate(message.date, { locale, style: "long" })}
           >
             {formatMailDate(message.date, { locale, style: "long" })}
@@ -1153,7 +1153,7 @@ function MessageView({
       {details ? (
         <dl
           id={detailsId}
-          className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 rounded-lg border p-3 text-xs sm:ml-13"
+          className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 rounded-lg border p-3 text-xs @lg/thread:ml-13"
         >
           <dt className="text-right text-muted-foreground">{labels.from}:</dt>
           <dd className="break-all">
@@ -1216,7 +1216,7 @@ function MessageView({
           ) : null}
         </dl>
       ) : null}
-      <div className="flex flex-col gap-3 sm:pl-13">
+      <div className="flex flex-col gap-3 @lg/thread:pl-13">
         <MailWarningBanner message={message} labels={labels} />
         {extras}
         {message.invite ? (

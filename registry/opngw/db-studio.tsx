@@ -1530,7 +1530,7 @@ function SqlView({
                         event.stopPropagation()
                         void onDeleteQuery(q.id)
                       }}
-                      className="rounded p-0.5 text-muted-foreground opacity-0 group-hover/saved:opacity-100 hover:text-destructive"
+                      className="rounded p-0.5 text-muted-foreground group-hover/saved:opacity-100 hover:text-destructive pointer-fine:opacity-0"
                     >
                       <Trash2Icon className="size-3.5" />
                     </span>

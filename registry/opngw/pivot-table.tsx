@@ -3,6 +3,7 @@
 import { ChevronRightIcon, DownloadIcon } from "lucide-react"
 import * as React from "react"
 
+import { ChartScroll } from "@/components/opngw/chart-card"
 import { fill, sequential, toCsv } from "@/components/opngw/chart-kit"
 import { Button } from "@/components/ui/button"
 import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select"
@@ -59,6 +60,8 @@ export interface PivotTableLabels {
   caption: string
   addRow: string
   removeRow: string
+  /** Under the table when it is wider than its box. */
+  scrollHint: string
 }
 
 export const PIVOT_TABLE_LABELS: PivotTableLabels = {
@@ -86,6 +89,7 @@ export const PIVOT_TABLE_LABELS: PivotTableLabels = {
   caption: "Pivot of {values} by {rows} and {column}",
   addRow: "Add row dimension",
   removeRow: "Remove",
+  scrollHint: "Scroll sideways to see more columns",
 }
 
 const aggregate = (rows: PivotRow[], field: string, how: PivotAggregate) => {
@@ -392,13 +396,16 @@ export function PivotTable({
           {labels.empty}
         </div>
       ) : (
-        <div className="relative overflow-auto rounded-md border">
+        <ChartScroll
+          hint={labels.scrollHint}
+          frameClassName="rounded-md border"
+        >
           <table className="w-full border-collapse text-sm">
             <caption className="sr-only">{caption}</caption>
             <thead className="bg-muted/50 text-xs text-muted-foreground">
               {config.column && config.values.length > 1 && (
                 <tr>
-                  <th className="border-b" />
+                  <th className="sticky left-0 z-10 border-b bg-[color-mix(in_oklab,var(--muted)_50%,var(--background))]" />
                   {colKeys.map((c, ci) => (
                     <th
                       key={ci}
@@ -414,7 +421,7 @@ export function PivotTable({
               <tr>
                 <th
                   scope="col"
-                  className="border-b px-3 py-2 text-left font-medium"
+                  className="sticky left-0 z-10 border-b bg-[color-mix(in_oklab,var(--muted)_50%,var(--background))] px-3 py-2 text-left font-medium"
                 >
                   {config.rows.map(fieldLabel).join(" / ")}
                 </th>
@@ -450,7 +457,7 @@ export function PivotTable({
                   >
                     <th
                       scope="row"
-                      className="px-3 py-1.5 text-left font-[inherit]"
+                      className="sticky left-0 z-10 max-w-48 bg-background px-3 py-1.5 text-left font-[inherit]"
                       style={{ paddingLeft: 12 + g.depth * 20 }}
                     >
                       {parent ? (
@@ -517,7 +524,10 @@ export function PivotTable({
             {showTotals && (
               <tfoot className="bg-muted/50 font-medium">
                 <tr className="border-t">
-                  <th scope="row" className="px-3 py-2 text-left">
+                  <th
+                    scope="row"
+                    className="sticky left-0 z-10 bg-[color-mix(in_oklab,var(--muted)_50%,var(--background))] px-3 py-2 text-left"
+                  >
                     {labels.grandTotal}
                   </th>
                   {colKeys.map((c, ci) =>
@@ -537,7 +547,7 @@ export function PivotTable({
               </tfoot>
             )}
           </table>
-        </div>
+        </ChartScroll>
       )}
     </div>
   )

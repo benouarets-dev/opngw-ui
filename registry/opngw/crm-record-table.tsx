@@ -603,14 +603,27 @@ export function CrmRecordTable({
   return (
     <section
       data-slot="crm-record-table"
-      className={cn("flex min-w-0 flex-col gap-3", className)}
+      className={cn("@container flex min-w-0 flex-col gap-3", className)}
     >
-      {/* Saved views. */}
-      <div className="flex items-center gap-1 shadow-[inset_0_-1px_0_var(--color-border)]">
+      {/* Saved views: a select on narrow widths, tabs from @lg. */}
+      <div className="flex flex-wrap items-center gap-1 pb-1 shadow-[inset_0_-1px_0_var(--color-border)] @lg:flex-nowrap @lg:pb-0">
+        <NativeSelect
+          size="sm"
+          aria-label={labels.views}
+          value={saved.id}
+          onChange={(e) => switchView(e.currentTarget.value)}
+          className="min-w-0 flex-1 @lg:hidden"
+        >
+          {views.map((v) => (
+            <NativeSelectOption key={v.id} value={v.id}>
+              {`${v.name}${v.id === saved.id && dirty ? " •" : ""}`}
+            </NativeSelectOption>
+          ))}
+        </NativeSelect>
         <UnderlineTabs
           value={saved.id}
           onValueChange={switchView}
-          className="min-w-0"
+          className="hidden min-w-0 @lg:flex"
         >
           <UnderlineTabsList aria-label={labels.views}>
             {views.map((v) => (
@@ -699,7 +712,7 @@ export function CrmRecordTable({
           </DropdownMenu>
         )}
         {dirty && (
-          <div className="ml-auto flex shrink-0 gap-1 pb-1">
+          <div className="ml-auto flex shrink-0 gap-1 @lg:pb-1">
             <Button variant="ghost" size="sm" onClick={() => setDraft(saved)}>
               {labels.reset}
             </Button>
@@ -1075,7 +1088,8 @@ export function CrmRecordTable({
                         }
                         className={cn(
                           "border-b bg-card px-2 py-2 text-left font-medium whitespace-nowrap",
-                          i === 0 && "sticky left-10 z-20 min-w-56",
+                          i === 0 &&
+                            "sticky left-10 z-20 min-w-40 @xl:min-w-56",
                           (def.type === "number" || def.type === "currency") &&
                             "text-right"
                         )}
@@ -1185,7 +1199,7 @@ export function CrmRecordTable({
                         <th
                           scope="row"
                           className={cn(
-                            "sticky left-10 z-10 max-w-72 border-b bg-card px-2 text-left font-normal group-hover/row:bg-muted",
+                            "sticky left-10 z-10 max-w-44 border-b bg-card px-2 text-left font-normal group-hover/row:bg-muted @xl:max-w-72",
                             pad
                           )}
                         >
@@ -1605,7 +1619,7 @@ function RecordBoard({
   const [limit, setLimit] = React.useState<Record<string, number>>({})
   const lanes = [...options, { value: "", label: labels.none }]
   return (
-    <div className="flex [scrollbar-width:thin] gap-3 overflow-x-auto pb-2">
+    <div className="flex snap-x snap-mandatory [scrollbar-width:thin] gap-3 overflow-x-auto pb-2 @2xl:snap-none">
       {lanes.map((lane) => {
         const list = rows.filter(
           (r) => String(r.values[def.key] ?? "") === lane.value
@@ -1630,7 +1644,7 @@ function RecordBoard({
               setOver(null)
             }}
             className={cn(
-              "flex w-72 shrink-0 flex-col rounded-xl bg-muted/50 p-2",
+              "flex w-[min(18rem,85cqw)] shrink-0 snap-start flex-col rounded-xl bg-muted/50 p-2",
               over === lane.value && "bg-primary/10 ring-2 ring-primary/40"
             )}
           >

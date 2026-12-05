@@ -118,6 +118,8 @@ export interface BouncerListLabels {
   copyKey: string
   done: string
   empty: string
+  /** The accessible name of the card list that replaces the table on narrow widths. */
+  label: string
 }
 
 export const BOUNCER_LIST_LABELS: BouncerListLabels = {
@@ -159,6 +161,7 @@ export const BOUNCER_LIST_LABELS: BouncerListLabels = {
   copyKey: "Copy API key",
   done: "Done",
   empty: "Nothing registered yet",
+  label: "Bouncers and machines",
 }
 
 const TYPE_ICON: Record<string, React.ElementType> = {
@@ -200,6 +203,7 @@ export function componentHealth(
  * heartbeat and a health status (healthy, stale, offline) that follows the clock. An "Add
  * bouncer" dialog creates an API key through `onCreateKey` and shows it once with a copy button;
  * `onRevoke` revokes after a confirmation.
+ * Below 42rem of its own width (a container query) the rows turn into cards.
  */
 export function BouncerList({
   components,
@@ -239,7 +243,7 @@ export function BouncerList({
   return (
     <div
       data-slot="bouncer-list"
-      className={cn("flex flex-col gap-3", className)}
+      className={cn("@container/bouncers flex flex-col gap-3", className)}
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <UnderlineTabs
@@ -262,7 +266,73 @@ export function BouncerList({
           </Button>
         )}
       </div>
-      <div className="overflow-x-auto rounded-lg border">
+      <ul
+        aria-label={labels.label}
+        className="flex flex-col divide-y rounded-lg border @2xl/bouncers:hidden"
+      >
+        {shown.length === 0 && (
+          <li className="flex h-20 items-center justify-center text-sm text-muted-foreground">
+            {labels.empty}
+          </li>
+        )}
+        {shown.map((c) => {
+          const health = componentHealth(
+            c.lastSeen,
+            current,
+            staleAfter,
+            offlineAfter
+          )
+          const Icon = TYPE_ICON[c.type] ?? ServerIcon
+          return (
+            <li key={c.id} className="flex min-w-0 items-start gap-3 p-3">
+              <div className="flex min-w-0 flex-1 flex-col gap-1">
+                <div className="flex min-w-0 items-center gap-2">
+                  <span className="truncate font-mono text-xs" title={c.name}>
+                    {c.name}
+                  </span>
+                  <ToneBadge
+                    tone={HEALTH_TONE[health]}
+                    icon={HEALTH_ICON[health]}
+                    className="ml-auto shrink-0"
+                  >
+                    {labels.health[health]}
+                  </ToneBadge>
+                </div>
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-0.5 text-xs text-muted-foreground">
+                  <span className="inline-flex items-center gap-1.5">
+                    <Icon className="size-3.5" aria-hidden />
+                    {labels.types[c.type] ?? c.type}
+                  </span>
+                  {c.version && <span className="font-mono">{c.version}</span>}
+                  {c.ip && <span className="font-mono">{c.ip}</span>}
+                  {c.lastSeen ? (
+                    <time
+                      dateTime={new Date(c.lastSeen).toISOString()}
+                      title={formatDateTime(c.lastSeen, locale)}
+                    >
+                      {formatAgo(c.lastSeen, current, locale)}
+                    </time>
+                  ) : (
+                    <span>{labels.never}</span>
+                  )}
+                </div>
+              </div>
+              {onRevoke && (
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  className="shrink-0 text-destructive"
+                  aria-label={fillLabel(labels.revokeOne, { name: c.name })}
+                  onClick={() => setRevoking(c)}
+                >
+                  {labels.revoke}
+                </Button>
+              )}
+            </li>
+          )
+        })}
+      </ul>
+      <div className="hidden overflow-x-auto rounded-lg border @2xl/bouncers:block">
         <Table>
           <TableHeader>
             <TableRow>
