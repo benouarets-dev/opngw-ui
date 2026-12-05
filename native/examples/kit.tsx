@@ -4,6 +4,8 @@
 import { createContext, useContext, type ReactNode } from "react"
 
 import {
+  LogView,
+  type LogViewProps,
   InfoButton,
   type InfoButtonProps,
   Legend,
@@ -94,6 +96,7 @@ type Component<P> = (props: P) => ReactNode
 
 /** Every component of the kit, in one platform's variant. */
 export type Kit = {
+  LogView: Component<LogViewProps>
   InfoButton: Component<InfoButtonProps>
   Legend: Component<LegendProps>
   Carousel: Component<CarouselProps>
@@ -140,6 +143,7 @@ export type Kit = {
 
 /** The components as "../src" resolves them (the platform's file in an app). */
 export const defaultKit: Kit = {
+  LogView,
   InfoButton,
   Legend,
   Carousel,

@@ -3,7 +3,7 @@
 import { useState } from "react"
 import { Text, View } from "react-native"
 
-import { useTheme } from "../src"
+import { parseLog, useTheme } from "../src"
 import { useKit } from "./kit"
 
 function Row({ children }: { children: React.ReactNode }) {
@@ -616,6 +616,20 @@ function SegmentedIconsPreview() {
   )
 }
 
+const SAMPLE_LOG = `2026-12-05T14:03:18Z Starting shop-web 4f2a1c on :3000
+2026-12-05T14:03:19Z DEBUG loaded 42 routes
+2026-12-05T14:03:20Z GET /api/products 200 12ms
+2026-12-05T14:03:21Z WARN slow query: SELECT * FROM orders (812ms)
+2026-12-05T14:03:22Z GET /api/cart 200 8ms
+2026-12-05T14:03:23Z ERROR payment provider timed out after 10s
+2026-12-05T14:03:24Z POST /api/checkout 502 10012ms
+2026-12-05T14:03:25Z GET /healthz 200 1ms`
+
+function LogViewPreview() {
+  const { LogView } = useKit()
+  return <LogView lines={parseLog(SAMPLE_LOG)} height={240} />
+}
+
 export const PREVIEWS: Record<string, () => React.ReactNode> = {
   "glass-card": GlassCardPreview,
   button: ButtonPreview,
@@ -660,4 +674,5 @@ export const PREVIEWS: Record<string, () => React.ReactNode> = {
   "info-button": InfoButtonPreview,
   legend: LegendPreview,
   "segmented-icons": SegmentedIconsPreview,
+  "log-view": LogViewPreview,
 }

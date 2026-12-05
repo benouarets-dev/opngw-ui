@@ -120,3 +120,7 @@ export type { InfoButtonProps } from "./info-button.types"
 
 export { Legend } from "./legend"
 export type { LegendItem, LegendProps } from "./legend.types"
+
+export { LogView } from "./log-view"
+export { levelOf, parseLog } from "./log-view.shared"
+export type { LogEntry, LogLevel, LogViewProps } from "./log-view.types"

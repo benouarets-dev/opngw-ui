@@ -27,6 +27,7 @@ import { Carousel } from "../src/carousel.ios"
 import { StepIndicator } from "../src/step-indicator.ios"
 import { InfoButton } from "../src/info-button.ios"
 import { Legend } from "../src/legend.ios"
+import { LogView } from "../src/log-view.ios"
 import { BottomSheet } from "../src/bottom-sheet.ios"
 import { Button } from "../src/button.ios"
 import { EmptyState } from "../src/empty-state.ios"
@@ -42,6 +43,7 @@ import { StatusBadge } from "../src/status-badge.ios"
 import { Toolbar } from "../src/toolbar.ios"
 
 export const iosKit: Kit = {
+  LogView,
   InfoButton,
   Legend,
   Carousel,
