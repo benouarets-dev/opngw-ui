@@ -182,7 +182,7 @@ export function plain(text: string): string {
 }
 
 /** Formats cents in `currency`. */
-export function money(cents: number, locale = "de-DE", currency = "EUR") {
+export function money(cents: number, locale = "en-US", currency = "EUR") {
   return plain(
     new Intl.NumberFormat(locale ?? "en-US", {
       style: "currency",
@@ -192,7 +192,7 @@ export function money(cents: number, locale = "de-DE", currency = "EUR") {
 }
 
 /** Formats a number with up to `digits` decimals. */
-export function num(value: number, locale = "de-DE", digits = 2) {
+export function num(value: number, locale = "en-US", digits = 2) {
   return new Intl.NumberFormat(locale ?? "en-US", {
     maximumFractionDigits: digits,
   }).format(value)
@@ -228,7 +228,7 @@ export function osmUrl(address: Address) {
 /** A day (`YYYY-MM-DD`) or wall clock time, formatted as a date in UTC (wall clock math). */
 export function formatDay(
   day: string,
-  locale = "de-DE",
+  locale = "en-US",
   options: Intl.DateTimeFormatOptions = { dateStyle: "medium" }
 ) {
   return plain(

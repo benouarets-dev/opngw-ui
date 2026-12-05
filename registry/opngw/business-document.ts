@@ -211,7 +211,7 @@ export function computeTotals(
 /** Formats cents as money in `locale` and `currency` (de-DE / EUR: “1.234,50 €”). */
 export function formatMoney(
   cents: number,
-  locale = "de-DE",
+  locale = "en-US",
   currency = "EUR",
   display: "symbol" | "code" = "symbol"
 ): string {
@@ -521,7 +521,7 @@ export function daysBetween(from: string, to: string): number {
 }
 
 /** Formats `YYYY-MM-DD` as a date of `locale` (de-DE: 05.12.2026). */
-export function formatDate(date: string | undefined, locale = "de-DE"): string {
+export function formatDate(date: string | undefined, locale = "en-US"): string {
   if (!date) return ""
   const d = new Date(`${date}T00:00:00Z`)
   if (Number.isNaN(d.getTime())) return date

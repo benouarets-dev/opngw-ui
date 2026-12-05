@@ -218,7 +218,7 @@ export function AssigneeStack({
 export function BudgetBar({
   budget,
   actual,
-  locale = "de-DE",
+  locale = "en-US",
   currency = "EUR",
   labels: custom,
   className,
@@ -346,7 +346,7 @@ export function JobCard({
   resources = [],
   onOpen,
   compact,
-  locale = "de-DE",
+  locale = "en-US",
   currency = "EUR",
   actions,
   labels: custom,

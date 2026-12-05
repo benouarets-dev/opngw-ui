@@ -89,7 +89,7 @@ export function CustomerSiteCard({
   access,
   jobs = [],
   onOpenJob,
-  locale = "de-DE",
+  locale = "en-US",
   currency = "EUR",
   labels: custom,
   className,

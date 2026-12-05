@@ -182,7 +182,7 @@ export function MaterialList({
   onExport,
   vatRate = 19,
   readOnly,
-  locale = "de-DE",
+  locale = "en-US",
   currency = "EUR",
   labels: custom,
   className,

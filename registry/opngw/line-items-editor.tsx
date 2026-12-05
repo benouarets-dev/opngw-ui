@@ -280,7 +280,7 @@ export function LineItemsEditor({
   defaultValue,
   onValueChange,
   name,
-  locale = "de-DE",
+  locale = "en-US",
   currency = "EUR",
   units = DEFAULT_UNITS,
   vatRates = DEFAULT_VAT_RATES,

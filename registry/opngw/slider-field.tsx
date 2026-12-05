@@ -77,7 +77,7 @@ export function SliderField({
   marks?: SliderMark[]
   /** A suffix such as “%” or “GB”. */
   unit?: string
-  /** The locale of formatting and parsing (BCP 47, e.g. `de-DE`); the browser's by default. */
+  /** The locale of formatting and parsing (BCP 47, e.g. `de-DE`); en-US by default. */
   locale?: string
   /** Intl options of the shown values. */
   format?: Intl.NumberFormatOptions

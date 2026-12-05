@@ -165,7 +165,7 @@ export function TimeTracker({
   day,
   timeZone = "Europe/Berlin",
   defaultJobId,
-  locale = "de-DE",
+  locale = "en-US",
   labels: custom,
   className,
 }: {
@@ -755,7 +755,7 @@ export function Timesheet({
   onApprovalChange,
   canApprove = true,
   onExport,
-  locale = "de-DE",
+  locale = "en-US",
   labels: custom,
   className,
 }: {
