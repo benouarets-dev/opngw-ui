@@ -116,6 +116,7 @@ function layout(modifiers: Modifier[] | undefined) {
     height?: number
     maxWidth?: number
     minHeight?: number
+    maxHeight?: number
   }>(mods, "frame")
   const glass = arg<{
     glass?: { variant?: string; interactive?: boolean; tint?: string }
@@ -127,6 +128,7 @@ function layout(modifiers: Modifier[] | undefined) {
     width: frame?.width,
     height: frame?.height,
     minHeight: frame?.minHeight,
+    maxHeight: frame?.maxHeight,
     opacity: arg<number>(mods, "opacity"),
   }
   // maxWidth: .infinity takes the free width (shared with its siblings in a row; the full width in
@@ -269,6 +271,9 @@ export function Text({ modifiers, children }: Mods & { children?: ReactNode }) {
           fontVariantNumeric: mods.has("monospacedDigit")
             ? "tabular-nums"
             : undefined,
+          textAlign: ({ center: "center", trailing: "right" } as const)[
+            arg<string>(mods, "multilineTextAlignment") ?? ""
+          ],
           "--lines": lines,
         } as CSSProperties
       }
@@ -1029,6 +1034,9 @@ export function ScrollView({
     <div
       className="sui-scroll"
       data-axes={axes}
+      data-snap={
+        readModifiers(modifiers).has("scrollTargetBehavior") || undefined
+      }
       style={layout(modifiers).style}
     >
       {children}
@@ -1477,5 +1485,22 @@ export function ZStack({
     <div className="sui-zstack" aria-label={l.label} style={l.style}>
       {children}
     </div>
+  )
+}
+
+/** SwiftUI's Capsule shape, filled with its foregroundStyle and sized by frame. */
+export function Capsule({ modifiers }: Mods) {
+  const mods = readModifiers(modifiers)
+  const l = layout(modifiers)
+  return (
+    <span
+      className="sui-capsule"
+      data-fill-width={l.fillWidth || undefined}
+      style={{
+        ...l.style,
+        background:
+          foreground(arg(mods, "foregroundStyle")) ?? "var(--ios-label)",
+      }}
+    />
   )
 }

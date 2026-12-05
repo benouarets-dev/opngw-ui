@@ -112,7 +112,8 @@ export const NATIVE_COMPONENTS: NativeComponent[] = [
     name: "empty-state",
     title: "Empty state",
     exports: ["EmptyState"],
-    description: "What to show when a list is empty, with an optional action.",
+    description:
+      "What to show when a list is empty, with an optional action; `compact` fits inside a card or section.",
     ios: "ContentUnavailableView",
     android: "Column with a cookie-shaped icon container",
   },
@@ -296,6 +297,23 @@ export const NATIVE_COMPONENTS: NativeComponent[] = [
     description: "Opens the system share sheet for a link or text.",
     ios: "ShareLink on a glass capsule or circle",
     android: "Tonal button that opens the share sheet",
+  },
+  {
+    name: "carousel",
+    title: "Carousel",
+    exports: ["Carousel"],
+    description:
+      "Cards that scroll sideways and snap, e.g. highlights or recent items.",
+    ios: "Glass cards snapping in a horizontal ScrollView",
+    android: "Material 3 multi-browse Carousel",
+  },
+  {
+    name: "step-indicator",
+    title: "Step indicator",
+    exports: ["StepIndicator"],
+    description: 'Progress through a flow: "Step n of m" over segments.',
+    ios: '"Step n of m" over capsule segments',
+    android: "Pill segments",
   },
 ]
 

@@ -1448,3 +1448,32 @@ export function SnackbarHost({
     </div>
   )
 }
+
+/** Material 3's multi-browse carousel: items of the preferred width that snap while scrolling. */
+export function HorizontalMultiBrowseCarousel({
+  preferredItemWidth = 180,
+  itemSpacing = 8,
+  modifiers,
+  children,
+}: Mods & {
+  preferredItemWidth?: number
+  itemSpacing?: number
+  children?: ReactNode
+}) {
+  const p = composeProps(modifiers)
+  return (
+    <div
+      className="cmp-carousel"
+      aria-label={p.label}
+      style={
+        {
+          gap: itemSpacing,
+          "--item-width": `${preferredItemWidth}px`,
+          ...p.style,
+        } as CSSProperties
+      }
+    >
+      {children}
+    </div>
+  )
+}

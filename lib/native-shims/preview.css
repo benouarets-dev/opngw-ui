@@ -2083,3 +2083,31 @@
 .sui-zstack > * {
   grid-area: 1 / 1;
 }
+
+/* Snapping scroll views, capsules and the Compose carousel ----------------------------------- */
+.sui-scroll[data-snap] {
+  scroll-snap-type: x mandatory;
+}
+.sui-scroll[data-snap] > .sui-stack > * {
+  scroll-snap-align: start;
+}
+.sui-capsule {
+  display: block;
+  min-width: 4px;
+  border-radius: 9999px;
+}
+.sui-stack[data-axis="row"] > .sui-capsule[data-fill-width] {
+  flex: 1;
+}
+.cmp-carousel {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.cmp-carousel > * {
+  flex: 0 0 var(--item-width);
+  border-radius: 28px;
+  overflow: hidden;
+  scroll-snap-align: start;
+}
