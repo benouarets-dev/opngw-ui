@@ -54,11 +54,13 @@ This package is private and separate from the shadcn registry in this repository
 | `ShareButton`                | `ShareLink` on a glass capsule or circle               | tonal button opening the share sheet                   |
 | `Carousel`                   | glass cards in a horizontal `ScrollView` snapping with `viewAligned` | `HorizontalMultiBrowseCarousel` with cards  |
 | `StepIndicator`              | "Step n of m" over accent `Capsule` segments           | pill segments in the primary colour                    |
+| `InfoButton`                 | ⓘ button opening a `Popover`                           | info `IconButton` opening an `AlertDialog`             |
+| `Legend`                     | `Circle` dots with labels and values (`VStack` or a scrolling row) | dots in a `Column` or `FlowRow`            |
 
 Variants: `Button` takes `size` (`small`, `regular`, `large`: `controlSize` on iOS, M3 heights
 32/40/56 on Android) and `fullWidth`; `ListRow` takes `badge` (the list's `badge` on iOS, a
 Material `Badge` on Android); `StatusBadge` takes `size` (`small` for dense rows); `MetricTile` takes `trend` (a
-`Sparkline` under the figure); `ListRow` takes `avatar` (initials instead of the icon); `EmptyState` takes `compact` (inline in a section).
+`Sparkline` under the figure); `ListRow` takes `avatar` (initials instead of the icon); `EmptyState` takes `compact` (inline in a section); `SegmentedControl` options take `icon`.
 
 `examples/Gallery.tsx` renders all of them.
 

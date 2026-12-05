@@ -1,4 +1,4 @@
-import { Picker, Text } from "@expo/ui/swift-ui"
+import { Image, Picker, Text } from "@expo/ui/swift-ui"
 import {
   accessibilityLabel as a11yLabel,
   disabled as disabledModifier,
@@ -29,11 +29,19 @@ export function SegmentedControl<T extends string>({
           a11yLabel(accessibilityLabel),
         ]}
       >
-        {options.map((option) => (
-          <Text key={option.value} modifiers={[tag(option.value)]}>
-            {option.label}
-          </Text>
-        ))}
+        {options.map((option) =>
+          option.icon ? (
+            <Image
+              key={option.value}
+              systemName={option.icon.sf}
+              modifiers={[tag(option.value), a11yLabel(option.label)]}
+            />
+          ) : (
+            <Text key={option.value} modifiers={[tag(option.value)]}>
+              {option.label}
+            </Text>
+          )
+        )}
       </Picker>
     </SwiftUIRoot>
   )

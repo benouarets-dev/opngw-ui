@@ -6,6 +6,7 @@ import {
 } from "@expo/ui/jetpack-compose"
 import { fillMaxWidth, semantics } from "@expo/ui/jetpack-compose/modifiers"
 
+import { ComposeSymbol } from "./internal/compose"
 import type { SegmentedControlProps } from "./segmented-control.types"
 import { useTheme } from "./theme"
 
@@ -38,7 +39,11 @@ export function SegmentedControl<T extends string>({
             }}
           >
             <SegmentedButton.Label>
-              <Text>{option.label}</Text>
+              {option.icon ? (
+                <ComposeSymbol icon={option.icon} size={20} color={option.value === value ? colors.primaryForeground : colors.foreground} />
+              ) : (
+                <Text>{option.label}</Text>
+              )}
             </SegmentedButton.Label>
           </SegmentedButton>
         ))}

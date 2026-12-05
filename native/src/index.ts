@@ -114,3 +114,9 @@ export type { CarouselItem, CarouselProps } from "./carousel.types"
 
 export { StepIndicator } from "./step-indicator"
 export type { StepIndicatorProps } from "./step-indicator.types"
+
+export { InfoButton } from "./info-button"
+export type { InfoButtonProps } from "./info-button.types"
+
+export { Legend } from "./legend"
+export type { LegendItem, LegendProps } from "./legend.types"

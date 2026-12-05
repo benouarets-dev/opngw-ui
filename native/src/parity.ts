@@ -69,6 +69,10 @@ import type * as CarouselAndroid from "./carousel.android"
 import type * as CarouselIos from "./carousel.ios"
 import type * as StepIndicatorAndroid from "./step-indicator.android"
 import type * as StepIndicatorIos from "./step-indicator.ios"
+import type * as InfoButtonAndroid from "./info-button.android"
+import type * as InfoButtonIos from "./info-button.ios"
+import type * as LegendAndroid from "./legend.android"
+import type * as LegendIos from "./legend.ios"
 import type * as Fallback from "./index"
 
 type Same<A extends (...args: never[]) => unknown, B extends (...args: never[]) => unknown> =
@@ -156,4 +160,8 @@ export type Parity = [
   Check<Same<typeof CarouselAndroid.Carousel, typeof Fallback.Carousel>>,
   Check<Same<typeof StepIndicatorIos.StepIndicator, typeof Fallback.StepIndicator>>,
   Check<Same<typeof StepIndicatorAndroid.StepIndicator, typeof Fallback.StepIndicator>>,
+  Check<Same<typeof InfoButtonIos.InfoButton, typeof Fallback.InfoButton>>,
+  Check<Same<typeof InfoButtonAndroid.InfoButton, typeof Fallback.InfoButton>>,
+  Check<Same<typeof LegendIos.Legend, typeof Fallback.Legend>>,
+  Check<Same<typeof LegendAndroid.Legend, typeof Fallback.Legend>>,
 ]
