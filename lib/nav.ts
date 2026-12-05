@@ -31,6 +31,7 @@ export const CATEGORIES: Record<string, string> = {
   lists: "Lists and tables",
   forms: "Forms and flows",
   apps: "Applications",
+  agents: "Agents",
   logs: "Logs",
   security: "Security",
   databases: "Databases",
@@ -66,7 +67,14 @@ export const CATEGORY_GROUPS: { title: string; categories: string[] }[] = [
   },
   {
     title: "Platform",
-    categories: ["apps", "developer", "activity", "billing", "security"],
+    categories: [
+      "apps",
+      "agents",
+      "developer",
+      "activity",
+      "billing",
+      "security",
+    ],
   },
   {
     title: "Business",

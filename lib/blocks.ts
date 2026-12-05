@@ -116,6 +116,12 @@ const TITLES: Record<string, string> = {
   "page-changelog": "Page: changelog",
   "page-settings": "Page: settings layout",
   "page-errors": "Page: errors & empty states",
+  "agents-dashboard": "Agents: dashboard",
+  "agents-org": "Agents: org chart",
+  "agent-detail": "Agents: agent",
+  "agent-run": "Agents: run",
+  "agents-approvals": "Agents: approvals",
+  "agents-goals": "Agents: goals",
 }
 
 /** Shared mock data, not blocks. */
