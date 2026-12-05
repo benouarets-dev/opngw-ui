@@ -376,6 +376,7 @@ export function BotProtection({
                 </span>
               </div>
               <Slider
+                locale={locale ?? "en-US"}
                 aria-labelledby={`${id}-threshold`}
                 min={1}
                 max={99}

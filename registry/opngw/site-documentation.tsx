@@ -309,6 +309,9 @@ export function AnnotationLayer({
   )
 }
 
+// A stable default: a fresh [] on every render would reset the defects state in a loop.
+const NO_DEFECTS: SiteDefect[] = []
+
 /**
  * Site documentation (Baustellendokumentation) of a job: a photo timeline by day with capture
  * (the phone camera) or upload, a note, tags (before, after, defect, progress), time, author and
@@ -320,7 +323,7 @@ export function SiteDocumentation({
   photos: photosProp,
   onPhotosChange,
   onUpload,
-  defects: defectsProp = [],
+  defects: defectsProp = NO_DEFECTS,
   onDefectsChange,
   tags = ["before", "progress", "after", "defect"],
   author,

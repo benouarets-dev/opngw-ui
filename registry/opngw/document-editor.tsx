@@ -1708,6 +1708,7 @@ export function DocumentEditor({
               <MinusIcon aria-hidden />
             </Button>
             <Slider
+              locale="en-US"
               aria-label={labels.zoom}
               className="w-24 sm:w-32"
               min={50}

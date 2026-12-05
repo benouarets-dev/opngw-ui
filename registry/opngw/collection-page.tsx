@@ -890,6 +890,7 @@ function PriceRange({
   return (
     <div className="flex flex-col gap-4">
       <Slider
+        locale={locale ?? "en-US"}
         min={min}
         max={max}
         step={unit}

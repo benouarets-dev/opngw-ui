@@ -519,6 +519,7 @@ export function MediaLibrary({
                     {fmt(labels.uploading, { name: p.name })}
                   </span>
                   <Progress
+                    locale={locale}
                     value={Math.round(p.progress * 100)}
                     className="flex-1"
                     aria-label={fmt(labels.uploading, { name: p.name })}
@@ -1181,6 +1182,7 @@ function CropEditor({
       <div className="flex items-center gap-3">
         <Label className="shrink-0">{labels.cropZoom}</Label>
         <Slider
+          locale={locale ?? "en-US"}
           aria-label={labels.cropZoom}
           min={20}
           max={100}

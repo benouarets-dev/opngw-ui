@@ -758,6 +758,7 @@ export function SignaturePad({
                   {labels.threshold}
                 </span>
                 <Slider
+                  locale="en-US"
                   aria-labelledby={`${uid}-threshold`}
                   min={120}
                   max={250}
