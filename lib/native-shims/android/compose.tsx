@@ -88,6 +88,10 @@ function composeProps(modifiers: Modifier[] | undefined) {
       height: size[1] ?? size[0],
       flexShrink: 0,
     })
+  const width = arg<number>(mods, "width")
+  if (width !== undefined) style.width = width
+  const height = arg<number>(mods, "height")
+  if (height !== undefined) style.height = height
   const opacity = arg<number>(mods, "alpha")
   if (opacity !== undefined) style.opacity = opacity
   const weight = arg<number>(mods, "weight")
@@ -373,9 +377,17 @@ function buttonOf(className: string, variant: string) {
     onClick,
     enabled = true,
     colors,
+    contentPadding,
     modifiers,
     children,
-  }: ButtonProps) {
+  }: ButtonProps & {
+    contentPadding?: {
+      start?: number
+      end?: number
+      top?: number
+      bottom?: number
+    }
+  }) {
     const p = composeProps(modifiers)
     return (
       <button
@@ -391,6 +403,10 @@ function buttonOf(className: string, variant: string) {
             container: colors?.containerColor,
             content: colors?.contentColor,
           }),
+          paddingLeft: contentPadding?.start,
+          paddingRight: contentPadding?.end,
+          paddingTop: contentPadding?.top,
+          paddingBottom: contentPadding?.bottom,
           ...p.style,
         }}
       >
@@ -1337,5 +1353,25 @@ export function AnimatedVisibility({
     <div className="cmp-animated" data-enter={enterTransition?.kind}>
       {children}
     </div>
+  )
+}
+
+/** Material 3's Badge: a small pill with a count or short label. */
+export function Badge({
+  containerColor,
+  contentColor,
+  children,
+}: {
+  containerColor?: string
+  contentColor?: string
+  children?: ReactNode
+}) {
+  return (
+    <span
+      className="cmp-badge"
+      style={{ backgroundColor: containerColor, color: contentColor }}
+    >
+      {children}
+    </span>
   )
 }

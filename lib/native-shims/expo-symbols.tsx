@@ -2,6 +2,9 @@
 // mapped to lucide icons, so the previews need no icon font. In the iOS frame the SF name is
 // used, in the Android frame the Material name (both map to the same glyphs here).
 import {
+  ArrowUpDownIcon,
+  SquareIcon,
+  Undo2Icon,
   ChevronUpIcon,
   ShareIcon,
   BadgeCheckIcon,
@@ -45,6 +48,13 @@ import {
 import { usePreview } from "./platform"
 
 const ICONS: Record<string, typeof CircleIcon> = {
+  "arrow.up.arrow.down": ArrowUpDownIcon,
+  sort: ArrowUpDownIcon,
+  "arrow.uturn.backward": Undo2Icon,
+  undo: Undo2Icon,
+  paperplane: SendIcon,
+  "square.fill": SquareIcon,
+  "circle.fill": CircleIcon,
   "chevron.up": ChevronUpIcon,
   expand_less: ChevronUpIcon,
   "chevron.down": ChevronDownIcon,

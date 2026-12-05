@@ -184,6 +184,8 @@ function Stack({
   children?: ReactNode
 }) {
   const l = layout(modifiers)
+  const mods = readModifiers(modifiers)
+  const badge = arg<string | number>(mods, "badge")
   const align =
     alignment === "leading" || alignment === "top"
       ? "flex-start"
@@ -197,6 +199,7 @@ function Stack({
       data-fill-width={l.fillWidth || undefined}
       data-np-glass={l.glass}
       data-np-interactive={l.interactive ? "true" : undefined}
+      data-redacted={mods.has("redacted") || undefined}
       aria-label={l.label}
       style={{
         flexDirection: axis,
@@ -208,6 +211,9 @@ function Stack({
       }}
     >
       {children}
+      {badge !== undefined && badge !== "" ? (
+        <span className="sui-row-badge">{badge}</span>
+      ) : null}
     </div>
   )
 }
@@ -249,6 +255,7 @@ export function Text({ modifiers, children }: Mods & { children?: ReactNode }) {
   return (
     <span
       className="sui-text"
+      data-redacted={mods.has("redacted") || undefined}
       data-lines={lines}
       data-fill-width={l.fillWidth || undefined}
       aria-label={l.label}
@@ -327,7 +334,7 @@ export function Button({
         {
           "--sui-tint": tint,
           "--sui-fg": fg,
-          width: frame?.width,
+          width: frame?.maxWidth === Infinity ? "100%" : frame?.width,
           height: frame?.height,
         } as CSSProperties
       }
@@ -1226,5 +1233,98 @@ export function ShareLink({
     >
       {children}
     </button>
+  )
+}
+
+// Menu and labeled content -------------------------------------------------------------------------
+
+/**
+ * SwiftUI's Menu: a button that opens its Buttons in a Liquid Glass menu. With onPrimaryAction a
+ * tap runs that action and a long press (or right click) opens the menu.
+ */
+export function Menu({
+  label,
+  systemImage,
+  onPrimaryAction,
+  modifiers,
+  children,
+}: Mods & {
+  label?: string
+  systemImage?: string
+  onPrimaryAction?: () => void
+  children?: ReactNode
+}) {
+  const [open, setOpen] = useState(false)
+  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
+  const pressed = useRef(false)
+  const mods = readModifiers(modifiers)
+  const style = arg<string>(mods, "buttonStyle") ?? "automatic"
+  const cancel = () => clearTimeout(timer.current)
+  return (
+    <div className="sui-context-menu">
+      <button
+        type="button"
+        className="sui-button"
+        data-style={style}
+        data-size={arg<string>(mods, "controlSize") ?? "regular"}
+        aria-haspopup="menu"
+        aria-expanded={open}
+        aria-label={arg<string>(mods, "accessibilityLabel") ?? label}
+        onContextMenu={(event) => {
+          event.preventDefault()
+          setOpen(true)
+        }}
+        onPointerDown={() => {
+          if (!onPrimaryAction) return
+          pressed.current = false
+          cancel()
+          timer.current = setTimeout(() => {
+            pressed.current = true
+            setOpen(true)
+          }, 500)
+        }}
+        onPointerUp={cancel}
+        onPointerLeave={cancel}
+        onClick={() => {
+          if (pressed.current) return
+          if (onPrimaryAction) onPrimaryAction()
+          else setOpen(true)
+        }}
+      >
+        {systemImage ? <SystemIcon name={systemImage} size={17} /> : null}
+        {label ? <span>{label}</span> : null}
+        {onPrimaryAction ? null : (
+          <SystemIcon name="chevron.up.chevron.down" size={12} />
+        )}
+      </button>
+      {open ? (
+        <>
+          <div className="sui-menu-backdrop" onClick={() => setOpen(false)} />
+          <div
+            role="menu"
+            className="sui-menu"
+            onClickCapture={() => setOpen(false)}
+            onKeyDown={(event) => event.key === "Escape" && setOpen(false)}
+          >
+            {children}
+          </div>
+        </>
+      ) : null}
+    </div>
+  )
+}
+
+/** SwiftUI's LabeledContent: the label leading, the content trailing in secondary colour. */
+export function LabeledContent({
+  label,
+  modifiers,
+  children,
+}: Mods & { label?: string; children?: ReactNode }) {
+  const l = layout(modifiers)
+  return (
+    <div className="sui-labeled" style={l.style}>
+      <span className="sui-text">{label}</span>
+      <span className="sui-labeled-value">{children}</span>
+    </div>
   )
 }
