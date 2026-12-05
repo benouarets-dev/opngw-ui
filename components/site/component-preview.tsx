@@ -1,4 +1,9 @@
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import {
+  UnderlineTabs,
+  UnderlineTabsContent,
+  UnderlineTabsList,
+  UnderlineTabsTrigger,
+} from "@/components/opngw/underline-tabs"
 import { exampleFile, loadExample } from "@/lib/examples"
 import { readSource } from "@/lib/registry"
 import { cn } from "@/lib/utils"
@@ -33,12 +38,12 @@ export async function ComponentPreview({
   const path = file ?? exampleFile(name)
   const code = await readSource(path).catch(() => undefined)
   return (
-    <Tabs defaultValue="preview" className={cn("gap-3", className)}>
-      <TabsList variant="line" aria-label={title ? `${title}: view` : "View"}>
-        <TabsTrigger value="preview">Preview</TabsTrigger>
-        <TabsTrigger value="code">Code</TabsTrigger>
-      </TabsList>
-      <TabsContent value="preview">
+    <UnderlineTabs defaultValue="preview" className={cn("gap-3", className)}>
+      <UnderlineTabsList aria-label={title ? `${title}: view` : "View"}>
+        <UnderlineTabsTrigger value="preview">Preview</UnderlineTabsTrigger>
+        <UnderlineTabsTrigger value="code">Code</UnderlineTabsTrigger>
+      </UnderlineTabsList>
+      <UnderlineTabsContent value="preview">
         {iframe ? (
           <div className="overflow-hidden rounded-xl border bg-background">
             <iframe
@@ -64,10 +69,10 @@ export async function ComponentPreview({
             )}
           </div>
         )}
-      </TabsContent>
-      <TabsContent value="code">
+      </UnderlineTabsContent>
+      <UnderlineTabsContent value="code">
         {code ? <CodeBlock code={code} title={codeTitle ?? path} /> : null}
-      </TabsContent>
-    </Tabs>
+      </UnderlineTabsContent>
+    </UnderlineTabs>
   )
 }

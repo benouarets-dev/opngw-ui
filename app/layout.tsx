@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import { Geist, Geist_Mono } from "next/font/google"
 
+import { CHART_PALETTE_SCRIPT } from "@/components/opngw/chart-palette"
 import { ThemeProvider } from "@/components/site/theme-provider"
 import { Toaster } from "@/components/ui/sonner"
 import { TooltipProvider } from "@/components/ui/tooltip"
@@ -38,6 +39,10 @@ export default function RootLayout({
       suppressHydrationWarning
       className={cn("font-sans antialiased", sans.variable, mono.variable)}
     >
+      <head>
+        {/* The stored chart palette, applied before the first paint. */}
+        <script dangerouslySetInnerHTML={{ __html: CHART_PALETTE_SCRIPT }} />
+      </head>
       <body className="flex min-h-svh flex-col">
         <ThemeProvider>
           <TooltipProvider>

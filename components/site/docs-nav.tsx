@@ -19,8 +19,16 @@ export function DocsNav({
   const pathname = usePathname()
   return (
     <div className={cn("flex flex-col gap-6", className)}>
-      {sections.map((section) => (
-        <div key={section.title} className="flex flex-col gap-1">
+      {sections.map((section, index) => (
+        <div
+          key={`${section.group ?? ""}/${section.title}`}
+          className="flex flex-col gap-1"
+        >
+          {section.group && section.group !== sections[index - 1]?.group ? (
+            <p className="px-2 pt-2 text-[11px] font-semibold tracking-wider text-foreground uppercase">
+              {section.group}
+            </p>
+          ) : null}
           <h2 className="px-2 pb-1 text-xs font-medium text-muted-foreground">
             {section.title}
           </h2>

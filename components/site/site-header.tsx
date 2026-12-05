@@ -9,11 +9,13 @@ import { GitHubIcon } from "./icons"
 import { Mark } from "./mark"
 import { MobileNav } from "./mobile-nav"
 import { ThemeToggle } from "./theme-toggle"
+import { ChartPalettePicker } from "@/components/opngw/chart-palette"
 
 const LINKS = [
   { title: "Docs", href: "/docs" },
   { title: "Components", href: "/docs/components" },
   { title: "Blocks", href: "/blocks" },
+  { title: "Native", href: "/docs/native" },
 ]
 
 export function SiteHeader() {
@@ -54,6 +56,7 @@ export function SiteHeader() {
           >
             <GitHubIcon />
           </Button>
+          <ChartPalettePicker />
           <ThemeToggle />
         </div>
       </div>

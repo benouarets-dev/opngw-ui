@@ -1,0 +1,755 @@
+// Web stand-in for @expo/ui/swift-ui in the iOS previews: the SwiftUI views the kit uses, drawn
+// with HTML and the Liquid Glass styles of preview.css. An approximation of the system controls,
+// not a port: sizes, colours and motion follow iOS 26, details differ.
+import {
+  Children,
+  isValidElement,
+  type CSSProperties,
+  type ReactElement,
+  type ReactNode,
+  useRef,
+  useState,
+} from "react"
+import { createPortal } from "react-dom"
+
+import { SystemIcon } from "../expo-symbols"
+import { arg, readModifiers, type Modifier } from "../modifier"
+import { usePreview } from "../platform"
+
+export { Host, RNHostView } from "../host"
+
+type Mods = { modifiers?: Modifier[] }
+type Insets =
+  | number
+  | {
+      horizontal?: number
+      vertical?: number
+      top?: number
+      bottom?: number
+      leading?: number
+      trailing?: number
+    }
+
+const ICON_SIZE: Record<string, number> = {
+  mini: 13,
+  small: 15,
+  regular: 17,
+  large: 19,
+  extraLarge: 22,
+}
+
+const TEXT_STYLE: Record<string, CSSProperties> = {
+  largeTitle: { fontSize: 34, fontWeight: 700 },
+  title: { fontSize: 28 },
+  title2: { fontSize: 22 },
+  title3: { fontSize: 20 },
+  headline: { fontSize: 17, fontWeight: 600 },
+  body: { fontSize: 17 },
+  callout: { fontSize: 16 },
+  subheadline: { fontSize: 15 },
+  footnote: { fontSize: 13 },
+  caption: { fontSize: 12 },
+  caption2: { fontSize: 11 },
+}
+
+const WEIGHT: Record<string, number> = {
+  ultraLight: 200,
+  thin: 250,
+  light: 300,
+  regular: 400,
+  medium: 500,
+  semibold: 600,
+  bold: 700,
+  heavy: 800,
+  black: 900,
+}
+
+type Font = {
+  textStyle?: string
+  size?: number
+  weight?: string
+  design?: string
+}
+
+/** A SwiftUI font as CSS: the text style's size, an explicit size, weight and design. */
+function fontStyle(font: Font | undefined): CSSProperties {
+  if (!font) return {}
+  return {
+    ...(font.textStyle ? TEXT_STYLE[font.textStyle] : {}),
+    ...(font.size ? { fontSize: font.size } : {}),
+    ...(font.weight ? { fontWeight: WEIGHT[font.weight] } : {}),
+    ...(font.design === "monospaced"
+      ? { fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace" }
+      : {}),
+  }
+}
+
+/** A SwiftUI foreground style as a CSS colour. */
+function foreground(style: unknown): string | undefined {
+  if (typeof style === "string") return style
+  if (typeof style === "object" && style !== null && "style" in style) {
+    const level = (style as { style: string }).style
+    if (level === "secondary") return "var(--ios-secondary-label)"
+    if (level === "tertiary") return "var(--ios-tertiary-label)"
+    return "var(--ios-label)"
+  }
+  return undefined
+}
+
+function insets(value: Insets | undefined): CSSProperties {
+  if (value === undefined) return {}
+  if (typeof value === "number") return { padding: value }
+  return {
+    paddingTop: value.top ?? value.vertical,
+    paddingBottom: value.bottom ?? value.vertical,
+    paddingLeft: value.leading ?? value.horizontal,
+    paddingRight: value.trailing ?? value.horizontal,
+  }
+}
+
+/** Layout modifiers shared by the stacks: padding, frame, glassEffect and the label. */
+function layout(modifiers: Modifier[] | undefined) {
+  const mods = readModifiers(modifiers)
+  const frame = arg<{
+    width?: number
+    height?: number
+    maxWidth?: number
+    minHeight?: number
+  }>(mods, "frame")
+  const glass = arg<{
+    glass?: { variant?: string; interactive?: boolean; tint?: string }
+    shape?: string
+    cornerRadius?: number
+  }>(mods, "glassEffect")
+  const style: CSSProperties = {
+    ...insets(arg<Insets>(mods, "padding")),
+    width: frame?.width,
+    height: frame?.height,
+    minHeight: frame?.minHeight,
+    opacity: arg<number>(mods, "opacity"),
+  }
+  // maxWidth: .infinity takes the free width (shared with its siblings in a row; the full width in
+  // a column). The axis of the parent decides, through data-fill-width in preview.css, so a
+  // column never squeezes the view to its minHeight.
+  const fillWidth = frame?.maxWidth === Infinity
+  const bg = mods.get("background")
+  if (bg) {
+    style.backgroundColor = foreground(bg[0])
+    style.borderRadius = shapeRadius(bg[1])
+  }
+  if (glass) {
+    style.borderRadius =
+      glass.shape === "circle" || glass.shape === "capsule"
+        ? 9999
+        : (glass.cornerRadius ?? 16)
+    if (glass.glass?.tint) style.backgroundColor = glass.glass.tint
+  }
+  return {
+    style,
+    fillWidth,
+    glass: glass ? (glass.glass?.variant ?? "regular") : undefined,
+    interactive: glass?.glass?.interactive,
+    label: arg<string>(mods, "accessibilityLabel"),
+  }
+}
+
+/** The corner radius of a `shapes.*` value (see ./modifiers). */
+function shapeRadius(shape: unknown): number | undefined {
+  if (typeof shape !== "object" || shape === null) return undefined
+  const s = shape as { shape?: string; cornerRadius?: number }
+  if (s.shape === "capsule" || s.shape === "circle") return 9999
+  if (s.shape === "roundedRectangle") return s.cornerRadius
+  return undefined
+}
+
+export function Group({ children }: Mods & { children?: ReactNode }) {
+  return <>{children}</>
+}
+
+export function Spacer({ minLength }: { minLength?: number }) {
+  return <span style={{ flex: 1, minWidth: minLength }} />
+}
+
+function Stack({
+  axis,
+  spacing,
+  alignment,
+  modifiers,
+  children,
+}: Mods & {
+  axis: "row" | "column"
+  spacing?: number
+  alignment?: string
+  children?: ReactNode
+}) {
+  const l = layout(modifiers)
+  const align =
+    alignment === "leading" || alignment === "top"
+      ? "flex-start"
+      : alignment === "trailing" || alignment === "bottom"
+        ? "flex-end"
+        : "center"
+  return (
+    <div
+      className="sui-stack"
+      data-axis={axis}
+      data-fill-width={l.fillWidth || undefined}
+      data-np-glass={l.glass}
+      data-np-interactive={l.interactive ? "true" : undefined}
+      aria-label={l.label}
+      style={{
+        flexDirection: axis,
+        gap: spacing ?? 8,
+        // A leading VStack stretches its rows (SwiftUI's flexible views take the full width).
+        alignItems:
+          axis === "column" && align === "flex-start" ? "stretch" : align,
+        ...l.style,
+      }}
+    >
+      {children}
+    </div>
+  )
+}
+
+export function HStack(
+  props: Mods & { spacing?: number; alignment?: string; children?: ReactNode }
+) {
+  return <Stack axis="row" {...props} />
+}
+
+export function VStack(
+  props: Mods & { spacing?: number; alignment?: string; children?: ReactNode }
+) {
+  return <Stack axis="column" {...props} />
+}
+
+export function GlassEffectContainer({
+  modifiers,
+  children,
+}: Mods & { spacing?: number; children?: ReactNode }) {
+  const l = layout(modifiers)
+  return (
+    <div
+      className="sui-glass-container"
+      data-fill-width={l.fillWidth || undefined}
+      aria-label={l.label}
+      role="group"
+      style={l.style}
+    >
+      {children}
+    </div>
+  )
+}
+
+export function Text({ modifiers, children }: Mods & { children?: ReactNode }) {
+  const mods = readModifiers(modifiers)
+  const lines = arg<number>(mods, "lineLimit")
+  const l = layout(modifiers)
+  return (
+    <span
+      className="sui-text"
+      data-lines={lines}
+      data-fill-width={l.fillWidth || undefined}
+      aria-label={l.label}
+      style={
+        {
+          ...l.style,
+          ...fontStyle(arg<Font>(mods, "font")),
+          color: foreground(arg(mods, "foregroundStyle")),
+          fontVariantNumeric: mods.has("monospacedDigit")
+            ? "tabular-nums"
+            : undefined,
+          "--lines": lines,
+        } as CSSProperties
+      }
+    >
+      {children}
+    </span>
+  )
+}
+
+export function Button({
+  label,
+  systemImage,
+  role,
+  onPress,
+  testID,
+  modifiers,
+  children,
+}: Mods & {
+  label?: string
+  systemImage?: string
+  role?: "default" | "cancel" | "destructive"
+  onPress?: () => void
+  testID?: string
+  children?: ReactNode
+}) {
+  const mods = readModifiers(modifiers)
+  const style = arg<string>(mods, "buttonStyle") ?? "automatic"
+  const size = arg<string>(mods, "controlSize") ?? "regular"
+  const iconOnly = arg<string>(mods, "labelStyle") === "iconOnly"
+  const shape = arg<string>(mods, "buttonBorderShape") ?? "capsule"
+  const tint =
+    arg<string>(mods, "tint") ??
+    (role === "destructive" ? "var(--ios-red)" : undefined)
+  const frame = arg<{ width?: number; height?: number }>(mods, "frame")
+  const fg = foreground(arg(mods, "foregroundStyle"))
+  if (style === "plain" && children) {
+    // A plain button around a custom label: a list row, a tile. No chrome, the label as it is.
+    return (
+      <button
+        type="button"
+        className="sui-plain-button"
+        data-role={role}
+        data-testid={testID}
+        disabled={arg<boolean>(mods, "disabled") === true}
+        aria-label={arg<string>(mods, "accessibilityLabel")}
+        onClick={onPress}
+      >
+        {children}
+      </button>
+    )
+  }
+  return (
+    <button
+      type="button"
+      className="sui-button"
+      data-style={style}
+      data-size={size}
+      data-shape={shape}
+      data-icon-only={iconOnly ? "" : undefined}
+      data-testid={testID}
+      disabled={arg<boolean>(mods, "disabled") === true}
+      aria-label={arg<string>(mods, "accessibilityLabel") ?? label}
+      onClick={onPress}
+      style={
+        {
+          "--sui-tint": tint,
+          "--sui-fg": fg,
+          width: frame?.width,
+          height: frame?.height,
+        } as CSSProperties
+      }
+    >
+      {systemImage ? (
+        <SystemIcon
+          name={systemImage}
+          size={ICON_SIZE[size] ?? 17}
+          strokeWidth={2.2}
+        />
+      ) : null}
+      {!iconOnly && (label || children) ? (
+        <span>{label ?? children}</span>
+      ) : null}
+    </button>
+  )
+}
+
+export function ContentUnavailableView({
+  title,
+  systemImage,
+  description,
+  actions,
+}: {
+  title: string
+  systemImage?: string
+  description?: string
+  actions?: ReactNode
+}) {
+  return (
+    <div className="sui-unavailable">
+      {systemImage ? (
+        <SystemIcon name={systemImage} size={48} strokeWidth={1.5} />
+      ) : null}
+      <p className="sui-unavailable-title">{title}</p>
+      {description ? (
+        <p className="sui-unavailable-description">{description}</p>
+      ) : null}
+      {actions ? (
+        <div className="sui-unavailable-actions">{actions}</div>
+      ) : null}
+    </div>
+  )
+}
+
+export function ProgressView({
+  value,
+  modifiers,
+}: Mods & { value?: number | null }) {
+  const mods = readModifiers(modifiers)
+  const determinate = typeof value === "number"
+  return (
+    <div
+      role="progressbar"
+      className="sui-progress"
+      data-indeterminate={determinate ? undefined : ""}
+      aria-label={arg<string>(mods, "accessibilityLabel")}
+      aria-valuetext={arg<string>(mods, "accessibilityValue")}
+      aria-valuemin={0}
+      aria-valuemax={1}
+      aria-valuenow={determinate ? value : undefined}
+      style={{ "--sui-tint": arg<string>(mods, "tint") } as CSSProperties}
+    >
+      <span style={determinate ? { width: `${value * 100}%` } : undefined} />
+    </div>
+  )
+}
+
+type PickerOption = { tag: string; label: ReactNode }
+
+/** SwiftUI's Picker; every style renders as the segmented control here. */
+export function Picker<T>({
+  label,
+  selection,
+  onSelectionChange,
+  modifiers,
+  children,
+}: Mods & {
+  label?: string
+  selection?: T
+  onSelectionChange?: (selection: T) => void
+  children?: ReactNode
+}) {
+  const mods = readModifiers(modifiers)
+  const disabled = arg<boolean>(mods, "disabled") === true
+  const options: PickerOption[] = Children.toArray(children)
+    .filter(isValidElement)
+    .map((child) => {
+      const props = (child as ReactElement<Mods & { children?: ReactNode }>)
+        .props
+      return {
+        tag: String(arg(readModifiers(props.modifiers), "tag")),
+        label: props.children,
+      }
+    })
+  const index = Math.max(
+    0,
+    options.findIndex((option) => option.tag === String(selection))
+  )
+  return (
+    <div
+      role="radiogroup"
+      aria-label={arg<string>(mods, "accessibilityLabel") ?? label}
+      aria-disabled={disabled || undefined}
+      className="sui-segmented"
+      style={{ "--count": options.length, "--index": index } as CSSProperties}
+    >
+      <span className="sui-segmented-thumb" aria-hidden />
+      {options.map((option) => (
+        <button
+          key={option.tag}
+          type="button"
+          role="radio"
+          aria-checked={option.tag === String(selection)}
+          disabled={disabled}
+          onClick={() => onSelectionChange?.(option.tag as T)}
+        >
+          {option.label}
+        </button>
+      ))}
+    </div>
+  )
+}
+
+/** A sheet with detents: medium is a floating glass card, large nearly the full screen. */
+export function BottomSheet({
+  isPresented,
+  onIsPresentedChange,
+  children,
+}: {
+  isPresented: boolean
+  onIsPresentedChange?: (presented: boolean) => void
+  children?: ReactNode
+}) {
+  const overlay = usePreview()?.overlay
+  if (!isPresented) return null
+  const group = Children.toArray(children).find(isValidElement) as
+    ReactElement<Mods> | undefined
+  const mods = readModifiers(group?.props.modifiers)
+  const detents = arg<string[]>(mods, "presentationDetents") ?? ["large"]
+  const sheet = (
+    <div className="np-layer">
+      <div
+        className="sui-sheet-scrim"
+        onClick={() => onIsPresentedChange?.(false)}
+      />
+      <div
+        role="dialog"
+        aria-modal
+        className="sui-sheet"
+        data-detent={detents.includes("medium") ? "medium" : "large"}
+      >
+        {arg(mods, "presentationDragIndicator") === "visible" ? (
+          <span className="sui-sheet-grabber" aria-hidden />
+        ) : null}
+        {children}
+      </div>
+    </div>
+  )
+  return overlay ? createPortal(sheet, overlay) : sheet
+}
+
+/** SwiftUI's `Image(systemName:)`: an SF Symbol drawn by the preview's icon set. */
+export function Image({
+  systemName,
+  size,
+  color,
+  modifiers,
+}: Mods & { systemName?: string; size?: number; color?: unknown }) {
+  const mods = readModifiers(modifiers)
+  const l = layout(modifiers)
+  const font = fontStyle(arg<Font>(mods, "font"))
+  const fontSize =
+    typeof font.fontSize === "number"
+      ? Math.round(font.fontSize * 1.1)
+      : undefined
+  return (
+    <span
+      className="sui-image"
+      aria-hidden
+      style={{
+        ...l.style,
+        color: foreground(arg(mods, "foregroundStyle")) ?? foreground(color),
+      }}
+    >
+      {systemName ? (
+        <SystemIcon
+          name={systemName}
+          size={fontSize ?? size ?? 17}
+          strokeWidth={
+            font.fontWeight && Number(font.fontWeight) >= 600 ? 2.6 : 2
+          }
+        />
+      ) : null}
+    </span>
+  )
+}
+
+/** A hairline separator; a leading padding insets it. */
+export function Divider({ modifiers }: Mods) {
+  const pad = arg<Insets>(readModifiers(modifiers), "padding")
+  const leading = typeof pad === "object" ? pad.leading : pad
+  return <hr className="sui-divider" style={{ marginLeft: leading }} />
+}
+
+/** SwiftUI's `List`: the inset grouped style, scrolling, on the grouped background. */
+export function List({ modifiers, children }: Mods & { children?: ReactNode }) {
+  const mods = readModifiers(modifiers)
+  const title = arg<string>(mods, "navigationTitle")
+  return (
+    <div
+      className="sui-list"
+      data-style={arg<string>(mods, "listStyle") ?? "automatic"}
+      role="list"
+    >
+      {title ? <h2 className="sui-list-title">{title}</h2> : null}
+      {children}
+    </div>
+  )
+}
+
+/**
+ * A `Section` of a list: a footnote header in sentence case, the rows on a rounded card with
+ * hairline separators inset to the text, a secondary footnote footer.
+ */
+export function Section({
+  title,
+  header,
+  footer,
+  children,
+}: Mods & {
+  title?: string
+  header?: ReactNode
+  footer?: ReactNode
+  children?: ReactNode
+}) {
+  return (
+    <section className="sui-section">
+      {title || header ? (
+        <div className="sui-section-header">{header ?? title}</div>
+      ) : null}
+      <div className="sui-section-card">
+        {Children.toArray(children).map((row, index) => (
+          <div key={index} className="sui-list-row" role="listitem">
+            {row}
+          </div>
+        ))}
+      </div>
+      {footer ? <div className="sui-section-footer">{footer}</div> : null}
+    </section>
+  )
+}
+
+/**
+ * SwiftUI's `Toggle` with the iOS switch: a symbol, the title and a footnote subtitle on the
+ * leading edge; `labelsHidden` leaves only the switch.
+ */
+export function Toggle({
+  label,
+  systemImage,
+  isOn,
+  onIsOnChange,
+  modifiers,
+  children,
+}: Mods & {
+  label?: string
+  systemImage?: string
+  isOn?: boolean
+  onIsOnChange?: (isOn: boolean) => void
+  /** Custom label: a title Text and an optional subtitle Text. */
+  children?: ReactNode
+}) {
+  const mods = readModifiers(modifiers)
+  const hidden = mods.has("labelsHidden")
+  const control = (
+    <button
+      type="button"
+      role="switch"
+      aria-checked={!!isOn}
+      aria-label={arg<string>(mods, "accessibilityLabel") ?? label}
+      disabled={arg<boolean>(mods, "disabled") === true}
+      className="ios-switch"
+      data-on={isOn ? "" : undefined}
+      onClick={() => onIsOnChange?.(!isOn)}
+    >
+      <span />
+    </button>
+  )
+  if (hidden || (!label && !children)) return control
+  const [title, ...rest] = Children.toArray(children)
+  return (
+    <span className="sui-toggle">
+      {systemImage ? (
+        <span className="sui-image" style={{ color: "var(--ios-blue)" }}>
+          <SystemIcon name={systemImage} size={19} />
+        </span>
+      ) : null}
+      <span className="sui-toggle-label">
+        {children ? title : <span className="sui-text">{label}</span>}
+        {rest.length > 0 ? (
+          <span className="sui-toggle-subtitle">{rest}</span>
+        ) : null}
+      </span>
+      {control}
+    </span>
+  )
+}
+
+// Context menu and swipe actions ------------------------------------------------------------------
+
+function slotOf(children: ReactNode, type: unknown) {
+  return Children.toArray(children).find(
+    (child) => isValidElement(child) && child.type === type
+  ) as ReactElement<{ children?: ReactNode }> | undefined
+}
+
+function ContextMenuItems({ children }: { children?: ReactNode }) {
+  return <>{children}</>
+}
+function ContextMenuTrigger({ children }: { children?: ReactNode }) {
+  return <>{children}</>
+}
+
+/**
+ * A long press (or right click) on the trigger opens the actions in a Liquid Glass menu below it;
+ * choosing an action or tapping outside closes it.
+ */
+export function ContextMenu({ children }: { children?: ReactNode }) {
+  const [open, setOpen] = useState(false)
+  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
+  const items = slotOf(children, ContextMenuItems)?.props.children
+  const trigger = slotOf(children, ContextMenuTrigger)?.props.children
+  const cancel = () => clearTimeout(timer.current)
+  return (
+    <div className="sui-context-menu">
+      <div
+        onContextMenu={(event) => {
+          event.preventDefault()
+          setOpen(true)
+        }}
+        onPointerDown={() => {
+          cancel()
+          timer.current = setTimeout(() => setOpen(true), 500)
+        }}
+        onPointerUp={cancel}
+        onPointerLeave={cancel}
+      >
+        {trigger}
+      </div>
+      {open ? (
+        <>
+          <div className="sui-menu-backdrop" onClick={() => setOpen(false)} />
+          <div
+            role="menu"
+            className="sui-menu"
+            onClickCapture={() => setOpen(false)}
+            onKeyDown={(event) => event.key === "Escape" && setOpen(false)}
+          >
+            {items}
+          </div>
+        </>
+      ) : null}
+    </div>
+  )
+}
+ContextMenu.Items = ContextMenuItems
+ContextMenu.Trigger = ContextMenuTrigger
+
+function SwipeActionsActions({
+  children,
+}: {
+  edge?: "leading" | "trailing"
+  children?: ReactNode
+}) {
+  return <>{children}</>
+}
+
+/**
+ * Swiping the row to the leading edge (pointer drag, or Shift+← on the focused row) slides it
+ * aside and reveals its trailing actions behind it; an action or a tap on the row closes it.
+ */
+export function SwipeActions({ children }: { children?: ReactNode }) {
+  const [open, setOpen] = useState(false)
+  const start = useRef<number | undefined>(undefined)
+  const actions = slotOf(children, SwipeActionsActions)
+  const rest = Children.toArray(children).filter(
+    (child) => !(isValidElement(child) && child.type === SwipeActionsActions)
+  )
+  return (
+    <div className="sui-swipe" data-open={open || undefined}>
+      <div className="sui-swipe-actions" onClickCapture={() => setOpen(false)}>
+        {actions?.props.children}
+      </div>
+      <div
+        className="sui-swipe-content"
+        onPointerDown={(event) => {
+          start.current = event.clientX
+        }}
+        onPointerUp={(event) => {
+          if (start.current === undefined) return
+          const dx = event.clientX - start.current
+          start.current = undefined
+          if (dx < -30) setOpen(true)
+          else if (dx > 30) setOpen(false)
+        }}
+        onClickCapture={(event) => {
+          if (!open) return
+          event.preventDefault()
+          event.stopPropagation()
+          setOpen(false)
+        }}
+        onKeyDown={(event) => {
+          if (event.shiftKey && event.key === "ArrowLeft") setOpen(true)
+          if (
+            event.key === "Escape" ||
+            (event.shiftKey && event.key === "ArrowRight")
+          )
+            setOpen(false)
+        }}
+      >
+        {rest}
+      </div>
+    </div>
+  )
+}
+SwipeActions.Actions = SwipeActionsActions
