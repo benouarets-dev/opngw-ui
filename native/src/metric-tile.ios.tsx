@@ -1,0 +1,123 @@
+import { Button, HStack, Image, Text, VStack } from "@expo/ui/swift-ui"
+import {
+  accessibilityElement,
+  accessibilityLabel as a11yLabel,
+  buttonStyle,
+  font,
+  foregroundStyle,
+  frame,
+  glassEffect,
+  lineLimit,
+  minimumScaleFactor,
+  monospacedDigit,
+  padding,
+} from "@expo/ui/swift-ui/modifiers"
+
+import { SwiftUIRoot, system, toneSystemColor } from "./internal/apple"
+import type { MetricTileProps } from "./metric-tile.types"
+
+/**
+ * A key figure as a SwiftUI `VStack` on Liquid Glass (`glassEffect`): a caption label, the value
+ * in `title2` with monospaced digits and the change in the tone's system colour. A row of a
+ * `ListScreen` as it is (put several in an `HStack` row), anywhere else in its own `Host`.
+ */
+export function MetricTile({
+  label = "Metric",
+  value = "—",
+  valueColor,
+  delta,
+  deltaTone = "neutral",
+  caption,
+  icon,
+  onPress,
+  accessibilityLabel,
+  style,
+}: MetricTileProps) {
+  const tile = (
+    <VStack
+      alignment="leading"
+      spacing={4}
+      modifiers={[
+        frame({ maxWidth: Infinity, alignment: "leading" }),
+        padding({ all: 12 }),
+        glassEffect({
+          glass: { variant: "regular", interactive: !!onPress },
+          shape: "roundedRectangle",
+          cornerRadius: 16,
+        }),
+        accessibilityElement("combine"),
+        a11yLabel(
+          accessibilityLabel ?? [`${label}: ${value}`, delta, caption].filter(Boolean).join(", ")
+        ),
+      ]}
+    >
+      <HStack spacing={4}>
+        {icon ? (
+          <Image
+            systemName={icon.sf}
+            modifiers={[font({ textStyle: "caption" }), foregroundStyle(system.secondaryLabel)]}
+          />
+        ) : null}
+        <Text
+          modifiers={[
+            font({ textStyle: "caption", weight: "medium" }),
+            foregroundStyle(system.secondaryLabel),
+            lineLimit(1),
+          ]}
+        >
+          {label}
+        </Text>
+      </HStack>
+      <Text
+        modifiers={[
+          font({ textStyle: "title2", weight: "bold" }),
+          monospacedDigit(),
+          lineLimit(1),
+          minimumScaleFactor(0.6),
+          foregroundStyle(valueColor ?? system.label),
+        ]}
+      >
+        {value}
+      </Text>
+      {delta || caption ? (
+        <HStack spacing={4}>
+          {delta ? (
+            <Text
+              modifiers={[
+                font({ textStyle: "footnote", weight: "semibold" }),
+                monospacedDigit(),
+                foregroundStyle(
+                  deltaTone === "neutral" ? system.secondaryLabel : toneSystemColor(deltaTone)
+                ),
+              ]}
+            >
+              {delta}
+            </Text>
+          ) : null}
+          {caption ? (
+            <Text
+              modifiers={[
+                font({ textStyle: "footnote" }),
+                foregroundStyle(system.secondaryLabel),
+                lineLimit(1),
+              ]}
+            >
+              {caption}
+            </Text>
+          ) : null}
+        </HStack>
+      ) : null}
+    </VStack>
+  )
+  return (
+    <SwiftUIRoot style={style}>
+      {onPress ? (
+        <Button onPress={onPress} modifiers={[buttonStyle("plain")]}>
+          {tile}
+        </Button>
+      ) : (
+        tile
+      )}
+    </SwiftUIRoot>
+  )
+}

@@ -1,0 +1,84 @@
+// The component set the examples render. Apps import the kit from "../src" (Metro picks the
+// platform file); the web previews on ui.opngw.com swap in the iOS or Android set through
+// KitContext (see ../preview), so one example renders every platform's look.
+import { createContext, useContext, type ReactNode } from "react"
+
+import {
+  BottomSheet,
+  Button,
+  EmptyState,
+  FAB,
+  GlassCard,
+  IconButton,
+  ListRow,
+  ListScreen,
+  ListSection,
+  MetricTile,
+  ProgressBar,
+  SearchBar,
+  SegmentedControl,
+  StatusBadge,
+  Toolbar,
+  type BottomSheetProps,
+  type ButtonProps,
+  type EmptyStateProps,
+  type FABProps,
+  type GlassCardProps,
+  type IconButtonProps,
+  type ListRowProps,
+  type ListScreenProps,
+  type ListSectionProps,
+  type MetricTileProps,
+  type ProgressBarProps,
+  type SearchBarProps,
+  type SegmentedControlProps,
+  type StatusBadgeProps,
+  type ToolbarProps,
+} from "../src"
+
+type Component<P> = (props: P) => ReactNode
+
+/** Every component of the kit, in one platform's variant. */
+export type Kit = {
+  BottomSheet: Component<BottomSheetProps>
+  Button: Component<ButtonProps>
+  EmptyState: Component<EmptyStateProps>
+  FAB: Component<FABProps>
+  GlassCard: Component<GlassCardProps>
+  IconButton: Component<IconButtonProps>
+  ListRow: Component<ListRowProps>
+  ListScreen: Component<ListScreenProps>
+  ListSection: Component<ListSectionProps>
+  MetricTile: Component<MetricTileProps>
+  ProgressBar: Component<ProgressBarProps>
+  SearchBar: Component<SearchBarProps>
+  SegmentedControl: <T extends string>(props: SegmentedControlProps<T>) => ReactNode
+  StatusBadge: Component<StatusBadgeProps>
+  Toolbar: Component<ToolbarProps>
+}
+
+/** The components as "../src" resolves them (the platform's file in an app). */
+export const defaultKit: Kit = {
+  BottomSheet,
+  Button,
+  EmptyState,
+  FAB,
+  GlassCard,
+  IconButton,
+  ListRow,
+  ListScreen,
+  ListSection,
+  MetricTile,
+  ProgressBar,
+  SearchBar,
+  SegmentedControl,
+  StatusBadge,
+  Toolbar,
+}
+
+export const KitContext = createContext<Kit>(defaultKit)
+
+/** The component set to render; `defaultKit` unless a preview provides another one. */
+export function useKit(): Kit {
+  return useContext(KitContext)
+}

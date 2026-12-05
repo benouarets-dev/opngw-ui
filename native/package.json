@@ -1,0 +1,39 @@
+{
+  "name": "@opngw/native-ui",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "description": "opngw component kit for React Native: Liquid Glass on iOS, Material 3 Expressive on Android.",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "react-native": "src/index.ts",
+  "files": [
+    "src"
+  ],
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "peerDependencies": {
+    "@expo/ui": "~58.1.0",
+    "expo": "~58.1.1",
+    "expo-glass-effect": "~58.0.6",
+    "expo-symbols": "~58.0.5",
+    "react": "19.3.0",
+    "react-native": "0.88.1",
+    "react-native-reanimated": "4.7.1",
+    "react-native-worklets": "0.13.0"
+  },
+  "devDependencies": {
+    "@expo/ui": "~58.1.0",
+    "@types/react": "~19.3.0",
+    "expo": "~58.1.1",
+    "expo-font": "~58.0.12",
+    "expo-glass-effect": "~58.0.6",
+    "expo-symbols": "~58.0.5",
+    "react": "19.3.0",
+    "react-native": "0.88.1",
+    "react-native-reanimated": "4.7.1",
+    "react-native-worklets": "0.13.0",
+    "typescript": "~6.0.3"
+  }
+}

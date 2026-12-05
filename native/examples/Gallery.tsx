@@ -1,0 +1,211 @@
+import { useState } from "react"
+import { ScrollView, Text, View } from "react-native"
+
+import { useTheme } from "../src"
+import { useKit } from "./kit"
+
+type Range = "24h" | "7d" | "30d"
+
+/**
+ * A screen that renders every component of `@opngw/native-ui` (the set from KitContext).
+ * `backgroundColor` replaces the theme background, e.g. "transparent" over a wallpaper.
+ */
+export default function Gallery({ backgroundColor }: { backgroundColor?: string } = {}) {
+  const {
+    BottomSheet,
+    Button,
+    EmptyState,
+    FAB,
+    GlassCard,
+    IconButton,
+    ListRow,
+    ListSection,
+    MetricTile,
+    ProgressBar,
+    SearchBar,
+    SegmentedControl,
+    StatusBadge,
+    Toolbar,
+  } = useKit()
+  const { colors } = useTheme()
+  const [range, setRange] = useState<Range>("24h")
+  const [notifications, setNotifications] = useState(true)
+  const [sheetOpen, setSheetOpen] = useState(false)
+  const [view, setView] = useState("list")
+
+  return (
+    <View style={{ flex: 1, backgroundColor: backgroundColor ?? colors.background }}>
+      <ScrollView
+        contentInsetAdjustmentBehavior="automatic"
+        contentContainerStyle={{ padding: 16, paddingBottom: 140, gap: 24 }}
+      >
+        <SearchBar placeholder="Search projects" />
+
+        <SegmentedControl<Range>
+          accessibilityLabel="Time range"
+          value={range}
+          onChange={setRange}
+          options={[
+            { value: "24h", label: "24 h" },
+            { value: "7d", label: "7 days" },
+            { value: "30d", label: "30 days" },
+          ]}
+        />
+
+        <View style={{ flexDirection: "row", gap: 12 }}>
+          <MetricTile
+            style={{ flex: 1 }}
+            label="Requests"
+            value="1.24M"
+            delta="+4.2%"
+            deltaTone="success"
+            caption="vs. yesterday"
+            icon={{ sf: "arrow.left.arrow.right", md: "swap_horiz" }}
+          />
+          <MetricTile
+            style={{ flex: 1 }}
+            label="Errors"
+            value="0.08%"
+            delta="+0.02"
+            deltaTone="danger"
+            icon={{ sf: "exclamationmark.triangle", md: "warning" }}
+          />
+        </View>
+
+        <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
+          <StatusBadge tone="neutral" />
+          <StatusBadge tone="info" label="Building" />
+          <StatusBadge tone="success" />
+          <StatusBadge tone="warning" />
+          <StatusBadge tone="danger" />
+        </View>
+
+        <GlassCard>
+          <View style={{ gap: 12 }}>
+            <Text style={{ fontSize: 17, fontWeight: "600", color: colors.foreground }}>
+              Deployment
+            </Text>
+            <ProgressBar label="Uploading assets" value={0.62} showValue />
+            <ProgressBar label="Waiting for health checks" tone="info" />
+          </View>
+        </GlassCard>
+
+        <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
+          <Button label="Deploy" icon={{ sf: "paperplane.fill", md: "send" }} />
+          <Button label="Preview" variant="tonal" />
+          <Button label="Settings" variant="outlined" />
+          <Button label="Logs" variant="text" />
+          <Button label="Delete" variant="destructive" />
+          <Button label="Disabled" disabled />
+        </View>
+
+        <View style={{ flexDirection: "row", gap: 8 }}>
+          <IconButton
+            icon={{ sf: "arrow.clockwise", md: "refresh" }}
+            accessibilityLabel="Refresh"
+          />
+          <IconButton
+            icon={{ sf: "star", md: "star" }}
+            accessibilityLabel="Favorite"
+            variant="tonal"
+          />
+          <IconButton
+            icon={{ sf: "bell", md: "notifications" }}
+            accessibilityLabel="Notifications"
+            variant="outlined"
+          />
+          <IconButton
+            icon={{ sf: "plus", md: "add" }}
+            accessibilityLabel="Add"
+            variant="filled"
+          />
+        </View>
+
+        <ListSection title="Project" footer="Changes apply to new deployments.">
+          <ListRow
+            title="Domain"
+            value="app.opngw.com"
+            icon={{ sf: "globe", md: "language" }}
+            chevron
+            onPress={() => setSheetOpen(true)}
+          />
+          <ListRow
+            title="Region"
+            subtitle="Where new instances start"
+            value="Frankfurt"
+            icon={{ sf: "mappin.and.ellipse", md: "location_on" }}
+            chevron
+            onPress={() => setSheetOpen(true)}
+          />
+          <ListRow
+            title="Notifications"
+            icon={{ sf: "bell", md: "notifications" }}
+            switchValue={notifications}
+            onSwitchChange={setNotifications}
+          />
+          <ListRow
+            title="Delete project"
+            icon={{ sf: "trash", md: "delete" }}
+            destructive
+            onPress={() => setSheetOpen(true)}
+          />
+        </ListSection>
+
+        <EmptyState
+          title="No deployments yet"
+          description="Push to your repository to create the first deployment."
+          actionLabel="Deploy now"
+          onAction={() => setSheetOpen(true)}
+        />
+
+        <View style={{ flexDirection: "row", gap: 12, alignItems: "center" }}>
+          <FAB icon={{ sf: "plus", md: "add" }} size="small" accessibilityLabel="Add" />
+          <FAB icon={{ sf: "plus", md: "add" }} accessibilityLabel="Add" />
+          <FAB icon={{ sf: "plus", md: "add" }} label="New project" />
+        </View>
+      </ScrollView>
+
+      <Toolbar
+        style={{ position: "absolute", bottom: 32, alignSelf: "center" }}
+        items={[
+          {
+            key: "list",
+            icon: { sf: "list.bullet", md: "list" },
+            label: "List view",
+            selected: view === "list",
+            onPress: () => setView("list"),
+          },
+          {
+            key: "grid",
+            icon: { sf: "square.grid.2x2", md: "grid_view" },
+            label: "Grid view",
+            selected: view === "grid",
+            onPress: () => setView("grid"),
+          },
+          {
+            key: "filter",
+            icon: { sf: "line.3.horizontal.decrease", md: "filter_list" },
+            label: "Filter",
+          },
+        ]}
+        primaryAction={{
+          icon: { sf: "plus", md: "add" },
+          label: "New project",
+          onPress: () => setSheetOpen(true),
+        }}
+      />
+
+      <BottomSheet
+        open={sheetOpen}
+        onClose={() => setSheetOpen(false)}
+        title="Choose a region"
+      >
+        <ListSection>
+          <ListRow title="Frankfurt" value="eu-central" onPress={() => setSheetOpen(false)} />
+          <ListRow title="Virginia" value="us-east" onPress={() => setSheetOpen(false)} />
+        </ListSection>
+        <Button label="Done" onPress={() => setSheetOpen(false)} />
+      </BottomSheet>
+    </View>
+  )
+}

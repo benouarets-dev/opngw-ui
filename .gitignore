@@ -119,3 +119,7 @@ storybook-static/
 # --- added by devclean: Docker and local data ---
 docker-compose.override.yml
 .docker-data/
+
+# native component kit (npm, not part of the pnpm workspace)
+native/node_modules/
+native/package-lock.json

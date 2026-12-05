@@ -1,0 +1,36 @@
+// The iOS module graph of the kit for the web previews on ui.opngw.com: every component's
+// .ios.tsx file, imported explicitly, so a bundler that resolves "../src" to the web files
+// still renders the iOS variants (on the site, @expo/ui/swift-ui and expo-glass-effect are
+// aliased to web stand-ins). Not used by apps.
+import type { Kit } from "../examples/kit"
+import { BottomSheet } from "../src/bottom-sheet.ios"
+import { Button } from "../src/button.ios"
+import { EmptyState } from "../src/empty-state.ios"
+import { FAB } from "../src/fab.ios"
+import { GlassCard } from "../src/glass-card.ios"
+import { IconButton } from "../src/icon-button.ios"
+import { ListRow, ListScreen, ListSection } from "../src/list.ios"
+import { MetricTile } from "../src/metric-tile.ios"
+import { ProgressBar } from "../src/progress-bar.ios"
+import { SearchBar } from "../src/search-bar.ios"
+import { SegmentedControl } from "../src/segmented-control.ios"
+import { StatusBadge } from "../src/status-badge.ios"
+import { Toolbar } from "../src/toolbar.ios"
+
+export const iosKit: Kit = {
+  BottomSheet,
+  Button,
+  EmptyState,
+  FAB,
+  GlassCard,
+  IconButton,
+  ListRow,
+  ListScreen,
+  ListSection,
+  MetricTile,
+  ProgressBar,
+  SearchBar,
+  SegmentedControl,
+  StatusBadge,
+  Toolbar,
+}

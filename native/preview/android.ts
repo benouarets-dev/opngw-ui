@@ -1,0 +1,36 @@
+// The Android module graph of the kit for the web previews on ui.opngw.com: every component's
+// .android.tsx file, imported explicitly, so a bundler that resolves "../src" to the web files
+// still renders the Android variants (on the site, @expo/ui/jetpack-compose is aliased to web
+// stand-ins). Not used by apps.
+import type { Kit } from "../examples/kit"
+import { BottomSheet } from "../src/bottom-sheet.android"
+import { Button } from "../src/button.android"
+import { EmptyState } from "../src/empty-state.android"
+import { FAB } from "../src/fab.android"
+import { GlassCard } from "../src/glass-card.android"
+import { IconButton } from "../src/icon-button.android"
+import { ListRow, ListScreen, ListSection } from "../src/list.android"
+import { MetricTile } from "../src/metric-tile.android"
+import { ProgressBar } from "../src/progress-bar.android"
+import { SearchBar } from "../src/search-bar.android"
+import { SegmentedControl } from "../src/segmented-control.android"
+import { StatusBadge } from "../src/status-badge.android"
+import { Toolbar } from "../src/toolbar.android"
+
+export const androidKit: Kit = {
+  BottomSheet,
+  Button,
+  EmptyState,
+  FAB,
+  GlassCard,
+  IconButton,
+  ListRow,
+  ListScreen,
+  ListSection,
+  MetricTile,
+  ProgressBar,
+  SearchBar,
+  SegmentedControl,
+  StatusBadge,
+  Toolbar,
+}
