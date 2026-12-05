@@ -983,6 +983,7 @@ export function Gauge({
 
 export function ScrollView({
   axes = "vertical",
+  modifiers,
   children,
 }: Mods & {
   axes?: "horizontal" | "vertical"
@@ -990,7 +991,11 @@ export function ScrollView({
   children?: ReactNode
 }) {
   return (
-    <div className="sui-scroll" data-axes={axes}>
+    <div
+      className="sui-scroll"
+      data-axes={axes}
+      style={layout(modifiers).style}
+    >
       {children}
     </div>
   )
@@ -1063,5 +1068,163 @@ export function DatePicker({
         ) : null}
       </span>
     </span>
+  )
+}
+
+// Confirmation dialog, disclosure group, share link ---------------------------------------------
+
+function ConfirmationDialogTrigger({ children }: { children?: ReactNode }) {
+  return <>{children}</>
+}
+function ConfirmationDialogActions({ children }: { children?: ReactNode }) {
+  return <>{children}</>
+}
+function ConfirmationDialogMessage({ children }: { children?: ReactNode }) {
+  return <>{children}</>
+}
+
+type ActionProps = {
+  label?: string
+  role?: "default" | "cancel" | "destructive"
+  onPress?: () => void
+}
+
+/** SwiftUI's confirmationDialog: an action sheet from the bottom with a separate Cancel button. */
+export function ConfirmationDialog({
+  title,
+  titleVisibility,
+  isPresented,
+  onIsPresentedChange,
+  children,
+}: {
+  title?: string
+  titleVisibility?: "automatic" | "visible" | "hidden"
+  isPresented?: boolean
+  onIsPresentedChange?: (presented: boolean) => void
+  children?: ReactNode
+}) {
+  const overlay = usePreview()?.overlay
+  const trigger = slotOf(children, ConfirmationDialogTrigger)?.props.children
+  const message = slotOf(children, ConfirmationDialogMessage)?.props.children
+  const actions = Children.toArray(
+    slotOf(children, ConfirmationDialogActions)?.props.children
+  )
+    .filter(isValidElement)
+    .map((child) => (child as ReactElement<ActionProps>).props)
+  const dismiss = () => onIsPresentedChange?.(false)
+  const press = (action: ActionProps) => {
+    action.onPress?.()
+    dismiss()
+  }
+  const cancel = actions.find((a) => a.role === "cancel")
+  const sheet = isPresented ? (
+    <div className="np-layer">
+      <div className="sui-sheet-scrim" onClick={dismiss} />
+      <div
+        role="alertdialog"
+        aria-modal
+        aria-label={title}
+        className="sui-action-sheet"
+        onKeyDown={(event) => event.key === "Escape" && dismiss()}
+      >
+        <div className="sui-action-group">
+          {(titleVisibility === "visible" && title) || message ? (
+            <div className="sui-action-header">
+              {titleVisibility === "visible" && title ? (
+                <span className="sui-action-title">{title}</span>
+              ) : null}
+              {message ? (
+                <span className="sui-action-message">{message}</span>
+              ) : null}
+            </div>
+          ) : null}
+          {actions
+            .filter((a) => a.role !== "cancel")
+            .map((action, i) => (
+              <button
+                key={i}
+                type="button"
+                className="sui-action"
+                data-role={action.role}
+                onClick={() => press(action)}
+              >
+                {action.label}
+              </button>
+            ))}
+        </div>
+        <button
+          type="button"
+          className="sui-action sui-action-cancel"
+          onClick={() => (cancel ? press(cancel) : dismiss())}
+        >
+          {cancel?.label ?? "Cancel"}
+        </button>
+      </div>
+    </div>
+  ) : null
+  return (
+    <>
+      {trigger}
+      {sheet && overlay ? createPortal(sheet, overlay) : sheet}
+    </>
+  )
+}
+ConfirmationDialog.Trigger = ConfirmationDialogTrigger
+ConfirmationDialog.Actions = ConfirmationDialogActions
+ConfirmationDialog.Message = ConfirmationDialogMessage
+
+/** SwiftUI's DisclosureGroup: the label with a chevron that turns when the content is shown. */
+export function DisclosureGroup({
+  label,
+  isExpanded,
+  onIsExpandedChange,
+  children,
+}: {
+  label?: string
+  isExpanded?: boolean
+  onIsExpandedChange?: (expanded: boolean) => void
+  children?: ReactNode
+}) {
+  return (
+    <div className="sui-disclosure" data-expanded={isExpanded ? "" : undefined}>
+      <button
+        type="button"
+        className="sui-disclosure-label"
+        aria-expanded={!!isExpanded}
+        onClick={() => onIsExpandedChange?.(!isExpanded)}
+      >
+        <span className="sui-text">{label}</span>
+        <span className="sui-disclosure-chevron" aria-hidden>
+          <SystemIcon name="chevron.right" size={14} strokeWidth={2.6} />
+        </span>
+      </button>
+      {isExpanded ? (
+        <div className="sui-disclosure-content">{children}</div>
+      ) : null}
+    </div>
+  )
+}
+
+/** SwiftUI's ShareLink: the system share sheet; on the web the Web Share API or the clipboard. */
+export function ShareLink({
+  item,
+  modifiers,
+  children,
+}: Mods & { item?: string; children?: ReactNode }) {
+  const mods = readModifiers(modifiers)
+  return (
+    <button
+      type="button"
+      className="sui-share-link"
+      aria-label={arg<string>(mods, "accessibilityLabel") ?? "Share"}
+      onClick={() => {
+        if (!item) return
+        if (typeof navigator.share === "function")
+          void navigator.share({ text: item }).catch(() => undefined)
+        else void navigator.clipboard?.writeText(item)
+      }}
+    >
+      {children}
+    </button>
   )
 }

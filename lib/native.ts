@@ -212,6 +212,32 @@ export const NATIVE_COMPONENTS: NativeComponent[] = [
     ios: "State symbols in system colours",
     android: "State symbols in tone colours",
   },
+  {
+    name: "confirm-dialog",
+    title: "Confirm dialog",
+    exports: ["ConfirmDialog"],
+    description:
+      "Asks before a destructive or important action, with confirm and cancel.",
+    ios: "confirmationDialog (an action sheet, a popover on iPad)",
+    android: "Material 3 AlertDialog",
+  },
+  {
+    name: "disclosure",
+    title: "Disclosure",
+    exports: ["Disclosure"],
+    description: "A titled section that expands to show more.",
+    ios: "DisclosureGroup",
+    android: "ListItem that expands its content vertically",
+  },
+  {
+    name: "code-block",
+    title: "Code block",
+    exports: ["CodeBlock"],
+    description:
+      "Monospaced, selectable code that scrolls sideways, with a share button.",
+    ios: "Selectable monospaced Text in a horizontal ScrollView with a ShareLink",
+    android: "Tonal Card with a share IconButton",
+  },
 ]
 
 export function getNativeComponent(name: string) {

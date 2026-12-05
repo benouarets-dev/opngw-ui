@@ -16,6 +16,8 @@ export * from "react-native-web"
 const PLATFORM_COLORS: Record<string, string> = {
   systemGroupedBackground: "var(--ios-grouped-bg)",
   secondarySystemGroupedBackground: "var(--ios-grouped-card)",
+  tertiarySystemFill:
+    "light-dark(rgb(118 118 128 / 0.12), rgb(118 118 128 / 0.24))",
   white: "#fff",
   black: "#000",
   clear: "transparent",
