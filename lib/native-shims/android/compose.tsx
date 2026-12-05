@@ -1258,3 +1258,84 @@ export function DatePickerDialog(
   const dialog = <DatePickerDialogBody {...props} />
   return overlay ? createPortal(dialog, overlay) : dialog
 }
+
+// Alert dialog and animated visibility ------------------------------------------------------------
+
+const AlertTitle = slot("AlertDialog.Title")
+const AlertText = slot("AlertDialog.Text")
+const AlertConfirm = slot("AlertDialog.ConfirmButton")
+const AlertDismiss = slot("AlertDialog.DismissButton")
+
+/** Material 3's AlertDialog: title, text and the dismiss and confirm buttons at the end. */
+export function AlertDialog({
+  onDismissRequest,
+  children,
+}: {
+  onDismissRequest?: () => void
+  children?: ReactNode
+}) {
+  const overlay = usePreview()?.overlay
+  const { found } = slots(children, [
+    AlertTitle,
+    AlertText,
+    AlertConfirm,
+    AlertDismiss,
+  ])
+  const dialog = (
+    <div className="np-layer">
+      <div className="cmp-sheet-scrim" onClick={onDismissRequest} />
+      <div
+        role="alertdialog"
+        aria-modal
+        className="cmp-dialog"
+        onKeyDown={(event) => event.key === "Escape" && onDismissRequest?.()}
+      >
+        {found.has(AlertTitle) ? (
+          <div className="cmp-dialog-title">{found.get(AlertTitle)}</div>
+        ) : null}
+        {found.has(AlertText) ? (
+          <div className="cmp-dialog-text">{found.get(AlertText)}</div>
+        ) : null}
+        <div className="cmp-dialog-actions">
+          {found.get(AlertDismiss)}
+          {found.get(AlertConfirm)}
+        </div>
+      </div>
+    </div>
+  )
+  return overlay ? createPortal(dialog, overlay) : dialog
+}
+AlertDialog.Title = AlertTitle
+AlertDialog.Text = AlertText
+AlertDialog.ConfirmButton = AlertConfirm
+AlertDialog.DismissButton = AlertDismiss
+
+type Transition = { kind: string }
+
+export const EnterTransition = {
+  expandVertically: (): Transition => ({ kind: "expandVertically" }),
+  fadeIn: (): Transition => ({ kind: "fadeIn" }),
+}
+export const ExitTransition = {
+  shrinkVertically: (): Transition => ({ kind: "shrinkVertically" }),
+  fadeOut: (): Transition => ({ kind: "fadeOut" }),
+}
+
+/** Compose's AnimatedVisibility; the enter transition plays as a CSS animation. */
+export function AnimatedVisibility({
+  visible,
+  enterTransition,
+  children,
+}: {
+  visible?: boolean
+  enterTransition?: Transition
+  exitTransition?: Transition
+  children?: ReactNode
+}) {
+  if (!visible) return null
+  return (
+    <div className="cmp-animated" data-enter={enterTransition?.kind}>
+      {children}
+    </div>
+  )
+}

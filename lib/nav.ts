@@ -165,7 +165,7 @@ function blockSections(): NavSection[] {
 
 /** The native kit's components by purpose. */
 const NATIVE_GROUPS: { title: string; names: string[] }[] = [
-  { title: "Layout", names: ["list", "glass-card"] },
+  { title: "Layout", names: ["list", "glass-card", "disclosure"] },
   {
     title: "Controls",
     names: [
@@ -188,13 +188,21 @@ const NATIVE_GROUPS: { title: string; names: string[] }[] = [
       "gauge",
       "loading-state",
       "banner",
+      "confirm-dialog",
       "empty-state",
       "bottom-sheet",
     ],
   },
   {
     title: "Data",
-    names: ["status-hero", "metric-tile", "metric-row", "timeline", "avatar"],
+    names: [
+      "status-hero",
+      "metric-tile",
+      "metric-row",
+      "timeline",
+      "code-block",
+      "avatar",
+    ],
   },
 ]
 

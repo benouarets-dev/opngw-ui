@@ -1823,3 +1823,123 @@
   justify-content: flex-end;
   gap: 8px;
 }
+
+/* SwiftUI action sheet, disclosure group and share link ------------------------------------- */
+.sui-action-sheet {
+  position: absolute;
+  inset: auto 8px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  animation: sui-sheet-in 0.3s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+@keyframes sui-sheet-in {
+  from {
+    transform: translateY(100%);
+  }
+}
+.sui-action-group {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--ios-grouped-card);
+}
+.sui-action-header {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 16px;
+  border-bottom: 0.5px solid var(--ios-separator);
+  text-align: center;
+}
+.sui-action-title {
+  color: var(--ios-secondary-label);
+  font-size: 13px;
+  font-weight: 600;
+}
+.sui-action-message {
+  color: var(--ios-secondary-label);
+  font-size: 13px;
+}
+.sui-action {
+  height: 56px;
+  border: 0;
+  background: var(--ios-grouped-card);
+  color: var(--ios-blue);
+  font: inherit;
+  font-size: 20px;
+}
+.sui-action-group > .sui-action + .sui-action {
+  border-top: 0.5px solid var(--ios-separator);
+}
+.sui-action[data-role="destructive"] {
+  color: var(--ios-red);
+}
+.sui-action-cancel {
+  border-radius: 14px;
+  font-weight: 600;
+}
+.sui-disclosure {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+}
+.sui-disclosure-label {
+  display: flex;
+  min-height: 24px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border: 0;
+  background: transparent;
+  color: var(--ios-label);
+  font: inherit;
+  text-align: left;
+}
+.sui-disclosure-chevron {
+  display: inline-flex;
+  color: var(--ios-blue);
+  transition: transform 0.2s;
+}
+.sui-disclosure[data-expanded] .sui-disclosure-chevron {
+  transform: rotate(90deg);
+}
+.sui-disclosure-content {
+  padding-top: 10px;
+}
+.sui-share-link {
+  display: inline-flex;
+  border: 0;
+  background: transparent;
+  color: var(--ios-blue);
+}
+.sui-scroll .sui-text {
+  user-select: text;
+  white-space: pre;
+}
+
+/* Compose alert dialog text and animated visibility ------------------------------------------ */
+.cmp-dialog-text {
+  color: var(--md-on-surface-variant);
+  font:
+    400 14px/20px Roboto,
+    system-ui,
+    sans-serif;
+}
+.cmp-animated[data-enter="expandVertically"] {
+  animation: cmp-expand 0.25s var(--md-emphasized, ease-out);
+  overflow: hidden;
+}
+@keyframes cmp-expand {
+  from {
+    clip-path: inset(0 0 100% 0);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sui-action-sheet,
+  .cmp-animated {
+    animation: none;
+  }
+}

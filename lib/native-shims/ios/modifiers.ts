@@ -36,6 +36,7 @@ export const progressViewStyle = modifier("progressViewStyle")
 export const refreshable = modifier("refreshable")
 export const scrollEdgeEffectStyle = modifier("scrollEdgeEffectStyle")
 export const tag = modifier("tag")
+export const textSelection = modifier("textSelection")
 export const tint = modifier("tint")
 export const truncationMode = modifier("truncationMode")
 
