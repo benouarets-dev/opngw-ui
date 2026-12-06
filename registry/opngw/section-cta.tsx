@@ -49,11 +49,16 @@ export interface SectionCtaProps extends SectionBaseProps {
   /** Called with the email of `newsletter`. */
   onSubscribe?: (email: string) => void
   labels?: Partial<SectionCtaLabels>
+  /**
+   * `card` only, opt-in: a gradient of the series colours `--chart-1` → `--chart-4` (darkened so
+   * white text keeps AA contrast) instead of the default monochrome inverted surface.
+   */
+  gradient?: boolean
 }
 
 /**
  * A call to action: a full-width banner on the foreground colour, a split card with an image, a
- * newsletter sign-up, an inset gradient card, or a quiet centred block.
+ * newsletter sign-up, an inset card (monochrome; a gradient on request), or a quiet centred block.
  */
 export function SectionCta({
   id,
@@ -68,6 +73,7 @@ export function SectionCta({
   linkAs,
   labels: custom,
   className,
+  gradient = false,
 }: SectionCtaProps) {
   const labels = { ...SECTION_CTA_LABELS, ...custom }
   const headingId = useSectionId("cta", id)
@@ -177,35 +183,41 @@ export function SectionCta({
       </SectionShell>
     )
 
+  const card = variant === "card"
   return (
     <SectionShell id={id} labelledBy={headingId} className={className}>
       <div
         className={cn(
           "flex flex-col items-center gap-8 text-center",
-          variant === "card" &&
-            "relative isolate overflow-hidden rounded-3xl px-6 py-16 text-white sm:px-16"
+          card &&
+            "relative isolate overflow-hidden rounded-3xl px-6 py-16 sm:px-16",
+          // The gradient is always dark, so it takes the dark token set (`dark`): text, buttons and
+          // outlines read as on any dark surface, in light and dark mode alike.
+          card &&
+            (gradient
+              ? "dark text-foreground"
+              : "bg-foreground text-background")
         )}
       >
-        {variant === "card" && (
+        {card && gradient && (
           <div
             aria-hidden
-            className="absolute inset-0 -z-10 bg-[linear-gradient(135deg,var(--chart-1),var(--chart-4))]"
-          >
-            <div className="absolute -top-24 -right-24 size-72 rounded-full bg-white/15 blur-2xl" />
-            <div className="absolute -bottom-24 -left-24 size-72 rounded-full bg-black/10 blur-2xl" />
-          </div>
+            // Both stops are mixed half and half with black: whatever lightness the theme gives the
+            // series colours, white text keeps at least 4.5:1 (WCAG AA) in light and dark mode.
+            className="absolute inset-0 -z-10 bg-[linear-gradient(135deg,color-mix(in_oklab,var(--chart-1)_50%,black),color-mix(in_oklab,var(--chart-4)_50%,black))]"
+          />
         )}
         <SectionHeading
           id={headingId}
           eyebrow={eyebrow}
           title={title}
           description={description}
-          className={variant === "card" ? "[&_p]:text-white/90" : undefined}
+          className={card && gradient ? "[&_p]:opacity-100" : undefined}
         />
         <SectionActions
           actions={actions}
           linkAs={linkAs}
-          inverted={variant === "card"}
+          inverted={card && !gradient}
         />
       </div>
     </SectionShell>

@@ -66,9 +66,28 @@ export const SECTION_NAVBAR_LABELS: SectionNavbarLabels = {
 /** The props of the navigation bar. */
 export interface SectionNavbarProps extends SectionBaseProps {
   variant?: SectionNavbarVariant
-  brand: { name: string; href?: string; logo?: SectionImage }
+  /**
+   * The brand at the start. With a `logo` only the logo shows (the name becomes its alt text);
+   * `wordmark: true` shows the logo and the name side by side.
+   */
+  brand: {
+    name: string
+    href?: string
+    logo?: SectionImage
+    wordmark?: boolean
+  }
   items: SectionNavbarItem[]
   actions?: SectionAction[]
+  /**
+   * Custom controls beside the calls to action, e.g. a theme toggle, a language switcher or a
+   * GitHub link. Where they show on small screens is set by `extraPlacement`.
+   */
+  extra?: React.ReactNode
+  /**
+   * `bar` (default): in the bar at every width, beside the menu button; `menu`: in the bar from
+   * `lg` up and inside the mobile sheet below; `both`: in the bar and inside the mobile sheet.
+   */
+  extraPlacement?: "bar" | "menu" | "both"
   /** Stick to the top while scrolling. */
   sticky?: boolean
   labels?: Partial<SectionNavbarLabels>
@@ -202,6 +221,8 @@ export function SectionNavbar({
   brand,
   items,
   actions,
+  extra,
+  extraPlacement = "bar",
   sticky = false,
   linkAs,
   labels: custom,
@@ -221,18 +242,20 @@ export function SectionNavbar({
       linkAs={linkAs}
       className="flex shrink-0 items-center gap-2 rounded-md font-semibold outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
     >
-      {brand.logo ? (
+      {brand.logo && (
         // eslint-disable-next-line @next/next/no-img-element
         <img
           src={brand.logo.src}
-          alt={brand.logo.alt || brand.name}
+          // Beside the visible name the logo is decorative; alone it names the link.
+          alt={brand.wordmark ? "" : brand.logo.alt || brand.name}
           className={cn(
             "h-7 w-auto",
             inverted ? "invert dark:invert-0" : "dark:invert"
           )}
         />
-      ) : (
-        brand.name
+      )}
+      {(!brand.logo || brand.wordmark) && (
+        <span className="truncate text-base tracking-tight">{brand.name}</span>
       )}
     </SectionLink>
   )
@@ -342,6 +365,11 @@ export function SectionNavbar({
             size="default"
             className="mt-4 flex-col [&>*]:w-full"
           />
+          {extra != null && extraPlacement !== "bar" && (
+            <div className="mt-4 flex flex-wrap items-center gap-2 border-t pt-4">
+              {extra}
+            </div>
+          )}
         </nav>
       </SheetContent>
     </Sheet>
@@ -370,7 +398,17 @@ export function SectionNavbar({
       >
         {brandLink}
         {desktop}
-        <div className="flex items-center justify-end gap-2">
+        <div className="flex shrink-0 items-center justify-end gap-2">
+          {extra != null && (
+            <div
+              className={cn(
+                "flex items-center gap-1",
+                extraPlacement === "menu" && "hidden lg:flex"
+              )}
+            >
+              {extra}
+            </div>
+          )}
           <SectionActions
             actions={actions}
             linkAs={linkAs}
