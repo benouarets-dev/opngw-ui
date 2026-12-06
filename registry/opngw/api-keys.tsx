@@ -8,6 +8,11 @@ import {
 } from "lucide-react"
 import * as React from "react"
 
+import {
+  type Action,
+  ActionForm,
+  useFieldError,
+} from "@/components/opngw/action-form"
 import { ConfirmDialog } from "@/components/opngw/confirm-dialog"
 import { EmptyState } from "@/components/opngw/empty-state"
 import { SecretValue } from "@/components/opngw/secret-value"
@@ -142,6 +147,14 @@ const fill = (text: string, values: Record<string, string>) =>
  * (expired and unused keys stand out), "Create API key" with name, scopes and expiry, the new
  * secret shown once with a copy button, and revoke behind a type-to-confirm dialog. `onCreate`
  * returns the full secret. Times are relative to `now` in the `locale`.
+ *
+ * Server-first: a Server Component page passes the `keys` it loaded and Server Actions instead of
+ * the callbacks. `createAction` receives the fields `name`, `scopes` (one entry per scope) and
+ * `expiresInDays` (`""` = no expiry) and returns `{ ok: true, secret }`; the secret is shown once
+ * in the dialog. `{ error }` or `fieldErrors.name` are shown in the form. `revokeAction` receives
+ * `id` after the type-to-confirm dialog; an `{ error }` it returns stays in the dialog. Revalidate
+ * the page in the actions so the list updates. The callbacks keep working and win when both are
+ * given.
  */
 export function ApiKeys({
   keys,
@@ -149,6 +162,8 @@ export function ApiKeys({
   expiries: expiriesProp,
   onCreate,
   onRevoke,
+  createAction,
+  revokeAction,
   now,
   loading = false,
   locale = "en-US",
@@ -169,6 +184,13 @@ export function ApiKeys({
   }) => Promise<string> | string
   /** Adds "Revoke" behind a type-to-confirm dialog. */
   onRevoke?: (id: string) => void | Promise<void>
+  /**
+   * Server-first create: a Server Action receiving `name`, `scopes` and `expiresInDays`; return
+   * `{ ok: true, secret }` to show the key once, or `{ error }` / `{ fieldErrors: { name } }`.
+   */
+  createAction?: Action
+  /** Server-first revoke: a Server Action receiving `id`; `{ error }` stays in the dialog. */
+  revokeAction?: Action
   /** "Now" in ms for relative times (pass it for stable server renders). */
   now: number
   /** Shows placeholder rows instead of the keys. */
@@ -221,7 +243,16 @@ export function ApiKeys({
   }
   const scopeLabel = (v: string) =>
     scopes.find((s) => s.value === v)?.label ?? v
-  const create = onCreate && (
+  const revoke =
+    onRevoke ??
+    (revokeAction &&
+      (async (id: string) => {
+        const data = new FormData()
+        data.set("id", id)
+        const result = await revokeAction({}, data)
+        if (result.error) throw new Error(result.error)
+      }))
+  const create = (onCreate || createAction) && (
     <Button onClick={() => setOpen(true)}>
       <PlusIcon data-icon="inline-start" />
       {labels.create}
@@ -363,7 +394,7 @@ export function ApiKeys({
                         )}
                       </td>
                       <td className="px-4 py-3 text-right">
-                        {onRevoke && (
+                        {revoke && (
                           <ConfirmDialog
                             tone="destructive"
                             title={labels.revokeTitle}
@@ -372,7 +403,7 @@ export function ApiKeys({
                             })}
                             confirmText={k.name}
                             confirmLabel={labels.revoke}
-                            onConfirm={() => onRevoke(k.id)}
+                            onConfirm={() => revoke(k.id)}
                             trigger={
                               <Button size="sm" variant="ghost">
                                 {labels.revoke}
@@ -391,7 +422,15 @@ export function ApiKeys({
       )}
       <Dialog open={open} onOpenChange={close}>
         <DialogContent className="max-h-[calc(100svh-2rem)] overflow-y-auto sm:max-w-md">
-          {secret ? (
+          {createAction && !onCreate ? (
+            <CreateKeyForm
+              action={createAction}
+              scopes={scopes}
+              expiries={expiries}
+              labels={labels}
+              onClose={() => close(false)}
+            />
+          ) : secret ? (
             <>
               <DialogHeader>
                 <DialogTitle>{labels.created}</DialogTitle>
@@ -520,5 +559,125 @@ export function ApiKeys({
         </DialogContent>
       </Dialog>
     </div>
+  )
+}
+
+/** The create dialog's form when a Server Action creates the key. */
+function CreateKeyForm({
+  action,
+  scopes,
+  expiries,
+  labels,
+  onClose,
+}: {
+  action: Action
+  scopes: ApiScope[]
+  expiries: { value: string; label: string }[]
+  labels: ApiKeysLabels
+  onClose: () => void
+}) {
+  return (
+    <ActionForm
+      action={action}
+      submit={labels.createButton}
+      success={false}
+      onSuccess={onClose}
+      labels={{
+        secretTitle: labels.key,
+        secretDescription: labels.createdHint,
+      }}
+      layout={({ outcome, button, done }) =>
+        done ? (
+          <>
+            <DialogHeader>
+              <DialogTitle>{labels.created}</DialogTitle>
+            </DialogHeader>
+            {outcome}
+            <DialogFooter>
+              <Button type="button" onClick={onClose}>
+                {labels.done}
+              </Button>
+            </DialogFooter>
+          </>
+        ) : (
+          <>
+            <DialogHeader>
+              <DialogTitle>{labels.createTitle}</DialogTitle>
+              <DialogDescription>{labels.createDescription}</DialogDescription>
+            </DialogHeader>
+            <NameField labels={labels} />
+            <fieldset className="flex flex-col gap-2">
+              <legend className="mb-1.5 text-sm font-medium">
+                {labels.scopes}
+              </legend>
+              {scopes.map((s, i) => (
+                <label key={s.value} className="flex items-start gap-2 text-sm">
+                  <input
+                    type="checkbox"
+                    name="scopes"
+                    value={s.value}
+                    defaultChecked={i === 0}
+                    className="mt-0.5 size-4 accent-[var(--primary)]"
+                  />
+                  <span className="flex flex-col">
+                    <span className="font-medium">{s.label}</span>
+                    {s.description && (
+                      <span className="text-xs text-muted-foreground">
+                        {s.description}
+                      </span>
+                    )}
+                  </span>
+                </label>
+              ))}
+            </fieldset>
+            <label className="flex flex-col gap-1.5 text-sm font-medium">
+              {labels.expiry}
+              <NativeSelect
+                name="expiresInDays"
+                defaultValue={expiries[0]?.value ?? ""}
+                className="w-full font-normal"
+              >
+                {expiries.map((x) => (
+                  <NativeSelectOption key={x.value} value={x.value}>
+                    {x.label}
+                  </NativeSelectOption>
+                ))}
+              </NativeSelect>
+            </label>
+            {outcome}
+            <DialogFooter>
+              <Button type="button" variant="outline" onClick={onClose}>
+                {labels.cancel}
+              </Button>
+              {button}
+            </DialogFooter>
+          </>
+        )
+      }
+    />
+  )
+}
+
+function NameField({ labels }: { labels: ApiKeysLabels }) {
+  const error = useFieldError("name")
+  const id = React.useId()
+  return (
+    <label className="flex flex-col gap-1.5 text-sm font-medium">
+      {labels.name}
+      <Input
+        autoFocus
+        required
+        name="name"
+        placeholder={labels.namePlaceholder}
+        aria-invalid={error ? true : undefined}
+        aria-describedby={error ? id : undefined}
+        className="font-normal"
+      />
+      {error && (
+        <span id={id} className="text-xs font-normal text-destructive">
+          {error}
+        </span>
+      )}
+    </label>
   )
 }

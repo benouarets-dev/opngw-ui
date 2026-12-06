@@ -6,11 +6,17 @@ import {
   MailIcon,
   MoreHorizontalIcon,
   SearchIcon,
+  UserMinusIcon,
   UserPlusIcon,
   XIcon,
 } from "lucide-react"
 import * as React from "react"
 
+import {
+  type Action,
+  ActionForm,
+  usePending,
+} from "@/components/opngw/action-form"
 import { UserAvatar } from "@/components/opngw/user-avatar"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -31,6 +37,7 @@ import {
 } from "@/components/ui/dropdown-menu"
 import { Input } from "@/components/ui/input"
 import { Skeleton } from "@/components/ui/skeleton"
+import { Spinner } from "@/components/ui/spinner"
 import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select"
 import { Textarea } from "@/components/ui/textarea"
 import { cn } from "@/lib/utils"
@@ -117,6 +124,20 @@ export interface TeamInviteLabels {
   inviteError?: string
   /** Accessible name of the loading placeholder. */
   loading?: string
+  /** Toast after `inviteAction` succeeded. */
+  invited?: string
+  /** Toast after `resendAction` succeeded. */
+  resent?: string
+  /** Toast after `cancelAction` succeeded. */
+  revoked?: string
+  /** Toast after `removeAction` succeeded. */
+  removed?: string
+  /** Toast after `roleAction` succeeded. */
+  roleChanged?: string
+  /** Confirmation of `cancelAction`, `{email}`. */
+  revokeConfirm?: string
+  /** Confirmation of `removeAction`, `{name}`. */
+  removeConfirm?: string
 }
 
 export const TEAM_INVITE_LABELS: TeamInviteLabels = {
@@ -153,6 +174,13 @@ export const TEAM_INVITE_LABELS: TeamInviteLabels = {
   overSeats: "Only {n} seats left. Remove some addresses or add seats.",
   inviteError: "The invitations were not sent. Please try again.",
   loading: "Loading members",
+  invited: "Invitations sent",
+  resent: "Invitation sent again",
+  revoked: "Invitation revoked",
+  removed: "Member removed",
+  roleChanged: "Role changed",
+  revokeConfirm: "The invitation link sent to {email} stops working.",
+  removeConfirm: "{name} loses access to the team and its projects.",
 }
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
@@ -163,6 +191,11 @@ const fill = (text: string, values: Record<string, string | number>) =>
  * The invitation dialog: email addresses as chips (type or paste several; invalid ones are marked
  * and block sending), a role with its description, an optional message. `onInvite` gets the
  * addresses, the role and the message; `seatsLeft` caps the count.
+ *
+ * Server-first: pass a Server Action as `action` instead of `onInvite`. It receives the fields
+ * `emails` (one entry per address; split each on commas and spaces, the last one may hold text not
+ * yet turned into a chip), `role` and `message`. `{ ok: true }` closes the dialog with a toast,
+ * `{ error }` stays in it.
  */
 export function InviteDialog({
   open,
@@ -170,6 +203,7 @@ export function InviteDialog({
   roles,
   defaultRole,
   onInvite,
+  action,
   seatsLeft,
   labels: custom,
   className,
@@ -183,11 +217,13 @@ export function InviteDialog({
   /** The preselected role; defaults to the last (least privileged) one. */
   defaultRole?: string
   /** Sends the invitations; may be async. Throwing keeps the dialog open with an error. */
-  onInvite: (invite: {
+  onInvite?: (invite: {
     emails: string[]
     role: string
     message: string
   }) => void | Promise<void>
+  /** Server-first: a Server Action receiving `emails`, `role` and `message`. */
+  action?: Action
   /** Seats still free; more addresses block sending. */
   seatsLeft?: number
   /** Texts; defaults to `TEAM_INVITE_LABELS`. */
@@ -225,6 +261,139 @@ export function InviteDialog({
     }
   }
   const roleInfo = roles.find((r) => r.value === role)
+  const blocked =
+    (emails.length === 0 && !text.trim()) || invalid.length > 0 || over
+  const sendLabel =
+    emails.length > 1
+      ? fill(labels.sendCount, { n: emails.length })
+      : labels.send
+  const fields = (
+    <>
+      <div className="flex flex-col gap-1.5">
+        <label htmlFor={inputId} className="text-sm font-medium">
+          {labels.emails}
+        </label>
+        <div className="flex min-h-9 flex-wrap items-center gap-1 rounded-md border px-2 py-1 focus-within:ring-2 focus-within:ring-ring">
+          {emails.map((e) => (
+            <span
+              key={e}
+              className={cn(
+                "inline-flex items-center gap-1 rounded bg-muted py-0.5 pr-0.5 pl-1.5 text-xs",
+                !EMAIL.test(e) &&
+                  "bg-destructive/10 text-destructive ring-1 ring-destructive/40"
+              )}
+            >
+              {e}
+              <button
+                type="button"
+                aria-label={fill(labels.removeEmail, { email: e })}
+                onClick={() => setEmails(emails.filter((x) => x !== e))}
+                className="rounded p-0.5 outline-none hover:bg-background focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                <XIcon className="size-3" aria-hidden />
+              </button>
+              {action && <input type="hidden" name="emails" value={e} />}
+            </span>
+          ))}
+          <input
+            id={inputId}
+            name={action ? "emails" : undefined}
+            value={text}
+            autoFocus
+            type="text"
+            inputMode="email"
+            autoComplete="off"
+            placeholder={emails.length ? "" : labels.emailsPlaceholder}
+            onChange={(e) => {
+              const v = e.target.value
+              if (/[\s,;]$/.test(v)) commit(v)
+              else setText(v)
+            }}
+            onPaste={(e) => {
+              e.preventDefault()
+              commit(text + e.clipboardData.getData("text"))
+            }}
+            onBlur={() => text && commit(text)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" && text) {
+                e.preventDefault()
+                commit(text)
+              } else if (e.key === "Backspace" && !text && emails.length)
+                setEmails(emails.slice(0, -1))
+            }}
+            className="min-w-32 flex-1 bg-transparent py-0.5 text-sm outline-none"
+          />
+        </div>
+        {invalid.length > 0 ? (
+          <p role="alert" className="text-xs text-destructive">
+            {fill(labels.invalidEmail, { email: invalid.join(", ") })}
+          </p>
+        ) : (
+          <p
+            className={cn(
+              "text-xs",
+              over ? "text-destructive" : "text-muted-foreground"
+            )}
+          >
+            {over
+              ? fill(labels.overSeats ?? labels.seats, {
+                  n: seatsLeft ?? 0,
+                  used: emails.length,
+                  total: seatsLeft ?? 0,
+                })
+              : labels.emailsHint}
+          </p>
+        )}
+      </div>
+      <div className="flex flex-col gap-1.5">
+        <span className="text-sm font-medium">{labels.role}</span>
+        <div
+          role="radiogroup"
+          aria-label={labels.role}
+          className="grid gap-2 sm:grid-cols-2"
+        >
+          {roles.map((r) => (
+            <label
+              key={r.value}
+              className={cn(
+                "flex cursor-pointer flex-col gap-0.5 rounded-lg border p-2.5 text-sm has-focus-visible:ring-2 has-focus-visible:ring-ring",
+                role === r.value && "border-primary bg-primary/5"
+              )}
+            >
+              <input
+                type="radio"
+                name="role"
+                value={r.value}
+                checked={role === r.value}
+                onChange={() => setRole(r.value)}
+                className="sr-only"
+              />
+              <span className="font-medium">{r.label}</span>
+              {r.description && (
+                <span className="text-xs text-muted-foreground">
+                  {r.description}
+                </span>
+              )}
+            </label>
+          ))}
+        </div>
+        <span className="sr-only" aria-live="polite">
+          {roleInfo?.description}
+        </span>
+      </div>
+      <label className="flex flex-col gap-1.5 text-sm font-medium">
+        {labels.message}
+        <Textarea
+          name="message"
+          rows={2}
+          value={message}
+          onChange={(e) => setMessage(e.target.value)}
+          placeholder={labels.messagePlaceholder}
+          className="font-normal"
+        />
+      </label>
+    </>
+  )
   return (
     <Dialog open={open} onOpenChange={close}>
       <DialogContent
@@ -237,194 +406,167 @@ export function InviteDialog({
           <DialogTitle>{labels.inviteTitle}</DialogTitle>
           <DialogDescription>{labels.inviteDescription}</DialogDescription>
         </DialogHeader>
-        <form
-          className="flex flex-col gap-4"
-          onSubmit={async (event) => {
-            event.preventDefault()
-            const all = text.trim()
-              ? [
-                  ...new Set([
-                    ...emails,
-                    ...text.split(/[\s,;]+/).filter(Boolean),
-                  ]),
-                ]
-              : emails
-            if (!all.length || all.some((e) => !EMAIL.test(e)) || over) return
-            setPending(true)
-            setFailed(false)
-            try {
-              await onInvite({ emails: all, role, message })
-              close(false)
-            } catch {
-              setFailed(true)
-            } finally {
-              setPending(false)
-            }
-          }}
-        >
-          <div className="flex flex-col gap-1.5">
-            <label htmlFor={inputId} className="text-sm font-medium">
-              {labels.emails}
-            </label>
-            <div className="flex min-h-9 flex-wrap items-center gap-1 rounded-md border px-2 py-1 focus-within:ring-2 focus-within:ring-ring">
-              {emails.map((e) => (
-                <span
-                  key={e}
-                  className={cn(
-                    "inline-flex items-center gap-1 rounded bg-muted py-0.5 pr-0.5 pl-1.5 text-xs",
-                    !EMAIL.test(e) &&
-                      "bg-destructive/10 text-destructive ring-1 ring-destructive/40"
-                  )}
-                >
-                  {e}
-                  <button
+        {action && !onInvite ? (
+          <ActionForm
+            action={action}
+            submit={sendLabel}
+            success={labels.invited}
+            onSuccess={() => close(false)}
+            layout={({ outcome }) => (
+              <>
+                {fields}
+                {outcome}
+                <DialogFooter>
+                  <Button
                     type="button"
-                    aria-label={fill(labels.removeEmail, { email: e })}
-                    onClick={() => setEmails(emails.filter((x) => x !== e))}
-                    className="rounded p-0.5 outline-none hover:bg-background focus-visible:ring-2 focus-visible:ring-ring"
+                    variant="outline"
+                    onClick={() => close(false)}
                   >
-                    <XIcon className="size-3" aria-hidden />
-                  </button>
-                </span>
-              ))}
-              <input
-                id={inputId}
-                value={text}
-                autoFocus
-                type="text"
-                inputMode="email"
-                autoComplete="off"
-                placeholder={emails.length ? "" : labels.emailsPlaceholder}
-                onChange={(e) => {
-                  const v = e.target.value
-                  if (/[\s,;]$/.test(v)) commit(v)
-                  else setText(v)
-                }}
-                onPaste={(e) => {
-                  e.preventDefault()
-                  commit(text + e.clipboardData.getData("text"))
-                }}
-                onBlur={() => text && commit(text)}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter" && text) {
-                    e.preventDefault()
-                    commit(text)
-                  } else if (e.key === "Backspace" && !text && emails.length)
-                    setEmails(emails.slice(0, -1))
-                }}
-                className="min-w-32 flex-1 bg-transparent py-0.5 text-sm outline-none"
-              />
-            </div>
-            {invalid.length > 0 ? (
-              <p role="alert" className="text-xs text-destructive">
-                {fill(labels.invalidEmail, { email: invalid.join(", ") })}
-              </p>
-            ) : (
+                    {labels.cancel}
+                  </Button>
+                  <InviteSubmit disabled={blocked}>{sendLabel}</InviteSubmit>
+                </DialogFooter>
+              </>
+            )}
+          />
+        ) : (
+          <form
+            className="flex flex-col gap-4"
+            onSubmit={async (event) => {
+              event.preventDefault()
+              const all = text.trim()
+                ? [
+                    ...new Set([
+                      ...emails,
+                      ...text.split(/[\s,;]+/).filter(Boolean),
+                    ]),
+                  ]
+                : emails
+              if (!all.length || all.some((e) => !EMAIL.test(e)) || over) return
+              setPending(true)
+              setFailed(false)
+              try {
+                await onInvite?.({ emails: all, role, message })
+                close(false)
+              } catch {
+                setFailed(true)
+              } finally {
+                setPending(false)
+              }
+            }}
+          >
+            {fields}
+            {failed && (
               <p
-                className={cn(
-                  "text-xs",
-                  over ? "text-destructive" : "text-muted-foreground"
-                )}
+                role="alert"
+                className="flex items-center gap-1.5 text-sm text-destructive"
               >
-                {over
-                  ? fill(labels.overSeats ?? labels.seats, {
-                      n: seatsLeft ?? 0,
-                      used: emails.length,
-                      total: seatsLeft ?? 0,
-                    })
-                  : labels.emailsHint}
+                <CircleAlertIcon className="size-4 shrink-0" aria-hidden />
+                {labels.inviteError}
               </p>
             )}
-          </div>
-          <div className="flex flex-col gap-1.5">
-            <span className="text-sm font-medium">{labels.role}</span>
-            <div
-              role="radiogroup"
-              aria-label={labels.role}
-              className="grid gap-2 sm:grid-cols-2"
-            >
-              {roles.map((r) => (
-                <label
-                  key={r.value}
-                  className={cn(
-                    "flex cursor-pointer flex-col gap-0.5 rounded-lg border p-2.5 text-sm has-focus-visible:ring-2 has-focus-visible:ring-ring",
-                    role === r.value && "border-primary bg-primary/5"
-                  )}
-                >
-                  <input
-                    type="radio"
-                    name="role"
-                    value={r.value}
-                    checked={role === r.value}
-                    onChange={() => setRole(r.value)}
-                    className="sr-only"
-                  />
-                  <span className="font-medium">{r.label}</span>
-                  {r.description && (
-                    <span className="text-xs text-muted-foreground">
-                      {r.description}
-                    </span>
-                  )}
-                </label>
-              ))}
-            </div>
-            <span className="sr-only" aria-live="polite">
-              {roleInfo?.description}
-            </span>
-          </div>
-          <label className="flex flex-col gap-1.5 text-sm font-medium">
-            {labels.message}
-            <Textarea
-              rows={2}
-              value={message}
-              onChange={(e) => setMessage(e.target.value)}
-              placeholder={labels.messagePlaceholder}
-              className="font-normal"
-            />
-          </label>
-          {failed && (
-            <p
-              role="alert"
-              className="flex items-center gap-1.5 text-sm text-destructive"
-            >
-              <CircleAlertIcon className="size-4 shrink-0" aria-hidden />
-              {labels.inviteError}
-            </p>
-          )}
-          <DialogFooter>
-            <Button
-              type="button"
-              variant="outline"
-              onClick={() => close(false)}
-            >
-              {labels.cancel}
-            </Button>
-            <Button
-              type="submit"
-              disabled={
-                pending ||
-                (emails.length === 0 && !text.trim()) ||
-                invalid.length > 0 ||
-                over
-              }
-            >
-              <MailIcon data-icon="inline-start" />
-              {emails.length > 1
-                ? fill(labels.sendCount, { n: emails.length })
-                : labels.send}
-            </Button>
-          </DialogFooter>
-        </form>
+            <DialogFooter>
+              <Button
+                type="button"
+                variant="outline"
+                onClick={() => close(false)}
+              >
+                {labels.cancel}
+              </Button>
+              <Button type="submit" disabled={pending || blocked}>
+                <MailIcon data-icon="inline-start" />
+                {sendLabel}
+              </Button>
+            </DialogFooter>
+          </form>
+        )}
       </DialogContent>
     </Dialog>
   )
 }
+
+/** The send button of the invite dialog's action form: spins while the action runs. */
+function InviteSubmit({
+  disabled,
+  children,
+}: {
+  disabled: boolean
+  children: React.ReactNode
+}) {
+  const pending = usePending()
+  return (
+    <Button
+      type="submit"
+      disabled={pending || disabled}
+      focusableWhenDisabled={pending}
+      aria-busy={pending || undefined}
+    >
+      {pending ? (
+        <Spinner data-icon="inline-start" />
+      ) : (
+        <MailIcon data-icon="inline-start" />
+      )}
+      {children}
+    </Button>
+  )
+}
+
+/** A member's role select that submits its action form on change. */
+function RoleSelect({
+  label,
+  role,
+  roles,
+}: {
+  label: string
+  role: string
+  roles: TeamRole[]
+}) {
+  const pending = usePending()
+  return (
+    <NativeSelect
+      aria-label={label}
+      name="role"
+      defaultValue={role}
+      disabled={pending}
+      aria-busy={pending || undefined}
+      onChange={(e) => e.currentTarget.form?.requestSubmit()}
+      className="h-8 w-32"
+    >
+      {roles.map((r) => (
+        <NativeSelectOption key={r.value} value={r.value}>
+          {r.label}
+        </NativeSelectOption>
+      ))}
+    </NativeSelect>
+  )
+}
+
+/** A row's action form: the button, and its error below it. */
+const rowLayout = ({
+  outcome,
+  button,
+}: {
+  outcome: React.ReactNode
+  button: React.ReactNode
+}) => (
+  <div className="flex max-w-64 flex-col items-end gap-1">
+    {button}
+    {outcome}
+  </div>
+)
 
 /**
  * The members of a team and its pending invitations: search, a seat count, each member with
  * avatar, email, last activity and a role select (not for yourself or when `canManage` is false),
  * a menu to remove; each invitation with its role, expiry (expired ones marked) and resend /
  * revoke. The "Invite members" button opens `InviteDialog`. Fully controlled through callbacks.
+ *
+ * Server-first: a Server Component page passes `members` and `invites` it loaded and Server
+ * Actions instead of the callbacks: `inviteAction` (`emails`, `role`, `message`; see
+ * `InviteDialog`), `resendAction` and `cancelAction` (`id` of the invitation; cancel is
+ * confirmed), `roleAction` (`id`, `role`; the select submits on change) and `removeAction` (`id`,
+ * confirmed). Each shows its pending state and an `{ error }` it returns; revalidate the page in
+ * the action so the lists update. A callback wins over its action when both are given.
  */
 export function TeamMembers({
   members,
@@ -438,6 +580,11 @@ export function TeamMembers({
   onRemove,
   onResend,
   onRevoke,
+  inviteAction,
+  resendAction,
+  cancelAction,
+  roleAction,
+  removeAction,
   now,
   loading = false,
   locale = "en-US",
@@ -470,6 +617,16 @@ export function TeamMembers({
   onResend?: (id: string) => void
   /** Adds "Revoke" to invitations. */
   onRevoke?: (id: string) => void
+  /** Server-first invite: a Server Action receiving `emails`, `role` and `message`. */
+  inviteAction?: Action
+  /** Server-first resend: a Server Action receiving the invitation's `id`. */
+  resendAction?: Action
+  /** Server-first revoke of an invitation (confirmed): a Server Action receiving `id`. */
+  cancelAction?: Action
+  /** Server-first role change: a Server Action receiving the member's `id` and the new `role`. */
+  roleAction?: Action
+  /** Server-first removal (confirmed): a Server Action receiving the member's `id`. */
+  removeAction?: Action
   /** "Now" in ms for relative times (pass it for stable server renders). */
   now: number
   /** Shows placeholder rows instead of the members. */
@@ -528,7 +685,7 @@ export function TeamMembers({
             {fill(labels.seats, { used, total: seats })}
           </span>
         )}
-        {onInvite && canManage && (
+        {(onInvite || inviteAction) && canManage && (
           <Button onClick={() => setOpen(true)}>
             <UserPlusIcon data-icon="inline-start" />
             {labels.invite}
@@ -585,7 +742,25 @@ export function TeamMembers({
                         : labels.never}
                     </span>
                   </div>
-                  {canManage && !self && onRoleChange ? (
+                  {canManage && !self && !onRoleChange && roleAction ? (
+                    <ActionForm
+                      action={roleAction}
+                      submit={labels.role}
+                      hideSubmit
+                      success={labels.roleChanged}
+                      layout={({ outcome }) => (
+                        <div className="flex max-w-64 flex-col items-end gap-1">
+                          <input type="hidden" name="id" value={m.id} />
+                          <RoleSelect
+                            label={fill(labels.changeRole, { name: m.name })}
+                            role={m.role}
+                            roles={roles}
+                          />
+                          {outcome}
+                        </div>
+                      )}
+                    />
+                  ) : canManage && !self && onRoleChange ? (
                     <NativeSelect
                       aria-label={fill(labels.changeRole, { name: m.name })}
                       value={m.role}
@@ -602,6 +777,29 @@ export function TeamMembers({
                     <span className="w-32 text-sm text-muted-foreground">
                       {roleLabel(m.role)}
                     </span>
+                  )}
+                  {canManage && !self && !onRemove && removeAction && (
+                    <ActionForm
+                      action={removeAction}
+                      submit={labels.remove}
+                      icon={<UserMinusIcon />}
+                      variant="destructive"
+                      confirm={fill(labels.removeConfirm ?? "", {
+                        name: m.name,
+                      })}
+                      success={labels.removed}
+                      layout={({ outcome, button }) =>
+                        rowLayout({
+                          outcome,
+                          button: (
+                            <>
+                              <input type="hidden" name="id" value={m.id} />
+                              {button}
+                            </>
+                          ),
+                        })
+                      }
+                    />
                   )}
                   {canManage && !self && onRemove && (
                     <DropdownMenu>
@@ -668,6 +866,49 @@ export function TeamMembers({
                       )}
                     </span>
                   </div>
+                  {canManage && !onResend && resendAction && (
+                    <ActionForm
+                      action={resendAction}
+                      submit={labels.resend}
+                      size="sm"
+                      variant="outline"
+                      success={labels.resent}
+                      layout={({ outcome, button }) =>
+                        rowLayout({
+                          outcome,
+                          button: (
+                            <>
+                              <input type="hidden" name="id" value={i.id} />
+                              {button}
+                            </>
+                          ),
+                        })
+                      }
+                    />
+                  )}
+                  {canManage && !onRevoke && cancelAction && (
+                    <ActionForm
+                      action={cancelAction}
+                      submit={labels.revoke}
+                      size="sm"
+                      variant="ghost"
+                      confirm={fill(labels.revokeConfirm ?? "", {
+                        email: i.email,
+                      })}
+                      success={labels.revoked}
+                      layout={({ outcome, button }) =>
+                        rowLayout({
+                          outcome,
+                          button: (
+                            <>
+                              <input type="hidden" name="id" value={i.id} />
+                              {button}
+                            </>
+                          ),
+                        })
+                      }
+                    />
+                  )}
                   {canManage && onResend && (
                     <Button
                       size="sm"
@@ -692,12 +933,13 @@ export function TeamMembers({
           </ul>
         </section>
       )}
-      {onInvite && (
+      {(onInvite || inviteAction) && (
         <InviteDialog
           open={open}
           onOpenChange={setOpen}
           roles={roles}
           onInvite={onInvite}
+          action={inviteAction}
           seatsLeft={
             seats !== undefined ? Math.max(0, seats - used) : undefined
           }
