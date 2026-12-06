@@ -198,10 +198,11 @@ Installed files are not edited in the consuming app; change them here and instal
 
 ```sh
 pnpm install
-pnpm dev               # the docs site on http://localhost:3010
+pnpm dev               # the docs site on http://localhost:3010 (scripts/site-data.mjs --watch, next dev)
 pnpm build:registry    # shadcn build: registry/ + registry.json -> public/r/*.json
-pnpm build             # static export of the site (public/r included) to out/
-scripts/check.sh       # all gates: format, lint, typecheck, registry build, up to date, site build
+pnpm build:worker      # OpenNext: next build, then the worker in .open-next
+pnpm preview           # the worker in workerd (wrangler dev) on http://localhost:8787
+scripts/check.sh       # all gates: format, lint, typecheck, registry, worker build, size, workerd run
 ```
 
 - `registry/opngw/` holds the item sources, `registry.json` the item list. The built JSON in
@@ -215,27 +216,35 @@ scripts/check.sh       # all gates: format, lint, typecheck, registry build, up 
 - `blocks/<name>.tsx` are whole console pages with mock data (`blocks/mock.tsx`), at
   `/blocks/<name>` and without the site chrome at `/blocks/<name>/embed`. Each needs its title in
   `lib/block-titles.ts` (also the sidebar order); the build fails without it.
-- The export stays small: the navigation is built in the browser from the bundled
-  `registry.json` (not serialised into every page), the code tabs fetch their file from
-  `/src/<path>.txt` and highlight it when they open, and `scripts/prune-export.mjs` drops the
-  `__next._full.txt` copies a static export never reads. `scripts/check.sh` fails above the size
-  budget.
+- `scripts/site-data.mjs` reads the repository before every build and dev start, because the
+  pages render in workerd without it: `lib/generated/site-data.json` (the files a code tab may
+  show, the examples, the JSDoc descriptions, the props tables parsed with TypeScript, the MDX
+  headings) and `public/src/<path>.txt` (the examples', blocks' and native kit's sources). Both
+  are ignored by git; `pnpm dev` keeps them current while it runs.
+- The code tabs fetch their file when they open and highlight it in the browser: a registry file
+  from its item's `/r/{name}.json`, any other file from `/src/<path>.txt`. The navigation is built
+  in the browser from the bundled `registry.json`.
 
 ## Deploy
 
-The site is a static export (`output: "export"`): `pnpm build` writes `out/`, including
-`out/r/*.json`. On opngw it runs as an assets-only Worker, an isolate without a container or web
-server configuration.
+The site is a Next.js Worker built by [OpenNext for Cloudflare](https://opennext.js.org/cloudflare)
+(`opennextjs-cloudflare build`), an opngw isolate without a container or web server.
 
-- **`wrangler.jsonc`:** `assets` with `directory: ./out`, no `main`, and the route `ui.opngw.com`.
-  opngw translates it on every deployment into one isolate component, runs `pnpm build` and serves
-  `out/` in workerd: `/docs/installation` answers with `docs/installation.html`
-  (`html_handling: auto-trailing-slash`), unknown paths with `404.html` and status 404
-  (`not_found_handling: 404-page`). The same file deploys to Cloudflare with `wrangler deploy`.
-- **Size:** `out/` has to stay within the Worker's asset limits (20 000 files, 25 MiB each) and
-  the size budget in `scripts/check.sh`.
-- **`public/_headers`** (copied to `out/_headers`): `/r/*` with `Access-Control-Allow-Origin: *`
-  and five minutes of caching for the shadcn CLI, `/_next/static/*` cached as immutable.
+- **Rendering:** nothing is prerendered into the bundle. Every page renders in the worker on its
+  first request (`dynamic = "force-static"`, no static params) and lands in OpenNext's incremental
+  cache, the KV namespace `NEXT_INC_CACHE_KV` (`open-next.config.ts`); later requests are served
+  from there. The keys carry the build id, so a deployment starts with an empty cache and nothing
+  is ever revalidated.
+- **Assets:** only real files: `/_next/static` (JavaScript, CSS, fonts), `public/` with the
+  registry under `/r` and the sources under `/src`. The runner serves them before the worker.
+- **`wrangler.jsonc`:** `main: .open-next/worker.js`, `assets` from `.open-next/assets`, the KV
+  namespace, the Images binding and the route `ui.opngw.com`. opngw translates it on every
+  deployment into one isolate component (the `wrangler` preset runs `opennextjs-cloudflare build`
+  and Wrangler's dry-run deploy). The same file deploys to Cloudflare with `wrangler deploy`.
+- **Size:** `scripts/check.sh` fails when the worker bundle and the assets together grow past the
+  size budget, or the assets past the Worker limits (20 000 files, 25 MiB each).
+- **`public/_headers`:** `/r/*` with `Access-Control-Allow-Origin: *` and five minutes of caching
+  for the shadcn CLI, `/_next/static/*` cached as immutable.
 - **GitHub Actions:** `.github/workflows/deploy.yml` deploys with
   [benouarets-dev/opngw-action](https://github.com/benouarets-dev/opngw-action) over GitHub OIDC
   (no stored secret): `main` to production; opngw builds the commit from the connected
@@ -243,8 +252,6 @@ server configuration.
   repository variable `OPNGW_APPLICATION` (the application's id) and the trust rules
   `repo:benouarets-dev/opngw-ui:ref:refs/heads/main` and `repo:benouarets-dev/opngw-ui:pull_request`
   on the application.
-- **Elsewhere:** any static file server works if it maps `/docs/installation` to
-  `docs/installation.html` and applies `out/_headers` (Cloudflare and Netlify read it as it is).
 
 ## License
 

@@ -1,19 +1,11 @@
 // Examples live in examples/<item>/<example>.tsx, each with a default export. They are found by
-// file name, so a new example (or a new item's demo.tsx) shows up without a list to keep in sync.
-import { readdir } from "node:fs/promises"
-import path from "node:path"
-
-import { readSource } from "./registry"
+// file name (scripts/site-data.mjs), so a new example (or a new item's demo.tsx) shows up without
+// a list to keep in sync.
+import { siteData } from "./site-data"
 
 /** The example names of an item, `demo` first. */
 export async function listExamples(item: string): Promise<string[]> {
-  const files = await readdir(path.join(process.cwd(), "examples", item)).catch(
-    () => [] as string[]
-  )
-  return files
-    .filter((f) => f.endsWith(".tsx"))
-    .map((f) => f.slice(0, -4))
-    .sort((a, b) => (a === "demo" ? -1 : b === "demo" ? 1 : a.localeCompare(b)))
+  return siteData.examples[item] ?? []
 }
 
 export function exampleFile(name: string) {
@@ -41,13 +33,5 @@ export async function exampleDoc(name: string) {
     .split("-")
     .map((w, i) => (i === 0 ? w[0].toUpperCase() + w.slice(1) : w))
     .join(" ")
-  const code = await readSource(exampleFile(name)).catch(() => "")
-  const match = /\/\*\*((?:(?!\*\/)[\s\S])*)\*\/\s*export default/.exec(code)
-  const description = match?.[1]
-    .split("\n")
-    .map((line) => line.replace(/^\s*\*\s?/, ""))
-    .join(" ")
-    .replace(/\s+/g, " ")
-    .trim()
-  return { title, description: description || undefined }
+  return { title, description: siteData.descriptions[exampleFile(name)] }
 }

@@ -5,10 +5,12 @@ import { DocsPage } from "@/components/site/docs-page"
 import { DOCS_PAGES } from "@/content/docs/pages"
 import { loadContent } from "@/lib/content"
 
-export const dynamicParams = false
+// Rendered on the first request and then served from OpenNext's incremental cache (README.md,
+// "Deploy"): nothing is prerendered, so the worker ships no HTML. Unknown names are 404s.
+export const dynamic = "force-static"
 
 export function generateStaticParams() {
-  return DOCS_PAGES.filter((p) => p.slug).map((p) => ({ slug: p.slug }))
+  return []
 }
 
 function find(slug: string) {

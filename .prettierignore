@@ -7,3 +7,7 @@ pnpm-lock.yaml
 .pnpm-store/
 out/
 native/
+.open-next/
+.wrangler/
+lib/generated/
+public/src/

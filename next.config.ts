@@ -1,13 +1,11 @@
 import createMDX from "@next/mdx"
 import type { NextConfig } from "next"
 
-// ui.opngw.com is a static site: `next build` exports it to out/, public/r/*.json included, so
-// any static file server can serve it; opngw serves it as an assets-only Worker (wrangler.jsonc).
+// ui.opngw.com runs as an opngw isolate through OpenNext for Cloudflare (open-next.config.ts,
+// wrangler.jsonc): the pages render on demand in workerd and are cached per build in a KV
+// namespace; JavaScript, CSS, images, the registry (public/r/*.json) and the code tabs' sources
+// (public/src, scripts/site-data.mjs) are static assets.
 const nextConfig: NextConfig = {
-  output: "export",
-  // With `output: "export"` this is the exported site (default out/). scripts/check.sh builds
-  // into dist/ so it never touches the .next of a running dev server.
-  ...(process.env.SITE_DIR ? { distDir: process.env.SITE_DIR } : {}),
   poweredByHeader: false,
   // No dev badge: the block pages are screenshotted from the dev server.
   devIndicators: false,
@@ -18,9 +16,6 @@ const nextConfig: NextConfig = {
     .map((host) => host.trim())
     .filter(Boolean),
   pageExtensions: ["ts", "tsx", "mdx"],
-  images: { unoptimized: true },
-  // Read at build time for the props tables; not bundled.
-  serverExternalPackages: ["typescript"],
   // The React Native kit in native/ is previewed in the browser (see lib/native-kit.js):
   // react-native becomes react-native-web (behind a small shim), and the native-only modules get
   // web stand-ins: SwiftUI and Liquid Glass for the .ios.tsx files, Jetpack Compose for the

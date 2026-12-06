@@ -12,7 +12,7 @@ const eslintConfig = defineConfig([
       "react-hooks/set-state-in-effect": "off",
     },
   },
-  globalIgnores([".next/**", "dist/**", "out/**", "build/**", "public/r/**", "next-env.d.ts", "native/**"]),
+  globalIgnores([".next/**", ".open-next/**", ".wrangler/**", "lib/generated/**", "public/src/**", "dist/**", "out/**", "build/**", "public/r/**", "next-env.d.ts", "native/**"]),
 ]);
 
 export default eslintConfig;

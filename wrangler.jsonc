@@ -1,17 +1,29 @@
-// ui.opngw.com on opngw as an assets-only Worker (no `main`): opngw translates this file on every
-// deployment into one isolate component, runs `pnpm build` (the static export to out/, the
-// registry JSON under out/r included) and serves out/ in workerd. No container, no web server
-// configuration: public/_headers sets the caching and CORS headers.
+// ui.opngw.com on opngw as an isolate: Next.js through OpenNext for Cloudflare. opngw translates
+// this file on every deployment into one isolate component, runs `opennextjs-cloudflare build`
+// (which runs `pnpm build`) and Wrangler's dry-run deploy, and runs .open-next/worker.js in
+// workerd. The pages render on demand and are cached in the KV namespace NEXT_INC_CACHE_KV
+// (open-next.config.ts); the static assets (JavaScript, CSS, images, the registry under /r, the
+// code tabs' sources under /src) are served before the worker, with the headers of
+// public/_headers. The KV id is only for local runs (`pnpm preview`); opngw gives the namespace.
 // Guide: https://developers.opngw.com/developers/applications/workers
 {
+  "$schema": "node_modules/wrangler/config-schema.json",
   "name": "opngw-ui",
+  "main": ".open-next/worker.js",
   "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat"],
+  // Wrangler's esbuild: minified, the worker bundle shrinks by about a third. Without keepNames,
+  // which wraps functions in __name(): functions React serializes into the page (next-themes'
+  // inline theme script) would throw "__name is not defined" in the browser.
+  "minify": true,
+  "keep_names": false,
   "assets": {
-    "directory": "./out",
-    // /docs/installation serves docs/installation.html, /docs/ serves docs/index.html.
-    "html_handling": "auto-trailing-slash",
-    // Unknown paths get out/404.html with status 404.
-    "not_found_handling": "404-page"
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
   },
+  // Cloudflare's Images binding: OpenNext's /_next/image resizes through it (opngw: a kind: images
+  // resource, which also turns on /cdn-cgi/image/).
+  "images": { "binding": "IMAGES" },
+  "kv_namespaces": [{ "binding": "NEXT_INC_CACHE_KV", "id": "local" }],
   "routes": [{ "pattern": "ui.opngw.com", "custom_domain": true }]
 }

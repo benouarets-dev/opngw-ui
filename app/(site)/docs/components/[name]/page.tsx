@@ -12,21 +12,21 @@ import { SourceBlock } from "@/components/site/source-block"
 import { Badge } from "@/components/ui/badge"
 import { loadContent } from "@/lib/content"
 import { exampleDoc, listExamples } from "@/lib/examples"
-import { componentDocs, exportedNames } from "@/lib/props"
 import {
   needsViewport,
   getItem,
-  getItems,
   installCommands,
-  readSource,
   targetName,
 } from "@/lib/registry"
+import { siteData } from "@/lib/site-data"
 import type { TocEntry } from "@/lib/toc"
 
-export const dynamicParams = false
+// Rendered on the first request and then served from OpenNext's incremental cache (README.md,
+// "Deploy"): nothing is prerendered, so the worker ships no HTML. Unknown names are 404s.
+export const dynamic = "force-static"
 
 export function generateStaticParams() {
-  return getItems().map((item) => ({ name: item.name }))
+  return []
 }
 
 export async function generateMetadata({
@@ -50,12 +50,11 @@ export default async function ComponentPage({
   const main = item.files[0]
   // Blocks and the shell need a real viewport: their previews are iframes of /view.
   const block = needsViewport(item)
-  const sources = await Promise.all(item.files.map((f) => readSource(f.path)))
-  const docs = item.files.flatMap((f, i) => componentDocs(sources[i], f.path))
+  const docs = item.files.flatMap((f) => siteData.docs[f.path] ?? [])
   // The import of the main file; further files are its parts.
   const usage = item.files
     .slice(0, 1)
-    .map((f, i) => ({ f, names: exportedNames(sources[i], f.path) }))
+    .map((f) => ({ f, names: siteData.exports[f.path] ?? [] }))
     .filter(({ names }) => names.length > 0)
     .map(
       ({ f, names }) =>

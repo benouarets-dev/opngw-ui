@@ -8,10 +8,12 @@ import { Button } from "@/components/ui/button"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { blockDescription, blockFile, getBlocks } from "@/lib/blocks"
 
-export const dynamicParams = false
+// Rendered on the first request and then served from OpenNext's incremental cache (README.md,
+// "Deploy"): nothing is prerendered, so the worker ships no HTML. Unknown names are 404s.
+export const dynamic = "force-static"
 
 export function generateStaticParams() {
-  return getBlocks().map((block) => ({ name: block.name }))
+  return []
 }
 
 export async function generateMetadata({

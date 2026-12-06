@@ -1,24 +1,32 @@
-// Syntax highlighting at build time with Shiki: both themes are emitted as CSS variables and
-// globals.css picks the one that matches the site theme, so the HTML is static.
-import { createHighlighter, type Highlighter } from "shiki"
+// Syntax highlighting on the server with Shiki: both themes are emitted as CSS variables and
+// globals.css picks the one that matches the site theme, so the HTML is static. Shiki's core with
+// the JavaScript regex engine and only these grammars, so the worker does not bundle every
+// grammar and the Oniguruma WebAssembly of the full `shiki` bundle.
+import { createHighlighterCore, type HighlighterCore } from "shiki/core"
+import { createJavaScriptRegexEngine } from "shiki/engine/javascript"
 
-const LANGS = [
-  "tsx",
-  "ts",
-  "bash",
-  "json",
-  "css",
-  "yaml",
-  "dockerfile",
-] as const
-type Lang = (typeof LANGS)[number]
+const GRAMMARS = {
+  tsx: () => import("shiki/langs/tsx.mjs"),
+  ts: () => import("shiki/langs/typescript.mjs"),
+  bash: () => import("shiki/langs/shellscript.mjs"),
+  json: () => import("shiki/langs/json.mjs"),
+  css: () => import("shiki/langs/css.mjs"),
+  yaml: () => import("shiki/langs/yaml.mjs"),
+  dockerfile: () => import("shiki/langs/dockerfile.mjs"),
+}
+const LANGS = Object.keys(GRAMMARS) as Lang[]
+type Lang = keyof typeof GRAMMARS
 
-let highlighter: Promise<Highlighter> | undefined
+let highlighter: Promise<HighlighterCore> | undefined
 
 function getHighlighter() {
-  highlighter ??= createHighlighter({
-    themes: ["github-light", "github-dark"],
-    langs: [...LANGS],
+  highlighter ??= createHighlighterCore({
+    themes: [
+      import("shiki/themes/github-light.mjs"),
+      import("shiki/themes/github-dark.mjs"),
+    ],
+    langs: Object.values(GRAMMARS).map((load) => load()),
+    engine: createJavaScriptRegexEngine(),
   })
   return highlighter
 }

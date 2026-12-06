@@ -6,13 +6,15 @@ import { DocsPage } from "@/components/site/docs-page"
 import { Heading } from "@/components/site/heading"
 import { NativePreview } from "@/components/site/native-preview"
 import { SourceBlock } from "@/components/site/source-block"
-import { getNativeComponent, NATIVE_COMPONENTS, nativeFiles } from "@/lib/native"
+import { getNativeComponent, nativeFiles } from "@/lib/native"
 import { sourceFiles } from "@/lib/sources"
 
-export const dynamicParams = false
+// Rendered on the first request and then served from OpenNext's incremental cache (README.md,
+// "Deploy"): nothing is prerendered, so the worker ships no HTML. Unknown names are 404s.
+export const dynamic = "force-static"
 
 export function generateStaticParams() {
-  return NATIVE_COMPONENTS.map((c) => ({ name: c.name }))
+  return []
 }
 
 export async function generateMetadata({

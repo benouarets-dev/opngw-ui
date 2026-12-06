@@ -1,7 +1,7 @@
 # ui.opngw.com on opngw, deployed with benouarets-dev/opngw-action and GitHub OIDC (no stored
-# secret, ADR-0113 of opngw). The repository is a Workers project (wrangler.jsonc, assets only):
-# opngw builds it from the connected repository and serves the export as an isolate, so there is
-# no image to build here.
+# secret, ADR-0113 of opngw). The repository is a Workers project (wrangler.jsonc, Next.js through
+# OpenNext): opngw builds it from the connected repository and runs the worker as an isolate, so
+# there is no image to build here.
 #
 #   push to main         deploy production (opngw builds the pushed commit)
 #   pull request         the pull request's preview, with a comment
