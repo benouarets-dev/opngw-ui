@@ -10671,6 +10671,65 @@
           "target": "@components/opngw/approval-queue.tsx"
         }
       ]
+    },
+    {
+      "name": "email-render",
+      "type": "registry:lib",
+      "title": "Email renderer",
+      "description": "The email builder's JSON model and a pure renderer to email-safe HTML (table layout, inline styles, max. 600 px, Outlook conditional comments, hidden preheader, bulletproof VML buttons, hybrid stacking columns, no external CSS or JS) and plain text; merge tags; four starter templates (welcome, double opt-in, newsletter issue, unsubscribe confirmation). Runs on the server.",
+      "categories": [
+        "newsletter"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/opngw/email-render.ts",
+          "type": "registry:lib",
+          "target": "@components/opngw/email-render.ts"
+        },
+        {
+          "path": "registry/opngw/email-templates.ts",
+          "type": "registry:lib",
+          "target": "@components/opngw/email-templates.ts"
+        }
+      ]
+    },
+    {
+      "name": "email-builder",
+      "type": "registry:ui",
+      "title": "Email builder",
+      "description": "A visual drag-and-drop email editor: block palette (section, 2/3 columns, heading, rich text, image, button, divider, spacer, social links, footer with unsubscribe link and postal address, HTML), canvas with reordering by mouse, keyboard (live-region announcements) or move buttons, properties panel, undo/redo, duplicate/delete, desktop/mobile and plain-text preview, merge tags, templates and onSave(json).",
+      "categories": [
+        "newsletter"
+      ],
+      "registryDependencies": [
+        "button",
+        "dropdown-menu",
+        "input",
+        "label",
+        "native-select",
+        "popover",
+        "sheet",
+        "switch",
+        "textarea",
+        "@opngw/email-render"
+      ],
+      "dependencies": [
+        "@tiptap/pm@3.35.0",
+        "@tiptap/react@3.35.0",
+        "@tiptap/starter-kit@3.35.0",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/opngw/email-builder.tsx",
+          "type": "registry:ui",
+          "target": "@components/opngw/email-builder.tsx"
+        }
+      ],
+      "meta": {
+        "viewport": true
+      }
     }
   ]
 }

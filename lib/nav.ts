@@ -46,6 +46,7 @@ export const CATEGORIES: Record<string, string> = {
   signing: "Signing",
   chat: "Chat",
   mail: "Mail",
+  newsletter: "Newsletter",
   groupware: "Calendar and contacts",
   projects: "Projects",
   activity: "Activity",
@@ -94,7 +95,10 @@ export const CATEGORY_GROUPS: { title: string; categories: string[] }[] = [
     title: "Content",
     categories: ["documents", "signing", "cms", "sections", "docs"],
   },
-  { title: "Communication", categories: ["mail", "groupware", "chat"] },
+  {
+    title: "Communication",
+    categories: ["mail", "newsletter", "groupware", "chat"],
+  },
 ]
 
 function itemSections(): NavSection[] {

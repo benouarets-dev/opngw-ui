@@ -75,6 +75,10 @@ The items are listed in `registry.json` and documented on [ui.opngw.com](https:/
   mail spam (score report, allow and block lists), mail account (quota, sharing ACLs,
   forwarding, client setup), mail admin (DNS checklist, accounts, queue, DMARC and TLS-RPT
   reports, delivery log, spam filter); mail inbox, suite, settings and admin (blocks).
+- **Newsletter:** email builder (drag-and-drop blocks with keyboard moves and live-region
+  announcements, properties panel, undo/redo, desktop/mobile and plain-text preview, merge tags,
+  templates) and email renderer (pure, server-side: table layout, inline styles, Outlook
+  conditional comments, preheader, bulletproof buttons, plain text; four starter templates).
 - **Calendar and contacts:** calendar planner (day, week, month, agenda, year; RRULE expansion),
   event editor (time zones, recurrence, reminders, guests, free/busy), free/busy assistant,
   contacts list (address books, A–Z, merge duplicates, vCard), contact detail and editor
