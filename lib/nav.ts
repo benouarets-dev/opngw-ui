@@ -1,11 +1,14 @@
 // Site navigation, generated from the docs page list and registry.json; shared by the header,
 // the sidebar, the mobile sheet and the ⌘K search. Items are grouped by their first category.
+// Client-safe (no file system): the client components build it from the bundled registry.json,
+// so the navigation is not serialised into the payload of every page.
 import { DOCS_PAGES } from "@/content/docs/pages"
 
-import { getBlocks } from "./blocks"
+import registry from "@/registry.json"
+
+import { listBlocks } from "./block-titles"
 import { NATIVE_COMPONENTS } from "./native"
 import type { NavArea } from "./nav-area"
-import { getItems } from "./registry"
 
 export interface NavLink {
   title: string
@@ -96,7 +99,12 @@ export const CATEGORY_GROUPS: { title: string; categories: string[] }[] = [
 
 function itemSections(): NavSection[] {
   const groups = new Map<string, NavLink[]>()
-  for (const item of getItems()) {
+  for (const item of registry.items as {
+    name: string
+    title: string
+    description: string
+    categories?: string[]
+  }[]) {
     const category = item.categories?.[0] ?? "other"
     const links = groups.get(category) ?? []
     links.push({
@@ -155,7 +163,7 @@ function gettingStarted(): NavSection {
  */
 function blockSections(): NavSection[] {
   const groups = new Map<string, NavLink[]>()
-  for (const block of getBlocks()) {
+  for (const block of listBlocks()) {
     const match = /^([^:]+):\s*(.+)$/.exec(block.title)
     const group = match ? match[1] : "Console"
     const links = groups.get(group) ?? []

@@ -39,6 +39,10 @@ for name in $(node -p "require('./registry.json').items.map((i) => i.name).join(
     [ -f "$file" ] || { echo "missing: $file"; missing=1; }
   done
 done
+# The code tabs load their file from /src (app/src, components/site/source-block).
+for name in $(node -p "require('./registry.json').items.map((i) => i.files[0].path).join(' ')"); do
+  [ -f "dist/src/$name.txt" ] || { echo "missing: dist/src/$name.txt"; missing=1; }
+done
 for block in blocks/*.tsx; do
   name="$(basename "$block" .tsx)"
   case "$name" in mock | app-data) continue ;; esac
@@ -51,6 +55,12 @@ for file in dist/404.html dist/_headers; do
 done
 files="$(find dist -type f | wc -l | tr -d ' ')"
 [ "$files" -le 20000 ] || { echo "missing: room for $files assets (at most 20000)"; missing=1; }
+# The size budget: about 20% above the export after the slimming (250 MB with ~390 items); the
+# whole export once grew past 1 GB and an assets-only Worker of that size took down a runner.
+budget_mb=300
+bytes="$(node -e 'const fs = require("fs"); let s = 0; for (const e of fs.readdirSync("dist", { recursive: true, withFileTypes: true })) if (e.isFile()) s += fs.statSync(`${e.parentPath}/${e.name}`).size; console.log(s)')"
+[ "$bytes" -le $((budget_mb * 1000000)) ] || { echo "missing: an export within ${budget_mb} MB (it has $((bytes / 1000000)) MB)"; missing=1; }
+echo "export: $((bytes / 1000000)) MB in $files files (budget ${budget_mb} MB, 20000 files)"
 large="$(find dist -type f -size +25M)"
 [ -z "$large" ] || { echo "missing: assets under 25 MiB: $large"; missing=1; }
 [ "$missing" = 0 ] || exit 1

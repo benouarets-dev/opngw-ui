@@ -2,12 +2,11 @@ import { ExternalLinkIcon } from "lucide-react"
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 
-import { CodeBlock } from "@/components/site/code-block"
 import { DocsPage } from "@/components/site/docs-page"
+import { SourceBlock } from "@/components/site/source-block"
 import { Button } from "@/components/ui/button"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { blockDescription, blockFile, getBlocks } from "@/lib/blocks"
-import { readSource } from "@/lib/registry"
 
 export const dynamicParams = false
 
@@ -35,11 +34,7 @@ export default async function BlockPage({
   const { name } = await params
   const block = getBlocks().find((b) => b.name === name)
   if (!block) notFound()
-  const [description, code, mock] = await Promise.all([
-    blockDescription(name),
-    readSource(blockFile(name)),
-    readSource("blocks/mock.tsx"),
-  ])
+  const description = await blockDescription(name)
   const embed = `/blocks/${name}/embed`
   return (
     <DocsPage
@@ -74,8 +69,8 @@ export default async function BlockPage({
           </div>
         </TabsContent>
         <TabsContent value="code" className="flex flex-col gap-4">
-          <CodeBlock code={code} title={blockFile(name)} />
-          <CodeBlock code={mock} title="blocks/mock.tsx" />
+          <SourceBlock path={blockFile(name)} />
+          <SourceBlock path="blocks/mock.tsx" />
         </TabsContent>
       </Tabs>
     </DocsPage>

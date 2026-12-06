@@ -10,23 +10,25 @@ import {
   SidebarGroupContent,
   SidebarGroupLabel,
   SidebarMenu,
-  SidebarMenuButton,
-  SidebarMenuItem,
 } from "@/components/ui/sidebar"
-import type { NavSection } from "@/lib/nav"
-import { type NavArea, navArea } from "@/lib/nav-area"
+import { getAreaNav, type NavArea, type NavSection } from "@/lib/nav"
+import { navArea } from "@/lib/nav-area"
+
+// Built here from the bundled registry (lib/nav), not passed from the layout, so the navigation
+// ships once in a cached chunk instead of in the payload of every page.
+const AREAS: Record<NavArea, NavSection[]> = {
+  components: getAreaNav("components"),
+  blocks: getAreaNav("blocks"),
+  native: getAreaNav("native"),
+}
 
 /**
  * The left sidebar on wide screens. Each area of the site has its own: components (grouped by
  * headings such as Foundations or Business), blocks (grouped by product) and React Native.
  */
-export function DocsSidebar({
-  areas,
-}: {
-  areas: Record<NavArea, NavSection[]>
-}) {
+export function DocsSidebar() {
   const pathname = usePathname()
-  const sections = areas[navArea(pathname)]
+  const sections = AREAS[navArea(pathname)]
   return (
     <Sidebar
       collapsible="none"
@@ -45,21 +47,19 @@ export function DocsSidebar({
             <SidebarGroupContent>
               <SidebarMenu>
                 {section.links.map((link) => (
-                  <SidebarMenuItem key={link.href}>
-                    <SidebarMenuButton
-                      isActive={pathname === link.href}
-                      render={
-                        <Link
-                          href={link.href}
-                          aria-current={
-                            pathname === link.href ? "page" : undefined
-                          }
-                        />
-                      }
+                  <li key={link.href}>
+                    {/* A plain link with one class (app/globals.css) instead of
+                        SidebarMenuButton: its long class list on every link made up
+                        most of each page's HTML. */}
+                    <Link
+                      href={link.href}
+                      className="docs-sidebar-link"
+                      data-active={pathname === link.href ? "" : undefined}
+                      aria-current={pathname === link.href ? "page" : undefined}
                     >
                       {link.title}
-                    </SidebarMenuButton>
-                  </SidebarMenuItem>
+                    </Link>
+                  </li>
                 ))}
               </SidebarMenu>
             </SidebarGroupContent>

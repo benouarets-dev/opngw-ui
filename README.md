@@ -202,7 +202,13 @@ scripts/check.sh       # all gates: format, lint, typecheck, registry build, up 
   props tables are generated from `registry.json` and the sources, so a new item appears by
   itself.
 - `blocks/<name>.tsx` are whole console pages with mock data (`blocks/mock.tsx`), at
-  `/blocks/<name>` and without the site chrome at `/blocks/<name>/embed`.
+  `/blocks/<name>` and without the site chrome at `/blocks/<name>/embed`. Each needs its title in
+  `lib/block-titles.ts` (also the sidebar order); the build fails without it.
+- The export stays small: the navigation is built in the browser from the bundled
+  `registry.json` (not serialised into every page), the code tabs fetch their file from
+  `/src/<path>.txt` and highlight it when they open, and `scripts/prune-export.mjs` drops the
+  `__next._full.txt` copies a static export never reads. `scripts/check.sh` fails above the size
+  budget.
 
 ## Deploy
 
@@ -215,6 +221,8 @@ server configuration.
   `out/` in workerd: `/docs/installation` answers with `docs/installation.html`
   (`html_handling: auto-trailing-slash`), unknown paths with `404.html` and status 404
   (`not_found_handling: 404-page`). The same file deploys to Cloudflare with `wrangler deploy`.
+- **Size:** `out/` has to stay within the Worker's asset limits (20 000 files, 25 MiB each) and
+  the size budget in `scripts/check.sh`.
 - **`public/_headers`** (copied to `out/_headers`): `/r/*` with `Access-Control-Allow-Origin: *`
   and five minutes of caching for the shadcn CLI, `/_next/static/*` cached as immutable.
 - **GitHub Actions:** `.github/workflows/deploy.yml` deploys with

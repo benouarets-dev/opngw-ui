@@ -15,10 +15,13 @@ import {
   CommandList,
 } from "@/components/ui/command"
 import { Kbd, KbdGroup } from "@/components/ui/kbd"
-import type { NavSection } from "@/lib/nav"
+import { getNav } from "@/lib/nav"
+
+// Every page, from the bundled registry (lib/nav): not part of each page's payload.
+const sections = getNav()
 
 /** ⌘K / Ctrl+K search over every docs page and component. */
-export function CommandMenu({ sections }: { sections: NavSection[] }) {
+export function CommandMenu() {
   const [open, setOpen] = useState(false)
   const router = useRouter()
 
@@ -69,7 +72,10 @@ export function CommandMenu({ sections }: { sections: NavSection[] }) {
           <CommandList className="max-h-96">
             <CommandEmpty>No results.</CommandEmpty>
             {sections.map((section) => (
-              <CommandGroup key={section.title} heading={section.title}>
+              <CommandGroup
+                key={`${section.group ?? ""}/${section.title}`}
+                heading={section.title}
+              >
                 {section.links.map((link) => {
                   const Icon =
                     section.title === "Getting started"

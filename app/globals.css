@@ -157,6 +157,12 @@
   }
 }
 
+/* A link of the docs sidebar: SidebarMenuButton's look (default size) under one class name, as
+   the sidebar repeats it for every page of the site. */
+.docs-sidebar-link {
+  @apply flex h-8 w-full items-center gap-2 overflow-hidden rounded-md p-2 text-left text-sm ring-sidebar-ring outline-hidden hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground data-active:bg-sidebar-accent data-active:font-medium data-active:text-sidebar-accent-foreground;
+}
+
 /* Shiki emits both themes as variables; pick the one of the site theme. */
 .code pre {
   @apply min-w-fit bg-transparent! px-4 py-3.5 font-mono text-[0.8125rem] leading-6;

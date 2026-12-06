@@ -8,6 +8,7 @@ import { Heading } from "@/components/site/heading"
 import { CodeBlock } from "@/components/site/code-block"
 import { InstallTabs } from "@/components/site/install-tabs"
 import { PropsTable } from "@/components/site/props-table"
+import { SourceBlock } from "@/components/site/source-block"
 import { Badge } from "@/components/ui/badge"
 import { loadContent } from "@/lib/content"
 import { exampleDoc, listExamples } from "@/lib/examples"
@@ -136,7 +137,7 @@ export default async function ComponentPage({
           iframe={block}
         />
       ) : (
-        <CodeBlock code={sources[0]} title={targetName(main)} />
+        <SourceBlock path={main.path} title={targetName(main)} />
       )}
       <Heading as="h2" id="installation">
         Installation

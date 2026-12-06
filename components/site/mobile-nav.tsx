@@ -12,13 +12,16 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet"
-import type { NavSection } from "@/lib/nav"
+import { getNav } from "@/lib/nav"
 
 import { DocsNav } from "./docs-nav"
 import { Mark } from "./mark"
 
+// Every page, from the bundled registry (lib/nav): not part of each page's payload.
+const sections = getNav()
+
 /** The navigation on small screens: a sheet from the left with every page. */
-export function MobileNav({ sections }: { sections: NavSection[] }) {
+export function MobileNav() {
   const [open, setOpen] = useState(false)
   return (
     <Sheet open={open} onOpenChange={setOpen}>

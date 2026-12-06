@@ -5,13 +5,13 @@ import {
   UnderlineTabsTrigger,
 } from "@/components/opngw/underline-tabs"
 import { exampleFile, loadExample } from "@/lib/examples"
-import { readSource } from "@/lib/registry"
+import { sourceFiles } from "@/lib/sources"
 import { cn } from "@/lib/utils"
 
-import { CodeBlock } from "./code-block"
+import { SourceBlock } from "./source-block"
 
 /**
- * A live example in a bordered frame, with its source in a second tab. `name` is
+ * A live example in a bordered frame, with its source in a second tab (loaded when it opens). `name` is
  * `<item>/<example>` (examples/<item>/<example>.tsx); `file` shows another file in the code tab,
  * e.g. the registry source of the item.
  */
@@ -36,7 +36,7 @@ export async function ComponentPreview({
 }) {
   const Example = await loadExample(name)
   const path = file ?? exampleFile(name)
-  const code = await readSource(path).catch(() => undefined)
+  const hasCode = (await sourceFiles()).includes(path)
   return (
     <UnderlineTabs defaultValue="preview" className={cn("gap-3", className)}>
       <UnderlineTabsList aria-label={title ? `${title}: view` : "View"}>
@@ -71,7 +71,7 @@ export async function ComponentPreview({
         )}
       </UnderlineTabsContent>
       <UnderlineTabsContent value="code">
-        {code ? <CodeBlock code={code} title={codeTitle ?? path} /> : null}
+        {hasCode ? <SourceBlock path={path} title={codeTitle} /> : null}
       </UnderlineTabsContent>
     </UnderlineTabs>
   )

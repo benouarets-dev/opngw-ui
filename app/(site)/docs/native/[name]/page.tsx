@@ -5,8 +5,9 @@ import { CodeBlock } from "@/components/site/code-block"
 import { DocsPage } from "@/components/site/docs-page"
 import { Heading } from "@/components/site/heading"
 import { NativePreview } from "@/components/site/native-preview"
+import { SourceBlock } from "@/components/site/source-block"
 import { getNativeComponent, NATIVE_COMPONENTS, nativeFiles } from "@/lib/native"
-import { readSource } from "@/lib/registry"
+import { sourceFiles } from "@/lib/sources"
 
 export const dynamicParams = false
 
@@ -28,12 +29,11 @@ export default async function NativeComponentPage({
   const { name } = await params
   const component = getNativeComponent(name)
   if (!component) notFound()
-  const files = await Promise.all(
-    nativeFiles(name).map(async (f) => ({
-      ...f,
-      code: await readSource(f.path).catch(() => undefined),
-    }))
-  )
+  const available = await sourceFiles()
+  const files = nativeFiles(name).map((f) => ({
+    ...f,
+    code: available.includes(f.path),
+  }))
   const usage = `import { ${component.exports.join(", ")} } from "@/ui/kit"`
   return (
     <DocsPage
@@ -75,7 +75,7 @@ export default async function NativeComponentPage({
             <Heading as="h2" id={`source-${f.label.toLowerCase()}`}>
               {f.label}
             </Heading>
-            <CodeBlock code={f.code} lang={f.lang} title={f.path.replace("native/src/", "")} />
+            <SourceBlock path={f.path} lang={f.lang} title={f.path.replace("native/src/", "")} />
           </section>
         ) : null
       )}
