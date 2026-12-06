@@ -1,16 +1,20 @@
 # ui.opngw.com on opngw, deployed with benouarets-dev/opngw-action and GitHub OIDC (no stored
-# secret, ADR-0113 of opngw).
+# secret, ADR-0113 of opngw). The repository is a Workers project (wrangler.jsonc, assets only):
+# opngw builds it from the connected repository and serves the export as an isolate, so there is
+# no image to build here.
 #
-#   push to main         build the image, push it to GHCR, deploy production by digest
-#   pull request         the same image as the pull request's preview, with a comment
+#   push to main         deploy production (opngw builds the pushed commit)
+#   pull request         the pull request's preview, with a comment
 #   pull request closed  remove the preview
 #
-# Setup: the repository variable OPNGW_APPLICATION (the application's id; without it the deploy is
-# skipped), trust rules on the application (Settings › Deploy from GitHub Actions):
+# Setup: the application connected to this repository (Applications › New, or Settings ›
+# Repository), the repository variable OPNGW_APPLICATION (the application's id; without it the
+# deploy is skipped), trust rules on the application (Settings › Deploy from GitHub Actions):
 # repo:benouarets-dev/opngw-ui:ref:refs/heads/main (environment production) and
-# repo:benouarets-dev/opngw-ui:pull_request; the package ghcr.io/benouarets-dev/opngw-ui public.
-# Previews need an environment with `pull_requests: true` in opngw.yaml; without one the action
-# warns and deploys nothing. Optional variable OPNGW_SERVER (default https://app.opngw.com).
+# repo:benouarets-dev/opngw-ui:pull_request. Previews need an environment with
+# `pull_requests: true`, which the translation of wrangler.jsonc does not declare; until then the
+# action warns on pull requests and deploys nothing. Optional variable OPNGW_SERVER (default
+# https://app.opngw.com).
 name: deploy
 
 on:
@@ -29,44 +33,19 @@ concurrency:
 
 jobs:
   deploy:
-    # Forks' pull requests get no ID token and no package rights.
+    # Forks' pull requests get no ID token.
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     permissions:
       contents: read
       id-token: write
-      packages: write
       pull-requests: write
-    env:
-      IMAGE: ghcr.io/${{ github.repository_owner }}/opngw-ui
-      BUILD: ${{ github.event.action != 'closed' }}
     steps:
       - name: Deploy configured?
         if: vars.OPNGW_APPLICATION == ''
         run: echo "::notice::The repository variable OPNGW_APPLICATION is not set; deploy skipped."
       - uses: actions/checkout@v4
         if: vars.OPNGW_APPLICATION != ''
-      - uses: docker/setup-buildx-action@v3
-        if: vars.OPNGW_APPLICATION != '' && env.BUILD == 'true'
-      - uses: docker/login-action@v3
-        if: vars.OPNGW_APPLICATION != '' && env.BUILD == 'true'
-        with:
-          registry: ghcr.io
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
-      - name: Build and push the image
-        id: image
-        if: vars.OPNGW_APPLICATION != '' && env.BUILD == 'true'
-        uses: docker/build-push-action@v6
-        with:
-          context: .
-          push: true
-          tags: |
-            ${{ env.IMAGE }}:${{ github.sha }}
-            ${{ github.event_name == 'pull_request' && format('{0}:pr-{1}', env.IMAGE, github.event.pull_request.number) || format('{0}:latest', env.IMAGE) }}
-          labels: |
-            org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
-            org.opencontainers.image.revision=${{ github.sha }}
       - name: Deploy on opngw
         id: opngw
         if: vars.OPNGW_APPLICATION != ''
@@ -74,7 +53,6 @@ jobs:
         with:
           server: ${{ vars.OPNGW_SERVER || 'https://app.opngw.com' }}
           application: ${{ vars.OPNGW_APPLICATION }}
-          images: ${{ env.BUILD == 'true' && format('site={0}@{1}', env.IMAGE, steps.image.outputs.digest) || '' }}
       - name: Summary
         if: steps.opngw.outputs.url != ''
         env:

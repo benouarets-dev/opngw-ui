@@ -207,21 +207,25 @@ scripts/check.sh       # all gates: format, lint, typecheck, registry build, up 
 ## Deploy
 
 The site is a static export (`output: "export"`): `pnpm build` writes `out/`, including
-`out/r/*.json`. Any static file server works if it maps `/docs/installation` to
-`docs/installation.html`.
+`out/r/*.json`. On opngw it runs as an assets-only Worker, an isolate without a container or web
+server configuration.
 
-- **Docker:** `docker build -t opngw-ui .` builds the export and serves it with unprivileged nginx
-  on port 8080 (`deploy/nginx.conf`: clean URLs, `/r/` as JSON with CORS, immutable assets).
-- **opngw:** `opngw.yaml` describes the same image as an application with a public route for
-  `ui.opngw.com`, scaled to zero when idle. It uses the Dockerfile, since opngw does not build the
-  `static` preset yet.
-- **GitHub Actions:** `.github/workflows/deploy.yml` builds the image, pushes it to
-  `ghcr.io/benouarets-dev/opngw-ui` and deploys it with
+- **`wrangler.jsonc`:** `assets` with `directory: ./out`, no `main`, and the route `ui.opngw.com`.
+  opngw translates it on every deployment into one isolate component, runs `pnpm build` and serves
+  `out/` in workerd: `/docs/installation` answers with `docs/installation.html`
+  (`html_handling: auto-trailing-slash`), unknown paths with `404.html` and status 404
+  (`not_found_handling: 404-page`). The same file deploys to Cloudflare with `wrangler deploy`.
+- **`public/_headers`** (copied to `out/_headers`): `/r/*` with `Access-Control-Allow-Origin: *`
+  and five minutes of caching for the shadcn CLI, `/_next/static/*` cached as immutable.
+- **GitHub Actions:** `.github/workflows/deploy.yml` deploys with
   [benouarets-dev/opngw-action](https://github.com/benouarets-dev/opngw-action) over GitHub OIDC
-  (no stored secret): `main` to production, pull requests as previews with a comment. Setup: the
-  repository variable `OPNGW_APPLICATION` (the application's id), the trust rules
+  (no stored secret): `main` to production; opngw builds the commit from the connected
+  repository, so there is no image. Setup: the application connected to this repository, the
+  repository variable `OPNGW_APPLICATION` (the application's id) and the trust rules
   `repo:benouarets-dev/opngw-ui:ref:refs/heads/main` and `repo:benouarets-dev/opngw-ui:pull_request`
-  on the application, and the package public.
+  on the application.
+- **Elsewhere:** any static file server works if it maps `/docs/installation` to
+  `docs/installation.html` and applies `out/_headers` (Cloudflare and Netlify read it as it is).
 
 ## License
 

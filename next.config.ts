@@ -2,7 +2,7 @@ import createMDX from "@next/mdx"
 import type { NextConfig } from "next"
 
 // ui.opngw.com is a static site: `next build` exports it to out/, public/r/*.json included, so
-// any static file server (or opngw itself, see opngw.yaml) can serve it.
+// any static file server can serve it; opngw serves it as an assets-only Worker (wrangler.jsonc).
 const nextConfig: NextConfig = {
   output: "export",
   // With `output: "export"` this is the exported site (default out/). scripts/check.sh builds
