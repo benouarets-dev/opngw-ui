@@ -46,7 +46,13 @@ export const SECTION_FOOTER_LABELS: SectionFooterLabels = {
 /** The props of the footer. */
 export interface SectionFooterProps extends SectionBaseProps {
   variant?: SectionFooterVariant
-  brand: { name: string; logo?: SectionImage; description?: string }
+  /** With a `logo` only the logo shows; `wordmark: true` shows the logo and the name. */
+  brand: {
+    name: string
+    logo?: SectionImage
+    wordmark?: boolean
+    description?: string
+  }
   /** Link columns (`columns`, `newsletter`, `brand`). */
   columns?: SectionFooterColumn[]
   /** A single row of links (`simple`, `centered`). */
@@ -58,6 +64,13 @@ export interface SectionFooterProps extends SectionBaseProps {
   newsletter?: { title: string; description?: string }
   onSubscribe?: (email: string) => void
   labels?: Partial<SectionFooterLabels>
+  /**
+   * Custom content in a full-width row above the bottom bar, e.g. a newsletter form of your own,
+   * an install command or badges.
+   */
+  children?: React.ReactNode
+  /** Custom controls in the bottom bar beside the legal and social links, e.g. a theme toggle. */
+  extra?: React.ReactNode
 }
 
 /**
@@ -78,6 +91,8 @@ export function SectionFooter({
   linkAs,
   labels: custom,
   className,
+  children,
+  extra,
 }: SectionFooterProps) {
   const labels = { ...SECTION_FOOTER_LABELS, ...custom }
   const [sent, setSent] = React.useState(false)
@@ -90,11 +105,11 @@ export function SectionFooter({
         // eslint-disable-next-line @next/next/no-img-element
         <img
           src={brand.logo.src}
-          alt={brand.logo.alt}
+          alt={brand.wordmark ? "" : brand.logo.alt || brand.name}
           className="h-7 w-auto dark:invert"
         />
       )}
-      {!brand.logo && brand.name}
+      {(!brand.logo || brand.wordmark) && brand.name}
     </span>
   )
   const linkRow = (
@@ -129,9 +144,12 @@ export function SectionFooter({
       {copyright && (
         <p className="text-sm text-muted-foreground">{copyright}</p>
       )}
-      <div className="flex flex-wrap gap-6">
+      <div className="flex flex-wrap items-center gap-6">
         {linkRow(legal, labels.legal)}
         {linkRow(social, labels.social)}
+        {extra != null && (
+          <div className="flex items-center gap-2">{extra}</div>
+        )}
       </div>
     </div>
   )
@@ -249,11 +267,28 @@ export function SectionFooter({
             {columnGrid}
           </div>
         )}
+        {children != null && (
+          <div
+            className={cn(
+              "flex min-w-0 flex-col gap-4",
+              variant === "centered" && "items-center text-center"
+            )}
+          >
+            {children}
+          </div>
+        )}
         {variant !== "centered" && bottom}
-        {variant === "centered" && copyright && (
-          <p className="text-center text-sm text-muted-foreground">
-            {copyright}
-          </p>
+        {variant === "centered" && (copyright || extra != null) && (
+          <div className="flex flex-col items-center gap-4">
+            {copyright && (
+              <p className="text-center text-sm text-muted-foreground">
+                {copyright}
+              </p>
+            )}
+            {extra != null && (
+              <div className="flex items-center gap-2">{extra}</div>
+            )}
+          </div>
         )}
         {variant === "brand" && (
           <p

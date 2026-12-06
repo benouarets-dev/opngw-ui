@@ -13,6 +13,15 @@ import {
 } from "@/components/opngw/section-shared"
 import { cn } from "@/lib/utils"
 
+// The column count of `dividers` follows the width of the section (container queries): one column
+// in a very narrow container, two from @xs, all figures in one row from @3xl.
+const DIVIDER_COLS: Record<number, string> = {
+  1: "@3xl:grid-cols-1",
+  2: "@3xl:grid-cols-2",
+  3: "@3xl:grid-cols-3",
+  4: "@3xl:grid-cols-4",
+}
+
 const LG_COLS: Record<number, string> = {
   1: "lg:grid-cols-1",
   2: "lg:grid-cols-2",
@@ -58,15 +67,19 @@ export function SectionStats({
 }: SectionStatsProps) {
   const headingId = useSectionId("stats", id)
   const tone: SectionTone = variant === "inverted" ? "inverted" : "default"
-  const list = (
+  const dividers = variant === "dividers"
+  const grid = (
     <dl
       className={cn(
         "grid gap-8",
-        variant === "split"
-          ? "grid-cols-2"
-          : cn("grid-cols-2", LG_COLS[Math.min(stats.length, 4)]),
-        variant === "dividers" &&
-          "gap-0 divide-y rounded-2xl border sm:grid-cols-2 sm:divide-y-0 lg:divide-x",
+        dividers
+          ? cn(
+              "grid-cols-1 gap-0 @xs:grid-cols-2",
+              DIVIDER_COLS[Math.min(stats.length, 4)]
+            )
+          : variant === "split"
+            ? "grid-cols-2"
+            : cn("grid-cols-2", LG_COLS[Math.min(stats.length, 4)]),
         variant === "cards" && "gap-4"
       )}
     >
@@ -76,7 +89,10 @@ export function SectionStats({
           className={cn(
             "@container flex min-w-0 flex-col-reverse gap-1",
             variant === "cards" && "rounded-2xl border bg-card p-6 shadow-xs",
-            variant === "dividers" && "p-6 sm:p-8",
+            // Every cell draws a line on its right and bottom edge; the frame clips the lines that
+            // fall on its own edge, so the dividers are right at any column count.
+            dividers &&
+              "p-6 shadow-[1px_0_0_0_var(--border),0_1px_0_0_var(--border)] sm:p-8 @xs:[&:last-child:nth-child(odd)]:col-span-2 @3xl:[&:last-child:nth-child(odd)]:col-span-1",
             (variant === "row" || variant === "inverted") &&
               "items-center text-center"
           )}
@@ -100,6 +116,13 @@ export function SectionStats({
         </div>
       ))}
     </dl>
+  )
+  const list = dividers ? (
+    <div className="@container">
+      <div className="overflow-hidden rounded-2xl border">{grid}</div>
+    </div>
+  ) : (
+    grid
   )
   return (
     <SectionShell

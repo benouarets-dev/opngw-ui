@@ -8,6 +8,7 @@ import {
   type SectionAction,
   type SectionBaseProps,
   type SectionImage,
+  SECTION_EYEBROW_TEXT,
   SectionLink,
   SectionMedia,
   SectionShell,
@@ -60,6 +61,11 @@ export interface SectionHeroProps extends SectionBaseProps {
   /** Called with the email of the `form` variant. */
   onSubmit?: (email: string) => void
   labels?: Partial<SectionHeroLabels>
+  /**
+   * Custom content below the calls to action (or the form), in the text column: an install
+   * command, a code block, a small proof row. In `split` and `form` it sits beside the image.
+   */
+  children?: React.ReactNode
 }
 
 /**
@@ -82,6 +88,7 @@ export function SectionHero({
   linkAs,
   labels: custom,
   className,
+  children,
 }: SectionHeroProps) {
   const labels = { ...SECTION_HERO_LABELS, ...custom }
   const headingId = useSectionId("hero", id)
@@ -113,7 +120,12 @@ export function SectionHero({
           </span>
         ))}
       {eyebrow && (
-        <p className="text-sm font-semibold tracking-wide text-[var(--chart-1)]">
+        <p
+          className={cn(
+            "text-sm font-semibold tracking-wide",
+            SECTION_EYEBROW_TEXT
+          )}
+        >
           {eyebrow}
         </p>
       )}
@@ -167,6 +179,16 @@ export function SectionHero({
       )}
       {variant === "form" && formNote && (
         <p className="text-xs text-muted-foreground">{formNote}</p>
+      )}
+      {children != null && (
+        <div
+          className={cn(
+            "flex w-full min-w-0 flex-col gap-3",
+            align === "center" ? "max-w-2xl items-center" : "items-start"
+          )}
+        >
+          {children}
+        </div>
       )}
     </div>
   )

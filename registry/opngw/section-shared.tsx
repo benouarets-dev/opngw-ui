@@ -109,6 +109,14 @@ export function SectionShell({
   )
 }
 
+/**
+ * The text colour of eyebrows and small labels: monochrome, the surrounding text colour
+ * (`currentColor`) at 70 %, so it reads as secondary yet keeps AA contrast on light, dark and
+ * inverted backgrounds (a fixed token such as `text-muted-foreground` fails on `inverted`).
+ */
+export const SECTION_EYEBROW_TEXT =
+  "text-[color-mix(in_oklab,currentColor_70%,transparent)]"
+
 /** The eyebrow, title and description at the top of a section. */
 export function SectionHeading({
   id,
@@ -140,7 +148,12 @@ export function SectionHeading({
       )}
     >
       {eyebrow && (
-        <p className="text-sm font-semibold tracking-wide text-[var(--chart-1)]">
+        <p
+          className={cn(
+            "text-sm font-semibold tracking-wide",
+            SECTION_EYEBROW_TEXT
+          )}
+        >
           {eyebrow}
         </p>
       )}
