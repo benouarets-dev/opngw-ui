@@ -77,6 +77,8 @@ export interface AuditLogLabels {
   loading?: string
   /** Accessible name of the filter row. */
   filters?: string
+  /** Accessible name of the page links (URL paging). */
+  pages?: string
 }
 
 export const AUDIT_LOG_LABELS: AuditLogLabels = {
@@ -101,6 +103,22 @@ export const AUDIT_LOG_LABELS: AuditLogLabels = {
   id: "Event id",
   loading: "Loading events",
   filters: "Filter events",
+  pages: "Pages",
+}
+
+/** The URL parameters of the filters in URL mode (`filterHref`). */
+export interface AuditLogParamNames {
+  query: string
+  actor: string
+  action: string
+  result: string
+}
+
+export const AUDIT_LOG_PARAM_NAMES: AuditLogParamNames = {
+  query: "q",
+  actor: "actor",
+  action: "action",
+  result: "result",
 }
 
 const EMPTY: AuditFilters = { query: "", actor: "", action: "", result: "" }
@@ -112,6 +130,16 @@ const EMPTY: AuditFilters = { query: "", actor: "", action: "", result: "" }
  * the URL) and filters can be (`filters`, `onFiltersChange`) for a server-side search; without them
  * the component filters the given events itself. `onExport` receives the filtered events.
  * `loading` shows placeholder rows; `error` replaces the list with a message (e.g. an `InlineAlert`).
+ *
+ * Server-first (URL mode): a Server Component page reads the filters and the page from its
+ * `searchParams`, loads one page of events and passes plain data, no callbacks. `filterHref` turns the filter row into a GET form to that path (`?q=&actor=&action=&result=`,
+ * names in `paramNames`; `params` are kept as hidden fields). Selects submit on change, the search
+ * on Enter; a new filter drops the page. `formAs` takes Next.js `Form` for client navigation.
+ * `pageHref` (a URL with `{page}`, e.g. `/audit?actor=mara&page={page}`) with `page`, `pageSize`
+ * and `total` makes previous/next links; for cursor paging pass `previousHref` and `nextHref`
+ * (null = none) and leave out `total` to hide the range. `actors` and `actions` list the choices
+ * of the selects (one page does not know them all); `exportHref` links the export (e.g. a CSV
+ * route); `linkAs` takes Next.js `Link` as a client reference (a `"use client"` re-export).
  */
 export function AuditLog({
   events,
@@ -128,6 +156,17 @@ export function AuditLog({
   error,
   labels: custom,
   className,
+  filterHref,
+  formAs: FormAs = "form",
+  params,
+  paramNames,
+  pageHref,
+  previousHref,
+  nextHref,
+  actors: actorsProp,
+  actions: actionsProp,
+  exportHref,
+  linkAs: LinkAs = "a",
 }: {
   /** The events, newest first (one page of them with server-side paging). */
   events: AuditEvent[]
@@ -157,8 +196,33 @@ export function AuditLog({
   labels?: Partial<AuditLogLabels>
   /** Classes for the root. */
   className?: string
+  /** URL mode: the filter row becomes a GET form to this path (`""` = the current page). */
+  filterHref?: string
+  /** URL mode: the form component, e.g. Next.js `Form` for client navigation. */
+  formAs?: React.ElementType
+  /** URL mode: query parameters the filter form keeps (tab, view). */
+  params?: Record<string, string | undefined>
+  /** URL mode: the filters' parameter names; see `AUDIT_LOG_PARAM_NAMES`. */
+  paramNames?: Partial<AuditLogParamNames>
+  /** URL paging: a page's URL with `{page}` in it; previous/next become links. */
+  pageHref?: string
+  /** Cursor paging: the previous page's URL; null on the first page. */
+  previousHref?: string | null
+  /** Cursor paging: the next page's URL; null on the last page. */
+  nextHref?: string | null
+  /** The actors of the actor select; defaults to those of `events`. */
+  actors?: string[]
+  /** The actions of the action select; defaults to those of `events`. */
+  actions?: { value: string; label: string }[]
+  /** A link for the export button (e.g. a CSV route), instead of `onExport`. */
+  exportHref?: string
+  /** The link component of the URL mode, e.g. Next.js `Link`. */
+  linkAs?: React.ElementType
 }) {
   const labels = { ...AUDIT_LOG_LABELS, ...custom }
+  const names = { ...AUDIT_LOG_PARAM_NAMES, ...paramNames }
+  const urlFilters = filterHref !== undefined
+  const cursorPaging = previousHref !== undefined || nextHref !== undefined
   const [filtersState, setFiltersState] = React.useState(EMPTY)
   const filters = filtersProp ?? filtersState
   const [pageState, setPageState] = React.useState(1)
@@ -174,12 +238,12 @@ export function AuditLog({
     setPageState(next)
     onPageChange?.(next)
   }
-  const actors = [...new Set(events.map((e) => e.actor))].sort()
-  const actions = [
-    ...new Map(events.map((e) => [e.action, e.summary])).entries(),
-  ]
+  const actors = actorsProp ?? [...new Set(events.map((e) => e.actor))].sort()
+  const actions: [string, string][] = actionsProp
+    ? actionsProp.map((a) => [a.value, a.label])
+    : [...new Map(events.map((e) => [e.action, e.summary])).entries()]
   const q = filters.query.trim().toLowerCase()
-  const serverSide = totalProp !== undefined
+  const serverSide = totalProp !== undefined || cursorPaging
   const filtered = serverSide
     ? events
     : events.filter(
@@ -214,16 +278,68 @@ export function AuditLog({
   }
   const from = total === 0 ? 0 : (page - 1) * pageSize + 1
   const to = Math.min(total, page * pageSize)
+  const pageLink = (n: number) => pageHref?.replace("{page}", String(n))
+  const prevLink = cursorPaging
+    ? previousHref
+    : pageHref !== undefined && page > 1
+      ? pageLink(page - 1)
+      : pageHref !== undefined
+        ? null
+        : undefined
+  const nextLink = cursorPaging
+    ? nextHref
+    : pageHref !== undefined && to < total
+      ? pageLink(page + 1)
+      : pageHref !== undefined
+        ? null
+        : undefined
+  // In URL mode the selects submit their form; otherwise they set the filters.
+  const change =
+    (key: keyof AuditFilters) =>
+    (
+      e:
+        | React.ChangeEvent<HTMLInputElement>
+        | React.ChangeEvent<HTMLSelectElement>
+    ) => {
+      if (urlFilters) {
+        if (e.target instanceof HTMLSelectElement)
+          e.target.form?.requestSubmit()
+        return
+      }
+      setFilters({ ...filters, [key]: e.target.value } as AuditFilters)
+    }
+  const control = (key: keyof AuditFilters) =>
+    urlFilters
+      ? {
+          name: names[key],
+          defaultValue: filters[key],
+          onChange: change(key),
+        }
+      : { value: filters[key], onChange: change(key) }
+  const Filters = urlFilters ? FormAs : "div"
   return (
     <div
       data-slot="audit-log"
-      className={cn("flex min-w-0 flex-col gap-4", className)}
+      className={cn("@container/audit flex min-w-0 flex-col gap-4", className)}
     >
-      <div
-        role="group"
+      <Filters
+        key={urlFilters ? JSON.stringify(filters) : undefined}
+        {...(urlFilters
+          ? {
+              role: "search",
+              action: filterHref,
+              method: "get",
+            }
+          : { role: "group" })}
         aria-label={labels.filters}
-        className="flex flex-col gap-2 lg:flex-row lg:items-center"
+        className="flex flex-col gap-2 @4xl/audit:flex-row @4xl/audit:items-center"
       >
+        {urlFilters &&
+          Object.entries(params ?? {}).map(([k, v]) =>
+            v === undefined ? null : (
+              <input key={k} type="hidden" name={k} value={v} />
+            )
+          )}
         <div className="relative flex-1">
           <SearchIcon
             aria-hidden
@@ -231,19 +347,14 @@ export function AuditLog({
           />
           <Input
             type="search"
-            value={filters.query}
-            onChange={(e) => setFilters({ ...filters, query: e.target.value })}
+            {...control("query")}
             placeholder={labels.search}
             aria-label={labels.search}
             className="pl-8"
           />
         </div>
-        <div className="grid grid-cols-2 gap-2 sm:flex">
-          <NativeSelect
-            aria-label={labels.actor}
-            value={filters.actor}
-            onChange={(e) => setFilters({ ...filters, actor: e.target.value })}
-          >
+        <div className="grid grid-cols-2 gap-2 @xl/audit:flex">
+          <NativeSelect aria-label={labels.actor} {...control("actor")}>
             <NativeSelectOption value="">{labels.allActors}</NativeSelectOption>
             {actors.map((a) => (
               <NativeSelectOption key={a} value={a}>
@@ -251,11 +362,7 @@ export function AuditLog({
               </NativeSelectOption>
             ))}
           </NativeSelect>
-          <NativeSelect
-            aria-label={labels.action}
-            value={filters.action}
-            onChange={(e) => setFilters({ ...filters, action: e.target.value })}
-          >
+          <NativeSelect aria-label={labels.action} {...control("action")}>
             <NativeSelectOption value="">
               {labels.allActions}
             </NativeSelectOption>
@@ -265,16 +372,7 @@ export function AuditLog({
               </NativeSelectOption>
             ))}
           </NativeSelect>
-          <NativeSelect
-            aria-label={labels.result}
-            value={filters.result}
-            onChange={(e) =>
-              setFilters({
-                ...filters,
-                result: e.target.value as AuditFilters["result"],
-              })
-            }
-          >
+          <NativeSelect aria-label={labels.result} {...control("result")}>
             <NativeSelectOption value="">
               {labels.allResults}
             </NativeSelectOption>
@@ -285,14 +383,30 @@ export function AuditLog({
               {labels.failure}
             </NativeSelectOption>
           </NativeSelect>
-          {onExport && (
+          {onExport ? (
             <Button variant="outline" onClick={() => onExport(filtered)}>
               <DownloadIcon data-icon="inline-start" />
               {labels.export}
             </Button>
+          ) : (
+            exportHref && (
+              <Button
+                variant="outline"
+                nativeButton={false}
+                render={<a href={exportHref} download />}
+              >
+                <DownloadIcon data-icon="inline-start" />
+                {labels.export}
+              </Button>
+            )
+          )}
+          {urlFilters && (
+            <button type="submit" className="sr-only">
+              {labels.search}
+            </button>
           )}
         </div>
-      </div>
+      </Filters>
       {error ? (
         error
       ) : loading ? (
@@ -409,31 +523,65 @@ export function AuditLog({
       )}
       <div className="flex items-center justify-between gap-2 text-sm text-muted-foreground">
         <span className="tabular-nums">
-          {labels.range
-            .replace("{from}", from.toLocaleString(locale ?? "en-US"))
-            .replace("{to}", to.toLocaleString(locale ?? "en-US"))
-            .replace("{total}", total.toLocaleString(locale ?? "en-US"))}
+          {cursorPaging && totalProp === undefined
+            ? null
+            : labels.range
+                .replace("{from}", from.toLocaleString(locale ?? "en-US"))
+                .replace("{to}", to.toLocaleString(locale ?? "en-US"))
+                .replace("{total}", total.toLocaleString(locale ?? "en-US"))}
         </span>
-        <div className="flex gap-1">
-          <Button
-            variant="outline"
-            size="icon-sm"
-            aria-label={labels.previous}
-            disabled={loading || page <= 1}
-            onClick={() => setPage(page - 1)}
-          >
-            <ChevronLeftIcon />
-          </Button>
-          <Button
-            variant="outline"
-            size="icon-sm"
-            aria-label={labels.next}
-            disabled={loading || to >= total}
-            onClick={() => setPage(page + 1)}
-          >
-            <ChevronRightIcon />
-          </Button>
-        </div>
+        {prevLink !== undefined || nextLink !== undefined ? (
+          <nav aria-label={labels.pages} className="flex gap-1">
+            {[
+              { href: prevLink, label: labels.previous, Icon: ChevronLeftIcon },
+              { href: nextLink, label: labels.next, Icon: ChevronRightIcon },
+            ].map(({ href, label, Icon }) =>
+              href && !loading ? (
+                <Button
+                  key={label}
+                  variant="outline"
+                  size="icon-sm"
+                  aria-label={label}
+                  nativeButton={false}
+                  render={<LinkAs href={href} />}
+                >
+                  <Icon />
+                </Button>
+              ) : (
+                <Button
+                  key={label}
+                  variant="outline"
+                  size="icon-sm"
+                  aria-label={label}
+                  disabled
+                >
+                  <Icon />
+                </Button>
+              )
+            )}
+          </nav>
+        ) : (
+          <div className="flex gap-1">
+            <Button
+              variant="outline"
+              size="icon-sm"
+              aria-label={labels.previous}
+              disabled={loading || page <= 1}
+              onClick={() => setPage(page - 1)}
+            >
+              <ChevronLeftIcon />
+            </Button>
+            <Button
+              variant="outline"
+              size="icon-sm"
+              aria-label={labels.next}
+              disabled={loading || to >= total}
+              onClick={() => setPage(page + 1)}
+            >
+              <ChevronRightIcon />
+            </Button>
+          </div>
+        )}
       </div>
     </div>
   )

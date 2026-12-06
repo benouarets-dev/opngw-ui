@@ -11,7 +11,13 @@ export interface SettingsNavItem {
   label: string
   /** Groups the entries under a heading ("Project", "Team"). */
   group?: string
-  icon?: React.ComponentType<{ className?: string; "aria-hidden"?: boolean }>
+  /**
+   * A component, or an element such as `<KeyRoundIcon />`: a Server Component page passes
+   * elements, since component functions cannot cross into this client item.
+   */
+  icon?:
+    | React.ComponentType<{ className?: string; "aria-hidden"?: boolean }>
+    | React.ReactElement
   /** A link instead of `onSelect` (URL-driven settings). */
   href?: string
   /** e.g. a count or "New". */
@@ -40,6 +46,13 @@ export const SETTINGS_LAYOUT_LABELS: SettingsLayoutLabels = {
  * `variant="sidebar"` is the classic list; `variant="tabs"` puts the sections in a row above the
  * content. The active section is controlled (`active` with `onSelect`), or links (`href` +
  * `linkAs`) keep it in the URL. `sticky` keeps the navigation in view while the content scrolls.
+ *
+ * Server-first: give every item an `href` and pass `active` from the route (e.g. the segment of
+ * `/settings/[section]`) and `linkAs={Link}`; leave out `onSelect`. No client state is involved:
+ * the links carry `aria-current="page"`, phones get a scrolling row of the same links, and icons
+ * are passed as elements (`icon: <KeyRoundIcon />`) so the props stay serializable. A `linkAs`
+ * passed from a Server Component must be a client reference: a `"use client"` module that
+ * re-exports `next/link`.
  */
 export function SettingsLayout({
   items,
@@ -88,6 +101,19 @@ export function SettingsLayout({
   const link = (item: SettingsNavItem, tabs: boolean) => {
     const current = item.id === active
     const Icon = item.icon
+    const icon = !Icon ? null : React.isValidElement(Icon) ? (
+      <span aria-hidden className="contents [&_svg]:size-4">
+        {Icon}
+      </span>
+    ) : (
+      React.createElement(
+        Icon as React.ComponentType<{
+          className?: string
+          "aria-hidden"?: boolean
+        }>,
+        { className: "size-4", "aria-hidden": true }
+      )
+    )
     const cls = cn(
       "flex items-center gap-2 rounded-md text-sm whitespace-nowrap transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring",
       tabs ? "px-3 py-1.5" : "px-2.5 py-1.5 md:w-full",
@@ -99,7 +125,7 @@ export function SettingsLayout({
     )
     const inner = (
       <>
-        {Icon && <Icon className="size-4" aria-hidden />}
+        {icon}
         <span className="flex-1 text-left">{item.label}</span>
         {item.badge !== undefined && (
           <span className="rounded-full bg-muted px-1.5 text-xs tabular-nums">

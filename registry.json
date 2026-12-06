@@ -635,7 +635,7 @@
       "name": "row-actions",
       "type": "registry:ui",
       "title": "Row actions",
-      "description": "The … menu of a table row: actions (confirmed when irreversible), links and short forms in a dialog.",
+      "description": "The … menu of a table row: actions (confirmed when irreversible), links and downloads, copying a value, and short forms in a dialog.",
       "categories": [
         "lists"
       ],
@@ -1195,13 +1195,14 @@
       "name": "device-approval",
       "type": "registry:ui",
       "title": "Device approval",
-      "description": "The approval of a device sign-in: the code from the terminal, which client asks, what it will be able to do, and Approve or Deny.",
+      "description": "The approval of a device sign-in: the code from the terminal, which client and device ask, the application, environment, resources and scopes being granted, and Approve or Deny.",
       "categories": [
         "forms"
       ],
       "registryDependencies": [
         "@opngw/action-form",
-        "@opngw/detail-list"
+        "@opngw/detail-list",
+        "badge"
       ],
       "files": [
         {
@@ -1786,14 +1787,16 @@
       "name": "file-browser",
       "type": "registry:ui",
       "title": "File browser",
-      "description": "A document library's folder: breadcrumb and toolbar, subfolders and files with type icon, tags, version, processing state, size and date; every row a link.",
+      "description": "A document library's folder or a bucket: breadcrumb and toolbar, subfolders and files with type icon, tags, version, processing state, size and date, a table view with content type, row action menus, and sorting and page or cursor paging as URL links.",
       "categories": [
         "documents"
       ],
       "registryDependencies": [
         "badge",
         "@opngw/empty-state",
-        "@opngw/status-badge"
+        "@opngw/status-badge",
+        "@opngw/row-actions",
+        "@opngw/pager"
       ],
       "dependencies": [
         "lucide-react"
@@ -1810,12 +1813,16 @@
       "name": "upload-dropzone",
       "type": "registry:ui",
       "title": "Upload dropzone",
-      "description": "Upload by drag and drop or by choosing: the chosen files are listed and can be removed before a Server Action receives them as multipart form data.",
+      "description": "Upload by drag and drop or by choosing: a Server Action receives the files as multipart form data, or a direct mode sends each file to a presigned PUT/POST URL (optionally resumable tus chunks) with per-file progress, cancel and retry, then registers them through onComplete.",
       "categories": [
         "documents"
       ],
       "registryDependencies": [
-        "@opngw/action-form"
+        "@opngw/action-form",
+        "alert",
+        "button",
+        "spinner",
+        "sonner"
       ],
       "dependencies": [
         "lucide-react"
@@ -2700,12 +2707,13 @@
       "name": "segmented-control",
       "type": "registry:ui",
       "title": "Segmented control",
-      "description": "A row of segments with labels or icons for one choice or several.",
+      "description": "A row of segments with labels or icons for one choice or several, or links with aria-current for server-driven choices.",
       "categories": [
         "forms"
       ],
       "registryDependencies": [
-        "toggle-group"
+        "toggle-group",
+        "toggle"
       ],
       "files": [
         {
@@ -3439,7 +3447,7 @@
       "name": "team-invite",
       "type": "registry:ui",
       "title": "Team invite",
-      "description": "Team members with roles, last activity and removal, pending invitations with resend and revoke, and an invite dialog with email chips.",
+      "description": "Team members with roles, last activity and removal, pending invitations with resend and revoke, and an invite dialog with email chips; callbacks or Server Actions.",
       "categories": [
         "page"
       ],
@@ -3451,7 +3459,9 @@
         "input",
         "native-select",
         "textarea",
-        "@opngw/user-avatar"
+        "@opngw/user-avatar",
+        "spinner",
+        "@opngw/action-form"
       ],
       "dependencies": [
         "lucide-react"
@@ -3468,7 +3478,7 @@
       "name": "api-keys",
       "type": "registry:ui",
       "title": "API keys",
-      "description": "An API keys page: scopes, last use, expiry, create with the secret shown once, revoke behind type-to-confirm.",
+      "description": "An API keys page: scopes, last use, expiry, create with the secret shown once, revoke behind type-to-confirm; callbacks or Server Actions.",
       "categories": [
         "page"
       ],
@@ -3480,7 +3490,8 @@
         "native-select",
         "@opngw/confirm-dialog",
         "@opngw/empty-state",
-        "@opngw/secret-value"
+        "@opngw/secret-value",
+        "@opngw/action-form"
       ],
       "dependencies": [
         "lucide-react"
@@ -3497,7 +3508,7 @@
       "name": "audit-log",
       "type": "registry:ui",
       "title": "Audit log",
-      "description": "An audit log: filters, events grouped by day, expandable details, controlled paging for URL state and CSV export.",
+      "description": "An audit log: filters, events grouped by day, expandable details, controlled paging or URL mode (GET filter form, page and cursor links) and CSV export.",
       "categories": [
         "page"
       ],
