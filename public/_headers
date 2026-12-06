@@ -1,0 +1,13 @@
+# Response headers of ui.opngw.com (opngw and Cloudflare assets: a path pattern, then indented
+# headers; `! Name` drops the default first).
+
+# The registry the shadcn CLI installs from: https://ui.opngw.com/r/{name}.json
+/r/*
+  Access-Control-Allow-Origin: *
+  ! Cache-Control
+  Cache-Control: public, max-age=300
+
+# Hashed build assets never change.
+/_next/static/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable

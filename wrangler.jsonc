@@ -1,0 +1,17 @@
+// ui.opngw.com on opngw as an assets-only Worker (no `main`): opngw translates this file on every
+// deployment into one isolate component, runs `pnpm build` (the static export to out/, the
+// registry JSON under out/r included) and serves out/ in workerd. No container, no web server
+// configuration: public/_headers sets the caching and CORS headers.
+// Guide: https://developers.opngw.com/developers/applications/workers
+{
+  "name": "opngw-ui",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./out",
+    // /docs/installation serves docs/installation.html, /docs/ serves docs/index.html.
+    "html_handling": "auto-trailing-slash",
+    // Unknown paths get out/404.html with status 404.
+    "not_found_handling": "404-page"
+  },
+  "routes": [{ "pattern": "ui.opngw.com", "custom_domain": true }]
+}
