@@ -78,7 +78,14 @@ The items are listed in `registry.json` and documented on [ui.opngw.com](https:/
 - **Newsletter:** email builder (drag-and-drop blocks with keyboard moves and live-region
   announcements, properties panel, undo/redo, desktop/mobile and plain-text preview, merge tags,
   templates) and email renderer (pure, server-side: table layout, inline styles, Outlook
-  conditional comments, preheader, bulletproof buttons, plain text; four starter templates).
+  conditional comments, preheader, bulletproof buttons, plain text; four starter templates);
+  subscriber list (search, status/list/tag filters and paging in the URL, bulk tag/move/delete
+  as Server Actions, CSV import with column mapping, export link, consent records), audience
+  manager (lists, segments with a rule builder), campaign list, campaign editor (sender,
+  audience, content, test send, schedule or send now), campaign stats; public forms that work
+  without JavaScript: newsletter signup (inline, card, modal, embed snippet; honeypot, double
+  opt-in states), subscription confirm, unsubscribe form, preference center; newsletter
+  dashboard and signup, confirm and unsubscribe pages (blocks).
 - **Calendar and contacts:** calendar planner (day, week, month, agenda, year; RRULE expansion),
   event editor (time zones, recurrence, reminders, guests, free/busy), free/busy assistant,
   contacts list (address books, A–Z, merge duplicates, vCard), contact detail and editor

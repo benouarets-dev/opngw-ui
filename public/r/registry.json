@@ -10730,6 +10730,306 @@
       "meta": {
         "viewport": true
       }
+    },
+    {
+      "name": "newsletter-shared",
+      "type": "registry:lib",
+      "title": "Newsletter shared",
+      "description": "Types and formatters of the newsletter items: subscribers with consent records, statuses with labels and tones, lists, segments and rules, campaigns and their totals, rates and dates. Server-safe.",
+      "categories": [
+        "newsletter"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/opngw/newsletter-shared.ts",
+          "type": "registry:lib",
+          "target": "@components/opngw/newsletter-shared.ts"
+        }
+      ]
+    },
+    {
+      "name": "subscriber-list",
+      "type": "registry:ui",
+      "title": "Subscriber list",
+      "description": "Newsletter subscribers: search, status/list/tag filters (GET form in URL mode or callbacks), URL or controlled paging, selection with bulk add-tag, move-to-list and confirmed delete as Server Actions, a CSV import with column mapping and consent confirmation, an export link and each subscriber's consent record (source, IP, signup and confirmation time).",
+      "categories": [
+        "newsletter"
+      ],
+      "registryDependencies": [
+        "alert",
+        "badge",
+        "button",
+        "checkbox",
+        "dialog",
+        "input",
+        "label",
+        "native-select",
+        "spinner",
+        "@opngw/action-form",
+        "@opngw/confirm-dialog",
+        "@opngw/empty-state",
+        "@opngw/status-badge",
+        "@opngw/newsletter-shared"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "sonner"
+      ],
+      "files": [
+        {
+          "path": "registry/opngw/subscriber-list.tsx",
+          "type": "registry:ui",
+          "target": "@components/opngw/subscriber-list.tsx"
+        }
+      ]
+    },
+    {
+      "name": "audience-manager",
+      "type": "registry:ui",
+      "title": "Audience manager",
+      "description": "Newsletter lists and segments with subscriber counts: create, rename and delete lists (public on signup forms or private), and a segment rule builder over fields and tags (all or any rules, optional list); every change as a Server Action or callback.",
+      "categories": [
+        "newsletter"
+      ],
+      "registryDependencies": [
+        "alert",
+        "badge",
+        "button",
+        "checkbox",
+        "dialog",
+        "input",
+        "label",
+        "native-select",
+        "spinner",
+        "@opngw/action-form",
+        "@opngw/confirm-dialog",
+        "@opngw/empty-state",
+        "@opngw/newsletter-shared"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "sonner"
+      ],
+      "files": [
+        {
+          "path": "registry/opngw/audience-manager.tsx",
+          "type": "registry:ui",
+          "target": "@components/opngw/audience-manager.tsx"
+        }
+      ]
+    },
+    {
+      "name": "campaign-list",
+      "type": "registry:ui",
+      "title": "Campaign list",
+      "description": "Newsletter campaigns with status (draft, scheduled, sending, sent), audience, recipients, scheduled or sent time and open and click rates from their totals; search and status filter as callbacks or a GET form (filterHref), pageHref paging, campaignHref row links, newHref create button, linkAs.",
+      "categories": [
+        "newsletter"
+      ],
+      "registryDependencies": [
+        "button",
+        "input",
+        "native-select",
+        "@opngw/status-badge",
+        "@opngw/newsletter-shared"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/opngw/campaign-list.tsx",
+          "type": "registry:ui",
+          "target": "@components/opngw/campaign-list.tsx"
+        }
+      ]
+    },
+    {
+      "name": "campaign-editor",
+      "type": "registry:ui",
+      "title": "Campaign editor",
+      "description": "A campaign form: name, subject, preheader, from name and address, reply-to, list and segment with the recipient count, the email builder (posted as JSON), test send, schedule with date, time and time zone, or send now behind a confirmation; Server Actions per intent; read-only with the rendered email once sending or sent.",
+      "categories": [
+        "newsletter"
+      ],
+      "registryDependencies": [
+        "button",
+        "input",
+        "label",
+        "native-select",
+        "spinner",
+        "@opngw/action-form",
+        "@opngw/confirm-dialog",
+        "@opngw/email-builder",
+        "@opngw/email-render",
+        "@opngw/status-badge",
+        "@opngw/newsletter-shared"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/opngw/campaign-editor.tsx",
+          "type": "registry:ui",
+          "target": "@components/opngw/campaign-editor.tsx"
+        }
+      ],
+      "meta": {
+        "viewport": true
+      }
+    },
+    {
+      "name": "campaign-stats",
+      "type": "registry:ui",
+      "title": "Campaign statistics",
+      "description": "One campaign's figures from props only: sent, delivered, unique opens and clicks, bounces, unsubscribes and complaints with their rates and click-to-open, opens and clicks over time (one axis, legend, table view) and the top links; empty state before sending. Renders on the server.",
+      "categories": [
+        "newsletter"
+      ],
+      "registryDependencies": [
+        "@opngw/time-series-card",
+        "@opngw/top-list",
+        "@opngw/newsletter-shared"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/opngw/campaign-stats.tsx",
+          "type": "registry:ui",
+          "target": "@components/opngw/campaign-stats.tsx"
+        }
+      ]
+    },
+    {
+      "name": "newsletter-signup",
+      "type": "registry:ui",
+      "title": "Newsletter signup",
+      "description": "A newsletter signup form in inline, card, modal and embed-snippet variants: email, optional name and fields, list choice, consent with privacy link, honeypot; posts to a Server Action or a URL (works without JS) and shows check your inbox (double opt-in), subscribed, already subscribed or the error.",
+      "categories": [
+        "newsletter"
+      ],
+      "registryDependencies": [
+        "button",
+        "card",
+        "dialog",
+        "input",
+        "label",
+        "spinner",
+        "@opngw/copy-button",
+        "@opngw/newsletter-shared"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/opngw/newsletter-signup.tsx",
+          "type": "registry:ui",
+          "target": "@components/opngw/newsletter-signup.tsx"
+        },
+        {
+          "path": "registry/opngw/newsletter-public.tsx",
+          "type": "registry:lib",
+          "target": "@components/opngw/newsletter-public.tsx"
+        }
+      ]
+    },
+    {
+      "name": "subscription-confirm",
+      "type": "registry:ui",
+      "title": "Subscription confirm",
+      "description": "The double opt-in landing page: confirmed (with the lists), already confirmed, or an expired or invalid link with a resend form posting to a Server Action or URL.",
+      "categories": [
+        "newsletter"
+      ],
+      "registryDependencies": [
+        "button",
+        "card",
+        "input",
+        "label",
+        "spinner",
+        "@opngw/newsletter-shared"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/opngw/subscription-confirm.tsx",
+          "type": "registry:ui",
+          "target": "@components/opngw/subscription-confirm.tsx"
+        },
+        {
+          "path": "registry/opngw/newsletter-public.tsx",
+          "type": "registry:lib",
+          "target": "@components/opngw/newsletter-public.tsx"
+        }
+      ]
+    },
+    {
+      "name": "unsubscribe-form",
+      "type": "registry:ui",
+      "title": "Unsubscribe form",
+      "description": "The unsubscribe page: per-list or all emails, an optional reason, the confirmation and a resubscribe button; plain forms with a hidden token that work without JS.",
+      "categories": [
+        "newsletter"
+      ],
+      "registryDependencies": [
+        "button",
+        "card",
+        "input",
+        "spinner",
+        "@opngw/newsletter-shared"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/opngw/unsubscribe-form.tsx",
+          "type": "registry:ui",
+          "target": "@components/opngw/unsubscribe-form.tsx"
+        },
+        {
+          "path": "registry/opngw/newsletter-public.tsx",
+          "type": "registry:lib",
+          "target": "@components/opngw/newsletter-public.tsx"
+        }
+      ]
+    },
+    {
+      "name": "preference-center",
+      "type": "registry:ui",
+      "title": "Preference center",
+      "description": "A subscriber's preference center: topics, frequency (as published, weekly or monthly digest), email change confirmed by link and unsubscribe from all behind a confirmation; plain forms with a hidden token that work without JS.",
+      "categories": [
+        "newsletter"
+      ],
+      "registryDependencies": [
+        "button",
+        "card",
+        "input",
+        "label",
+        "spinner",
+        "@opngw/newsletter-shared"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/opngw/preference-center.tsx",
+          "type": "registry:ui",
+          "target": "@components/opngw/preference-center.tsx"
+        },
+        {
+          "path": "registry/opngw/newsletter-public.tsx",
+          "type": "registry:lib",
+          "target": "@components/opngw/newsletter-public.tsx"
+        }
+      ]
     }
   ]
 }
