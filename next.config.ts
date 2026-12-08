@@ -1,16 +1,32 @@
+import path from "node:path"
+
 import createMDX from "@next/mdx"
 import type { NextConfig } from "next"
+
+const nativeAliases = {
+  "react-native": "./lib/native-shims/react-native.tsx",
+  "expo-symbols": "./lib/native-shims/expo-symbols.tsx",
+  "react-native-reanimated": "./lib/native-shims/reanimated.tsx",
+  "expo-glass-effect": "./lib/native-shims/ios/glass-effect.tsx",
+  "@expo/ui/swift-ui": "./lib/native-shims/ios/swift-ui.tsx",
+  "@expo/ui/swift-ui/modifiers": "./lib/native-shims/ios/modifiers.ts",
+  "@expo/ui/jetpack-compose": "./lib/native-shims/android/compose.tsx",
+  "@expo/ui/jetpack-compose/modifiers":
+    "./lib/native-shims/android/modifiers.ts",
+}
+const webExtensions = [".web.tsx", ".web.ts"]
 
 // ui.opngw.com is a static site: `next build` exports it to out/, public/r/*.json included, so
 // any static file server can serve it; opngw serves it as an assets-only Worker (wrangler.jsonc).
 const nextConfig: NextConfig = {
   output: "export",
-  // Limit prerender workers and use threads for loader evaluation on the Node 22 build image.
+  // Keep the static export within the build container's memory budget.
   ...(process.env.NODE_ENV === "production"
     ? {
         experimental: {
-          cpus: 2,
-          turbopackPluginRuntimeStrategy: "workerThreads",
+          cpus: 1,
+          webpackBuildWorker: true,
+          webpackMemoryOptimizations: true,
         },
       }
     : {}),
@@ -34,21 +50,24 @@ const nextConfig: NextConfig = {
   // react-native becomes react-native-web (behind a small shim), and the native-only modules get
   // web stand-ins: SwiftUI and Liquid Glass for the .ios.tsx files, Jetpack Compose for the
   // .android.tsx files. The two sets never overlap, so one alias map serves both graphs.
+  webpack(config, { dev }) {
+    config.resolve.alias = {
+      ...config.resolve.alias,
+      ...Object.fromEntries(
+        Object.entries(nativeAliases).map(([name, shim]) => [
+          `${name}$`,
+          path.resolve(config.context, shim),
+        ])
+      ),
+    }
+    config.resolve.extensions = [...webExtensions, ...config.resolve.extensions]
+    if (!dev) config.cache = false
+    return config
+  },
   turbopack: {
-    resolveAlias: {
-      "react-native": "./lib/native-shims/react-native.tsx",
-      "expo-symbols": "./lib/native-shims/expo-symbols.tsx",
-      "react-native-reanimated": "./lib/native-shims/reanimated.tsx",
-      "expo-glass-effect": "./lib/native-shims/ios/glass-effect.tsx",
-      "@expo/ui/swift-ui": "./lib/native-shims/ios/swift-ui.tsx",
-      "@expo/ui/swift-ui/modifiers": "./lib/native-shims/ios/modifiers.ts",
-      "@expo/ui/jetpack-compose": "./lib/native-shims/android/compose.tsx",
-      "@expo/ui/jetpack-compose/modifiers":
-        "./lib/native-shims/android/modifiers.ts",
-    },
+    resolveAlias: nativeAliases,
     resolveExtensions: [
-      ".web.tsx",
-      ".web.ts",
+      ...webExtensions,
       ".tsx",
       ".ts",
       ".jsx",

@@ -7,7 +7,7 @@
   "packageManager": "pnpm@11.17.0",
   "scripts": {
     "dev": "next dev --port 3010",
-    "build": "TURBO_TASKS_AVAILABLE_PARALLELISM=2 next build && node scripts/prune-export.mjs",
+    "build": "NODE_OPTIONS=--max-old-space-size=1344 next build --webpack && node scripts/prune-export.mjs",
     "start": "next start --port 3010",
     "lint": "eslint",
     "format": "prettier --write \"**/*.{ts,tsx}\"",

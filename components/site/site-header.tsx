@@ -31,7 +31,7 @@ export function SiteHeader() {
             opngw <span className="font-normal text-muted-foreground">ui</span>
           </span>
         </Link>
-        <nav aria-label="Main" className="hidden items-center gap-1 md:flex">
+        <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
           {LINKS.map((link) => (
             <Button
               key={link.href}
