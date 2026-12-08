@@ -60,11 +60,11 @@ export const CATEGORIES: Record<string, string> = {
 }
 
 /**
- * Headings that bundle the categories in the components sidebar, in this order. A category not
- * listed here lands under "More".
+ * Category bundles in sidebar order, with optional headings. A category not listed here lands
+ * under "More".
  */
-export const CATEGORY_GROUPS: { title: string; categories: string[] }[] = [
-  { title: "Foundations", categories: ["page", "forms", "lists", "shell"] },
+export const CATEGORY_GROUPS: { title?: string; categories: string[] }[] = [
+  { categories: ["page", "forms", "lists", "shell"] },
   {
     title: "Data and charts",
     categories: ["charts", "dashboards", "analytics", "logs", "databases"],

@@ -56,7 +56,7 @@ export async function ComponentPreview({
         ) : (
           <div
             className={cn(
-              "preview flex min-h-72 w-full min-w-0 justify-center overflow-x-auto rounded-xl border bg-background p-6 sm:p-10 [&>*]:min-w-0",
+              "preview flex min-h-72 w-full min-w-0 justify-center overflow-x-auto border bg-background p-6 sm:p-10 [&>*]:min-w-0",
               align === "center" ? "items-center" : "items-start"
             )}
           >

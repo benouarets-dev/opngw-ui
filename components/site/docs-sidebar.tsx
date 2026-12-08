@@ -24,7 +24,7 @@ const AREAS: Record<NavArea, NavSection[]> = {
 
 /**
  * The left sidebar on wide screens. Each area of the site has its own: components (grouped by
- * headings such as Foundations or Business), blocks (grouped by product) and React Native.
+ * headings such as Business), blocks (grouped by product) and React Native.
  */
 export function DocsSidebar() {
   const pathname = usePathname()

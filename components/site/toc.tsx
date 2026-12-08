@@ -36,7 +36,10 @@ export function TableOfContents({ entries }: { entries: TocEntry[] }) {
       aria-labelledby="toc-heading"
       className="flex flex-col gap-2 text-sm"
     >
-      <h2 id="toc-heading" className="font-medium">
+      <h2
+        id="toc-heading"
+        className="font-mono text-xs font-medium tracking-wider uppercase"
+      >
         On this page
       </h2>
       <ul className="flex flex-col gap-1.5">

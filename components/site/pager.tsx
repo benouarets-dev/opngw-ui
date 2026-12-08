@@ -36,10 +36,7 @@ function PagerLink({
 export function Pager({ prev, next }: { prev?: NavLink; next?: NavLink }) {
   if (!prev && !next) return null
   return (
-    <nav
-      aria-label="Previous and next page"
-      className="flex gap-4 border-t pt-6"
-    >
+    <nav aria-label="Previous and next page" className="flex gap-4">
       {prev ? (
         <PagerLink link={prev} direction="prev" />
       ) : (

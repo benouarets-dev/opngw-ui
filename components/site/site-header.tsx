@@ -19,15 +19,17 @@ const LINKS = [
 
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-40 w-full border-b bg-background/80 backdrop-blur supports-backdrop-filter:bg-background/60">
-      <div className="mx-auto flex h-14 max-w-screen-2xl items-center gap-2 px-4 md:gap-4 md:px-6">
+    <header className="sticky top-0 z-40 border-b bg-background/85 site-gutter backdrop-blur-md supports-backdrop-filter:bg-background/80">
+      <div className="rail-frame flex h-14 items-center gap-2 px-3 sm:px-6 md:gap-4 lg:px-8">
         <MobileNav />
         <Link
           href="/"
-          className="flex items-center gap-2 rounded-md outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+          className="flex shrink-0 items-center gap-2 font-display text-[1.0625rem] font-semibold tracking-[-0.02em]"
         >
-          <Mark />
-          <span className="font-semibold tracking-tight">opngw/ui</span>
+          <Mark className="h-[19px]" />
+          <span>
+            opngw <span className="font-normal text-muted-foreground">ui</span>
+          </span>
         </Link>
         <nav aria-label="Main" className="hidden items-center gap-1 md:flex">
           {LINKS.map((link) => (
@@ -37,13 +39,13 @@ export function SiteHeader() {
               size="sm"
               nativeButton={false}
               render={<Link href={link.href} />}
-              className="text-muted-foreground hover:text-foreground"
+              className="h-8 text-sm text-muted-foreground hover:text-foreground"
             >
               {link.title}
             </Button>
           ))}
         </nav>
-        <div className="ml-auto flex items-center gap-1">
+        <div className="ml-auto flex shrink-0 items-center gap-1">
           <CommandMenu />
           <Button
             variant="ghost"

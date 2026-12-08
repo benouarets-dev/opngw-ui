@@ -45,8 +45,11 @@ export function MobileNav() {
               onClick={() => setOpen(false)}
               className="flex items-center gap-2 rounded-md outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
             >
-              <Mark />
-              <span className="font-semibold">opngw/ui</span>
+              <Mark className="h-[19px]" />
+              <span className="font-display font-semibold tracking-[-0.02em]">
+                opngw{" "}
+                <span className="font-normal text-muted-foreground">ui</span>
+              </span>
             </Link>
           </SheetTitle>
         </SheetHeader>
