@@ -5,6 +5,15 @@ import type { NextConfig } from "next"
 // any static file server can serve it; opngw serves it as an assets-only Worker (wrangler.jsonc).
 const nextConfig: NextConfig = {
   output: "export",
+  // Limit prerender workers and use threads for loader evaluation on the Node 22 build image.
+  ...(process.env.NODE_ENV === "production"
+    ? {
+        experimental: {
+          cpus: 2,
+          turbopackPluginRuntimeStrategy: "workerThreads",
+        },
+      }
+    : {}),
   // With `output: "export"` this is the exported site (default out/). scripts/check.sh builds
   // into dist/ so it never touches the .next of a running dev server.
   ...(process.env.SITE_DIR ? { distDir: process.env.SITE_DIR } : {}),

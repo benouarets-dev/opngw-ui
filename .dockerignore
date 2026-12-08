@@ -5,3 +5,4 @@ dist
 .git
 *.tsbuildinfo
 AGENTS.md
+graphify-out
